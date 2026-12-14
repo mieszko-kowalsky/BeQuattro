@@ -26,6 +26,10 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 * **Enhanced formula & sheet UX:** Added yellow bordered function argument calltip popups, mouse range selection (`A1:A5`) while editing formulas, direct arrow-key cell commit/navigation, double-click column/row border AutoFit, and 2D diagonal AutoFill with high-contrast preview.
 * **Standard Excel aliases:** Added `AVERAGE`, `STDEV`, `VAR`, `RAND`, `ISNUMBER`, `WEEKDAY`, `CHAR`, and `CODE` mapped directly to the native calculation engine.
 
+### Stage 2: Data Cleaning & Transformation Tools
+* **Remove Duplicates (`Data > Remove Duplicates…`):** Interactive dialog allowing users to choose key columns and toggle header detection, removing duplicate rows in-place with full Undo/Redo support and summary statistics.
+* **Text to Columns (`Data > Text to Columns…`):** Splits delimited cell text (semicolon, comma, tab, space, or custom delimiter, with consecutive-delimiter merging and live preview) across adjacent columns with full Undo/Redo support.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

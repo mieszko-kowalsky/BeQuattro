@@ -61,6 +61,7 @@ SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetTabView.cpp
 	src/CommentWindow.cpp \
 	src/HyperlinkWindow.cpp \
 	src/ValidationWindow.cpp \
+	src/DataToolsWindows.cpp \
 	src/WhatIfWindow.cpp \
 	src/ScenarioWindow.cpp \
 	src/GoalSeekWindow.cpp \

@@ -29,6 +29,7 @@
 #include "CommentWindow.h"
 #include "HyperlinkWindow.h"
 #include "ValidationWindow.h"
+#include "DataToolsWindows.h"
 #include "WhatIfWindow.h"
 #include "ScenarioWindow.h"
 #include "GoalSeekWindow.h"
@@ -251,6 +252,8 @@ static const uint32 kMsgAutoSum = 'asum';
 static const uint32 kMsgShowCommentWindow = 'shcw';
 static const uint32 kMsgShowHyperlinkWindow = 'shlw';
 static const uint32 kMsgShowValidationWindow = 'shvw';
+static const uint32 kMsgShowRemoveDuplicates = 'shrd';
+static const uint32 kMsgShowTextToColumns = 'shtt';
 static const uint32 kMsgShowWhatIfWindow = 'shwi';
 static const uint32 kMsgShowScenarioWindow = 'shsc';
 static const uint32 kMsgShowGoalSeekWindow = 'shgs';
@@ -1361,6 +1364,8 @@ MainWindow::MainWindow()
 	// "Convalida dati" nella scheda Dati di Excel, non solo alla cella
 	// attiva -- vedi MainWindow::ApplyValidationToSelection.
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Convalida dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowValidationWindow), kIconValidate));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Rimuovi duplicati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowRemoveDuplicates), kIconDelete));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Testo in colonne" B_UTF8_ELLIPSIS), new BMessage(kMsgShowTextToColumns), kIconInsertCol));
 	// Tabella dati (Tier 4, What-if Data Tables a una/due variabili):
 	// stesso posto della scheda "Dati" di Excel ("Analisi di
 	// simulazione > Tabella dati") -- vedi MainWindow::
@@ -9344,6 +9349,107 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case kMsgShowRemoveDuplicates:
+		{
+			if (!fDoc) break;
+			range sel = fSheetView->SelectionRange();
+			std::vector<BString> hdrs;
+			for (int c = sel.left; c <= sel.right; c++) {
+				char buf[512]; fDoc->GetCellResult(cell(c, sel.top), buf, sizeof(buf), true);
+				hdrs.push_back(BString(buf));
+			}
+			(new RemoveDuplicatesWindow(BMessenger(this), sel.left, sel.right, hdrs))->Show();
+			break;
+		}
+		case kMsgRemoveDuplicatesApply:
+		{
+			if (!fDoc) break;
+			range sel = fSheetView->SelectionRange();
+			if (!fSheetView->GuardProtectedEdit(sel)) break;
+			bool hasHdr = false; message->FindBool("hasHeaders", &hasHdr);
+			std::vector<int> keyCols; int32 colIdx;
+			for (int32 i = 0; message->FindInt32("col", i, &colIdx) == B_OK; i++) keyCols.push_back(colIdx);
+			if (keyCols.empty()) break;
+			fSheetView->SaveUndoState(sel);
+			int startRow = sel.top + (hasHdr ? 1 : 0), removed = 0;
+			std::set<std::string> seen;
+			std::vector<std::vector<std::string> > kept;
+			for (int r = startRow; r <= sel.bottom; r++) {
+				std::string key;
+				for (size_t k = 0; k < keyCols.size(); k++) {
+					char buf[1024]; fDoc->GetCellResult(cell(keyCols[k], r), buf, sizeof(buf), true);
+					key += buf; key += "\x1F";
+				}
+				if (seen.count(key)) { removed++; continue; }
+				seen.insert(key);
+				std::vector<std::string> rowVals;
+				for (int c = sel.left; c <= sel.right; c++) {
+					char fbuf[4096]; fDoc->GetCellFormula(cell(c, r), fbuf, sizeof(fbuf), false);
+					rowVals.push_back(fbuf);
+				}
+				kept.push_back(rowVals);
+			}
+			for (int r = startRow; r <= sel.bottom; r++) {
+				int idx = r - startRow;
+				for (int c = sel.left; c <= sel.right; c++) {
+					cell cc(c, r);
+					if (idx < (int)kept.size() && !kept[idx][c - sel.left].empty()) {
+						try { TryToParseString(kept[idx][c - sel.left].c_str(), cc, fDoc, true); } catch (...) {}
+					} else fDoc->DisposeCell(cc);
+				}
+			}
+			RecalculateActiveWorkbook(sel); fSheetView->Invalidate(); DocumentChanged();
+			char msgBuf[256]; snprintf(msgBuf, sizeof(msgBuf), B_TRANSLATE("Righe duplicate rimosse: %d. Righe univoche rimaste: %d."), removed, (int)kept.size());
+			(new BAlert(B_TRANSLATE("Rimuovi duplicati"), msgBuf, B_TRANSLATE("OK")))->Go();
+			break;
+		}
+		case kMsgShowTextToColumns:
+		{
+			if (!fDoc) break;
+			range sel = fSheetView->SelectionRange();
+			std::vector<BString> samples;
+			for (int r = sel.top; r <= sel.bottom && samples.size() < 5; r++) {
+				char buf[1024]; fDoc->GetCellResult(cell(sel.left, r), buf, sizeof(buf), true);
+				samples.push_back(BString(buf));
+			}
+			(new TextToColumnsWindow(BMessenger(this), samples))->Show();
+			break;
+		}
+		case kMsgTextToColumnsApply:
+		{
+			if (!fDoc) break;
+			int8 sepCh = ';'; bool merge = false;
+			message->FindInt8("sep", &sepCh); message->FindBool("merge", &merge);
+			range sel = fSheetView->SelectionRange();
+			int maxCols = 1;
+			std::vector<std::vector<BString> > splitRows;
+			for (int r = sel.top; r <= sel.bottom; r++) {
+				char buf[4096]; fDoc->GetCellResult(cell(sel.left, r), buf, sizeof(buf), true);
+				std::vector<BString> parts; BString tok;
+				for (size_t i = 0; ; i++) {
+					if (buf[i] == (char)sepCh || buf[i] == '\0') {
+						if (!merge || tok.Length() > 0 || buf[i] == '\0') { parts.push_back(tok); tok = ""; }
+						if (buf[i] == '\0') break;
+					} else tok << buf[i];
+				}
+				if ((int)parts.size() > maxCols) maxCols = (int)parts.size();
+				splitRows.push_back(parts);
+			}
+			range affected(sel.left, sel.top, std::min((int)kColCount, sel.left + maxCols - 1), sel.bottom);
+			if (!fSheetView->GuardProtectedEdit(affected)) break;
+			fSheetView->SaveUndoState(affected);
+			for (int r = sel.top; r <= sel.bottom; r++) {
+				const std::vector<BString>& parts = splitRows[r - sel.top];
+				for (int c = 0; c < maxCols && sel.left + c <= kColCount; c++) {
+					cell cc(sel.left + c, r);
+					if (c < (int)parts.size() && parts[c].Length() > 0) {
+						try { TryToParseString(parts[c].String(), cc, fDoc, true); } catch (...) {}
+					} else fDoc->DisposeCell(cc);
+				}
+			}
+			RecalculateActiveWorkbook(affected); fSheetView->Invalidate(); DocumentChanged();
+			break;
+		}
 		case kMsgShowValidationWindow:
 		{
 			if (!fDoc)

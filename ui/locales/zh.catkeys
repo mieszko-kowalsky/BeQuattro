@@ -1,10 +1,11 @@
-1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	1883935374
+1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	1178873930
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
 (nessuno)	MainWindow		(无)
 Salva	HyperlinkWindow		保存
 Esegui macro…	MainWindow		运行宏…
+Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		数值计数
 Rimuovi collegamento	HyperlinkWindow		删除链接
 Collegamento ipertestuale…	MainWindow		超链接…
@@ -16,6 +17,7 @@ Trova il valore della cella da cambiare che porta la cella formula al valore vol
 Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		文件中包含一个 Atomo123 未实现的图表：\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
 Corsivo	SheetView		斜体
+Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		千位分隔符：
 Crea	PivotWindow		创建
 Esiste gia' uno stile con questo nome.	MainWindow		已存在同名样式。
@@ -83,9 +85,9 @@ Scegli una macro da eseguire:	MacroListWindow		选择要运行的宏：
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		名称（用于\"根据所选内容新建\"）：
 Spessore:	BorderWindow		粗细：
 Mostra valori per serie	ChartWindow		显示每个系列的数值
+Primi/ultimi N valori	ConditionalFormatWindow		前/后 N 个值
 Allinea a sinistra	SheetView		左对齐
 Centra verticalmente	SheetView		垂直居中
-Primi/ultimi N valori	ConditionalFormatWindow		前/后 N 个值
 Percentuale	MainWindow		百分比
 di Andrea Bernardi	AboutWindow		作者：Andrea Bernardi
 Conteggio numerico	MainWindow		数值计数
@@ -95,10 +97,10 @@ Media mobile	ChartSeriesOptionsWindow		移动平均
 Finestra di controllo…	MainWindow		监视窗口…
 Contiene testo	ConditionalFormatWindow		包含文本
 Media	PreferencesWindow		平均值
-Gestione stili cella	NamedStyleWindow		单元格样式管理
 Minore o uguale a	ConditionalFormatWindow		小于或等于
-Bordo destro	MainWindow		右边框
+Gestione stili cella	NamedStyleWindow		单元格样式管理
 Tra	ConditionalFormatWindow		介于
+Bordo destro	MainWindow		右边框
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		目标单元格与数据区域重叠：请选择源数据之外的单元格。
 Bordo sinistro	MainWindow		左边框
 Annulla	MainWindow		撤销
@@ -117,14 +119,17 @@ Media	Pivot		平均值
 Massimo:	ValidationWindow		最大值：
 Questo foglio e' protetto da password:	PasswordWindow		此工作表已使用密码保护：
 Bordo	MainWindow		边框
-Sblocca celle selezionate	MainWindow		解除锁定选定单元格
 Non contiene errori	ConditionalFormatWindow		不包含错误
+Sblocca celle selezionate	MainWindow		解除锁定选定单元格
+Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		删除
 Rimuovi commento	CommentWindow		删除批注
 Nessuna anteprima	PageSetupWindow		无预览
 Allinea in basso	SheetView		底端对齐
 Ricerca obiettivo	GoalSeekWindow		单变量求解
+Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		追踪从属单元格
+Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		列输入单元格引用无效。
 Inserisci nel foglio	ChartWindow		插入到工作表
 Elenco di valori	ValidationWindow		值列表
@@ -143,8 +148,8 @@ Esegui	MacroListWindow		运行
 Blocca celle selezionate	MainWindow		锁定选定单元格
 Grassetto	MainWindow		加粗
 Somma	PivotWindow		求和
-Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		所选的列/度量字段组合在该区域内没有有效数据。
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域无效：必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
+Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		所选的列/度量字段组合在该区域内没有有效数据。
 Ordina crescente	MainWindow		升序排序
 Centratura	PageSetupWindow		居中方式
 Scala	PageSetupWindow		缩放
@@ -199,6 +204,7 @@ Solo valori	PasteSpecialWindow		仅数值
 Ricerca obiettivo…	MainWindow		单变量求解…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		工具栏图标来自 hvif-store.art —— 谢谢！
 Elimina	MainWindow		删除
+Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Massimo	MainWindow		最大值
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		文件已转换，但生成的数据无效。
 Sottile	BorderWindow		细
@@ -244,8 +250,8 @@ Esegui macro	MacroListWindow		运行宏
 Applica	ChartSeriesOptionsWindow		应用
 Traccia precedenti	MainWindow		追踪引用单元格
 Password:	PasswordWindow		密码：
-Unisci celle	MainWindow		合并单元格
 Uguale a	ConditionalFormatWindow		等于
+Unisci celle	MainWindow		合并单元格
 Aggiorna tabelle pivot	MainWindow		刷新数据透视表
 Sostituisci tutto	FindWindow		全部替换
 Destro	BorderWindow		右
@@ -256,8 +262,11 @@ Colonne:	PageSetupWindow		列：
 Versione	AboutWindow		版本
 Traduzione del file in corso...	MainWindow		正在转换文件…
 Sostituisci tutto	MainWindow		全部替换
+Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		图标集（3 个等级）
+Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		定位…
+Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		打印标题
 Cerca:	FindWindow		查找内容：
 Taglia	SheetView		剪切
@@ -293,6 +302,7 @@ Formule	MainWindow		公式
 Spessore bordo	MainWindow		边框粗细
 Stampa	PageSetupWindow		打印
 Nessuna	ChartSeriesOptionsWindow		无
+Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		单元格样式…
 immagine.png	SheetView		图片.png
 Pivot	MainWindow		数据透视
@@ -313,6 +323,7 @@ Salva	MainWindow		保存
 Sottolineato	NamedStyleWindow		下划线
 Nuovo	MainWindow		新建
 Scrittura del file fallita.	MainWindow		写入文件失败。
+Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"目标\"单元格引用无效。
 Elimina riga	SheetView		删除行
 OK	PasswordWindow		确定
@@ -361,6 +372,7 @@ Somma	PreferencesWindow		求和
 Conteggio	Pivot		计数
 Modifica commento…	SheetView		编辑批注…
 Minore di	ConditionalFormatWindow		小于
+Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		调整为页宽
 Cella di destinazione:	PivotWindow		目标单元格：
 Righe:	PageSetupWindow		行：
@@ -385,8 +397,8 @@ Il file di esempio non e' installato su questo sistema.	MainWindow		此系统未
 A capo automatico	MainWindow		自动换行
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		文件在记录的位置已不可用。
 Tipo:	ChartWindow		类型：
-Bordo inferiore	MainWindow		下边框
 Diverso da	ConditionalFormatWindow		不等于
+Bordo inferiore	MainWindow		下边框
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	取消
 Inferiore	BorderWindow		下
 Allinea al centro	SheetView		居中对齐
@@ -400,6 +412,7 @@ La cella da cambiare e' protetta.	MainWindow		要更改的单元格已被保护�
 Commento cella	CommentWindow		单元格批注
 Colore tema	ColorWindow		主题颜色
 OK	SheetView		确定
+Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		没有已安装的转换器可以导出为此格式。
 Valore:	ChartSeriesOptionsWindow		值：
 Superiore:	PageSetupWindow		上：
@@ -419,10 +432,12 @@ Allinea al centro	MainWindow		居中对齐
 Colore scheda…	SheetTabView		工作表标签颜色…
 Operatore:	ConditionalFormatWindow		运算符：
 Sopra/sotto la media	ConditionalFormatWindow		高于/低于平均值
+Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		重命名工作表…
 File	PreferencesWindow		文件
 Rinomina foglio	RenameSheetWindow		重命名工作表
 Opzioni serie	ChartSeriesOptionsWindow		系列选项
+La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		原生格式 (.ascd)
 Corsivo	NamedStyleWindow		斜体
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		您尝试编辑的单元格受保护。要编辑它，请先解除单元格锁定（数据 > 解除锁定选定单元格），或取消工作表保护（数据 > 保护工作表）。
@@ -468,8 +483,8 @@ Seleziona una cella dentro una tabella strutturata.	MainWindow		请选择结构�
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		已找到 %s 的值，使 %s 达到 %.6g（实际得到：%.6g）。
 Seleziona...	ChartWindow		选择...
 Area	ChartWindow		面积图
-Convalida dati	SheetView		数据验证
 Maggiore o uguale a	ConditionalFormatWindow		大于或等于
+Convalida dati	SheetView		数据验证
 Media	MainWindow		平均值
 Sottile	MainWindow		细
 Incolla	SheetView		粘贴
@@ -483,6 +498,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		启动时显示启动画面
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		常规
 Colore bordo	ColorWindow		边框颜色
+Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		要记住的最近文件数：
 Bordo cella	MainWindow		单元格边框
 Grafico	MainWindow		图表
@@ -492,6 +508,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目标值不是数字。
 Colore scheda	ColorWindow		工作表标签颜色
+Altro:	DataToolsWindows		Other:
 Non contiene testo	ConditionalFormatWindow		不包含文本
 Centra verticalmente	MainWindow		垂直居中
 Allinea a sinistra	MainWindow		左对齐
@@ -505,11 +522,13 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目标\"单元格
 Salva con nome…	MainWindow		另存为…
 Riferimento della cella da cambiare non valido.	MainWindow		要更改的单元格引用无效。
 Grafico	ChartWindow		图表
+Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		单元格批注
 Sottolineato	SheetView		下划线
 Colore sfondo…	SheetView		背景颜色…
 Massimo	PivotWindow		最大值
 Nome del foglio:	RenameSheetWindow		工作表名称：
+Dividi	DataToolsWindows		Split
 Colore testo	MainWindow		字体颜色
 Riapri i file recenti all'avvio	PreferencesWindow		启动时重新打开最近的文件
 Annulla	PasswordWindow		取消
@@ -519,8 +538,8 @@ Seleziona...	ScenarioWindow		选择...
 Apri…	MainWindow		打开…
 Abilita il salvataggio automatico (backup)	PreferencesWindow		启用自动保存（备份）
 Lettura del file...	MainWindow		正在读取文件…
-Ordina decrescente	MainWindow		降序排序
 Tipo:	ConditionalFormatWindow		类型：
+Ordina decrescente	MainWindow		降序排序
 Copia	MainWindow		复制
 Tutto (come Incolla)	PasteSpecialWindow		全部（等同于粘贴）
 Colore	ColorWindow		颜色

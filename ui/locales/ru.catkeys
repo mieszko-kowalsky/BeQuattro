@@ -1,10 +1,11 @@
-1	Russian	application/x-vnd.Atomo-Atomo123	1883935374
+1	Russian	application/x-vnd.Atomo-Atomo123	1178873930
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
 (nessuno)	MainWindow		(нет)
 Salva	HyperlinkWindow		Сохранить
 Esegui macro…	MainWindow		Выполнить макрос…
+Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		Количество чисел
 Rimuovi collegamento	HyperlinkWindow		Удалить ссылку
 Collegamento ipertestuale…	MainWindow		Гиперссылка…
@@ -16,6 +17,7 @@ Trova il valore della cella da cambiare che porta la cella formula al valore vol
 Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		Файл содержал диаграмму, не реализованную в Atomo123:\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
 Corsivo	SheetView		Курсив
+Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Разделитель разрядов:
 Crea	PivotWindow		Создать
 Esiste gia' uno stile con questo nome.	MainWindow		Стиль с таким именем уже существует.
@@ -83,9 +85,9 @@ Scegli una macro da eseguire:	MacroListWindow		Выберите макрос д�
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Имя (для \"Создать из выделения\"):
 Spessore:	BorderWindow		Толщина:
 Mostra valori per serie	ChartWindow		Показывать значения по рядам
+Primi/ultimi N valori	ConditionalFormatWindow		Первые/последние N значений
 Allinea a sinistra	SheetView		По левому краю
 Centra verticalmente	SheetView		По центру
-Primi/ultimi N valori	ConditionalFormatWindow		Первые/последние N значений
 Percentuale	MainWindow		Процент
 di Andrea Bernardi	AboutWindow		Автор: Andrea Bernardi
 Conteggio numerico	MainWindow		Количество чисел
@@ -95,10 +97,10 @@ Media mobile	ChartSeriesOptionsWindow		Скользящее среднее
 Finestra di controllo…	MainWindow		Окно контрольных значений…
 Contiene testo	ConditionalFormatWindow		Содержит текст
 Media	PreferencesWindow		Среднее
-Gestione stili cella	NamedStyleWindow		Управление стилями ячеек
 Minore o uguale a	ConditionalFormatWindow		Меньше или равно
-Bordo destro	MainWindow		Правая граница
+Gestione stili cella	NamedStyleWindow		Управление стилями ячеек
 Tra	ConditionalFormatWindow		Между
+Bordo destro	MainWindow		Правая граница
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		Целевая ячейка пересекается с диапазоном данных: выберите ячейку вне исходных данных.
 Bordo sinistro	MainWindow		Левая граница
 Annulla	MainWindow		Отменить
@@ -117,14 +119,17 @@ Media	Pivot		Среднее
 Massimo:	ValidationWindow		Максимум:
 Questo foglio e' protetto da password:	PasswordWindow		Этот лист защищён паролем:
 Bordo	MainWindow		Граница
-Sblocca celle selezionate	MainWindow		Снять защиту с выделенных ячеек
 Non contiene errori	ConditionalFormatWindow		Не содержит ошибок
+Sblocca celle selezionate	MainWindow		Снять защиту с выделенных ячеек
+Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		Удалить
 Rimuovi commento	CommentWindow		Удалить примечание
 Nessuna anteprima	PageSetupWindow		Нет предпросмотра
 Allinea in basso	SheetView		По нижнему краю
 Ricerca obiettivo	GoalSeekWindow		Подбор параметра
+Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		Отследить зависимые ячейки
+Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		Недопустимая ссылка на ячейку ввода столбца.
 Inserisci nel foglio	ChartWindow		Вставить на лист
 Elenco di valori	ValidationWindow		Список значений
@@ -143,8 +148,8 @@ Esegui	MacroListWindow		Выполнить
 Blocca celle selezionate	MainWindow		Заблокировать выделенные ячейки
 Grassetto	MainWindow		Полужирный
 Somma	PivotWindow		Сумма
-Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		Нет допустимых данных в диапазоне для выбранной комбинации поля «Столбцы»/показателей.
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Неверный диапазон данных: нужно два столбца (подписи, значения) как минимум с одной числовой строкой, например A1:B5.
+Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		Нет допустимых данных в диапазоне для выбранной комбинации поля «Столбцы»/показателей.
 Ordina crescente	MainWindow		Сортировка по возрастанию
 Centratura	PageSetupWindow		Центрирование
 Scala	PageSetupWindow		Масштаб
@@ -199,6 +204,7 @@ Solo valori	PasteSpecialWindow		Только значения
 Ricerca obiettivo…	MainWindow		Подбор параметра…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Значки панели инструментов с hvif-store.art — спасибо!
 Elimina	MainWindow		Удалить
+Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Massimo	MainWindow		Максимум
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		Файл был преобразован, но полученные данные недействительны.
 Sottile	BorderWindow		Тонкая
@@ -244,8 +250,8 @@ Esegui macro	MacroListWindow		Выполнить макрос
 Applica	ChartSeriesOptionsWindow		Применить
 Traccia precedenti	MainWindow		Отследить влияющие ячейки
 Password:	PasswordWindow		Пароль:
-Unisci celle	MainWindow		Объединить ячейки
 Uguale a	ConditionalFormatWindow		Равно
+Unisci celle	MainWindow		Объединить ячейки
 Aggiorna tabelle pivot	MainWindow		Обновить сводные таблицы
 Sostituisci tutto	FindWindow		Заменить все
 Destro	BorderWindow		Правая
@@ -256,8 +262,11 @@ Colonne:	PageSetupWindow		Столбцы:
 Versione	AboutWindow		Версия
 Traduzione del file in corso...	MainWindow		Преобразование файла...
 Sostituisci tutto	MainWindow		Заменить все
+Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		Набор значков (3 уровня)
+Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		Перейти…
+Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		Сквозные строки/столбцы
 Cerca:	FindWindow		Поиск:
 Taglia	SheetView		Вырезать
@@ -293,6 +302,7 @@ Formule	MainWindow		Формулы
 Spessore bordo	MainWindow		Толщина границы
 Stampa	PageSetupWindow		Печать
 Nessuna	ChartSeriesOptionsWindow		Нет
+Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Стили ячеек…
 immagine.png	SheetView		изображение.png
 Pivot	MainWindow		Сводная
@@ -313,6 +323,7 @@ Salva	MainWindow		Сохранить
 Sottolineato	NamedStyleWindow		Подчёркнутый
 Nuovo	MainWindow		Создать
 Scrittura del file fallita.	MainWindow		Не удалось записать файл.
+Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		Недопустимая ссылка на ячейку \"Установить\".
 Elimina riga	SheetView		Удалить строку
 OK	PasswordWindow		ОК
@@ -361,6 +372,7 @@ Somma	PreferencesWindow		Сумма
 Conteggio	Pivot		Счёт
 Modifica commento…	SheetView		Изменить примечание…
 Minore di	ConditionalFormatWindow		Меньше чем
+Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		По ширине страницы
 Cella di destinazione:	PivotWindow		Целевая ячейка:
 Righe:	PageSetupWindow		Строки:
@@ -385,8 +397,8 @@ Il file di esempio non e' installato su questo sistema.	MainWindow		Образе
 A capo automatico	MainWindow		Переносить текст
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		Файл больше недоступен по сохранённому расположению.
 Tipo:	ChartWindow		Тип:
-Bordo inferiore	MainWindow		Нижняя граница
 Diverso da	ConditionalFormatWindow		Не равно
+Bordo inferiore	MainWindow		Нижняя граница
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Отмена
 Inferiore	BorderWindow		Нижняя
 Allinea al centro	SheetView		По центру
@@ -400,6 +412,7 @@ La cella da cambiare e' protetta.	MainWindow		Изменяемая ячейка 
 Commento cella	CommentWindow		Примечание к ячейке
 Colore tema	ColorWindow		Цвет темы
 OK	SheetView		ОК
+Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		Ни один установленный транслятор не может экспортировать в этот формат.
 Valore:	ChartSeriesOptionsWindow		Значение:
 Superiore:	PageSetupWindow		Верхнее:
@@ -419,10 +432,12 @@ Allinea al centro	MainWindow		По центру
 Colore scheda…	SheetTabView		Цвет ярлычка…
 Operatore:	ConditionalFormatWindow		Оператор:
 Sopra/sotto la media	ConditionalFormatWindow		Выше/ниже среднего
+Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		Переименовать лист…
 File	PreferencesWindow		Файл
 Rinomina foglio	RenameSheetWindow		Переименовать лист
 Opzioni serie	ChartSeriesOptionsWindow		Параметры ряда
+La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		Родной формат (.ascd)
 Corsivo	NamedStyleWindow		Курсив
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		Ячейка, которую вы пытаетесь изменить, защищена. Чтобы изменить её, сначала снимите защиту с ячейки (Данные > Снять защиту с выделенных ячеек) или отключите защиту листа (Данные > Защитить лист).
@@ -468,8 +483,8 @@ Seleziona una cella dentro una tabella strutturata.	MainWindow		Выберите
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Найдено значение для %s, которое приводит %s к %.6g (получено: %.6g).
 Seleziona...	ChartWindow		Выбрать...
 Area	ChartWindow		С областями
-Convalida dati	SheetView		Проверка данных
 Maggiore o uguale a	ConditionalFormatWindow		Больше или равно
+Convalida dati	SheetView		Проверка данных
 Media	MainWindow		Среднее
 Sottile	MainWindow		Тонкий
 Incolla	SheetView		Вставить
@@ -483,6 +498,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Показывать зас
 Verticale	PageSetupWindow		Вертикально
 Generale	PreferencesWindow		Общие
 Colore bordo	ColorWindow		Цвет границы
+Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Запоминать последних файлов:
 Bordo cella	MainWindow		Граница ячейки
 Grafico	MainWindow		Диаграмма
@@ -492,6 +508,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		Целевое значение не является числом.
 Colore scheda	ColorWindow		Цвет ярлычка
+Altro:	DataToolsWindows		Other:
 Non contiene testo	ConditionalFormatWindow		Не содержит текст
 Centra verticalmente	MainWindow		По центру
 Allinea a sinistra	MainWindow		По левому краю
@@ -505,11 +522,13 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		Ячейка \"Ус
 Salva con nome…	MainWindow		Сохранить как…
 Riferimento della cella da cambiare non valido.	MainWindow		Недопустимая ссылка на изменяемую ячейку.
 Grafico	ChartWindow		Диаграмма
+Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Примечание к ячейке
 Sottolineato	SheetView		Подчёркнутый
 Colore sfondo…	SheetView		Цвет фона…
 Massimo	PivotWindow		Максимум
 Nome del foglio:	RenameSheetWindow		Имя листа:
+Dividi	DataToolsWindows		Split
 Colore testo	MainWindow		Цвет текста
 Riapri i file recenti all'avvio	PreferencesWindow		Открывать последние файлы при запуске
 Annulla	PasswordWindow		Отмена
@@ -519,8 +538,8 @@ Seleziona...	ScenarioWindow		Выбрать...
 Apri…	MainWindow		Открыть…
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Включить автосохранение (резервную копию)
 Lettura del file...	MainWindow		Чтение файла...
-Ordina decrescente	MainWindow		Сортировка по убыванию
 Tipo:	ConditionalFormatWindow		Тип:
+Ordina decrescente	MainWindow		Сортировка по убыванию
 Copia	MainWindow		Копировать
 Tutto (come Incolla)	PasteSpecialWindow		Всё (как обычная вставка)
 Colore	ColorWindow		Цвет

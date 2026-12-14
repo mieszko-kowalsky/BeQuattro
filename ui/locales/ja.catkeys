@@ -1,10 +1,11 @@
-1	Japanese	application/x-vnd.Atomo-Atomo123	1883935374
+1	Japanese	application/x-vnd.Atomo-Atomo123	1178873930
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
 (nessuno)	MainWindow		(なし)
 Salva	HyperlinkWindow		保存
 Esegui macro…	MainWindow		マクロの実行…
+Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		数値の個数
 Rimuovi collegamento	HyperlinkWindow		リンクの削除
 Collegamento ipertestuale…	MainWindow		ハイパーリンク…
@@ -16,6 +17,7 @@ Trova il valore della cella da cambiare che porta la cella formula al valore vol
 Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		このファイルには Atomo123 で未対応のグラフが含まれていました:\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
 Corsivo	SheetView		斜体
+Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		桁区切り記号:
 Crea	PivotWindow		作成
 Esiste gia' uno stile con questo nome.	MainWindow		この名前のスタイルは既に存在します。
@@ -83,9 +85,9 @@ Scegli una macro da eseguire:	MacroListWindow		実行するマクロを選択し
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		名前 (\"選択範囲から新規作成\" 用):
 Spessore:	BorderWindow		太さ:
 Mostra valori per serie	ChartWindow		系列ごとに値を表示
+Primi/ultimi N valori	ConditionalFormatWindow		上位/下位の N 個の値
 Allinea a sinistra	SheetView		左揃え
 Centra verticalmente	SheetView		上下中央揃え
-Primi/ultimi N valori	ConditionalFormatWindow		上位/下位の N 個の値
 Percentuale	MainWindow		パーセンテージ
 di Andrea Bernardi	AboutWindow		作者: Andrea Bernardi
 Conteggio numerico	MainWindow		数値の個数
@@ -95,10 +97,10 @@ Media mobile	ChartSeriesOptionsWindow		移動平均
 Finestra di controllo…	MainWindow		ウォッチ ウィンドウ…
 Contiene testo	ConditionalFormatWindow		文字列を含む
 Media	PreferencesWindow		平均
-Gestione stili cella	NamedStyleWindow		セルのスタイルの管理
 Minore o uguale a	ConditionalFormatWindow		次の値以下
-Bordo destro	MainWindow		右罫線
+Gestione stili cella	NamedStyleWindow		セルのスタイルの管理
 Tra	ConditionalFormatWindow		次の値の間
+Bordo destro	MainWindow		右罫線
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		出力先のセルがデータ範囲と重なっています。元のデータ範囲外のセルを選択してください。
 Bordo sinistro	MainWindow		左罫線
 Annulla	MainWindow		元に戻す
@@ -117,14 +119,17 @@ Media	Pivot		平均
 Massimo:	ValidationWindow		最大値:
 Questo foglio e' protetto da password:	PasswordWindow		このシートはパスワードで保護されています:
 Bordo	MainWindow		罫線
-Sblocca celle selezionate	MainWindow		選択したセルのロックを解除
 Non contiene errori	ConditionalFormatWindow		エラーを含まない
+Sblocca celle selezionate	MainWindow		選択したセルのロックを解除
+Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		削除
 Rimuovi commento	CommentWindow		コメントの削除
 Nessuna anteprima	PageSetupWindow		プレビューなし
 Allinea in basso	SheetView		下揃え
 Ricerca obiettivo	GoalSeekWindow		ゴールシーク
+Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		参照先のトレース
+Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		列の入力セルの参照が正しくありません。
 Inserisci nel foglio	ChartWindow		シートに挿入
 Elenco di valori	ValidationWindow		リスト
@@ -143,8 +148,8 @@ Esegui	MacroListWindow		実行
 Blocca celle selezionate	MainWindow		選択したセルをロック
 Grassetto	MainWindow		太字
 Somma	PivotWindow		合計
-Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		選択した列フィールド/メジャーの組み合わせに対して、範囲内に有効なデータがありません。
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲が正しくありません。2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
+Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		選択した列フィールド/メジャーの組み合わせに対して、範囲内に有効なデータがありません。
 Ordina crescente	MainWindow		昇順で並べ替え
 Centratura	PageSetupWindow		ページ中央
 Scala	PageSetupWindow		拡大縮小
@@ -199,6 +204,7 @@ Solo valori	PasteSpecialWindow		値のみ
 Ricerca obiettivo…	MainWindow		ゴールシーク…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		ツールバーアイコン: hvif-store.art — ありがとうございます!
 Elimina	MainWindow		削除
+Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Massimo	MainWindow		最大値
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		ファイルは変換されましたが、変換後のデータが正しくありません。
 Sottile	BorderWindow		細線
@@ -244,8 +250,8 @@ Esegui macro	MacroListWindow		マクロの実行
 Applica	ChartSeriesOptionsWindow		適用
 Traccia precedenti	MainWindow		参照元のトレース
 Password:	PasswordWindow		パスワード:
-Unisci celle	MainWindow		セルを結合
 Uguale a	ConditionalFormatWindow		次の値に等しい
+Unisci celle	MainWindow		セルを結合
 Aggiorna tabelle pivot	MainWindow		ピボットテーブルの更新
 Sostituisci tutto	FindWindow		すべて置換
 Destro	BorderWindow		右
@@ -256,8 +262,11 @@ Colonne:	PageSetupWindow		タイトル列:
 Versione	AboutWindow		バージョン
 Traduzione del file in corso...	MainWindow		ファイルを変換しています...
 Sostituisci tutto	MainWindow		すべて置換
+Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		アイコンセット (3 段階)
+Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		ジャンプ…
+Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		印刷タイトル
 Cerca:	FindWindow		検索する文字列:
 Taglia	SheetView		切り取り
@@ -293,6 +302,7 @@ Formule	MainWindow		数式
 Spessore bordo	MainWindow		罫線の太さ
 Stampa	PageSetupWindow		印刷
 Nessuna	ChartSeriesOptionsWindow		なし
+Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		セルのスタイル…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		ピボット
@@ -313,6 +323,7 @@ Salva	MainWindow		保存
 Sottolineato	NamedStyleWindow		下線
 Nuovo	MainWindow		新規
 Scrittura del file fallita.	MainWindow		ファイルの書き込みに失敗しました。
+Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"目標値を設定するセル\" の参照が正しくありません。
 Elimina riga	SheetView		行の削除
 OK	PasswordWindow		OK
@@ -361,6 +372,7 @@ Somma	PreferencesWindow		合計
 Conteggio	Pivot		個数
 Modifica commento…	SheetView		コメントの編集…
 Minore di	ConditionalFormatWindow		次の値より小さい
+Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		ページの幅に合わせる
 Cella di destinazione:	PivotWindow		出力先のセル:
 Righe:	PageSetupWindow		タイトル行:
@@ -385,8 +397,8 @@ Il file di esempio non e' installato su questo sistema.	MainWindow		このシス
 A capo automatico	MainWindow		折り返して全体を表示する
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		記録されている場所にファイルが見つかりません。
 Tipo:	ChartWindow		種類:
-Bordo inferiore	MainWindow		下罫線
 Diverso da	ConditionalFormatWindow		次の値に等しくない
+Bordo inferiore	MainWindow		下罫線
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	キャンセル
 Inferiore	BorderWindow		下
 Allinea al centro	SheetView		中央揃え
@@ -400,6 +412,7 @@ La cella da cambiare e' protetta.	MainWindow		変化させるセルは保護さ�
 Commento cella	CommentWindow		セルのコメント
 Colore tema	ColorWindow		テーマの色
 OK	SheetView		OK
+Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		この形式にエクスポートできるトランスレーターがインストールされていません。
 Valore:	ChartSeriesOptionsWindow		値:
 Superiore:	PageSetupWindow		上:
@@ -419,10 +432,12 @@ Allinea al centro	MainWindow		中央揃え
 Colore scheda…	SheetTabView		シート見出しの色…
 Operatore:	ConditionalFormatWindow		演算子:
 Sopra/sotto la media	ConditionalFormatWindow		平均より上/下
+Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		シート名の変更…
 File	PreferencesWindow		ファイル
 Rinomina foglio	RenameSheetWindow		シート名の変更
 Opzioni serie	ChartSeriesOptionsWindow		系列のオプション
+La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		ネイティブ形式 (.ascd)
 Corsivo	NamedStyleWindow		斜体
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		変更しようとしているセルは保護されています。変更するには、まずセルのロックを解除する (データ > 選択したセルのロックを解除) か、シートの保護を解除してください (データ > シートの保護)。
@@ -468,8 +483,8 @@ Seleziona una cella dentro una tabella strutturata.	MainWindow		テーブル内�
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s を %.6g にする %s の値が見つかりました (結果: %.6g)。
 Seleziona...	ChartWindow		選択...
 Area	ChartWindow		面
-Convalida dati	SheetView		データの入力規則
 Maggiore o uguale a	ConditionalFormatWindow		次の値以上
+Convalida dati	SheetView		データの入力規則
 Media	MainWindow		平均
 Sottile	MainWindow		細線
 Incolla	SheetView		貼り付け
@@ -483,6 +498,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		起動時にスプラッシ
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		一般
 Colore bordo	ColorWindow		罫線の色
+Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		記憶する最近使ったファイルの数:
 Bordo cella	MainWindow		セルの罫線
 Grafico	MainWindow		グラフ
@@ -492,6 +508,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目標値が数値ではありません。
 Colore scheda	ColorWindow		シート見出しの色
+Altro:	DataToolsWindows		Other:
 Non contiene testo	ConditionalFormatWindow		文字列を含まない
 Centra verticalmente	MainWindow		上下中央揃え
 Allinea a sinistra	MainWindow		左揃え
@@ -505,11 +522,13 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目標値を設�
 Salva con nome…	MainWindow		名前を付けて保存…
 Riferimento della cella da cambiare non valido.	MainWindow		変化させるセルの参照が正しくありません。
 Grafico	ChartWindow		グラフ
+Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		セルのコメント
 Sottolineato	SheetView		下線
 Colore sfondo…	SheetView		塗りつぶしの色…
 Massimo	PivotWindow		最大
 Nome del foglio:	RenameSheetWindow		シート名:
+Dividi	DataToolsWindows		Split
 Colore testo	MainWindow		フォントの色
 Riapri i file recenti all'avvio	PreferencesWindow		起動時に最近使ったファイルを再度開く
 Annulla	PasswordWindow		キャンセル
@@ -519,8 +538,8 @@ Seleziona...	ScenarioWindow		選択...
 Apri…	MainWindow		開く…
 Abilita il salvataggio automatico (backup)	PreferencesWindow		自動保存を有効にする (バックアップ)
 Lettura del file...	MainWindow		ファイルを読み込んでいます...
-Ordina decrescente	MainWindow		降順で並べ替え
 Tipo:	ConditionalFormatWindow		種類:
+Ordina decrescente	MainWindow		降順で並べ替え
 Copia	MainWindow		コピー
 Tutto (come Incolla)	PasteSpecialWindow		すべて (貼り付けと同じ)
 Colore	ColorWindow		色

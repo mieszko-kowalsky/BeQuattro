@@ -1,10 +1,11 @@
-1	Polish	application/x-vnd.Atomo-Atomo123	1883935374
+1	Polish	application/x-vnd.Atomo-Atomo123	1178873930
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
 (nessuno)	MainWindow		(brak)
 Salva	HyperlinkWindow		Zapisz
 Esegui macro…	MainWindow		Uruchom makro…
+Deseleziona tutto	DataToolsWindows		Odznacz wszystko
 Conteggio numerico	PreferencesWindow		Licznik liczb
 Rimuovi collegamento	HyperlinkWindow		Usuń hiperłącze
 Collegamento ipertestuale…	MainWindow		Hiperłącze…
@@ -16,6 +17,7 @@ Trova il valore della cella da cambiare che porta la cella formula al valore vol
 Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		Plik zawierał typ wykresu nieobsługiwany w Atomo123:\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
 Corsivo	SheetView		Kursywa
+Rimuovi duplicati	DataToolsWindows		Usuń duplikaty
 Separatore delle migliaia:	PreferencesWindow		Separator tysięcy:
 Crea	PivotWindow		Utwórz
 Esiste gia' uno stile con questo nome.	MainWindow		Styl o tej nazwie już istnieje.
@@ -83,9 +85,9 @@ Scegli una macro da eseguire:	MacroListWindow		Wybierz makro do uruchomienia:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Nazwa (dla \"Nowy z zaznaczenia\"):
 Spessore:	BorderWindow		Grubość:
 Mostra valori per serie	ChartWindow		Pokaż wartości dla serii
+Primi/ultimi N valori	ConditionalFormatWindow		Pierwsze/ostatnie N wartości
 Allinea a sinistra	SheetView		Wyrównaj do lewej
 Centra verticalmente	SheetView		Wyśrodkuj w pionie
-Primi/ultimi N valori	ConditionalFormatWindow		Pierwsze/ostatnie N wartości
 Percentuale	MainWindow		Procentowy
 di Andrea Bernardi	AboutWindow		autor: Andrea Bernardi
 Conteggio numerico	MainWindow		Licznik liczb
@@ -95,10 +97,10 @@ Media mobile	ChartSeriesOptionsWindow		Średnia ruchoma
 Finestra di controllo…	MainWindow		Okno czujki…
 Contiene testo	ConditionalFormatWindow		Zawiera tekst
 Media	PreferencesWindow		Średnia
-Gestione stili cella	NamedStyleWindow		Menedżer stylów komórek
 Minore o uguale a	ConditionalFormatWindow		Mniejsze lub równe
-Bordo destro	MainWindow		Obramowanie prawe
+Gestione stili cella	NamedStyleWindow		Menedżer stylów komórek
 Tra	ConditionalFormatWindow		Między
+Bordo destro	MainWindow		Obramowanie prawe
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		Komórka docelowa nakłada się na zakres danych: wybierz komórkę poza danymi źródłowymi.
 Bordo sinistro	MainWindow		Obramowanie lewe
 Annulla	MainWindow		Cofnij
@@ -117,14 +119,17 @@ Media	Pivot		Średnia
 Massimo:	ValidationWindow		Maksimum:
 Questo foglio e' protetto da password:	PasswordWindow		Ten arkusz jest chroniony hasłem:
 Bordo	MainWindow		Obramowanie
-Sblocca celle selezionate	MainWindow		Odblokuj zaznaczone komórki
 Non contiene errori	ConditionalFormatWindow		Nie zawiera błędów
+Sblocca celle selezionate	MainWindow		Odblokuj zaznaczone komórki
+Seleziona tutto	DataToolsWindows		Zaznacz wszystko
 Elimina	NameWindow		Usuń
 Rimuovi commento	CommentWindow		Usuń komentarz
 Nessuna anteprima	PageSetupWindow		Brak podglądu
 Allinea in basso	SheetView		Wyrównaj do dołu
 Ricerca obiettivo	GoalSeekWindow		Szukaj wyniku
+Separatore:	DataToolsWindows		Separator:
 Traccia dipendenti	MainWindow		Śledź zależności
+Tabulazione	DataToolsWindows		Tabulator
 Riferimento della cella input colonna non valido.	MainWindow		Nieprawidłowe odwołanie do kolumnowej komórki wejściowej.
 Inserisci nel foglio	ChartWindow		Wstaw do arkusza
 Elenco di valori	ValidationWindow		Lista wartości
@@ -143,8 +148,8 @@ Esegui	MacroListWindow		Uruchom
 Blocca celle selezionate	MainWindow		Zablokuj zaznaczone komórki
 Grassetto	MainWindow		Pogrubienie
 Somma	PivotWindow		Suma
-Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		Brak prawidłowych danych w zakresie dla wybranej kombinacji pola Kolumny i miar.
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Nieprawidłowy zakres danych: musi zawierać dwie kolumny (etykiety, wartości) z co najmniej jednym wierszem liczbowym, np. A1:B5.
+Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		Brak prawidłowych danych w zakresie dla wybranej kombinacji pola Kolumny i miar.
 Ordina crescente	MainWindow		Sortuj rosnąco
 Centratura	PageSetupWindow		Wyśrodkowanie
 Scala	PageSetupWindow		Skala
@@ -199,6 +204,7 @@ Solo valori	PasteSpecialWindow		Tylko wartości
 Ricerca obiettivo…	MainWindow		Szukaj wyniku…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Ikony paska narzędzi z hvif-store.art — dziękujemy!
 Elimina	MainWindow		Usuń
+Punto e virgola (;)	DataToolsWindows		Średnik (;)
 Massimo	MainWindow		Maksimum
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		Plik został przekonwertowany, ale wynikowe dane są nieprawidłowe.
 Sottile	BorderWindow		Cienka
@@ -244,8 +250,8 @@ Esegui macro	MacroListWindow		Uruchom makro
 Applica	ChartSeriesOptionsWindow		Zastosuj
 Traccia precedenti	MainWindow		Śledź poprzedniki
 Password:	PasswordWindow		Hasło:
-Unisci celle	MainWindow		Scal komórki
 Uguale a	ConditionalFormatWindow		Równe
+Unisci celle	MainWindow		Scal komórki
 Aggiorna tabelle pivot	MainWindow		Odśwież tabele przestawne
 Sostituisci tutto	FindWindow		Zamień wszystko
 Destro	BorderWindow		Prawy
@@ -256,8 +262,11 @@ Colonne:	PageSetupWindow		Kolumny:
 Versione	AboutWindow		Wersja
 Traduzione del file in corso...	MainWindow		Konwertowanie pliku...
 Sostituisci tutto	MainWindow		Zamień wszystko
+Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Usunięto zduplikowanych wierszy: %d. Pozostało unikatowych: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		Zestaw ikon (3 poziomy)
+Anteprima:	DataToolsWindows		Podgląd:
 Vai a…	MainWindow		Przejdź do…
+Considera separatori consecutivi come uno solo	DataToolsWindows		Traktuj kolejne separatory jako jeden
 Titoli da ripetere	PageSetupWindow		Powtarzane tytuły
 Cerca:	FindWindow		Szukaj:
 Taglia	SheetView		Wytnij
@@ -293,6 +302,7 @@ Formule	MainWindow		Formuły
 Spessore bordo	MainWindow		Grubość obramowania
 Stampa	PageSetupWindow		Drukuj
 Nessuna	ChartSeriesOptionsWindow		Brak
+Testo in colonne	DataToolsWindows		Tekst jako kolumny
 Stili cella…	MainWindow		Style komórek…
 immagine.png	SheetView		obraz.png
 Pivot	MainWindow		Tabela przestawna
@@ -313,6 +323,7 @@ Salva	MainWindow		Zapisz
 Sottolineato	NamedStyleWindow		Podkreślenie
 Nuovo	MainWindow		Nowy
 Scrittura del file fallita.	MainWindow		Zapis pliku nie powiódł się.
+Rimuovi duplicati…	MainWindow		Usuń duplikaty…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		Nieprawidłowe odwołanie do komórki \"Ustaw\".
 Elimina riga	SheetView		Usuń wiersz
 OK	PasswordWindow		OK
@@ -361,6 +372,7 @@ Somma	PreferencesWindow		Suma
 Conteggio	Pivot		Licznik
 Modifica commento…	SheetView		Edytuj komentarz…
 Minore di	ConditionalFormatWindow		Mniejsze niż
+Testo in colonne…	MainWindow		Tekst jako kolumny…
 Larghezza di una pagina	PageSetupWindow		Dopasuj do szerokości jednej strony
 Cella di destinazione:	PivotWindow		Komórka docelowa:
 Righe:	PageSetupWindow		Wiersze:
@@ -385,8 +397,8 @@ Il file di esempio non e' installato su questo sistema.	MainWindow		Plik przykł
 A capo automatico	MainWindow		Zawijaj tekst
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		Plik nie jest już dostępny w zapisanej lokalizacji.
 Tipo:	ChartWindow		Typ:
-Bordo inferiore	MainWindow		Obramowanie dolne
 Diverso da	ConditionalFormatWindow		Różne od
+Bordo inferiore	MainWindow		Obramowanie dolne
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Anuluj
 Inferiore	BorderWindow		Dolny
 Allinea al centro	SheetView		Wyśrodkuj
@@ -400,6 +412,7 @@ La cella da cambiare e' protetta.	MainWindow		Komórka zmieniana jest chroniona.
 Commento cella	CommentWindow		Komentarz komórki
 Colore tema	ColorWindow		Kolor motywu
 OK	SheetView		OK
+Rimuovi duplicati	MainWindow		Usuń duplikaty
 Nessun translator installato sa esportare in questo formato.	MainWindow		Żaden zainstalowany translator nie obsługuje eksportu do tego formatu.
 Valore:	ChartSeriesOptionsWindow		Wartość:
 Superiore:	PageSetupWindow		Górny:
@@ -419,10 +432,12 @@ Allinea al centro	MainWindow		Wyśrodkuj
 Colore scheda…	SheetTabView		Kolor karty…
 Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Powyżej/poniżej średniej
+Colonne da confrontare:	DataToolsWindows		Kolumny do porównania:
 Rinomina foglio…	SheetTabView		Zmień nazwę arkusza…
 File	PreferencesWindow		Plik
 Rinomina foglio	RenameSheetWindow		Zmień nazwę arkusza
 Opzioni serie	ChartSeriesOptionsWindow		Opcje serii
+La prima riga contiene intestazioni	DataToolsWindows		Pierwszy wiersz zawiera nagłówki
 Formato nativo (.ascd)	MainWindow		Format natywny (.ascd)
 Corsivo	NamedStyleWindow		Kursywa
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		Komórka, którą próbujesz edytować, jest chroniona. Aby ją edytować, najpierw odblokuj komórkę (Dane > Odblokuj zaznaczone komórki) lub wyłącz ochronę arkusza (Dane > Chroń arkusz).
@@ -468,8 +483,8 @@ Seleziona una cella dentro una tabella strutturata.	MainWindow		Zaznacz komórk�
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Znaleziono wartość dla %s, która doprowadza %s do %.6g (uzyskano: %.6g).
 Seleziona...	ChartWindow		Wybierz...
 Area	ChartWindow		Warstwowy
-Convalida dati	SheetView		Sprawdzanie poprawności danych
 Maggiore o uguale a	ConditionalFormatWindow		Większe lub równe
+Convalida dati	SheetView		Sprawdzanie poprawności danych
 Media	MainWindow		Średnia
 Sottile	MainWindow		Cienkie
 Incolla	SheetView		Wklej
@@ -483,6 +498,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Pokaż ekran powitalny przy
 Verticale	PageSetupWindow		Pionowo
 Generale	PreferencesWindow		Ogólne
 Colore bordo	ColorWindow		Kolor obramowania
+Spazio ( )	DataToolsWindows		Spacja ( )
 File recenti da ricordare:	PreferencesWindow		Liczba zapamiętywanych ostatnich plików:
 Bordo cella	MainWindow		Obramowanie komórki
 Grafico	MainWindow		Wykres
@@ -492,6 +508,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		Wartość docelowa nie jest liczbą.
 Colore scheda	ColorWindow		Kolor karty
+Altro:	DataToolsWindows		Inny:
 Non contiene testo	ConditionalFormatWindow		Nie zawiera tekstu
 Centra verticalmente	MainWindow		Wyśrodkuj w pionie
 Allinea a sinistra	MainWindow		Wyrównaj do lewej
@@ -505,11 +522,13 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		Komórka \"Ustaw\" 
 Salva con nome…	MainWindow		Zapisz jako…
 Riferimento della cella da cambiare non valido.	MainWindow		Nieprawidłowe odwołanie do komórki zmienianej.
 Grafico	ChartWindow		Wykres
+Virgola (,)	DataToolsWindows		Przecinek (,)
 Commento cella	MainWindow		Komentarz komórki
 Sottolineato	SheetView		Podkreślenie
 Colore sfondo…	SheetView		Kolor tła…
 Massimo	PivotWindow		Maksimum
 Nome del foglio:	RenameSheetWindow		Nazwa arkusza:
+Dividi	DataToolsWindows		Podziel
 Colore testo	MainWindow		Kolor tekstu
 Riapri i file recenti all'avvio	PreferencesWindow		Ponownie otwórz ostatnie pliki przy uruchamianiu
 Annulla	PasswordWindow		Anuluj
@@ -519,8 +538,8 @@ Seleziona...	ScenarioWindow		Wybierz...
 Apri…	MainWindow		Otwórz…
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Włącz automatyczny zapis (kopia zapasowa)
 Lettura del file...	MainWindow		Wczytywanie pliku...
-Ordina decrescente	MainWindow		Sortuj malejąco
 Tipo:	ConditionalFormatWindow		Typ:
+Ordina decrescente	MainWindow		Sortuj malejąco
 Copia	MainWindow		Kopiuj
 Tutto (come Incolla)	PasteSpecialWindow		Wszystko (jak Wklej)
 Colore	ColorWindow		Kolor

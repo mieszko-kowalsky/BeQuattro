@@ -1,10 +1,11 @@
-1	Arabic	application/x-vnd.Atomo-Atomo123	1883935374
+1	Arabic	application/x-vnd.Atomo-Atomo123	1178873930
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
 (nessuno)	MainWindow		(بلا)
 Salva	HyperlinkWindow		حفظ
 Esegui macro…	MainWindow		تشغيل الماكرو…
+Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		العدد الرقمي
 Rimuovi collegamento	HyperlinkWindow		إزالة الارتباط
 Collegamento ipertestuale…	MainWindow		ارتباط تشعبي…
@@ -16,6 +17,7 @@ Trova il valore della cella da cambiare che porta la cella formula al valore vol
 Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		الملف يحتوي على مخطط غير مدعوم في Atomo123:\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Corsivo	SheetView		مائل
+Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		فاصل الآلاف:
 Crea	PivotWindow		إنشاء
 Esiste gia' uno stile con questo nome.	MainWindow		يوجد نمط بهذا الاسم بالفعل.
@@ -83,9 +85,9 @@ Scegli una macro da eseguire:	MacroListWindow		اختر ماكرو لتشغيل�
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		الاسم (لـ \"جديد من التحديد\"):
 Spessore:	BorderWindow		السماكة:
 Mostra valori per serie	ChartWindow		إظهار القيم لكل سلسلة
+Primi/ultimi N valori	ConditionalFormatWindow		أول/آخر N من القيم
 Allinea a sinistra	SheetView		محاذاة لليسار
 Centra verticalmente	SheetView		محاذاة للوسط رأسيًا
-Primi/ultimi N valori	ConditionalFormatWindow		أول/آخر N من القيم
 Percentuale	MainWindow		نسبة مئوية
 di Andrea Bernardi	AboutWindow		بواسطة Andrea Bernardi
 Conteggio numerico	MainWindow		العدد الرقمي
@@ -95,10 +97,10 @@ Media mobile	ChartSeriesOptionsWindow		المتوسط المتحرك
 Finestra di controllo…	MainWindow		نافذة المراقبة…
 Contiene testo	ConditionalFormatWindow		يحتوي على نص
 Media	PreferencesWindow		المتوسط
-Gestione stili cella	NamedStyleWindow		إدارة أنماط الخلايا
 Minore o uguale a	ConditionalFormatWindow		أصغر من أو يساوي
-Bordo destro	MainWindow		الحد الأيمن
+Gestione stili cella	NamedStyleWindow		إدارة أنماط الخلايا
 Tra	ConditionalFormatWindow		بين
+Bordo destro	MainWindow		الحد الأيمن
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		تتداخل خلية الوجهة مع نطاق البيانات: اختر خلية خارج بيانات المصدر.
 Bordo sinistro	MainWindow		الحد الأيسر
 Annulla	MainWindow		تراجع
@@ -117,14 +119,17 @@ Media	Pivot		المتوسط
 Massimo:	ValidationWindow		الحد الأقصى:
 Questo foglio e' protetto da password:	PasswordWindow		هذه الورقة محمية بكلمة مرور:
 Bordo	MainWindow		الحد
-Sblocca celle selezionate	MainWindow		إلغاء تأمين الخلايا المحددة
 Non contiene errori	ConditionalFormatWindow		لا يحتوي على أخطاء
+Sblocca celle selezionate	MainWindow		إلغاء تأمين الخلايا المحددة
+Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		حذف
 Rimuovi commento	CommentWindow		إزالة التعليق
 Nessuna anteprima	PageSetupWindow		لا توجد معاينة
 Allinea in basso	SheetView		محاذاة للأسفل
 Ricerca obiettivo	GoalSeekWindow		الوصول إلى الهدف
+Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		تتبع التابعات
+Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		مرجع خلية إدخال العمود غير صالح.
 Inserisci nel foglio	ChartWindow		إدراج في الورقة
 Elenco di valori	ValidationWindow		قائمة القيم
@@ -143,8 +148,8 @@ Esegui	MacroListWindow		تشغيل
 Blocca celle selezionate	MainWindow		تأمين الخلايا المحددة
 Grassetto	MainWindow		غامق
 Somma	PivotWindow		المجموع
-Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		لا توجد بيانات صالحة في النطاق لتركيبة حقل الأعمدة/المقاييس المحددة.
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق بيانات غير صالح: يجب أن يحتوي على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
+Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		لا توجد بيانات صالحة في النطاق لتركيبة حقل الأعمدة/المقاييس المحددة.
 Ordina crescente	MainWindow		فرز تصاعدي
 Centratura	PageSetupWindow		التوسيط
 Scala	PageSetupWindow		المقياس
@@ -199,6 +204,7 @@ Solo valori	PasteSpecialWindow		القيم فقط
 Ricerca obiettivo…	MainWindow		الوصول إلى الهدف…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		أيقونات شريط الأدوات من hvif-store.art — شكرًا!
 Elimina	MainWindow		حذف
+Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Massimo	MainWindow		الحد الأقصى
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		تمت ترجمة الملف، لكن البيانات الناتجة غير صالحة.
 Sottile	BorderWindow		رفيع
@@ -244,8 +250,8 @@ Esegui macro	MacroListWindow		تشغيل الماكرو
 Applica	ChartSeriesOptionsWindow		تطبيق
 Traccia precedenti	MainWindow		تتبع السوابق
 Password:	PasswordWindow		كلمة المرور:
-Unisci celle	MainWindow		دمج الخلايا
 Uguale a	ConditionalFormatWindow		يساوي
+Unisci celle	MainWindow		دمج الخلايا
 Aggiorna tabelle pivot	MainWindow		تحديث الجداول المحورية
 Sostituisci tutto	FindWindow		استبدال الكل
 Destro	BorderWindow		يمين
@@ -256,8 +262,11 @@ Colonne:	PageSetupWindow		الأعمدة:
 Versione	AboutWindow		الإصدار
 Traduzione del file in corso...	MainWindow		جارٍ تحويل الملف...
 Sostituisci tutto	MainWindow		استبدال الكل
+Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		مجموعة الأيقونات (3 مستويات)
+Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		الانتقال إلى…
+Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		العناوين المتكررة
 Cerca:	FindWindow		بحث عن:
 Taglia	SheetView		قص
@@ -293,6 +302,7 @@ Formule	MainWindow		الصيغ
 Spessore bordo	MainWindow		سماكة الحدود
 Stampa	PageSetupWindow		طباعة
 Nessuna	ChartSeriesOptionsWindow		بلا
+Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		أنماط الخلايا…
 immagine.png	SheetView		صورة.png
 Pivot	MainWindow		محوري
@@ -313,6 +323,7 @@ Salva	MainWindow		حفظ
 Sottolineato	NamedStyleWindow		تسطير
 Nuovo	MainWindow		جديد
 Scrittura del file fallita.	MainWindow		فشلت كتابة الملف.
+Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		مرجع خلية \"الصيغة\" غير صالح.
 Elimina riga	SheetView		حذف صف
 OK	PasswordWindow		موافق
@@ -361,6 +372,7 @@ Somma	PreferencesWindow		المجموع
 Conteggio	Pivot		العدد
 Modifica commento…	SheetView		تحرير التعليق…
 Minore di	ConditionalFormatWindow		أصغر من
+Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		عرض صفحة واحدة
 Cella di destinazione:	PivotWindow		خلية الوجهة:
 Righe:	PageSetupWindow		الصفوف:
@@ -385,8 +397,8 @@ Il file di esempio non e' installato su questo sistema.	MainWindow		الملف �
 A capo automatico	MainWindow		التفاف النص
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		الملف لم يعد متوفرًا في الموقع المسجل.
 Tipo:	ChartWindow		النوع:
-Bordo inferiore	MainWindow		الحد السفلي
 Diverso da	ConditionalFormatWindow		مختلف عن
+Bordo inferiore	MainWindow		الحد السفلي
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	إلغاء
 Inferiore	BorderWindow		سفلي
 Allinea al centro	SheetView		محاذاة للوسط
@@ -400,6 +412,7 @@ La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة مح
 Commento cella	CommentWindow		تعليق الخلية
 Colore tema	ColorWindow		لون السمة
 OK	SheetView		موافق
+Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		لا يوجد محوّل مثبت يمكنه التصدير بهذا التنسيق.
 Valore:	ChartSeriesOptionsWindow		القيمة:
 Superiore:	PageSetupWindow		علوي:
@@ -419,10 +432,12 @@ Allinea al centro	MainWindow		محاذاة للوسط
 Colore scheda…	SheetTabView		لون علامة التبويب…
 Operatore:	ConditionalFormatWindow		المعامل:
 Sopra/sotto la media	ConditionalFormatWindow		أعلى/أقل من المتوسط
+Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		إعادة تسمية الورقة…
 File	PreferencesWindow		ملف
 Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
 Opzioni serie	ChartSeriesOptionsWindow		خيارات السلسلة
+La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		التنسيق الأصلي (.ascd)
 Corsivo	NamedStyleWindow		مائل
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		الخلية التي تحاول تعديلها محمية. لتعديلها، قم أولًا بإلغاء تأمين الخلية (البيانات > إلغاء تأمين الخلايا المحددة) أو قم بإلغاء حماية الورقة (البيانات > حماية الورقة).
@@ -468,8 +483,8 @@ Seleziona una cella dentro una tabella strutturata.	MainWindow		حدد خلية 
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		تم العثور على قيمة لـ %s تؤدي بـ %s إلى %.6g (تم الحصول على: %.6g).
 Seleziona...	ChartWindow		تحديد...
 Area	ChartWindow		منطقة
-Convalida dati	SheetView		التحقق من صحة البيانات
 Maggiore o uguale a	ConditionalFormatWindow		أكبر من أو يساوي
+Convalida dati	SheetView		التحقق من صحة البيانات
 Media	MainWindow		المتوسط
 Sottile	MainWindow		رفيع
 Incolla	SheetView		لصق
@@ -483,6 +498,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة الب�
 Verticale	PageSetupWindow		رأسي
 Generale	PreferencesWindow		عام
 Colore bordo	ColorWindow		لون الحدود
+Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		عدد الملفات الأخيرة المراد تذكرها:
 Bordo cella	MainWindow		حد الخلية
 Grafico	MainWindow		مخطط
@@ -492,6 +508,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
 Colore scheda	ColorWindow		لون علامة التبويب
+Altro:	DataToolsWindows		Other:
 Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
 Centra verticalmente	MainWindow		محاذاة للوسط رأسيًا
 Allinea a sinistra	MainWindow		محاذاة لليسار
@@ -505,11 +522,13 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		يجب أن تحت�
 Salva con nome…	MainWindow		حفظ باسم…
 Riferimento della cella da cambiare non valido.	MainWindow		مرجع الخلية المتغيرة غير صالح.
 Grafico	ChartWindow		مخطط
+Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		تعليق الخلية
 Sottolineato	SheetView		تسطير
 Colore sfondo…	SheetView		لون التعبئة…
 Massimo	PivotWindow		الحد الأقصى
 Nome del foglio:	RenameSheetWindow		اسم الورقة:
+Dividi	DataToolsWindows		Split
 Colore testo	MainWindow		لون الخط
 Riapri i file recenti all'avvio	PreferencesWindow		إعادة فتح الملفات الأخيرة عند التشغيل
 Annulla	PasswordWindow		إلغاء
@@ -519,8 +538,8 @@ Seleziona...	ScenarioWindow		تحديد...
 Apri…	MainWindow		فتح…
 Abilita il salvataggio automatico (backup)	PreferencesWindow		تفعيل الحفظ التلقائي (نسخة احتياطية)
 Lettura del file...	MainWindow		جارٍ قراءة الملف...
-Ordina decrescente	MainWindow		فرز تنازلي
 Tipo:	ConditionalFormatWindow		النوع:
+Ordina decrescente	MainWindow		فرز تنازلي
 Copia	MainWindow		نسخ
 Tutto (come Incolla)	PasteSpecialWindow		الكل (مثل اللصق)
 Colore	ColorWindow		اللون
