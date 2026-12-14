@@ -4300,9 +4300,15 @@ void SheetView::Draw(BRect updateRect)
 	{
 		BRect previewRect = PinnedCellRect(fAutoFillPreviewRange.TopLeft())
 			| PinnedCellRect(fAutoFillPreviewRange.BotRight());
-		SetHighColor(30, 100, 200);
-		SetLowColor(255, 255, 255);
-		StrokeRect(previewRect, B_MIXED_COLORS);
+		SetDrawingMode(B_OP_ALPHA);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
+		SetHighColor(30, 110, 220, 35);
+		FillRect(previewRect);
+		SetDrawingMode(B_OP_COPY);
+		SetHighColor(20, 85, 190);
+		SetPenSize(2.0f);
+		StrokeRect(previewRect);
+		SetPenSize(1.0f);
 	}
 
 	// Modalita' punta (vedi HandlePointModeArrow): un riquadro
@@ -5435,7 +5441,16 @@ void SheetView::MouseUp(BPoint where)
 
 			SaveUndoState(preview);
 
-			if (preview.bottom > src.bottom)
+			if (preview.bottom > src.bottom && preview.right > src.right)
+			{
+				int srcH = src.bottom - src.top + 1, srcW = src.right - src.left + 1;
+				for (int row = src.top; row <= preview.bottom; row++)
+					for (int col = src.left; col <= preview.right; col++) {
+						if (row <= src.bottom && col <= src.right) continue;
+						fDoc->CopyCell(fDoc, cell(src.left + ((col - src.left) % srcW), src.top + ((row - src.top) % srcH)), cell(col, row));
+					}
+			}
+			else if (preview.bottom > src.bottom)
 			{
 				int count = preview.bottom - src.bottom, srcLen = src.bottom - src.top + 1;
 				for (int col = src.left; col <= src.right; col++)
@@ -5570,7 +5585,9 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 		cell c = CellAt(where);
 		float dx = where.x - fAutoFillDragStart.x;
 		float dy = where.y - fAutoFillDragStart.y;
-		if (std::fabs(dx) >= std::fabs(dy))
+		if (c.h > fAutoFillSourceRange.right && c.v > fAutoFillSourceRange.bottom) {
+			preview.right = c.h; preview.bottom = c.v;
+		} else if (std::fabs(dx) >= std::fabs(dy))
 			preview.right = std::max(fAutoFillSourceRange.right, c.h);
 		else
 			preview.bottom = std::max(fAutoFillSourceRange.bottom, c.v);

@@ -23,6 +23,7 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 ### Stage 1: Excel Formula Compatibility & New Functions
 * **New engine functions:** Added `COUNTBLANK(range)`, `RANDBETWEEN(bottom, top)`, `WEEKNUM(date, [return_type])` (supporting US Sunday-start `1`, Monday-start `2`, and ISO-8601 `21`), `FACT(number)`, and `MROUND(number, multiple)`.
+* **Enhanced formula & sheet UX:** Added yellow bordered function argument calltip popups, mouse range selection (`A1:A5`) while editing formulas, direct arrow-key cell commit/navigation, double-click column/row border AutoFit, and 2D diagonal AutoFill with high-contrast preview.
 * **Standard Excel aliases:** Added `AVERAGE`, `STDEV`, `VAR`, `RAND`, `ISNUMBER`, `WEEKDAY`, `CHAR`, and `CODE` mapped directly to the native calculation engine.
 
 ## Status
