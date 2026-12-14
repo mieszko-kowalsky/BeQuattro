@@ -37,6 +37,7 @@
 
 class BTextControl;
 class BListView;
+class BStringView;
 class CContainer;
 class MainWindow;
 
@@ -50,6 +51,9 @@ BBitmap* DecodeImageBytes(const std::vector<uint8>& data);
 
 class SheetView : public BView {
 public:
+	void			StartEditing(cell c, const char* initialText = NULL);
+	void			CommitEditing(bool cancel, int moveH = 0, int moveV = 1);
+	bool			HandlePointModeMouse(cell c, bool dragging);
 	SheetView(CContainer* doc);
 	virtual ~SheetView();
 
@@ -485,6 +489,7 @@ public:
 	// FormattedCellText per dove entra in gioco.
 	void ToggleShowFormulas();
 	bool ShowFormulas() const { return fShowFormulas; }
+	bool IsDirectTypingEdit() const { return fDirectTypingEdit; }
 
 	// Traccia precedenti/dipendenti (Formula auditing views): frecce
 	// tra la cella attiva e le celle che la sua formula referenzia
@@ -1301,6 +1306,7 @@ private:
 	// sessione corrente, non piu' spostato dalle frecce successive finche'
 	// la sessione resta la stessa.
 	bool fPointIsRange;
+	bool fMousePointDragging;
 	cell fPointRangeAnchor;
 
 	// Autocompletamento delle funzioni (come Excel/LibreOffice Calc):
@@ -1314,6 +1320,8 @@ private:
 	// insieme alla sessione che lo mostra, mai riusato fra una comparsa
 	// e l'altra.
 	BListView* fAutocompleteList;
+	BView* fArgHintView;
+	bool fDirectTypingEdit;
 	// Intervallo di testo (nell'editor) occupato dall'identificatore
 	// parziale corrente -- serve a HandleAutocompleteKey per sapere
 	// cosa sostituire quando l'utente accetta un suggerimento.
@@ -1395,13 +1403,11 @@ private:
 	// l'intervallo delle scrollbar.
 	static BRect FullCanvasFrame();
 
-	void StartEditing(cell c, const char* initialText = NULL);
 	// moveH/moveV: dove va la selezione dopo un commit riuscito (non
 	// cancel) -- il default (giu' di una riga) e' quello di sempre
 	// (Invio), Tab/Maiusc+Tab durante l'editing in-cella passano invece
 	// (+1, 0)/(-1, 0), stesso spostamento gia' usato da HandleKey
 	// quando Tab e' premuto FUORI dall'editing.
-	void CommitEditing(bool cancel, int moveH = 0, int moveV = 1);
 
 	// Le due funzioni sotto sono l'unica eccezione "pubblica" in questa
 	// sezione altrimenti privata (vedi il "private:" in cima al file):

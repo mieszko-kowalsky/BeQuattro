@@ -265,6 +265,11 @@ resource 'Func' (128, "Functions")
 		// reale (content-calendar.xlsx). 65535 (argCnt variabile): il
 		// secondo argomento (nome descrittivo) e' facoltativo, stesso
 		// principio del quarto argomento di HLOOKUP sopra.
-		"HYPERLINK", 65535, 145, 6
+		"HYPERLINK", 65535, 145, 6,
+		"COUNTBLAN", 1, 146, 5,
+		"RANDBETWE", 2, 147, 4,
+		"WEEKNUM", 65535, 148, 2,
+		"FACT", 1, 149, 4,
+		"MROUND", 2, 150, 4
 	}
 };

@@ -21,6 +21,10 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 * **Excel-style sheet headers & translated default tab:** Removed dotted resize handles from column/row headers in favor of clean continuous dividers with active column/row accent lines, and localized the default sheet name (`Arkusz1` / `Sheet1`).
 * **Startup & window management:** Disabled the splash screen by default for instant startup, sized the initial window dynamically to 90% of the screen (centered), ensured `mimeset` runs during build, and fixed `App::QuitRequested()` so closing the window cleanly terminates the process in Deskbar.
 
+### Stage 1: Excel Formula Compatibility & New Functions
+* **New engine functions:** Added `COUNTBLANK(range)`, `RANDBETWEEN(bottom, top)`, `WEEKNUM(date, [return_type])` (supporting US Sunday-start `1`, Monday-start `2`, and ISO-8601 `21`), `FACT(number)`, and `MROUND(number, multiple)`.
+* **Standard Excel aliases:** Added `AVERAGE`, `STDEV`, `VAR`, `RAND`, `ISNUMBER`, `WEEKDAY`, `CHAR`, and `CODE` mapped directly to the native calculation engine.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

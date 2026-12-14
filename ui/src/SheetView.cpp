@@ -8,6 +8,7 @@
 */
 
 #include "SheetView.h"
+#include "IconCatalog.h"
 #include "MainWindow.h"
 #include "AutoFill.h"
 
@@ -39,6 +40,7 @@
 #include <ScrollBar.h>
 #include <String.h>
 #include <StringItem.h>
+#include <StringView.h>
 #include <TextControl.h>
 #include <TextView.h>
 #include <TranslatorRoster.h>
@@ -176,10 +178,24 @@ public:
 class CellEditKeyFilter : public BMessageFilter {
 public:
 	CellEditKeyFilter(SheetView* target)
-		: BMessageFilter(B_KEY_DOWN), fTarget(target) {}
+		: BMessageFilter(B_ANY_DELIVERY, B_ANY_SOURCE), fTarget(target) {}
 
 	virtual filter_result Filter(BMessage* message, BHandler** target)
 	{
+		if (message->what == B_MOUSE_DOWN) {
+			int32 btns = 0;
+			if (message->FindInt32("buttons", &btns) == B_OK && (btns & B_SECONDARY_MOUSE_BUTTON)) {
+				BPoint pt;
+				if (message->FindPoint("be:view_where", &pt) == B_OK) {
+					BPoint screenPt = fTarget->ConvertFromScreen((*target) ? ((BView*)(*target))->ConvertToScreen(pt) : pt);
+					fTarget->CommitEditing(false);
+					fTarget->ShowCellContextMenu(fTarget->CellAt(screenPt), screenPt);
+				}
+				return B_SKIP_MESSAGE;
+			}
+			return B_DISPATCH_MESSAGE;
+		}
+		if (message->what != B_KEY_DOWN) return B_DISPATCH_MESSAGE;
 		int32 rawChar;
 		if (message->FindInt32("raw_char", &rawChar) != B_OK)
 			return B_DISPATCH_MESSAGE;
@@ -239,6 +255,12 @@ public:
 			if (fTarget->HandlePointModeArrow((char)rawChar,
 				(modifiers & B_SHIFT_KEY) != 0))
 				return B_SKIP_MESSAGE;
+			if (fTarget->IsDirectTypingEdit() && (modifiers & B_SHIFT_KEY) == 0) {
+				int dh = (rawChar == B_RIGHT_ARROW) ? 1 : (rawChar == B_LEFT_ARROW ? -1 : 0);
+				int dv = (rawChar == B_DOWN_ARROW) ? 1 : (rawChar == B_UP_ARROW ? -1 : 0);
+				fTarget->CommitEditing(false, dh, dv);
+				return B_SKIP_MESSAGE;
+			}
 			// Non era un punto valido per puntare (es. cursore a meta'
 			// testo, o l'ultimo carattere non era uno che si aspetta un
 			// operando dopo di se'): lascia che la BTextView muova il
@@ -324,8 +346,11 @@ SheetView::SheetView(CContainer* doc)
 	fPointRefStart(0),
 	fPointRefEnd(0),
 	fPointIsRange(false),
+	fMousePointDragging(false),
 	fPointRangeAnchor(1, 1),
 	fAutocompleteList(NULL),
+	fArgHintView(NULL),
+	fDirectTypingEdit(false),
 	fAutocompleteStart(0),
 	fAutocompleteEnd(0)
 {
@@ -937,6 +962,24 @@ void SheetView::ShowValidationMenu(cell c, BPoint screenAnchor)
 	Invalidate(CellRect(c));
 }
 
+class CtxIconItem : public BMenuItem {
+public:
+	CtxIconItem(const char* l, BMessage* m, const IconData& ic) : BMenuItem(l, m), fIc(IconCatalog::Render(ic)) {}
+	CtxIconItem(BMenu* sub, const IconData& ic) : BMenuItem(sub), fIc(IconCatalog::Render(ic)) {}
+	virtual ~CtxIconItem() { delete fIc; }
+protected:
+	virtual void GetContentSize(float* w, float* h) { BMenuItem::GetContentSize(w, h); if (w) *w += 22.0f; if (h && *h < 18.0f) *h = 18.0f; }
+	virtual void DrawContent() {
+		if (Menu() && fIc) {
+			BPoint p = ContentLocation(); BRect f = Frame();
+			Menu()->SetDrawingMode(B_OP_ALPHA); Menu()->DrawBitmap(fIc, BPoint(p.x, f.top + (f.Height() - 16.0f) * 0.5f));
+			Menu()->SetDrawingMode(B_OP_COPY); Menu()->MovePenTo(p.x + 22.0f, p.y);
+		}
+		BMenuItem::DrawContent();
+	}
+private: BBitmap* fIc;
+};
+
 void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 {
 	MainWindow* win = dynamic_cast<MainWindow*>(Window());
@@ -959,28 +1002,28 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 
 	BPopUpMenu menu("cellContext");
 
-	BMenuItem* cutItem = new BMenuItem(B_TRANSLATE("Taglia"), NULL);
+	BMenuItem* cutItem = new CtxIconItem(B_TRANSLATE("Taglia"), NULL, kIconCut);
 	menu.AddItem(cutItem);
-	BMenuItem* copyItem = new BMenuItem(B_TRANSLATE("Copia"), NULL);
+	BMenuItem* copyItem = new CtxIconItem(B_TRANSLATE("Copia"), NULL, kIconCopy);
 	menu.AddItem(copyItem);
-	BMenuItem* pasteItem = new BMenuItem(B_TRANSLATE("Incolla"), NULL);
+	BMenuItem* pasteItem = new CtxIconItem(B_TRANSLATE("Incolla"), NULL, kIconPaste);
 	menu.AddItem(pasteItem);
 	menu.AddSeparatorItem();
-	BMenuItem* clearItem = new BMenuItem(B_TRANSLATE("Cancella"), NULL);
+	BMenuItem* clearItem = new CtxIconItem(B_TRANSLATE("Cancella"), NULL, kIconDelete);
 	menu.AddItem(clearItem);
 	menu.AddSeparatorItem();
-	BMenuItem* insertRowItem = new BMenuItem(B_TRANSLATE("Inserisci riga"), NULL);
+	BMenuItem* insertRowItem = new CtxIconItem(B_TRANSLATE("Inserisci riga"), NULL, kIconInsertRow);
 	menu.AddItem(insertRowItem);
-	BMenuItem* insertColItem = new BMenuItem(B_TRANSLATE("Inserisci colonna"), NULL);
+	BMenuItem* insertColItem = new CtxIconItem(B_TRANSLATE("Inserisci colonna"), NULL, kIconInsertCol);
 	menu.AddItem(insertColItem);
-	BMenuItem* deleteRowItem = new BMenuItem(B_TRANSLATE("Elimina riga"), NULL);
+	BMenuItem* deleteRowItem = new CtxIconItem(B_TRANSLATE("Elimina riga"), NULL, kIconDelete);
 	menu.AddItem(deleteRowItem);
-	BMenuItem* deleteColItem = new BMenuItem(B_TRANSLATE("Elimina colonna"), NULL);
+	BMenuItem* deleteColItem = new CtxIconItem(B_TRANSLATE("Elimina colonna"), NULL, kIconDelete);
 	menu.AddItem(deleteColItem);
 	menu.AddSeparatorItem();
-	BMenuItem* sortAscItem = new BMenuItem(B_TRANSLATE("Ordina crescente"), NULL);
+	BMenuItem* sortAscItem = new CtxIconItem(B_TRANSLATE("Ordina crescente"), NULL, kIconSortAscending);
 	menu.AddItem(sortAscItem);
-	BMenuItem* sortDescItem = new BMenuItem(B_TRANSLATE("Ordina decrescente"), NULL);
+	BMenuItem* sortDescItem = new CtxIconItem(B_TRANSLATE("Ordina decrescente"), NULL, kIconSortDescending);
 	menu.AddItem(sortDescItem);
 	menu.AddSeparatorItem();
 
@@ -991,43 +1034,43 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	// stante, quindi il sottomenu si limita a raccoglierle nello stesso
 	// posto invece di duplicarne la logica.
 	BMenu* formatMenu = new BMenu(B_TRANSLATE("Formato celle"));
-	BMenuItem* boldItem = new BMenuItem(B_TRANSLATE("Grassetto"), NULL);
+	BMenuItem* boldItem = new CtxIconItem(B_TRANSLATE("Grassetto"), NULL, kIconBold);
 	formatMenu->AddItem(boldItem);
-	BMenuItem* italicItem = new BMenuItem(B_TRANSLATE("Corsivo"), NULL);
+	BMenuItem* italicItem = new CtxIconItem(B_TRANSLATE("Corsivo"), NULL, kIconItalic);
 	formatMenu->AddItem(italicItem);
-	BMenuItem* underlineItem = new BMenuItem(B_TRANSLATE("Sottolineato"), NULL);
+	BMenuItem* underlineItem = new CtxIconItem(B_TRANSLATE("Sottolineato"), NULL, kIconUnderline);
 	formatMenu->AddItem(underlineItem);
 	formatMenu->AddSeparatorItem();
-	BMenuItem* alignLeftItem = new BMenuItem(B_TRANSLATE("Allinea a sinistra"), NULL);
+	BMenuItem* alignLeftItem = new CtxIconItem(B_TRANSLATE("Allinea a sinistra"), NULL, kIconAlignLeft);
 	formatMenu->AddItem(alignLeftItem);
-	BMenuItem* alignCenterItem = new BMenuItem(B_TRANSLATE("Allinea al centro"), NULL);
+	BMenuItem* alignCenterItem = new CtxIconItem(B_TRANSLATE("Allinea al centro"), NULL, kIconAlignCenter);
 	formatMenu->AddItem(alignCenterItem);
-	BMenuItem* alignRightItem = new BMenuItem(B_TRANSLATE("Allinea a destra"), NULL);
+	BMenuItem* alignRightItem = new CtxIconItem(B_TRANSLATE("Allinea a destra"), NULL, kIconAlignRight);
 	formatMenu->AddItem(alignRightItem);
-	BMenuItem* alignTopItem = new BMenuItem(B_TRANSLATE("Allinea in alto"), NULL);
+	BMenuItem* alignTopItem = new CtxIconItem(B_TRANSLATE("Allinea in alto"), NULL, kIconAlignLeft);
 	formatMenu->AddItem(alignTopItem);
-	BMenuItem* alignMiddleItem = new BMenuItem(B_TRANSLATE("Centra verticalmente"), NULL);
+	BMenuItem* alignMiddleItem = new CtxIconItem(B_TRANSLATE("Centra verticalmente"), NULL, kIconAlignCenter);
 	formatMenu->AddItem(alignMiddleItem);
-	BMenuItem* alignBottomItem = new BMenuItem(B_TRANSLATE("Allinea in basso"), NULL);
+	BMenuItem* alignBottomItem = new CtxIconItem(B_TRANSLATE("Allinea in basso"), NULL, kIconAlignRight);
 	formatMenu->AddItem(alignBottomItem);
 	formatMenu->AddSeparatorItem();
-	BMenuItem* textColorItem = new BMenuItem(B_TRANSLATE("Colore testo" B_UTF8_ELLIPSIS), NULL);
+	BMenuItem* textColorItem = new CtxIconItem(B_TRANSLATE("Colore testo" B_UTF8_ELLIPSIS), NULL, kIconTextColor);
 	formatMenu->AddItem(textColorItem);
-	BMenuItem* bgColorItem = new BMenuItem(B_TRANSLATE("Colore sfondo" B_UTF8_ELLIPSIS), NULL);
+	BMenuItem* bgColorItem = new CtxIconItem(B_TRANSLATE("Colore sfondo" B_UTF8_ELLIPSIS), NULL, kIconHighlight);
 	formatMenu->AddItem(bgColorItem);
-	BMenuItem* borderItem = new BMenuItem(B_TRANSLATE("Bordo cella" B_UTF8_ELLIPSIS), NULL);
+	BMenuItem* borderItem = new CtxIconItem(B_TRANSLATE("Bordo cella" B_UTF8_ELLIPSIS), NULL, kIconBorderColor);
 	formatMenu->AddItem(borderItem);
-	menu.AddItem(formatMenu);
+	menu.AddItem(new CtxIconItem(formatMenu, kIconHighlight));
 	menu.AddSeparatorItem();
 
-	BMenuItem* commentItem = new BMenuItem(hasComment
+	BMenuItem* commentItem = new CtxIconItem(hasComment
 		? B_TRANSLATE("Modifica commento" B_UTF8_ELLIPSIS)
-		: B_TRANSLATE("Commento cella" B_UTF8_ELLIPSIS), NULL);
+		: B_TRANSLATE("Commento cella" B_UTF8_ELLIPSIS), NULL, kIconComment);
 	menu.AddItem(commentItem);
 	BMenuItem* removeCommentItem = NULL;
 	if (hasComment)
 	{
-		removeCommentItem = new BMenuItem(B_TRANSLATE("Rimuovi commento"), NULL);
+		removeCommentItem = new CtxIconItem(B_TRANSLATE("Rimuovi commento"), NULL, kIconDelete);
 		menu.AddItem(removeCommentItem);
 	}
 
@@ -1099,9 +1142,9 @@ void SheetView::ShowColumnHeaderContextMenu(int clickedCol, BPoint screenAnchor)
 	}
 
 	BPopUpMenu menu("columnHeader");
-	BMenuItem* insertColItem = new BMenuItem(B_TRANSLATE("Inserisci colonna"), NULL);
+	BMenuItem* insertColItem = new CtxIconItem(B_TRANSLATE("Inserisci colonna"), NULL, kIconInsertCol);
 	menu.AddItem(insertColItem);
-	BMenuItem* deleteColItem = new BMenuItem(B_TRANSLATE("Elimina colonna"), NULL);
+	BMenuItem* deleteColItem = new CtxIconItem(B_TRANSLATE("Elimina colonna"), NULL, kIconDelete);
 	menu.AddItem(deleteColItem);
 
 	ConvertToScreen(&screenAnchor);
@@ -1125,9 +1168,9 @@ void SheetView::ShowRowHeaderContextMenu(int clickedRow, BPoint screenAnchor)
 	}
 
 	BPopUpMenu menu("rowHeader");
-	BMenuItem* insertRowItem = new BMenuItem(B_TRANSLATE("Inserisci riga"), NULL);
+	BMenuItem* insertRowItem = new CtxIconItem(B_TRANSLATE("Inserisci riga"), NULL, kIconInsertRow);
 	menu.AddItem(insertRowItem);
-	BMenuItem* deleteRowItem = new BMenuItem(B_TRANSLATE("Elimina riga"), NULL);
+	BMenuItem* deleteRowItem = new CtxIconItem(B_TRANSLATE("Elimina riga"), NULL, kIconDelete);
 	menu.AddItem(deleteRowItem);
 
 	ConvertToScreen(&screenAnchor);
@@ -4721,8 +4764,18 @@ void SheetView::Draw(BRect updateRect)
 
 void SheetView::MouseDown(BPoint where)
 {
-	if (fEditor)
+	if (fEditor) {
+		BRect b = Bounds();
+		if (where.x >= b.left + kHeaderWidth && where.y >= b.top + kHeaderHeight) {
+			cell ptCell = CellAt(where);
+			if (HandlePointModeMouse(ptCell, false)) {
+				fMousePointDragging = true;
+				SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
+				return;
+			}
+		}
 		CommitEditing(false);
+	}
 
 	// Ridimensionamento riga/colonna: trascinando il confine fra due
 	// intestazioni si allarga/stringe quella colonna/riga. Controllato
@@ -4757,6 +4810,24 @@ void SheetView::MouseDown(BPoint where)
 		int col = ColumnBoundaryAt(where.x - kHeaderWidth);
 		if (col > 0)
 		{
+			int32 hdrClicks = 1;
+			if (BMessage* cm = Window() ? Window()->CurrentMessage() : NULL) cm->FindInt32("clicks", &hdrClicks);
+			if (hdrClicks >= 2 && fDoc) {
+				range b; fDoc->GetBounds(b);
+				float bestW = kMinColWidth;
+				for (int r = 1; r <= b.bottom; r++) {
+					BString txt = FormattedCellText(cell(col, r));
+					if (txt.Length() == 0) continue;
+					range mr; if (fDoc->GetMergedRange(cell(col, r), &mr) && mr.left != mr.right) continue;
+					CellStyle cs; fDoc->GetCellStyle(cell(col, r), cs);
+					gFontSizeTable.SetFontID(this, cs.fFont);
+					float w = StringWidth(txt.String()) + 14.0f;
+					if (w > bestW) bestW = w;
+				}
+				SetFont(be_plain_font);
+				SetSingleColumnWidth(col, bestW);
+				return;
+			}
 			fResizingColumn = col;
 			fResizeDragStart = where.x;
 			fResizeStartSize = fColWidths[col - 1];
@@ -4810,6 +4881,25 @@ void SheetView::MouseDown(BPoint where)
 		int row = RowBoundaryAt(where.y - kHeaderHeight);
 		if (row > 0)
 		{
+			int32 hdrClicks = 1;
+			if (BMessage* cm = Window() ? Window()->CurrentMessage() : NULL) cm->FindInt32("clicks", &hdrClicks);
+			if (hdrClicks >= 2 && fDoc) {
+				range b; fDoc->GetBounds(b);
+				float bestH = kRowHeight;
+				for (int c = 1; c <= b.right; c++) {
+					BString txt = FormattedCellText(cell(c, row));
+					if (txt.Length() == 0) continue;
+					CellStyle cs; fDoc->GetCellStyle(cell(c, row), cs);
+					gFontSizeTable.SetFontID(this, cs.fFont);
+					font_height fh; GetFontHeight(&fh);
+					float h = ceilf(fh.ascent + fh.descent + fh.leading) + 6.0f;
+					if (h > bestH) bestH = h;
+				}
+				SetFont(be_plain_font);
+				fRowHeights[row - 1] = bestH;
+				RebuildRowOffsets(); UpdateCanvasSize(); Invalidate();
+				return;
+			}
 			fResizingRow = row;
 			fResizeDragStart = where.y;
 			fResizeStartSize = fRowHeights[row - 1];
@@ -5178,6 +5268,12 @@ void SheetView::MouseDown(BPoint where)
 		ShowCellContextMenu(c, where);
 		return;
 	}
+	if (fEditor && HandlePointModeMouse(c, false))
+	{
+		fMousePointDragging = true;
+		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
+		return;
+	}
 
 	// Maiusc+click estende la selezione dall'ancora corrente (come
 	// Excel/LibreOffice Calc); un click semplice la fa ripartire da
@@ -5206,6 +5302,7 @@ void SheetView::MouseDown(BPoint where)
 void SheetView::MouseUp(BPoint where)
 {
 	fDragging = false;
+	fMousePointDragging = false;
 	fResizingColumn = 0;
 	fResizingRow = 0;
 	// Spostare un grafico CAMBIA il documento (stesso principio delle
@@ -5340,15 +5437,20 @@ void SheetView::MouseUp(BPoint where)
 
 			if (preview.bottom > src.bottom)
 			{
-				int count = preview.bottom - src.bottom;
+				int count = preview.bottom - src.bottom, srcLen = src.bottom - src.top + 1;
 				for (int col = src.left; col <= src.right; col++)
 				{
+					bool hasFormula = false;
+					for (int r = src.top; r <= src.bottom; r++)
+						if (fDoc->GetCellFormula(cell(col, r)) != NULL) hasFormula = true;
+					if (hasFormula) {
+						for (int i = 0; i < count; i++)
+							fDoc->CopyCell(fDoc, cell(col, src.top + (i % srcLen)), cell(col, src.bottom + 1 + i));
+						continue;
+					}
 					std::vector<Value> sourceValues;
-					for (int row = src.top; row <= src.bottom; row++)
-					{
-						Value v;
-						fDoc->GetValue(cell(col, row), v);
-						sourceValues.push_back(v);
+					for (int row = src.top; row <= src.bottom; row++) {
+						Value v; fDoc->GetValue(cell(col, row), v); sourceValues.push_back(v);
 					}
 					std::vector<Value> next = GenerateAutoFillSequence(sourceValues, count);
 					for (int i = 0; i < (int)next.size(); i++)
@@ -5357,15 +5459,20 @@ void SheetView::MouseUp(BPoint where)
 			}
 			else
 			{
-				int count = preview.right - src.right;
+				int count = preview.right - src.right, srcLen = src.right - src.left + 1;
 				for (int row = src.top; row <= src.bottom; row++)
 				{
+					bool hasFormula = false;
+					for (int c = src.left; c <= src.right; c++)
+						if (fDoc->GetCellFormula(cell(c, row)) != NULL) hasFormula = true;
+					if (hasFormula) {
+						for (int i = 0; i < count; i++)
+							fDoc->CopyCell(fDoc, cell(src.left + (i % srcLen), row), cell(src.right + 1 + i, row));
+						continue;
+					}
 					std::vector<Value> sourceValues;
-					for (int col = src.left; col <= src.right; col++)
-					{
-						Value v;
-						fDoc->GetValue(cell(col, row), v);
-						sourceValues.push_back(v);
+					for (int col = src.left; col <= src.right; col++) {
+						Value v; fDoc->GetValue(cell(col, row), v); sourceValues.push_back(v);
 					}
 					std::vector<Value> next = GenerateAutoFillSequence(sourceValues, count);
 					for (int i = 0; i < (int)next.size(); i++)
@@ -5374,6 +5481,8 @@ void SheetView::MouseUp(BPoint where)
 			}
 
 			RecalculateOwningWorkbook(preview);
+			SetSelection(preview.TopLeft());
+			ExtendSelection(preview.BotRight());
 			Invalidate(CellRect(preview.TopLeft()) | CellRect(preview.BotRight()));
 			NotifySelectionChanged();
 			NotifyDocumentChanged();
@@ -5399,10 +5508,19 @@ void SheetView::MouseUp(BPoint where)
 	}
 
 	BView::MouseUp(where);
+	if (fPointMode && fEditor && fEditor->TextView()) {
+		fEditor->MakeFocus(true);
+		fEditor->TextView()->Select(fPointRefEnd, fPointRefEnd);
+	}
 }
 
 void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessage)
 {
+	if (fMousePointDragging && fEditor)
+	{
+		HandlePointModeMouse(CellAt(where), true);
+		return;
+	}
 	// Trascinamento con il tasto destro per esportare un'immagine
 	// (armato da MouseDown, vedi il commento li'): il vero
 	// drag-and-drop di sistema parte solo qui, e solo la PRIMA volta
@@ -5731,6 +5849,10 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 
 void SheetView::KeyDown(const char* bytes, int32 numBytes)
 {
+	if (fEditor && numBytes == 1) {
+		if (bytes[0] == B_RETURN) { CommitEditing(false); return; }
+		if (bytes[0] == B_ESCAPE) { CommitEditing(true); return; }
+	}
 	if (numBytes != 1)
 	{
 		BView::KeyDown(bytes, numBytes);
@@ -5894,6 +6016,8 @@ void SheetView::MessageReceived(BMessage* message)
 			break;
 		case kMsgCellEditTextChanged:
 			UpdateAutocomplete();
+			if (MainWindow* mw = dynamic_cast<MainWindow*>(Window()))
+				mw->SyncFormulaBarFromEditor(fEditor ? fEditor->Text() : "");
 			break;
 		case kMsgAutocompleteAccept:
 			AcceptAutocompleteSelection();
@@ -6011,6 +6135,7 @@ void SheetView::StartEditing(cell c, const char* initialText)
 
 	fEditingCell = c;
 	fPointMode = false;
+	fDirectTypingEdit = (initialText != NULL);
 	// fAutocompleteList e' gia' NULL qui: se un editing precedente era
 	// in corso, "if (fEditor) CommitEditing(false);" appena sopra l'ha
 	// gia' chiuso (vedi HideAutocomplete li' dentro) prima di questo
@@ -6028,6 +6153,15 @@ void SheetView::StartEditing(cell c, const char* initialText)
 	// qui per ricalcolare l'elenco a ogni tasto.
 	fEditor->SetModificationMessage(new BMessage(kMsgCellEditTextChanged));
 	AddChild(fEditor);
+	fEditor->MoveTo(r.left, r.top);
+	fEditor->ResizeTo(r.Width(), r.Height());
+	if (BTextView* tv = fEditor->TextView()) {
+		rgb_color black = {0, 0, 0, 255};
+		tv->SetViewColor(255, 255, 255);
+		tv->SetLowColor(255, 255, 255);
+		tv->SetHighColor(0, 0, 0);
+		tv->SetFontAndColor(be_plain_font, B_FONT_ALL, &black);
+	}
 
 	if (initialText)
 		fEditor->SetText(initialText);
@@ -6088,6 +6222,46 @@ void SheetView::StartEditing(cell c, const char* initialText)
 // normale (mai iniziato a puntare) sposterebbe il cursore di testo in
 // modo sorprendente invece di limitarsi al comportamento standard della
 // BTextView.
+bool SheetView::HandlePointModeMouse(cell c, bool dragging)
+{
+	if (!fEditor || !fEditor->TextView()) return false;
+	BTextView* tv = fEditor->TextView();
+	const char* text = tv->Text();
+	if (!text || text[0] != '=') return false;
+	int32 selStart, selEnd; tv->GetSelection(&selStart, &selEnd);
+	if (!dragging) {
+		if (selStart != selEnd) return false;
+		int32 i = selStart - 1;
+		while (i >= 0 && (text[i] == ' ' || text[i] == '\t')) i--;
+		if (!fPointMode) {
+			if (i < 0 || strchr("=+-*/^(,:<>;", text[i]) == NULL) return false;
+			fPointRefStart = selStart;
+		}
+		fPointRangeAnchor = c; fPointAnchor = c; fPointIsRange = false;
+	} else {
+		if (!fPointMode) return false;
+		fPointAnchor = c;
+		fPointIsRange = (c.h != fPointRangeAnchor.h || c.v != fPointRangeAnchor.v);
+	}
+	range refRange = fPointIsRange
+		? range(std::min(fPointRangeAnchor.h, c.h), std::min(fPointRangeAnchor.v, c.v),
+			std::max(fPointRangeAnchor.h, c.h), std::max(fPointRangeAnchor.v, c.v))
+		: range(c.h, c.v, c.h, c.v);
+	char refText[64]; FormatRangeRef(refRange, refText, sizeof(refText));
+	if (fPointMode) tv->Delete(fPointRefStart, fPointRefEnd);
+	tv->Insert(fPointRefStart, refText, (int32)strlen(refText));
+	fPointRefEnd = fPointRefStart + (int32)strlen(refText);
+	tv->Select(fPointRefEnd, fPointRefEnd);
+	fPointMode = true;
+	HideAutocomplete();
+	if (!tv->IsFocus()) {
+		fEditor->MakeFocus(true);
+		tv->Select(fPointRefEnd, fPointRefEnd);
+	}
+	Invalidate();
+	return true;
+}
+
 bool SheetView::HandlePointModeArrow(char key, bool shift)
 {
 	if (!fEditor || !fEditor->TextView())
@@ -6106,7 +6280,7 @@ bool SheetView::HandlePointModeArrow(char key, bool shift)
 		int32 i = len - 1;
 		while (i >= 0 && (text[i] == ' ' || text[i] == '\t'))
 			i--;
-		if (i < 0 || strchr("=+-*/^(,:<>", text[i]) == NULL)
+		if (i < 0 || strchr("=+-*/^(,:<>;", text[i]) == NULL)
 			return false;
 		fPointRefStart = len;
 	}
@@ -6177,6 +6351,60 @@ bool SheetView::HandlePointModeArrow(char key, bool shift)
 // anche con qualche centinaio di funzioni, il costo resta trascurabile
 // a ogni tasto premuto durante l'editing, non serve la ricerca binaria
 // che l'ordinamento alfabetico di quell'array permetterebbe.
+class FormulaCalltipView : public BView {
+public:
+	FormulaCalltipView(BPoint topLeft, const char* text)
+		: BView(BRect(topLeft.x, topLeft.y, topLeft.x + 10, topLeft.y + 20), "arghint", B_FOLLOW_NONE, B_WILL_DRAW), fText(text) {
+		SetFont(be_bold_font);
+		float w = StringWidth(text) + 14.0f;
+		font_height fh; GetFontHeight(&fh);
+		ResizeTo(w, ceilf(fh.ascent + fh.descent + fh.leading) + 6.0f);
+	}
+	virtual void Draw(BRect) {
+		BRect b = Bounds();
+		SetHighColor(255, 250, 200); FillRect(b);
+		SetHighColor(175, 160, 85); StrokeRect(b);
+		SetHighColor(25, 25, 25); SetLowColor(255, 250, 200);
+		font_height fh; GetFontHeight(&fh);
+		DrawString(fText.String(), BPoint(7.0f, 3.0f + fh.ascent));
+	}
+private: BString fText;
+};
+
+static const char* LookupFunctionSignature(const char* name)
+{
+	static const struct { const char* fn; const char* sig; } kSigs[] = {
+		{"SUM", "SUM(number1, number2, ...)"}, {"AVERAGE", "AVERAGE(number1, number2, ...)"},
+		{"AVG", "AVG(number1, number2, ...)"}, {"COUNT", "COUNT(value1, value2, ...)"},
+		{"COUNTA", "COUNTA(value1, value2, ...)"}, {"COUNTBLANK", "COUNTBLANK(range)"},
+		{"COUNTIF", "COUNTIF(range, criteria)"}, {"COUNTIFS", "COUNTIFS(criteria_range1, criteria1, ...)"},
+		{"SUMIF", "SUMIF(range, criteria, [sum_range])"}, {"SUMIFS", "SUMIFS(sum_range, criteria_range1, criteria1, ...)"},
+		{"AVERAGEIF", "AVERAGEIF(range, criteria, [average_range])"}, {"AVERAGEIFS", "AVERAGEIFS(avg_range, criteria_range1, criteria1, ...)"},
+		{"MIN", "MIN(number1, number2, ...)"}, {"MAX", "MAX(number1, number2, ...)"},
+		{"MINIFS", "MINIFS(min_range, criteria_range1, criteria1, ...)"}, {"MAXIFS", "MAXIFS(max_range, criteria_range1, criteria1, ...)"},
+		{"IF", "IF(logical_test, value_if_true, [value_if_false])"}, {"IFS", "IFS(test1, value1, [test2, value2], ...)"},
+		{"IFERROR", "IFERROR(value, value_if_error)"}, {"AND", "AND(logical1, logical2, ...)"},
+		{"OR", "OR(logical1, logical2, ...)"}, {"NOT", "NOT(logical)"},
+		{"VLOOKUP", "VLOOKUP(lookup_value, table_array, col_index, [range_lookup])"},
+		{"HLOOKUP", "HLOOKUP(lookup_value, table_array, row_index, [range_lookup])"},
+		{"XLOOKUP", "XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])"},
+		{"XMATCH", "XMATCH(lookup_value, lookup_array, [match_mode])"},
+		{"INDEX", "INDEX(array, row_num, [column_num])"}, {"MATCH", "MATCH(lookup_value, lookup_array, [match_type])"},
+		{"ROUND", "ROUND(number, num_digits)"}, {"ROUNDUP", "ROUNDUP(number, num_digits)"},
+		{"ROUNDDOWN", "ROUNDDOWN(number, num_digits)"}, {"MROUND", "MROUND(number, multiple)"},
+		{"RANDBETWEEN", "RANDBETWEEN(bottom, top)"}, {"RAND", "RAND()"},
+		{"FACT", "FACT(number)"}, {"POWER", "POWER(number, power)"}, {"SQRT", "SQRT(number)"},
+		{"LEFT", "LEFT(text, [num_chars])"}, {"RIGHT", "RIGHT(text, [num_chars])"},
+		{"MID", "MID(text, start_num, num_chars)"}, {"LEN", "LEN(text)"},
+		{"CONCAT", "CONCAT(text1, text2, ...)"}, {"TEXTJOIN", "TEXTJOIN(delimiter, ignore_empty, text1, ...)"},
+		{"DATE", "DATE(year, month, day)"}, {"WEEKNUM", "WEEKNUM(date, [return_type])"},
+		{"WEEKDAY", "WEEKDAY(date)"}, {"ISNUMBER", "ISNUMBER(value)"}, {"ISBLANK", "ISBLANK(value)"}
+	};
+	for (size_t i = 0; i < sizeof(kSigs)/sizeof(kSigs[0]); i++)
+		if (strcasecmp(kSigs[i].fn, name) == 0) return kSigs[i].sig;
+	return NULL;
+}
+
 static const int kMaxAutocompleteMatches = 8;
 
 // Righe "NOME  descrizione" (una stringa sola per voce: BStringItem
@@ -6198,11 +6426,28 @@ static void FindMatchingFunctions(const char* prefix, std::vector<BString>* outL
 		if (strncasecmp(gFuncArrayByName[i].funcName, prefix, prefixLen) != 0)
 			continue;
 
-		BString label(gFuncArrayByName[i].funcName);
+		const char* rawName = gFuncArrayByName[i].funcName;
+		if (strcmp(rawName, "COUNTBLAN") == 0) rawName = "COUNTBLANK";
+		else if (strcmp(rawName, "RANDBETWE") == 0) rawName = "RANDBETWEEN";
+		BString label(rawName);
 		const char* desc = gFuncDescriptions ? gFuncDescriptions[gFuncArrayByName[i].funcNr] : NULL;
 		if (desc && desc[0])
 			label << "  " << desc;
 		outLabels->push_back(label);
+	}
+	static const struct { const char* name; const char* desc; } kExtraAliases[] = {
+		{"AVERAGE", "Average of arguments"}, {"COUNTIFS", "Counts cells matching multiple criteria"},
+		{"AVERAGEIFS", "Average of cells matching multiple criteria"}, {"SUMIFS", "Adds cells matching multiple criteria"},
+		{"ISNUMBER", "Returns TRUE if value is a number"}, {"LEN", "Returns length of text string"},
+		{"RAND", "Random number between 0 and 1"}, {"STDEV", "Sample standard deviation"},
+		{"VAR", "Sample variance"}, {"WEEKDAY", "Day of week for a date"},
+		{"CHAR", "Character specified by code number"}, {"CODE", "Numeric code for first character"}
+	};
+	for (size_t a = 0; a < sizeof(kExtraAliases)/sizeof(kExtraAliases[0]) && (int)outLabels->size() < kMaxAutocompleteMatches; a++) {
+		if (strncasecmp(kExtraAliases[a].name, prefix, prefixLen) == 0) {
+			BString lbl(kExtraAliases[a].name); lbl << "  " << kExtraAliases[a].desc;
+			outLabels->push_back(lbl);
+		}
 	}
 }
 
@@ -6252,7 +6497,26 @@ void SheetView::UpdateAutocomplete()
 
 	if (idStart == selStart)
 	{
-		HideAutocomplete(); // niente identificatore in corso
+		HideAutocomplete();
+		int depth = 0, fnEnd = -1;
+		for (int32 p = selStart - 1; p >= 1; p--) {
+			if (text[p] == ')') depth++;
+			else if (text[p] == '(') {
+				if (depth == 0) { fnEnd = p; break; }
+				depth--;
+			}
+		}
+		if (fnEnd > 1) {
+			int32 fnStart = fnEnd;
+			while (fnStart > 1 && (isalnum((unsigned char)text[fnStart - 1]) || text[fnStart - 1] == '.')) fnStart--;
+			BString fnName; fnName.SetTo(text + fnStart, fnEnd - fnStart);
+			const char* sig = LookupFunctionSignature(fnName.String());
+			if (sig) {
+				BRect cr = CellRect(fEditingCell);
+				fArgHintView = new FormulaCalltipView(BPoint(cr.left, cr.bottom + 3), sig);
+				AddChild(fArgHintView);
+			}
+		}
 		return;
 	}
 
@@ -6313,12 +6577,17 @@ void SheetView::ShowAutocomplete(const std::vector<BString>& labels)
 	BRect cellRect = CellRect(fEditingCell);
 	float itemHeight = fAutocompleteList->ItemAt(0)->Height();
 	fAutocompleteList->MoveTo(cellRect.left, cellRect.bottom + 1);
-	fAutocompleteList->ResizeTo(260, itemHeight * labels.size());
+	fAutocompleteList->ResizeTo(420, itemHeight * labels.size());
 	fAutocompleteList->Invalidate();
 }
 
 void SheetView::HideAutocomplete()
 {
+	if (fArgHintView) {
+		fArgHintView->RemoveSelf();
+		delete fArgHintView;
+		fArgHintView = NULL;
+	}
 	if (fAutocompleteList)
 	{
 		fAutocompleteList->RemoveSelf();
@@ -6513,9 +6782,18 @@ void SheetView::CommitEditing(bool cancel, int moveH, int moveV)
 	if (!cancel && fDoc)
 	{
 		SaveUndoState(editedCell);
+		BString finalExpr(editor->Text());
+		if (finalExpr.ByteAt(0) == '=') {
+			int openP = 0;
+			for (int32 k = 0; k < finalExpr.Length(); k++) {
+				if (finalExpr.ByteAt(k) == '(') openP++;
+				else if (finalExpr.ByteAt(k) == ')' && openP > 0) openP--;
+			}
+			while (openP-- > 0) finalExpr << ')';
+		}
 		try
 		{
-			TryToParseString(editor->Text(), editedCell, fDoc, true);
+			TryToParseString(finalExpr.String(), editedCell, fDoc, true);
 		}
 		catch (...)
 		{

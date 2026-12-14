@@ -1,3 +1,4 @@
+#include <MessageFilter.h>
 /*
 	MainWindow.cpp
 
@@ -1036,6 +1037,25 @@ static void ColumnName(int col, char* out)
 	out[n] = 0;
 }
 
+class FormulaBarKeyFilter : public BMessageFilter {
+public:
+	FormulaBarKeyFilter(MainWindow* win) : BMessageFilter(B_KEY_DOWN), fWin(win) {}
+	virtual filter_result Filter(BMessage* msg, BHandler** target) {
+		int32 ch;
+		if (msg->FindInt32("raw_char", &ch) == B_OK) {
+			if (ch == B_RETURN) {
+				fWin->PostMessage(kMsgFormulaCommit);
+				return B_SKIP_MESSAGE;
+			} else if (ch == B_ESCAPE) {
+				fWin->Activate();
+				return B_SKIP_MESSAGE;
+			}
+		}
+		return B_DISPATCH_MESSAGE;
+	}
+private: MainWindow* fWin;
+};
+
 MainWindow::MainWindow()
 	:
 	// Niente B_QUIT_ON_WINDOW_CLOSE: con piu' finestre possibili (vedi
@@ -1559,6 +1579,8 @@ MainWindow::MainWindow()
 	// questo messaggio a ogni tasto premuto, a differenza del messaggio
 	// normale (solo su Invio/Tab), esattamente per questo scopo.
 	fFormulaBar->SetModificationMessage(new BMessage(kMsgFormulaModified));
+	if (fFormulaBar->TextView())
+		fFormulaBar->TextView()->AddFilter(new FormulaBarKeyFilter(this));
 
 	fSheetView = new SheetView(fDoc);
 	fSheetView->SetCharts(&fCharts);
@@ -8371,6 +8393,13 @@ void MainWindow::CommitFormulaBar()
 	RecalculateActiveWorkbook(&sel);
 	fSheetView->Invalidate();
 	SetCellMode(false);
+	fSheetView->MakeFocus(true);
+}
+
+void MainWindow::SyncFormulaBarFromEditor(const char* text)
+{
+	if (fFormulaBar && strcmp(fFormulaBar->Text(), text ? text : "") != 0)
+		fFormulaBar->SetText(text ? text : "");
 }
 
 void MainWindow::SetCellMode(bool editing)
@@ -8782,6 +8811,10 @@ void MainWindow::MessageReceived(BMessage* message)
 
 		case kMsgFormulaModified:
 			SetCellMode(true);
+			if (fFormulaBar && fFormulaBar->TextView() && fFormulaBar->TextView()->IsFocus()) {
+				BString txt(fFormulaBar->Text());
+				fSheetView->StartEditing(fSheetView->Selection(), txt.String());
+			}
 			break;
 
 		case kMsgToggleFooterStat:

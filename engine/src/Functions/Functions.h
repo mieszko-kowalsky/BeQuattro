@@ -264,6 +264,11 @@ enum {
 	// else the link location itself -- the same value Excel shows in the
 	// cell for a HYPERLINK() call.
 	kHYPERLINKFuncNr,
+	kCOUNTBLANKFuncNr,
+	kRANDBETWEENFuncNr,
+	kWEEKNUMFuncNr,
+	kFACTFuncNr,
+	kMROUNDFuncNr,
 	kFunctionCount
 };
 
@@ -412,5 +417,11 @@ void UNIQUEFunction(Value *stack, int argCnt, CContainer *cells);
 void SORTFunction(Value *stack, int argCnt, CContainer *cells);
 void SORTBYFunction(Value *stack, int argCnt, CContainer *cells);
 void FILTERFunction(Value *stack, int argCnt, CContainer *cells);
+
+void COUNTBLANKFunction(Value *stack, int argCnt, CContainer *cells);
+void RANDBETWEENFunction(Value *stack, int argCnt, CContainer *cells);
+void WEEKNUMFunction(Value *stack, int argCnt, CContainer *cells);
+void FACTFunction(Value *stack, int argCnt, CContainer *cells);
+void MROUNDFunction(Value *stack, int argCnt, CContainer *cells);
 
 #endif

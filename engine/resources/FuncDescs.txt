@@ -142,3 +142,10 @@ Returns the distinct values from an array, in order of first appearance
 Sorts the rows of a range by a given column
 Sorts the rows of a range by the values of a separate array
 Returns only the rows of an array that satisfy a condition
+Adds cells specified by a given set of conditions or criteria
+Creates a shortcut or jump to a document or URL
+Counts empty cells within a specified range
+Returns a random integer between the numbers you specify
+Returns the week number of a specific date
+Returns the factorial of a number
+Returns a number rounded to the desired multiple

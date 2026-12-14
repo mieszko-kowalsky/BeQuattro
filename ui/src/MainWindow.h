@@ -181,6 +181,7 @@ public:
 	// formula di questa finestra (digitazione diretta, senza doppio
 	// clic sulla cella).
 	void SetCellMode(bool editing);
+	void			SyncFormulaBarFromEditor(const char* text);
 
 	// Quali statistiche mostrare nel footer (Somma/Media/Conteggio/
 	// Conteggio numerico/Minimo/Massimo), un bit per statistica --

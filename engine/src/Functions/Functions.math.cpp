@@ -1057,3 +1057,52 @@ void SUMPRODUCTFunction(Value *stack, int argCnt, CContainer *cells)
 	stack[0] = total;
 } /* SUMPRODUCTFunction */
 
+
+void COUNTBLANKFunction(Value *stack, int argCnt, CContainer *cells)
+{
+	range r;
+	if (argCnt != 1 || !GetRangeArgument(stack, argCnt, 1, &r))
+		{ stack[0] = gValueNan; return; }
+	CContainer* rc = GetRangeContainer(stack, 1, cells);
+	long count = 0;
+	for (int row = r.top; row <= r.bottom; row++) {
+		for (int col = r.left; col <= r.right; col++) {
+			Value v;
+			rc->GetValue(cell(col, row), v);
+			if (v.fType == eNoData || (v.fType == eTextData && (!v.fText || v.fText[0] == '\0')))
+				count++;
+		}
+	}
+	stack[0] = (double)count;
+}
+
+void RANDBETWEENFunction(Value *stack, int argCnt, CContainer *cells)
+{
+	double lo, hi;
+	if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &lo) || !GetDoubleArgument(stack, argCnt, 2, &hi))
+		{ stack[0] = gValueNan; return; }
+	long a = (long)ceil(lo), b = (long)floor(hi);
+	if (a > b) { stack[0] = gValueNan; return; }
+	stack[0] = (double)(a + (rand() % (b - a + 1)));
+}
+
+void FACTFunction(Value *stack, int argCnt, CContainer *cells)
+{
+	double n;
+	if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &n))
+		{ stack[0] = gValueNan; return; }
+	if (n < 0 || n > 170) { stack[0] = gValueNan; return; }
+	double res = 1.0;
+	for (int i = 2; i <= (int)floor(n); i++) res *= i;
+	stack[0] = res;
+}
+
+void MROUNDFunction(Value *stack, int argCnt, CContainer *cells)
+{
+	double num, mult;
+	if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &num) || !GetDoubleArgument(stack, argCnt, 2, &mult))
+		{ stack[0] = gValueNan; return; }
+	if (mult == 0.0) { stack[0] = 0.0; return; }
+	if ((num > 0 && mult < 0) || (num < 0 && mult > 0)) { stack[0] = gValueNan; return; }
+	stack[0] = round(num / mult) * mult;
+}

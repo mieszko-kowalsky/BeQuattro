@@ -609,3 +609,27 @@ void DATEDIFFunction(Value *stack, int argCnt, CContainer *cells)
 		stack[0] = gValueNan;
 }
 
+
+void WEEKNUMFunction(Value *stack, int argCnt, CContainer *cells)
+{
+	time_t t;
+	double retType = 1.0;
+	if (argCnt < 1 || argCnt > 2 || !GetTimeArgument(stack, argCnt, 1, &t))
+		{ stack[0] = gValueNan; return; }
+	if (argCnt == 2 && !GetDoubleArgument(stack, argCnt, 2, &retType))
+		{ stack[0] = gValueNan; return; }
+	struct tm tmVal;
+	localtime_r(&t, &tmVal);
+	int type = (int)retType;
+	if (type == 21) {
+		char buf[8];
+		strftime(buf, sizeof(buf), "%V", &tmVal);
+		stack[0] = (double)atoi(buf);
+		return;
+	}
+	struct tm jan1 = tmVal;
+	jan1.tm_mon = 0; jan1.tm_mday = 1; jan1.tm_hour = 12;
+	mktime(&jan1);
+	int startOffset = (type == 2 || type == 11) ? ((jan1.tm_wday + 6) % 7) : jan1.tm_wday;
+	stack[0] = (double)((tmVal.tm_yday + startOffset) / 7 + 1);
+}

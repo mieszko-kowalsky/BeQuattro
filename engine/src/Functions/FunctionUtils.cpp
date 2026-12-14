@@ -380,6 +380,11 @@ void SetupDefaultFuncs()
 	gFuncs[kSORTFuncNr] = SORTFunction;
 	gFuncs[kSORTBYFuncNr] = SORTBYFunction;
 	gFuncs[kFILTERFuncNr] = FILTERFunction;
+	gFuncs[kCOUNTBLANKFuncNr] = COUNTBLANKFunction;
+	gFuncs[kRANDBETWEENFuncNr] = RANDBETWEENFunction;
+	gFuncs[kWEEKNUMFuncNr] = WEEKNUMFunction;
+	gFuncs[kFACTFuncNr] = FACTFunction;
+	gFuncs[kMROUNDFuncNr] = MROUNDFunction;
 } /* InitFunctions */
 
 void LoadPlugIns()

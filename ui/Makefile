@@ -121,6 +121,7 @@ AR_CATKEYS := $(CATKEYS_DIR)/ar.catkeys
 
 all: $(APP)
 
+.PHONY: $(ENGINE_DIR)/libengine.a
 $(ENGINE_DIR)/libengine.a:
 	$(MAKE) -C $(ENGINE_DIR)
 
