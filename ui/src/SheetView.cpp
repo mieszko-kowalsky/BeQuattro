@@ -4355,22 +4355,26 @@ void SheetView::Draw(BRect updateRect)
 	// c'era solo la funzionalita', senza modo di scoprirla guardando
 	// lo schermo). Non disegnato dopo l'ultima riga (row == kRowCount),
 	// che non ha un confine "dopo" di se'.
-	SetHighColor(140, 140, 140);
-	for (int row = 1; row <= fFrozenRows && row < kRowCount; row++)
-	{
+	SetHighColor(195, 195, 195);
+	StrokeLine(BPoint(rowHeaderLeft + kHeaderWidth - 1, updateRect.top),
+		BPoint(rowHeaderLeft + kHeaderWidth - 1, updateRect.bottom));
+	for (int row = 1; row <= fFrozenRows && row < kRowCount; row++) {
+		if (fRowHidden[row - 1]) continue;
 		float y = Bounds().top + kHeaderHeight + fRowOffsets[row];
-		float midX = rowHeaderLeft + kHeaderWidth / 2.0f;
-		FillEllipse(BPoint(midX - 4, y), 1, 1);
-		FillEllipse(BPoint(midX, y), 1, 1);
-		FillEllipse(BPoint(midX + 4, y), 1, 1);
+		StrokeLine(BPoint(rowHeaderLeft, y), BPoint(rowHeaderLeft + kHeaderWidth - 1, y));
 	}
-	for (int row = firstRow; row <= lastRow && row < kRowCount; row++)
-	{
+	for (int row = firstRow; row <= lastRow && row < kRowCount; row++) {
+		if (fRowHidden[row - 1]) continue;
 		float y = kHeaderHeight + fRowOffsets[row];
-		float midX = rowHeaderLeft + kHeaderWidth / 2.0f;
-		FillEllipse(BPoint(midX - 4, y), 1, 1);
-		FillEllipse(BPoint(midX, y), 1, 1);
-		FillEllipse(BPoint(midX + 4, y), 1, 1);
+		StrokeLine(BPoint(rowHeaderLeft, y), BPoint(rowHeaderLeft + kHeaderWidth - 1, y));
+	}
+	if (selRange.top >= 1 && selRange.bottom <= kRowCount) {
+		float y1 = (selRange.top <= fFrozenRows ? Bounds().top : 0) + kHeaderHeight + fRowOffsets[selRange.top - 1];
+		float y2 = (selRange.bottom <= fFrozenRows ? Bounds().top : 0) + kHeaderHeight + fRowOffsets[selRange.bottom];
+		SetHighColor(30, 100, 200);
+		SetPenSize(2.0f);
+		StrokeLine(BPoint(rowHeaderLeft + kHeaderWidth - 2, y1), BPoint(rowHeaderLeft + kHeaderWidth - 2, y2));
+		SetPenSize(1.0f);
 	}
 	} // if (!fSuppressPrintHeaders) -- intestazione di riga
 
@@ -4666,23 +4670,30 @@ void SheetView::Draw(BRect updateRect)
 	// dell'intestazione di riga sopra -- stesso motivo (indizio
 	// visivo del ridimensionamento, altrimenti scopribile solo per
 	// caso trascinando alla cieca).
-	SetHighColor(140, 140, 140);
-	for (int col = 1; col <= fFrozenCols && col < kColCount; col++)
-	{
+	SetHighColor(195, 195, 195);
+	StrokeLine(BPoint(updateRect.left, headerTop + kHeaderHeight - 1),
+		BPoint(updateRect.right, headerTop + kHeaderHeight - 1));
+	for (int col = 1; col <= fFrozenCols && col < kColCount; col++) {
 		float x = Bounds().left + kHeaderWidth + fColOffsets[col];
-		float midY = headerTop + kHeaderHeight / 2.0f;
-		FillEllipse(BPoint(x, midY - 4), 1, 1);
-		FillEllipse(BPoint(x, midY), 1, 1);
-		FillEllipse(BPoint(x, midY + 4), 1, 1);
+		StrokeLine(BPoint(x, headerTop), BPoint(x, headerTop + kHeaderHeight - 1));
 	}
-	for (int col = firstCol; col <= lastCol && col < kColCount; col++)
-	{
+	for (int col = firstCol; col <= lastCol && col < kColCount; col++) {
 		float x = kHeaderWidth + fColOffsets[col];
-		float midY = headerTop + kHeaderHeight / 2.0f;
-		FillEllipse(BPoint(x, midY - 4), 1, 1);
-		FillEllipse(BPoint(x, midY), 1, 1);
-		FillEllipse(BPoint(x, midY + 4), 1, 1);
+		StrokeLine(BPoint(x, headerTop), BPoint(x, headerTop + kHeaderHeight - 1));
 	}
+	if (selRange.left >= 1 && selRange.right <= kColCount) {
+		float x1 = (selRange.left <= fFrozenCols ? Bounds().left : 0) + kHeaderWidth + fColOffsets[selRange.left - 1];
+		float x2 = (selRange.right <= fFrozenCols ? Bounds().left : 0) + kHeaderWidth + fColOffsets[selRange.right];
+		SetHighColor(30, 100, 200);
+		SetPenSize(2.0f);
+		StrokeLine(BPoint(x1, headerTop + kHeaderHeight - 2), BPoint(x2, headerTop + kHeaderHeight - 2));
+		SetPenSize(1.0f);
+	}
+	SetHighColor(230, 230, 230);
+	FillRect(BRect(Bounds().left, headerTop, Bounds().left + kHeaderWidth - 2, headerTop + kHeaderHeight - 2));
+	SetHighColor(195, 195, 195);
+	StrokeLine(BPoint(Bounds().left + kHeaderWidth - 1, headerTop),
+		BPoint(Bounds().left + kHeaderWidth - 1, headerTop + kHeaderHeight - 1));
 	} // if (!fSuppressPrintHeaders) -- intestazione di colonna
 
 	// Testo di pie' di pagina ("Imposta pagina", stessi codici

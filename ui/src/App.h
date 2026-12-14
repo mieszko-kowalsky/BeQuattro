@@ -28,6 +28,7 @@ public:
 	virtual ~App();
 
 	virtual void ReadyToRun();
+	virtual bool QuitRequested();
 	virtual void RefsReceived(BMessage* message);
 	virtual void ArgvReceived(int32 argc, char** argv);
 	virtual void MessageReceived(BMessage* message);

@@ -11,7 +11,9 @@
 #include "MainWindow.h"
 #include "SplashWindow.h"
 
+#include <Catalog.h>
 #include <Entry.h>
+#include <LocaleRoster.h>
 #include <MessageRunner.h>
 #include <Mime.h>
 #include <Path.h>
@@ -118,15 +120,45 @@ App::App()
 	// all'apertura), quindi la preferenza dice "al prossimo avvio".
 	// "it" usa le stringhe sorgente (l'italiano non ha un .catkeys).
 	int language = gPrefs->GetPrefInt("language", 0);
-	if (language == 1)
-		setenv("LANGUAGE", "it", 1);
-	else if (language == 2)
-		setenv("LANGUAGE", "en", 1);
+	static const char* kLangCodes[] = {
+		NULL, "en", "pl", "it", "de", "es", "fr", "pt", "ru", "ja", "ko", "zh", "ar"
+	};
+	if (language < 0 || language >= 13) language = 0;
+	app_info langAppInfo;
+	if (GetAppInfo(&langAppInfo) == B_OK && B_CATALOG != NULL) {
+		bool loaded = false;
+		if (language > 0) {
+			loaded = (B_CATALOG->SetTo(langAppInfo.ref, kLangCodes[language]) == B_OK);
+		} else {
+			BMessage sysLangs;
+			if (BLocaleRoster::Default()->GetPreferredLanguages(&sysLangs) == B_OK) {
+				const char* code = NULL;
+				for (int32 i = 0; sysLangs.FindString("language", i, &code) == B_OK; i++) {
+					char sc[8]; strlcpy(sc, code, sizeof(sc));
+					char* sep = strpbrk(sc, "_-"); if (sep) *sep = '\0';
+					if (B_CATALOG->SetTo(langAppInfo.ref, sc) == B_OK) { loaded = true; break; }
+				}
+			}
+		}
+		if (!loaded) B_CATALOG->SetTo(langAppInfo.ref, "en");
+	}
 }
 
 App::~App()
 {
 	delete fShowMainWindowTimer;
+}
+
+bool App::QuitRequested()
+{
+	while (CountWindows() > 0) {
+		BWindow* win = WindowAt(0);
+		if (win && win->Lock())
+			win->Quit();
+		else
+			break;
+	}
+	return true;
 }
 
 void App::ReadyToRun()
@@ -164,7 +196,7 @@ void App::ReadyToRun()
 	// splash sia l'attesa di kSplashDelay -- chi lo disabilita lo fa
 	// apposta per un avvio piu' rapido, aspettare comunque non avrebbe
 	// senso.
-	bool showSplash = gPrefs ? (gPrefs->GetPrefInt("showSplash", 1) != 0) : true;
+	bool showSplash = gPrefs ? (gPrefs->GetPrefInt("showSplash", 0) != 0) : true;
 	if (showSplash)
 	{
 		fSplashWindow = new SplashWindow();

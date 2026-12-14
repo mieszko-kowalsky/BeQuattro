@@ -12,6 +12,14 @@
 #include <SeparatorView.h>
 #include <Window.h>
 
+static void GetItemSize(BView* v, float* w, float* h)
+{
+	v->GetPreferredSize(w, h);
+	BSize minSz = v->ExplicitMinSize();
+	if (minSz.width != B_SIZE_UNSET && *w < minSz.width) *w = minSz.width;
+	if (minSz.height != B_SIZE_UNSET && *h < minSz.height) *h = minSz.height;
+}
+
 static const float kInset = 4;
 static const float kSpacing = 4;
 
@@ -107,7 +115,7 @@ void ToolbarView::AddButton(BView* button, const char* label)
 	fGroups.back().buttons.push_back(item);
 
 	float w, h;
-	button->GetPreferredSize(&w, &h);
+	GetItemSize(button, &w, &h);
 	if (h + kInset * 2 > fRowHeight)
 		fRowHeight = h + kInset * 2;
 
@@ -145,7 +153,7 @@ float ToolbarView::_GroupWidth(const Group& group) const
 		if (i > 0)
 			w += kSpacing;
 		float bw, bh;
-		group.buttons[i].view->GetPreferredSize(&bw, &bh);
+		GetItemSize(group.buttons[i].view, &bw, &bh);
 		w += bw;
 	}
 	return w;
@@ -255,7 +263,7 @@ void ToolbarView::Layout()
 		{
 			BView* button = group.buttons[i].view;
 			float w, h;
-			button->GetPreferredSize(&w, &h);
+			GetItemSize(button, &w, &h);
 			button->MoveTo(x, y);
 			button->ResizeTo(w, h);
 			if (button->IsHidden())

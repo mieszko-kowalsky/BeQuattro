@@ -90,6 +90,7 @@
 #include <PrintJob.h>
 #include <PropertyInfo.h>
 #include <Region.h>
+#include <Screen.h>
 #include <ScrollView.h>
 #include <SeparatorView.h>
 #include <SpaceLayoutItem.h>
@@ -110,6 +111,73 @@
 
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "MainWindow"
+
+class IconMenu : public BMenu {
+public:
+	IconMenu(const char* title, const IconData& icon)
+		: BMenu(title), fIcon(IconCatalog::Render(icon)) {}
+	virtual ~IconMenu() { delete fIcon; }
+	BBitmap* IconBitmap() const { return fIcon; }
+private:
+	BBitmap* fIcon;
+};
+
+class SubIconMenuItem : public BMenuItem {
+public:
+	SubIconMenuItem(BMenu* sub, BBitmap* bmp)
+		: BMenuItem(sub), fIcon(bmp) {}
+	virtual ~SubIconMenuItem() { delete fIcon; }
+protected:
+	virtual void GetContentSize(float* w, float* h) {
+		BMenuItem::GetContentSize(w, h);
+		if (w) *w += 22.0f;
+		if (h && *h < 18.0f) *h = 18.0f;
+	}
+	virtual void DrawContent() {
+		BMenu* m = Menu();
+		if (m && fIcon) {
+			BPoint p = ContentLocation();
+			BRect f = Frame();
+			float y = f.top + (f.Height() - 16.0f) * 0.5f;
+			m->SetDrawingMode(B_OP_ALPHA);
+			m->DrawBitmap(fIcon, BPoint(p.x, y));
+			m->SetDrawingMode(B_OP_COPY);
+			m->MovePenTo(p.x + 22.0f, p.y);
+		}
+		BMenuItem::DrawContent();
+	}
+private:
+	BBitmap* fIcon;
+};
+
+class IconMenuItem : public BMenuItem {
+public:
+	IconMenuItem(const char* label, BMessage* msg, const IconData& icon,
+		char shortcut = 0, uint32 modifiers = 0)
+		: BMenuItem(label, msg, shortcut, modifiers), fIcon(IconCatalog::Render(icon)) {}
+	virtual ~IconMenuItem() { delete fIcon; }
+protected:
+	virtual void GetContentSize(float* w, float* h) {
+		BMenuItem::GetContentSize(w, h);
+		if (w) *w += 22.0f;
+		if (h && *h < 18.0f) *h = 18.0f;
+	}
+	virtual void DrawContent() {
+		BMenu* m = Menu();
+		if (m && fIcon) {
+			BPoint p = ContentLocation();
+			BRect f = Frame();
+			float y = f.top + (f.Height() - 16.0f) * 0.5f;
+			m->SetDrawingMode(B_OP_ALPHA);
+			m->DrawBitmap(fIcon, BPoint(p.x, y));
+			m->SetDrawingMode(B_OP_COPY);
+			m->MovePenTo(p.x + 22.0f, p.y);
+		}
+		BMenuItem::DrawContent();
+	}
+private:
+	BBitmap* fIcon;
+};
 
 static const uint32 kMsgNew = 'anew';
 static const uint32 kMsgOpen = 'aopn';
@@ -773,20 +841,26 @@ static void DrawReplaceIcon(BView* view)
 // richiesta esplicita dell'utente, come la barra Home di Excel.
 static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* fontSizeField)
 {
-	ToolbarView* toolbar = new ToolbarView("toolbar");
+	ToolbarView* topBar = new ToolbarView("toolbarTop");
+	ToolbarView* fmtBar = new ToolbarView("toolbarFormat");
+	ToolbarView* toolbar = topBar;
+	bool firstInRow = true;
 
 	size_t groupCount = sizeof(kToolbarGroups) / sizeof(kToolbarGroups[0]);
 	for (size_t g = 0; g < groupCount; g++)
 	{
-		if (g > 0)
-			toolbar->AddSeparator();
-
 		const ToolbarGroupDef& group = kToolbarGroups[g];
 		if (group.buttons == kFormatToolbarButtons)
 		{
+			toolbar = fmtBar;
+			firstInRow = true;
 			toolbar->AddButton(fontFamilyField, B_TRANSLATE("Famiglia carattere"));
 			toolbar->AddButton(fontSizeField, B_TRANSLATE("Dimensione carattere"));
+			firstInRow = false;
 		}
+		if (!firstInRow)
+			toolbar->AddSeparator();
+		firstInRow = false;
 		for (size_t i = 0; i < group.count; i++)
 		{
 			const ToolbarButtonDef& def = group.buttons[i];
@@ -858,7 +932,12 @@ static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* font
 		}
 	}
 
-	return toolbar;
+	BGroupView* container = new BGroupView(B_VERTICAL, 0);
+	BLayoutBuilder::Group<>(container, B_VERTICAL, 0)
+		.Add(topBar)
+		.Add(new BSeparatorView(B_HORIZONTAL))
+		.Add(fmtBar);
+	return container;
 }
 
 // Dimensioni fisse, come il vero menu "Dimensione carattere" di Excel
@@ -902,7 +981,8 @@ static BMenuField* BuildFontFamilyField(BHandler* target)
 	// sotto, stesso principio qui per coerenza. La larghezza naturale
 	// (calcolata dalla voce di menu piu' lunga) resta libera di fare da
 	// minimo; solo un nome di famiglia lunghissimo viene troncato.
-	field->SetExplicitMaxSize(BSize(130, B_SIZE_UNSET));
+	field->SetExplicitMinSize(BSize(220, B_SIZE_UNSET));
+	field->SetExplicitMaxSize(BSize(220, B_SIZE_UNSET));
 	return field;
 }
 
@@ -962,7 +1042,14 @@ MainWindow::MainWindow()
 	// App.h/App.cpp) chiudere QUESTA finestra non deve terminare l'intera
 	// applicazione se ce ne sono altre aperte -- ci pensa esplicitamente
 	// QuitRequested() sotto, solo quando e' rimasta l'ultima.
-	BWindow(BRect(80, 80, 900, 700), "Atomo123", B_TITLED_WINDOW,
+	BWindow([]() {
+		BRect sf = BScreen(B_MAIN_SCREEN_ID).Frame();
+		float w = std::min(1680.0f, sf.Width() * 0.90f);
+		float h = std::min(1020.0f, sf.Height() * 0.88f);
+		float l = std::max(16.0f, (sf.Width() - w) * 0.5f);
+		float t = std::max(28.0f, (sf.Height() - h) * 0.5f);
+		return BRect(l, t, l + w, t + h);
+	}(), "Atomo123", B_TITLED_WINDOW,
 		B_ASYNCHRONOUS_CONTROLS)
 {
 	// fSheetView/fSheetTabView vanno azzerati ESPLICITAMENTE prima di
@@ -1008,19 +1095,18 @@ MainWindow::MainWindow()
 	fAutoSaveDir = gPrefs ? gPrefs->GetPrefString("autoSaveDir", "") : "";
 	fAutoSaveRunner = NULL;
 	fActiveSheetIndex = -1; // ResetWorkbook() sotto lo imposta a 0
-	ResetWorkbook("Foglio1");
+	ResetWorkbook(B_TRANSLATE("Foglio1"));
 	fModified = false;
 	fEditingCell = false;
 
 	BMenuBar* menuBar = new BMenuBar("menu");
 	BMenu* fileMenu = new BMenu(B_TRANSLATE("File"));
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Nuovo"), new BMessage(kMsgNew), 'N'));
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Apri" B_UTF8_ELLIPSIS), new BMessage(kMsgOpen), 'O'));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo"), new BMessage(kMsgNew), kIconNew, 'N'));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Apri" B_UTF8_ELLIPSIS), new BMessage(kMsgOpen), kIconOpen, 'O'));
 	fRecentMenu = new BMenu(B_TRANSLATE("Apri recenti"));
-	fileMenu->AddItem(new BMenuItem(fRecentMenu));
+	fileMenu->AddItem(new SubIconMenuItem(fRecentMenu, IconCatalog::Render(kIconOpen)));
 	RebuildRecentMenu(); // popolato subito, non solo alla prima apertura del menu
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Apri file di esempio"),
-		new BMessage(kMsgOpenSample)));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Apri file di esempio"), new BMessage(kMsgOpenSample), kIconOpen));
 	// "Salva" (Fase 22, richiesta esplicita dell'utente: "abbiamo solo
 	// Salva con nome") scrive direttamente sul file gia' aperto/salvato
 	// in precedenza (fFileDirRef/fDocumentName), senza mostrare nessun
@@ -1028,7 +1114,7 @@ MainWindow::MainWindow()
 	// documento nuovo/mai salvato ricade sullo stesso pannello di "Salva
 	// con nome" (nessun percorso da riusare). L'acceleratore 'S' vive
 	// qui, non piu' sulla voce del sottomenu sotto.
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Salva"), new BMessage(kMsgSave), 'S'));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Salva"), new BMessage(kMsgSave), kIconSave, 'S'));
 	// Sottomenu invece di una singola voce (Fase 21): prima il formato
 	// di destinazione si sceglieva solo digitando l'estensione a mano
 	// nel pannello di salvataggio, senza nessun indizio che fosse
@@ -1038,27 +1124,21 @@ MainWindow::MainWindow()
 	// "Salva con nome" mostra sempre il pannello per scelta, non ha
 	// bisogno di una scorciatoia da tastiera dedicata.
 	BMenu* saveAsMenu = new BMenu(B_TRANSLATE("Salva con nome" B_UTF8_ELLIPSIS));
-	saveAsMenu->AddItem(new BMenuItem(B_TRANSLATE("Formato nativo (.ascd)"),
-		new BMessage(kMsgSaveAsAscd)));
-	saveAsMenu->AddItem(new BMenuItem(B_TRANSLATE("CSV (.csv)"), new BMessage(kMsgSaveAsCsv)));
-	saveAsMenu->AddItem(new BMenuItem(B_TRANSLATE("Excel (.xlsx)"), new BMessage(kMsgSaveAsXlsx)));
-	saveAsMenu->AddItem(new BMenuItem(B_TRANSLATE("OpenDocument (.ods)"), new BMessage(kMsgSaveAsOds)));
-	fileMenu->AddItem(new BMenuItem(saveAsMenu));
+	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato nativo (.ascd)"), new BMessage(kMsgSaveAsAscd), kIconSave));
+	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("CSV (.csv)"), new BMessage(kMsgSaveAsCsv), kIconSave));
+	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Excel (.xlsx)"), new BMessage(kMsgSaveAsXlsx), kIconSave));
+	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("OpenDocument (.ods)"), new BMessage(kMsgSaveAsOds), kIconSave));
+	fileMenu->AddItem(new SubIconMenuItem(saveAsMenu, IconCatalog::Render(kIconSave)));
 	fileMenu->AddSeparatorItem();
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Imposta pagina" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgPageSetup)));
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Imposta area di stampa"),
-		new BMessage(kMsgSetPrintArea)));
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Cancella area di stampa"),
-		new BMessage(kMsgClearPrintArea)));
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), 'P'));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Imposta pagina" B_UTF8_ELLIPSIS), new BMessage(kMsgPageSetup), kIconPrint));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Imposta area di stampa"), new BMessage(kMsgSetPrintArea), kIconPrint));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Cancella area di stampa"), new BMessage(kMsgClearPrintArea), kIconDelete));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
 	fileMenu->AddSeparatorItem();
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowPreferences)));
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Informazioni su Atomo123" B_UTF8_ELLIPSIS),
-		new BMessage(B_ABOUT_REQUESTED)));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPreferences), kIconValidate));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Informazioni su Atomo123" B_UTF8_ELLIPSIS), new BMessage(B_ABOUT_REQUESTED), kIconComment));
 	fileMenu->AddSeparatorItem();
-	fileMenu->AddItem(new BMenuItem(B_TRANSLATE("Esci"), new BMessage(B_QUIT_REQUESTED), 'Q'));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esci"), new BMessage(B_QUIT_REQUESTED), kIconDelete, 'Q'));
 	menuBar->AddItem(fileMenu);
 
 	// Taglia/copia/incolla passano dal vero BClipboard di sistema (non
@@ -1073,27 +1153,24 @@ MainWindow::MainWindow()
 	// da aggirare (vedi InterfaceDefs.h: B_SUBSTITUTE = 0x1a per
 	// Ctrl+Z, nessun nome dedicato per Ctrl+Y). La scorciatoia di menu
 	// basta comunque a farli funzionare, risolta dal BWindow.
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Annulla"), new BMessage(kMsgUndo), 'Z'));
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Ripeti"), new BMessage(kMsgRedo), 'Y'));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Annulla"), new BMessage(kMsgUndo), kIconUndo, 'Z'));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ripeti"), new BMessage(kMsgRedo), kIconRedo, 'Y'));
 	editMenu->AddSeparatorItem();
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Taglia"), new BMessage(kMsgCut), 'X'));
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Copia"), new BMessage(kMsgCopy), 'C'));
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Incolla"), new BMessage(kMsgPaste), 'V'));
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Incolla speciale" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowPasteSpecial)));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Taglia"), new BMessage(kMsgCut), kIconCut, 'X'));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Copia"), new BMessage(kMsgCopy), kIconCopy, 'C'));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla"), new BMessage(kMsgPaste), kIconPaste, 'V'));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla speciale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPasteSpecial), kIconPaste));
 	editMenu->AddSeparatorItem();
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Cancella"), new BMessage(kMsgClear)));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Cancella"), new BMessage(kMsgClear), kIconDelete));
 	editMenu->AddSeparatorItem();
 	// Niente scorciatoia Ctrl+A: su Haiku collide col byte generato da
 	// Ctrl+Inizio (vedi il commento in SheetView::HandleKey) -- voce
 	// di menu soltanto, come gia' fa Sum-It storico per lo stesso
 	// comando (menu Modifica, "Select All", senza modificatore).
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Seleziona tutto"), new BMessage(kMsgSelectAll)));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Seleziona tutto"), new BMessage(kMsgSelectAll), kIconMerge));
 	editMenu->AddSeparatorItem();
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Trova e sostituisci" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgFind), 'F'));
-	editMenu->AddItem(new BMenuItem(B_TRANSLATE("Vai a" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowGoTo), 'G'));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Trova e sostituisci" B_UTF8_ELLIPSIS), new BMessage(kMsgFind), kIconFind, 'F'));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Vai a" B_UTF8_ELLIPSIS), new BMessage(kMsgShowGoTo), kIconGoTo, 'G'));
 	menuBar->AddItem(editMenu);
 
 	// Formato numero della cella selezionata: agisce su CellStyle::fFormat
@@ -1103,62 +1180,60 @@ MainWindow::MainWindow()
 	BMenu* formatMenu = new BMenu(B_TRANSLATE("Formato"));
 	BMessage* generalMsg = new BMessage(kMsgSetFormat);
 	generalMsg->AddInt32("format", eGeneral);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Generale"), generalMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Generale"), generalMsg, kIconCurrency));
 	BMessage* fixedMsg = new BMessage(kMsgSetFormat);
 	fixedMsg->AddInt32("format", eFixed);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Numero"), fixedMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Numero"), fixedMsg, kIconCurrency));
 	BMessage* currencyMsg = new BMessage(kMsgSetFormat);
 	currencyMsg->AddInt32("format", eCurrency);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Valuta"), currencyMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Valuta"), currencyMsg, kIconCurrency));
 	BMessage* percentMsg = new BMessage(kMsgSetFormat);
 	percentMsg->AddInt32("format", ePercent);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Percentuale"), percentMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Percentuale"), percentMsg, kIconCurrency));
 	formatMenu->AddSeparatorItem();
 	// Grassetto/Corsivo: agiscono su CellStyle::fFont (un indice in
 	// gFontSizeTable, mai un flag a parte -- vedi MainWindow::ToggleBold/
 	// ToggleItalic). Allinea: CellStyle::fAlignment, letto da
 	// SheetView::Draw per posizionare il testo dentro la cella.
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Grassetto"), new BMessage(kMsgToggleBold), 'B'));
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Corsivo"), new BMessage(kMsgToggleItalic), 'I'));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Grassetto"), new BMessage(kMsgToggleBold), kIconBold, 'B'));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Corsivo"), new BMessage(kMsgToggleItalic), kIconItalic, 'I'));
 	// Sottolineato (Fase 12): CellStyle::fUnderline, un booleano a
 	// parte -- BFont non ha un attributo sottolineato nativo (vedi il
 	// commento sul campo in CellStyle.h), quindi non puo' viaggiare
 	// nella tripla famiglia/stile/dimensione di fFont come Grassetto/
 	// Corsivo sopra.
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Sottolineato"), new BMessage(kMsgToggleUnderline), 'U'));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Sottolineato"), new BMessage(kMsgToggleUnderline), kIconUnderline, 'U'));
 	formatMenu->AddSeparatorItem();
 	BMessage* alignLeftMsg = new BMessage(kMsgSetAlignment);
 	alignLeftMsg->AddInt32("alignment", eAlignLeft);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Allinea a sinistra"), alignLeftMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Allinea a sinistra"), alignLeftMsg, kIconAlignLeft));
 	BMessage* alignCenterMsg = new BMessage(kMsgSetAlignment);
 	alignCenterMsg->AddInt32("alignment", eAlignCenter);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Allinea al centro"), alignCenterMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Allinea al centro"), alignCenterMsg, kIconAlignCenter));
 	// "destra" aggiunta SUBITO qui, non dopo i tre verticali sotto
 	// (revisione dei menu: prima lo era, spezzando visivamente il
 	// gruppo orizzontale sinistra/centro/destra in due meta').
 	BMessage* alignRightMsg = new BMessage(kMsgSetAlignment);
 	alignRightMsg->AddInt32("alignment", eAlignRight);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Allinea a destra"), alignRightMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Allinea a destra"), alignRightMsg, kIconAlignRight));
 	BMessage* alignTopMsg = new BMessage(kMsgSetVerticalAlignment);
 	alignTopMsg->AddInt32("verticalAlignment", eVAlignTop);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Allinea in alto"), alignTopMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Allinea in alto"), alignTopMsg, kIconAlignLeft));
 	BMessage* alignMiddleMsg = new BMessage(kMsgSetVerticalAlignment);
 	alignMiddleMsg->AddInt32("verticalAlignment", eVAlignMiddle);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Centra verticalmente"), alignMiddleMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Centra verticalmente"), alignMiddleMsg, kIconAlignCenter));
 	BMessage* alignBottomMsg = new BMessage(kMsgSetVerticalAlignment);
 	alignBottomMsg->AddInt32("verticalAlignment", eVAlignBottom);
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Allinea in basso"), alignBottomMsg));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Allinea in basso"), alignBottomMsg, kIconAlignRight));
 	// A capo automatico (Fase 12): CellStyle::fWrapText, stesso
 	// principio di ToggleBold/ToggleUnderline sopra (stato letto dalla
 	// cella attiva, applicato a tutta la selezione) ma con un effetto
 	// collaterale in piu' -- fa anche crescere l'altezza delle righe
 	// coinvolte se serve, vedi MainWindow::ToggleWrapText.
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("A capo automatico"), new BMessage(kMsgToggleWrapText)));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("A capo automatico"), new BMessage(kMsgToggleWrapText), kIconWrapText));
 	formatMenu->AddSeparatorItem();
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Colore testo" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowTextColor)));
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Colore sfondo" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowBgColor)));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Colore testo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowTextColor), kIconTextColor));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Colore sfondo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowBgColor), kIconHighlight));
 	formatMenu->AddSeparatorItem();
 	// Bordo (revisione dei menu: prima queste otto voci -- colore,
 	// dialogo completo, quattro lati singoli, nessun bordo, sottomenu
@@ -1172,8 +1247,7 @@ MainWindow::MainWindow()
 		// Colore del bordo (Fase 13): condiviso da tutti e quattro i lati
 		// di una cella (CellStyle::fBorderColor), stesso principio di
 		// scope gia' scelto per i grafici -- vedi ROADMAP.md.
-		borderMenu->AddItem(new BMenuItem(B_TRANSLATE("Colore bordo" B_UTF8_ELLIPSIS),
-			new BMessage(kMsgShowBorderColor)));
+		borderMenu->AddItem(new IconMenuItem(B_TRANSLATE("Colore bordo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowBorderColor), kIconBorderColor));
 		borderMenu->AddSeparatorItem();
 		// Bordo cella (Fase 13): lati/spessore/colore insieme, con
 		// anteprima -- vedi BorderWindow.h. Le voci sotto (un lato/aspetto
@@ -1213,7 +1287,7 @@ MainWindow::MainWindow()
 		thickMsg->AddInt32("thickness", 3);
 		borderThicknessMenu->AddItem(new BMenuItem(B_TRANSLATE("Spesso"), thickMsg));
 		borderMenu->AddItem(borderThicknessMenu);
-		formatMenu->AddItem(borderMenu);
+		formatMenu->AddItem(new SubIconMenuItem(borderMenu, IconCatalog::Render(kIconBorderColor)));
 	}
 	// Gestione stili (Tier 4, Fase C -- "Named cell styles + live theme
 	// palette", vedi NamedStyleWindow.h): apre la finestra di gestione,
@@ -1224,14 +1298,13 @@ MainWindow::MainWindow()
 	// stili personalizzati, quindi un sottomenu andrebbe ricostruito a
 	// ogni apertura del menu Formato; una finestra dedicata evita
 	// quella complicazione in piu').
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Stili cella" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowNamedStyleWindow)));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stili cella" B_UTF8_ELLIPSIS), new BMessage(kMsgShowNamedStyleWindow), kIconHighlight));
 	formatMenu->AddSeparatorItem();
 	// Celle unite (Fase 12): un rettangolo per foglio (CContainer::
 	// AddMergedRange), non un campo per cella -- vedi MainWindow::
 	// MergeCells/UnmergeCells.
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Unisci celle"), new BMessage(kMsgMergeCells)));
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Dividi celle"), new BMessage(kMsgUnmergeCells)));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Unisci celle"), new BMessage(kMsgMergeCells), kIconMerge));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Dividi celle"), new BMessage(kMsgUnmergeCells), kIconMerge));
 	formatMenu->AddSeparatorItem();
 	// Formattazione condizionale VIVA (Fase 13): si applica a tutta la
 	// selezione, vedi MainWindow::ApplyConditionalFormatToSelection --
@@ -1240,8 +1313,7 @@ MainWindow::MainWindow()
 	// ipertestuale/Convalida dati -- sono annotazioni o integrita' dei
 	// dati, non aspetto visivo: spostate in Inserisci/Dati, stesso
 	// posto in cui le mette Excel).
-	formatMenu->AddItem(new BMenuItem(B_TRANSLATE("Formattazione condizionale" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowConditionalFormatWindow)));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formattazione condizionale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowConditionalFormatWindow), kIconCondFormat));
 	menuBar->AddItem(formatMenu);
 
 	// Riempi in basso/a destra: copia la prima riga/colonna
@@ -1256,45 +1328,40 @@ MainWindow::MainWindow()
 	// menu -- risolta a un livello diverso, prima che KeyDown veda un
 	// singolo byte ambiguo -- funziona in modo affidabile.
 	BMenu* dataMenu = new BMenu(B_TRANSLATE("Dati"));
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Riempi in basso"), new BMessage(kMsgFillDown), 'D'));
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Riempi a destra"), new BMessage(kMsgFillRight), 'R'));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi in basso"), new BMessage(kMsgFillDown), kIconInsertRow, 'D'));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi a destra"), new BMessage(kMsgFillRight), kIconInsertCol, 'R'));
 	dataMenu->AddSeparatorItem();
 	// Ordina per righe intere, confrontando la colonna piu' a sinistra
 	// dell'intervallo selezionato (vedi SheetView::SortSelection).
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Ordina crescente"), new BMessage(kMsgSortAscending)));
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Ordina decrescente"), new BMessage(kMsgSortDescending)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina crescente"), new BMessage(kMsgSortAscending), kIconSortAscending));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina decrescente"), new BMessage(kMsgSortDescending), kIconSortDescending));
 	dataMenu->AddSeparatorItem();
 	// Convalida dati (Fase 13, spostata qui da Formato -- vedi il
 	// commento li'): si applica a tutta la selezione, come il vero
 	// "Convalida dati" nella scheda Dati di Excel, non solo alla cella
 	// attiva -- vedi MainWindow::ApplyValidationToSelection.
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Convalida dati" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowValidationWindow)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Convalida dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowValidationWindow), kIconValidate));
 	// Tabella dati (Tier 4, What-if Data Tables a una/due variabili):
 	// stesso posto della scheda "Dati" di Excel ("Analisi di
 	// simulazione > Tabella dati") -- vedi MainWindow::
 	// ApplyWhatIfDataTable.
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Tabella dati" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowWhatIfWindow)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Tabella dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowWhatIfWindow), kIconTable));
 	// Gestione scenari (Tier 4, l'altra meta' di "Tabella dati" -- vedi
 	// ROADMAP.md e Scenario.h): stesso posto della scheda "Dati" di
 	// Excel ("Analisi di simulazione > Gestione scenari") -- vedi
 	// MainWindow::HandleDefineScenario/HandleDeleteScenario/
 	// HandleShowScenario.
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Gestione scenari" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowScenarioWindow)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Gestione scenari" B_UTF8_ELLIPSIS), new BMessage(kMsgShowScenarioWindow), kIconNamedRange));
 	// Ricerca obiettivo (Tier 3, "Path to full Excel parity" -- Goal
 	// Seek): stesso posto della scheda "Dati" di Excel ("Analisi di
 	// simulazione > Ricerca obiettivo") -- vedi MainWindow::
 	// ApplyGoalSeek/HandleGoalSeekRequest.
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Ricerca obiettivo" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowGoalSeekWindow)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ricerca obiettivo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowGoalSeekWindow), kIconGoTo));
 	// Esegui macro (v4.0 "Scripting", Fase 4 -- UI dell'interprete VBA):
 	// sempre disponibile, il controllo vero (il documento ha davvero
 	// macro? l'utente le ha abilitate per questa sessione?) avviene al
 	// clic, in MainWindow::ShowMacroListWindow, non qui.
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Esegui macro" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowMacroWindow)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esegui macro" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroWindow), kIconAutoSum));
 	dataMenu->AddSeparatorItem();
 	// Filtro automatico (revisione dei menu: prima non esisteva NESSUN
 	// comando per attivarlo su un foglio nativo/nuovo -- SetAutoFilter
@@ -1305,8 +1372,7 @@ MainWindow::MainWindow()
 	// cima alla selezione corrente (l'intestazione), stesso principio di
 	// "Blocca riquadri"/fFreezeMenuItem sopra: un interruttore con segno
 	// di spunta, sincronizzato a ogni cambio di foglio.
-	fAutoFilterMenuItem = new BMenuItem(B_TRANSLATE("Filtro automatico"),
-		new BMessage(kMsgToggleAutoFilter));
+	fAutoFilterMenuItem = new IconMenuItem(B_TRANSLATE("Filtro automatico"), new BMessage(kMsgToggleAutoFilter), kIconFind);
 	dataMenu->AddItem(fAutoFilterMenuItem);
 	dataMenu->AddSeparatorItem();
 	// Stile tabella con nome (Tier 4 "named table styles", vedi
@@ -1328,7 +1394,7 @@ MainWindow::MainWindow()
 			styleMsg->AddInt32("style", i);
 			tableStyleMenu->AddItem(new BMenuItem(kTableStyles[i].name, styleMsg));
 		}
-		dataMenu->AddItem(tableStyleMenu);
+		dataMenu->AddItem(new SubIconMenuItem(tableStyleMenu, IconCatalog::Render(kIconTable)));
 	}
 	dataMenu->AddSeparatorItem();
 	// Il numero di righe/colonne e il punto vengono dalla selezione
@@ -1339,10 +1405,10 @@ MainWindow::MainWindow()
 	// "Elimina" di Sum-It storico (che inferiva riga o colonna dal
 	// fatto che la selezione coprisse un'intera riga/colonna): senza
 	// quel gesto sarebbe ambiguo qui.
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Inserisci riga"), new BMessage(kMsgInsertRows)));
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Inserisci colonna"), new BMessage(kMsgInsertColumns)));
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Elimina riga"), new BMessage(kMsgDeleteRows)));
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Elimina colonna"), new BMessage(kMsgDeleteColumns)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci riga"), new BMessage(kMsgInsertRows), kIconInsertRow));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci colonna"), new BMessage(kMsgInsertColumns), kIconInsertCol));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina riga"), new BMessage(kMsgDeleteRows), kIconDelete));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina colonna"), new BMessage(kMsgDeleteColumns), kIconDelete));
 	dataMenu->AddSeparatorItem();
 	// Elimina/Rinomina foglio non compaiono qui apposta: si scelgono
 	// col tasto destro sulla scheda del foglio (SheetTabView), dove il
@@ -1356,12 +1422,12 @@ MainWindow::MainWindow()
 	// insert non posso inserire un nuovo foglio" -- in Excel "Inserisci
 	// foglio" vive li', non insieme a riga/colonna): stesso
 	// kMsgNewSheet, nessuna logica duplicata.
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet), kIconNew));
 	dataMenu->AddSeparatorItem();
 	// Blocca tutto cio' che sta sopra/a sinistra della cella attiva
 	// (come Excel): voce con segno di spunta, sincronizzato a ogni
 	// attivazione/cambio foglio -- vedi SheetView::ToggleFreezePanes.
-	fFreezeMenuItem = new BMenuItem(B_TRANSLATE("Blocca riquadri"), new BMessage(kMsgToggleFreeze));
+	fFreezeMenuItem = new IconMenuItem(B_TRANSLATE("Blocca riquadri"), new BMessage(kMsgToggleFreeze), kIconFreeze);
 	dataMenu->AddItem(fFreezeMenuItem);
 	dataMenu->AddSeparatorItem();
 	// Protezione foglio (Fase 32): voce con segno di spunta, stesso
@@ -1373,10 +1439,10 @@ MainWindow::MainWindow()
 	// corrente invece di un'unica voce "a interruttore" (una selezione
 	// mista bloccata+sbloccata non avrebbe uno stato singolo da
 	// invertire).
-	fProtectMenuItem = new BMenuItem(B_TRANSLATE("Proteggi foglio"), new BMessage(kMsgToggleProtectSheet));
+	fProtectMenuItem = new IconMenuItem(B_TRANSLATE("Proteggi foglio"), new BMessage(kMsgToggleProtectSheet), kIconValidate);
 	dataMenu->AddItem(fProtectMenuItem);
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Blocca celle selezionate"), new BMessage(kMsgLockSelection)));
-	dataMenu->AddItem(new BMenuItem(B_TRANSLATE("Sblocca celle selezionate"), new BMessage(kMsgUnlockSelection)));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Blocca celle selezionate"), new BMessage(kMsgLockSelection), kIconFreeze));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Sblocca celle selezionate"), new BMessage(kMsgUnlockSelection), kIconFreeze));
 	menuBar->AddItem(dataMenu);
 
 	// Formula auditing views (Path to full Excel parity, Tier 2):
@@ -1389,32 +1455,25 @@ MainWindow::MainWindow()
 	// impostato finche' l'utente non lo toglie, indipendentemente dal
 	// foglio attivo).
 	BMenu* formulaMenu = new BMenu(B_TRANSLATE("Formule"));
-	formulaMenu->AddItem(new BMenuItem(B_TRANSLATE("Somma automatica"),
-		new BMessage(kMsgAutoSum), 'T'));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Somma automatica"), new BMessage(kMsgAutoSum), kIconAutoSum, 'T'));
 	formulaMenu->AddSeparatorItem();
-	fShowFormulasMenuItem = new BMenuItem(B_TRANSLATE("Mostra formule"),
-		new BMessage(kMsgToggleShowFormulas), '`');
+	fShowFormulasMenuItem = new IconMenuItem(B_TRANSLATE("Mostra formule"), new BMessage(kMsgToggleShowFormulas), kIconAutoSum, '`');
 	formulaMenu->AddItem(fShowFormulasMenuItem);
 	formulaMenu->AddSeparatorItem();
 	// Traccia precedenti/dipendenti: frecce dal vivo sulla sola cella
 	// attiva (non un insieme fissato), ricalcolate a ogni cambio di
 	// selezione -- vedi SheetView::RefreshTraceArrows. Entrambe le voci
 	// possono essere spuntate insieme, come in Excel.
-	fTracePrecedentsMenuItem = new BMenuItem(B_TRANSLATE("Traccia precedenti"),
-		new BMessage(kMsgTracePrecedents));
+	fTracePrecedentsMenuItem = new IconMenuItem(B_TRANSLATE("Traccia precedenti"), new BMessage(kMsgTracePrecedents), kIconGoTo);
 	formulaMenu->AddItem(fTracePrecedentsMenuItem);
-	fTraceDependentsMenuItem = new BMenuItem(B_TRANSLATE("Traccia dipendenti"),
-		new BMessage(kMsgTraceDependents));
+	fTraceDependentsMenuItem = new IconMenuItem(B_TRANSLATE("Traccia dipendenti"), new BMessage(kMsgTraceDependents), kIconGoTo);
 	formulaMenu->AddItem(fTraceDependentsMenuItem);
-	formulaMenu->AddItem(new BMenuItem(B_TRANSLATE("Rimuovi frecce"),
-		new BMessage(kMsgRemoveTraceArrows)));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Rimuovi frecce"), new BMessage(kMsgRemoveTraceArrows), kIconDelete));
 	formulaMenu->AddSeparatorItem();
 	// Finestra di controllo: vedi WatchWindow.h e il commento su
 	// fWatchWindow in MainWindow.h.
-	formulaMenu->AddItem(new BMenuItem(B_TRANSLATE("Aggiungi alla finestra di controllo"),
-		new BMessage(kMsgWatchAddSelection)));
-	formulaMenu->AddItem(new BMenuItem(B_TRANSLATE("Finestra di controllo" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowWatchWindow)));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Aggiungi alla finestra di controllo"), new BMessage(kMsgWatchAddSelection), kIconFind));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Finestra di controllo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowWatchWindow), kIconFind));
 	menuBar->AddItem(formulaMenu);
 
 	// Grafico e tabella pivot leggono un intervallo di due colonne
@@ -1426,7 +1485,7 @@ MainWindow::MainWindow()
 	// "Nuovo foglio" in cima: stesso comando di kMsgNewSheet gia' nel
 	// menu Dati sopra (vedi il commento li'), ripetuto qui perche' e'
 	// dove Excel lo mette e dove l'utente lo ha cercato per primo.
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet)));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet), kIconNew));
 	insertMenu->AddSeparatorItem();
 	// "Grafico..." non "Grafico a barre...": la finestra che questo
 	// comando apre (ChartWindow) ha gia' un selettore che copre tutti e
@@ -1435,24 +1494,21 @@ MainWindow::MainWindow()
 	// rimasta ferma al primissimo tipo implementato, ben prima che gli
 	// altri sei arrivassero, e non rifletteva piu' cosa fa davvero il
 	// comando.
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Grafico" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowChart)));
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Tabella pivot" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowPivot)));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Grafico" B_UTF8_ELLIPSIS), new BMessage(kMsgShowChart), kIconChart));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Tabella pivot" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPivot), kIconTable));
 	// Una tabella pivot creata da "Tabella pivot..." sopra resta ferma
 	// sulla sua cache finche' non arriva questo comando esplicito --
 	// stesso comportamento del vero "Aggiorna" di Excel, non un
 	// ricalcolo automatico a ogni modifica (vedi PivotTableObject in
 	// Container.h e MainWindow::RefreshAllPivotTables).
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Aggiorna tabelle pivot"),
-		new BMessage(kMsgRefreshPivotTables)));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Aggiorna tabelle pivot"), new BMessage(kMsgRefreshPivotTables), kIconRedo));
 	// Slicer (Tier 4, vedi Slicer.h): crea uno slicer per la colonna
 	// dell'AutoFilter attivo del foglio contenente la cella selezionata
 	// -- vedi MainWindow::HandleInsertSlicer. Raggruppato con grafico/
 	// pivot sopra: sono i tre "oggetti" che si aggiungono sopra la
 	// griglia, non un comando puntuale su una cella come commento/
 	// collegamento sotto.
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Slicer"), new BMessage(kMsgInsertSlicer)));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Slicer"), new BMessage(kMsgInsertSlicer), kIconTable));
 	insertMenu->AddSeparatorItem();
 	// Commento cella/Collegamento ipertestuale (Fase 13, spostate qui
 	// da Formato -- vedi il commento li'): entrambe operano sempre
@@ -1462,13 +1518,10 @@ MainWindow::MainWindow()
 	// in un colpo solo. Stesso posto in cui Excel mette "Collegamento"
 	// (scheda Inserisci); "Commento cella" li' vive nella scheda
 	// Revisione, non presente qui, Inserisci resta il posto migliore.
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Commento cella" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowCommentWindow)));
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Collegamento ipertestuale" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowHyperlinkWindow)));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Commento cella" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCommentWindow), kIconComment));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Collegamento ipertestuale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowHyperlinkWindow), kIconHyperlink));
 	insertMenu->AddSeparatorItem();
-	insertMenu->AddItem(new BMenuItem(B_TRANSLATE("Intervalli con nome" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgShowNames)));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Intervalli con nome" B_UTF8_ELLIPSIS), new BMessage(kMsgShowNames), kIconNamedRange));
 	menuBar->AddItem(insertMenu);
 
 	// Selettori famiglia/dimensione carattere (richiesta esplicita
@@ -2133,7 +2186,7 @@ BString MainWindow::UniqueSheetName(const char* prefix) const
 void MainWindow::NewSheet()
 {
 	AscdSheet sheet;
-	sheet.name = UniqueSheetName("Foglio");
+	sheet.name = UniqueSheetName(B_TRANSLATE("Foglio"));
 	sheet.doc = new CContainer(NULL, NULL);
 	sheet.showGrid = gPrefs ? (gPrefs->GetPrefInt("showGrid", 1) != 0) : true;
 	fSheets.push_back(sheet);
@@ -2359,7 +2412,7 @@ void MainWindow::NewDocument()
 	if (!ConfirmDiscardChanges())
 		return;
 
-	ResetWorkbook("Foglio1");
+	ResetWorkbook(B_TRANSLATE("Foglio1"));
 	fFormulaBar->SetText("");
 
 	fDocumentName = "";
@@ -2377,7 +2430,7 @@ void MainWindow::NewDocument()
 // documento) se la lettura fallisce.
 static bool ReadSingleSheetASCD(BPositionIO* source, AscdSheet* outSheet)
 {
-	outSheet->name = "Foglio1";
+	outSheet->name = B_TRANSLATE("Foglio1");
 	outSheet->doc = new CContainer(NULL, NULL);
 	// Tutti gli argomenti opzionali di LoadASCD, non solo i primi tre:
 	// mancavano altezza di riga/blocca riquadri/immagini incorporate
@@ -4458,7 +4511,7 @@ void MainWindow::ShowPreferencesWindow()
 	// thread.
 	if (fPreferencesWindow->Lock())
 	{
-		bool showSplash = gPrefs ? (gPrefs->GetPrefInt("showSplash", 1) != 0) : true;
+		bool showSplash = gPrefs ? (gPrefs->GetPrefInt("showSplash", 0) != 0) : true;
 		bool showFormulasDefault = gPrefs
 			? (gPrefs->GetPrefInt("showFormulasDefault", 0) != 0) : false;
 		int mask = fFooterStatsMask;
@@ -4538,7 +4591,7 @@ void MainWindow::HandlePreferencesRequest(bool showGrid, char decimalSep, char l
 		| (showSum ? kStatSum : 0);
 	SelectionChanged(fSheetView->Selection());
 
-	if (language < 0 || language > 2)
+	if (language < 0 || language > 12)
 		language = 0;
 
 	// gPrefs (Preferences.h) puo' essere NULL in un test che non passa

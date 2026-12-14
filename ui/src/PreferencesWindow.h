@@ -41,8 +41,19 @@ public:
 	// caricano all'apertura delle finestre.
 	enum {
 		kLangSystem = 0,
-		kLangItalian = 1,
-		kLangEnglish = 2
+		kLangEnglish = 1,
+		kLangPolish = 2,
+		kLangItalian = 3,
+		kLangGerman = 4,
+		kLangSpanish = 5,
+		kLangFrench = 6,
+		kLangPortuguese = 7,
+		kLangRussian = 8,
+		kLangJapanese = 9,
+		kLangKorean = 10,
+		kLangChinese = 11,
+		kLangArabic = 12,
+		kLangCount = 13
 	};
 
 	PreferencesWindow(BMessenger target);

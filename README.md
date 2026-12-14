@@ -9,6 +9,18 @@ OpenOffice/LibreOffice through Translation Kit conversion add-ons.
 
 If Atomo123 saves you time, consider supporting development: [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-atomozero-yellow?logo=buymeacoffee)](https://buymeacoffee.com/atomozero)
 
+## Fork Enhancements & Changelog
+
+This fork builds upon the original [Atomo123](https://github.com) project with usability, localization, and spreadsheet workflow improvements:
+
+### UI, Localization & Usability (Base Fork Commit)
+* **Native Haiku Locale Kit switching & Polish translation (`pl`):** Replaced the non-functional `LANGUAGE` environment variable with direct `B_CATALOG->SetTo(...)` loading, added full Polish (`Polski`) localization alongside all 12 built-in locales, and made **English** the universal fallback language when the system locale has no dedicated catalog.
+* **Two-row toolbar layout:** Split the crowded single-row toolbar into two clean, logical rows—with font family (widened to 220 px) and font size selectors starting the second formatting row.
+* **Vector icons across the entire menu bar:** Added `IconMenuItem` and `SubIconMenuItem` support so menu items and submenus display crisp 16×16 HVIF icons.
+* **Automatic dark/light theme icon adaptation:** Monochrome text-formatting and grid icons automatically adapt their contrast to Haiku's active `B_PANEL_BACKGROUND_COLOR`.
+* **Excel-style sheet headers & translated default tab:** Removed dotted resize handles from column/row headers in favor of clean continuous dividers with active column/row accent lines, and localized the default sheet name (`Arkusz1` / `Sheet1`).
+* **Startup & window management:** Disabled the splash screen by default for instant startup, sized the initial window dynamically to 90% of the screen (centered), ensured `mimeset` runs during build, and fixed `App::QuitRequested()` so closing the window cleanly terminates the process in Deskbar.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

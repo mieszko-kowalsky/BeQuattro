@@ -13,11 +13,36 @@
 
 #include <Bitmap.h>
 #include <IconUtils.h>
+#include <InterfaceDefs.h>
 #include <Rect.h>
 #include <View.h>
 
 namespace {
 	const int kIconSize = 16;
+
+	void AdaptBitmapToTheme(BBitmap* bitmap)
+	{
+		if (!bitmap) return;
+		rgb_color bg = ui_color(B_PANEL_BACKGROUND_COLOR);
+		if (bg.Brightness() >= 128) return;
+		rgb_color fg = ui_color(B_PANEL_TEXT_COLOR);
+		uint8* bits = (uint8*)bitmap->Bits();
+		int32 stride = bitmap->BytesPerRow();
+		for (int y = 0; y < kIconSize; y++) {
+			uint8* row = bits + y * stride;
+			for (int x = 0; x < kIconSize; x++) {
+				uint8* p = row + x * 4;
+				if (p[3] == 0) continue;
+				uint8 mx = p[0] > p[1] ? (p[0] > p[2] ? p[0] : p[2]) : (p[1] > p[2] ? p[1] : p[2]);
+				uint8 mn = p[0] < p[1] ? (p[0] < p[2] ? p[0] : p[2]) : (p[1] < p[2] ? p[1] : p[2]);
+				if ((mx - mn) < 40 && mx < 115) {
+					p[0] = fg.blue;
+					p[1] = fg.green;
+					p[2] = fg.red;
+				}
+			}
+		}
+	}
 }
 
 BBitmap* IconCatalog::Render(const IconData& icon)
@@ -28,6 +53,7 @@ BBitmap* IconCatalog::Render(const IconData& icon)
 		delete bitmap;
 		return NULL;
 	}
+	AdaptBitmapToTheme(bitmap);
 	return bitmap;
 }
 
@@ -122,5 +148,6 @@ BBitmap* IconCatalog::RenderCustom(void (*draw)(BView*))
 		}
 	}
 	delete big;
+	AdaptBitmapToTheme(bitmap);
 	return bitmap;
 }

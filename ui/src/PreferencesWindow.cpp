@@ -111,8 +111,8 @@ PreferencesWindow::PreferencesWindow(BMessenger target)
 	fShowSplashBox = new BCheckBox("showSplash", B_TRANSLATE("Mostra lo splash screen all'avvio"), NULL);
 	BPopUpMenu* langMenu = new BPopUpMenu("language");
 	langMenu->AddItem(new BMenuItem(B_TRANSLATE("Sistema"), NULL));
-	langMenu->AddItem(new BMenuItem(B_TRANSLATE("Italiano"), NULL));
-	langMenu->AddItem(new BMenuItem(B_TRANSLATE("English"), NULL));
+	static const char* kLangNames[] = {"English","Polski","Italiano","Deutsch","Español","Français","Português","Русский","日本語","한국어","中文","العربية"};
+	for (size_t i = 0; i < 12; i++) langMenu->AddItem(new BMenuItem(kLangNames[i], NULL));
 	langMenu->ItemAt(0)->SetMarked(true);
 	fLanguageField = new BMenuField("languageField", B_TRANSLATE("Lingua (al prossimo avvio):"),
 		langMenu);
@@ -209,7 +209,7 @@ void PreferencesWindow::SetValues(bool showGrid, char decimalSep, char listSep,
 	fStatMaxBox->SetValue(showMax ? B_CONTROL_ON : B_CONTROL_OFF);
 	fStatSumBox->SetValue(showSum ? B_CONTROL_ON : B_CONTROL_OFF);
 	fRestoreSessionBox->SetValue(restoreSession ? B_CONTROL_ON : B_CONTROL_OFF);
-	if (language < 0 || language > 2)
+	if (language < 0 || language >= kLangCount)
 		language = 0;
 	fLanguageField->Menu()->ItemAt(language)->SetMarked(true);
 	fDecimalField->Menu()->ItemAt(decimalSep == ',' ? 1 : 0)->SetMarked(true);
@@ -267,7 +267,7 @@ void PreferencesWindow::MessageReceived(BMessage* message)
 		BMenuItem* markedLang = fLanguageField->Menu()->FindMarked();
 		int32 language = markedLang
 			? fLanguageField->Menu()->IndexOf(markedLang) : 0;
-		if (language < 0 || language > 2)
+		if (language < 0 || language >= kLangCount)
 			language = 0;
 
 		// Intervallo: qualunque testo non numerico o fuori dai limiti

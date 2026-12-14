@@ -107,6 +107,8 @@ FUNC_RESOURCES := ../engine/resources
 APP_MIME_SIG := application/x-vnd.Atomo-Atomo123
 CATKEYS_DIR := locales
 EN_CATKEYS := $(CATKEYS_DIR)/en.catkeys
+PL_CATKEYS := $(CATKEYS_DIR)/pl.catkeys
+IT_CATKEYS := $(CATKEYS_DIR)/it.catkeys
 KO_CATKEYS := $(CATKEYS_DIR)/ko.catkeys
 JA_CATKEYS := $(CATKEYS_DIR)/ja.catkeys
 ES_CATKEYS := $(CATKEYS_DIR)/es.catkeys
@@ -174,11 +176,14 @@ $(RSRC): $(RDEF) $(REZ) $(BSL) $(FUNC_RESOURCES)/funcs_by_nr.r \
 # convertita in HVIF con Icon-O-Matic, incorporata in Atomo123.rdef)
 # va allegata al binario con xres DOPO il link, non prima: xres opera
 # sul file eseguibile finito.
-$(APP): $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC) $(EN_CATKEYS) $(KO_CATKEYS) $(JA_CATKEYS) \
+$(APP): $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC) $(EN_CATKEYS) $(PL_CATKEYS) $(IT_CATKEYS) $(KO_CATKEYS) $(JA_CATKEYS) \
 		$(ES_CATKEYS) $(FR_CATKEYS) $(DE_CATKEYS) $(PT_CATKEYS) $(ZH_CATKEYS) $(RU_CATKEYS) $(AR_CATKEYS)
 	$(CXX) -o $(APP) $(OBJECTS) $(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o $(APP) $(RSRC)
 	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l en $(EN_CATKEYS)
+	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l pl $(PL_CATKEYS)
+	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l it $(IT_CATKEYS)
+	mimeset -f $(APP)
 	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l ko $(KO_CATKEYS)
 	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l ja $(JA_CATKEYS)
 	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l es $(ES_CATKEYS)
@@ -1813,7 +1818,7 @@ clean:
 		/tmp/test_export_formats.xlsx /tmp/test_export_formats.ods \
 		examples/generate_demo examples/generate_demo.o examples/AscdIO_demo.o \
 		examples/atomo123_demo.ascd \
-		$(CATKEYS_DIR)/atomo123.pre $(CATKEYS_DIR)/it.catkeys
+		$(CATKEYS_DIR)/atomo123.pre
 
 .PHONY: all run catkeys demo test test-ascd-book test-chart test-range-ref test-print-layout test-chart-resize test-chart-delete test-pivot test-clipboard test-scroll test-editing test-real-input-edit test-navigation test-selection test-image-alpha test-fill test-sort test-undo test-paste-range test-insert-delete test-unsaved-changes test-resize test-autofilter test-image-drag test-image-resize test-image-delete test-image-export-drag test-image-autoscroll test-chart-drag test-merge-click test-multisheet test-xsheet-formulas test-xlsx-named-functions-dynamic test-locale-catalog test-export-formats test-sheet-tabs test-toolbar-view test-multiwindow test-argv-open test-names test-paste-special test-goto test-sheet-management test-find-replace test-insert-chart test-comments test-autosum test-hyperlinks test-validation test-condformat test-formula-display test-formula-auditing test-selection-stats test-scrollbars-visible test-freeze test-format test-format-toolbar test-font-toolbar test-scripting test-preferences test-persistence test-borders test-overflow test-currency-format test-clear-keeps-style test-plain-save test-autosave test-chart-export-xlsx test-xlsm-macro-preservation test-cell-protection test-slicer test-whatif test-goal-seek test-circular-reference test-point-mode test-autocomplete test-chart-antialiasing test-edit-chart test-chart-row-orientation test-chart-series-colors test-chart-range-picker test-scenario-manager test-named-styles test-chart-trendlines test-dependency-graph-build test-dependency-graph-recalc test-recalc-seeding clean
 
