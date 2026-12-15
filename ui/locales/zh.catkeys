@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3082707938
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3548216345
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -48,6 +48,7 @@ Questo file contiene macro VBA. Le macro possono eseguire codice con pieno acces
 Stampa griglia	PageSetupWindow		打印网格线
 Collegamento ipertestuale	MainWindow		超链接
 Imposta area di stampa	MainWindow		设置打印区域
+Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		选择性粘贴…
 Data	FormatCellsWindow		Date
@@ -248,6 +249,7 @@ Ricerca obiettivo…	MainWindow		单变量求解…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		工具栏图标来自 hvif-store.art —— 谢谢！
 Elimina	MainWindow		删除
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
+Tabulazione (Tab)	CsvExportWindow		Tab
 Massimo	MainWindow		最大值
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		文件已转换，但生成的数据无效。
 Al centro	FormatCellsWindow		Middle
@@ -355,6 +357,7 @@ Categoria:	FormatCellsWindow		Category:
 Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		目标单元格（必须包含公式）：
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
+Nessuno	CsvExportWindow		无
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		第 &P 页，共 &N 页，&D 日期
@@ -362,6 +365,7 @@ Cambiando la cella:	GoalSeekWindow		可变单元格：
 Contiene errori	ConditionalFormatWindow		包含错误
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" 不是允许的值之一：\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		取消选择某个系列可仅隐藏其在图表中的数值标签；该系列本身仍然可见。
+Annulla	CsvExportWindow		取消
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		目标值：
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		色阶（最小值 -> 最大值）
@@ -372,6 +376,7 @@ Stampa	PageSetupWindow		打印
 Nessuna	ChartSeriesOptionsWindow		无
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		单元格样式…
+Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		取消
 Colore bordo…	FormatCellsWindow		Border color…
@@ -380,6 +385,7 @@ Pivot	MainWindow		数据透视
 Applica	NamedStyleWindow		应用
 Ordine pagine	PageSetupWindow		打印顺序
 Colore testo…	FormatCellsWindow		Text color…
+Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		最大值
 Apertura del file in corso...	MainWindow		正在打开文件…
 Formato	MainWindow		格式
@@ -416,6 +422,7 @@ La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più
 Colore testo…	MainWindow		字体颜色…
 Impossibile avviare il caricamento del file.	MainWindow		无法开始加载文件。
 Dimensione carattere	MainWindow		字号
+Esporta CSV…	MainWindow		Export CSV…
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		可变单元格（仅限一个连续区域）：
 Alte:	PageSetupWindow		高：
 Lineare	ChartSeriesOptionsWindow		线性
@@ -463,7 +470,9 @@ Trova successivo	FindWindow		查找下一个
 Intestazione:	PageSetupWindow		页眉：
 %d cella/e sostituita/e.	MainWindow		已替换 %d 个单元格。
 Formattazione condizionale	MainWindow		条件格式
+Esporta…	CsvExportWindow		Export…
 Errore	MainWindow		错误
+Codifica:	CsvExportWindow		Encoding:
 Colore testo…	SheetView		字体颜色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		低于平均值（而非高于）
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域或目标单元格无效：区域必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
@@ -498,6 +507,7 @@ Incolla speciale	PasteSpecialWindow		选择性粘贴
 La cella da cambiare e' protetta.	MainWindow		要更改的单元格已被保护。
 Commento cella	CommentWindow		单元格批注
 OK	SheetView		确定
+Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		没有已安装的转换器可以导出为此格式。
 Valore:	ChartSeriesOptionsWindow		值：
@@ -516,6 +526,7 @@ Esegui	GoalSeekWindow		求解
 Ordina decrescente	SheetView		降序排序
 Mostra	ScenarioWindow		显示
 Nessun bordo	MainWindow		无边框
+Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		居中对齐
 Colore scheda…	SheetTabView		工作表标签颜色…
@@ -620,6 +631,7 @@ Rinomina	RenameSheetWindow		重命名
 Massimo	PreferencesWindow		最大值
 Somma	Pivot		求和
 Contiene celle vuote	ConditionalFormatWindow		包含空单元格
+Separatore:	CsvExportWindow		Delimiter:
 Inferiore	FormatCellsWindow		Bottom
 Inserisci colonna	SheetView		插入列
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
@@ -634,6 +646,7 @@ Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		单元格批注
+Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
 Sottolineato	SheetView		下划线
 Colore sfondo…	SheetView		背景颜色…
@@ -654,6 +667,7 @@ Abilita il salvataggio automatico (backup)	PreferencesWindow		启用自动保存
 Lettura del file...	MainWindow		正在读取文件…
 Tipo:	ConditionalFormatWindow		类型：
 Ordina decrescente	MainWindow		降序排序
+Esporta CSV	CsvExportWindow		Export CSV
 Copia	MainWindow		复制
 Tutto (come Incolla)	PasteSpecialWindow		全部（等同于粘贴）
 Piè di pagina:	PageSetupWindow		页脚：

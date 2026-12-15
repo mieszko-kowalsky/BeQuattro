@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	3082707938
+1	Arabic	x-vnd.BeQuatro-BeQuatro	3548216345
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -48,6 +48,7 @@ Questo file contiene macro VBA. Le macro possono eseguire codice con pieno acces
 Stampa griglia	PageSetupWindow		طباعة خطوط الشبكة
 Collegamento ipertestuale	MainWindow		ارتباط تشعبي
 Imposta area di stampa	MainWindow		تعيين منطقة الطباعة
+Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		لصق خاص…
 Data	FormatCellsWindow		Date
@@ -248,6 +249,7 @@ Ricerca obiettivo…	MainWindow		الوصول إلى الهدف…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		أيقونات شريط الأدوات من hvif-store.art — شكرًا!
 Elimina	MainWindow		حذف
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
+Tabulazione (Tab)	CsvExportWindow		Tab
 Massimo	MainWindow		الحد الأقصى
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		تمت ترجمة الملف، لكن البيانات الناتجة غير صالحة.
 Al centro	FormatCellsWindow		Middle
@@ -355,6 +357,7 @@ Categoria:	FormatCellsWindow		Category:
 Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
+Nessuno	CsvExportWindow		بلا
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
@@ -362,6 +365,7 @@ Cambiando la cella:	GoalSeekWindow		بتغيير الخلية:
 Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ليست إحدى القيم المسموح بها:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		قم بإلغاء تحديد سلسلة لإخفاء تسمياتها الرقمية فقط في المخطط؛ تظل السلسلة نفسها مرئية.
+Annulla	CsvExportWindow		إلغاء
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		إلى القيمة:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		مقياس لوني (الحد الأدنى -> الحد الأقصى)
@@ -372,6 +376,7 @@ Stampa	PageSetupWindow		طباعة
 Nessuna	ChartSeriesOptionsWindow		بلا
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		أنماط الخلايا…
+Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		إلغاء
 Colore bordo…	FormatCellsWindow		Border color…
@@ -380,6 +385,7 @@ Pivot	MainWindow		محوري
 Applica	NamedStyleWindow		تطبيق
 Ordine pagine	PageSetupWindow		ترتيب الصفحات
 Colore testo…	FormatCellsWindow		Text color…
+Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		الحد الأقصى
 Apertura del file in corso...	MainWindow		جارٍ فتح الملف...
 Formato	MainWindow		تنسيق
@@ -416,6 +422,7 @@ La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più
 Colore testo…	MainWindow		لون الخط…
 Impossibile avviare il caricamento del file.	MainWindow		تعذر بدء تحميل الملف.
 Dimensione carattere	MainWindow		حجم الخط
+Esporta CSV…	MainWindow		Export CSV…
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		الخلايا المتغيرة (نطاق متجاور واحد فقط):
 Alte:	PageSetupWindow		ارتفاعًا:
 Lineare	ChartSeriesOptionsWindow		خطي
@@ -463,7 +470,9 @@ Trova successivo	FindWindow		بحث عن التالي
 Intestazione:	PageSetupWindow		الرأس:
 %d cella/e sostituita/e.	MainWindow		تم استبدال %d خلية.
 Formattazione condizionale	MainWindow		التنسيق الشرطي
+Esporta…	CsvExportWindow		Export…
 Errore	MainWindow		خطأ
+Codifica:	CsvExportWindow		Encoding:
 Colore testo…	SheetView		لون الخط…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		أقل من المتوسط (بدلًا من أعلى منه)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة: يجب أن يحتوي النطاق على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
@@ -498,6 +507,7 @@ Incolla speciale	PasteSpecialWindow		لصق خاص
 La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة محمية.
 Commento cella	CommentWindow		تعليق الخلية
 OK	SheetView		موافق
+Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		لا يوجد محوّل مثبت يمكنه التصدير بهذا التنسيق.
 Valore:	ChartSeriesOptionsWindow		القيمة:
@@ -516,6 +526,7 @@ Esegui	GoalSeekWindow		تشغيل
 Ordina decrescente	SheetView		فرز تنازلي
 Mostra	ScenarioWindow		إظهار
 Nessun bordo	MainWindow		بلا حدود
+Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		محاذاة للوسط
 Colore scheda…	SheetTabView		لون علامة التبويب…
@@ -620,6 +631,7 @@ Rinomina	RenameSheetWindow		إعادة تسمية
 Massimo	PreferencesWindow		الحد الأقصى
 Somma	Pivot		المجموع
 Contiene celle vuote	ConditionalFormatWindow		يحتوي على خلايا فارغة
+Separatore:	CsvExportWindow		Delimiter:
 Inferiore	FormatCellsWindow		Bottom
 Inserisci colonna	SheetView		إدراج عمود
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
@@ -634,6 +646,7 @@ Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		تعليق الخلية
+Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
 Sottolineato	SheetView		تسطير
 Colore sfondo…	SheetView		لون التعبئة…
@@ -654,6 +667,7 @@ Abilita il salvataggio automatico (backup)	PreferencesWindow		تفعيل الح�
 Lettura del file...	MainWindow		جارٍ قراءة الملف...
 Tipo:	ConditionalFormatWindow		النوع:
 Ordina decrescente	MainWindow		فرز تنازلي
+Esporta CSV	CsvExportWindow		Export CSV
 Copia	MainWindow		نسخ
 Tutto (come Incolla)	PasteSpecialWindow		الكل (مثل اللصق)
 Piè di pagina:	PageSetupWindow		التذييل:

@@ -38,6 +38,7 @@
 #include "MacroEditorWindow.h"
 #include "FunctionWizardWindow.h"
 #include "CsvImportWindow.h"
+#include "CsvExportWindow.h"
 #include "VbaMacroRunner.h"
 #include "VbaModuleSource.h"
 #include "NamedStyleWindow.h"
@@ -232,6 +233,9 @@ static const uint32 kMsgInsertColumns = 'ainc';
 static const uint32 kMsgDeleteRows = 'adlr';
 static const uint32 kMsgDeleteColumns = 'adlc';
 static const uint32 kMsgPrint = 'aprt';
+static const uint32 kMsgShowCsvExport = 'shcx';
+static const uint32 kMsgCsvExportSaveRef = 'cxsr';
+static int32 sCsvExpEnc = 0; static char sCsvExpSep = ';'; static char sCsvExpQuote = '"'; static bool sCsvExpVis = true; static bool sCsvExpSel = false;
 static const uint32 kMsgPageSetup = 'apgs';
 static const uint32 kMsgSetPrintArea = 'sppa';
 static const uint32 kMsgClearPrintArea = 'clpa';
@@ -1267,6 +1271,7 @@ MainWindow::MainWindow()
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Imposta pagina" B_UTF8_ELLIPSIS), new BMessage(kMsgPageSetup), kIconPrint));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Imposta area di stampa"), new BMessage(kMsgSetPrintArea), kIconPrint));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Cancella area di stampa"), new BMessage(kMsgClearPrintArea), kIconDelete));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta CSV" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCsvExport), kIconSave));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPreferences), kIconValidate));
@@ -8975,6 +8980,79 @@ void MainWindow::MessageReceived(BMessage* message)
 			fSheetView->DeleteColumns();
 			break;
 
+		case kMsgShowCsvExport:
+		{
+			range sr = fSheetView ? fSheetView->SelectionRange() : range(1,1,1,1);
+			bool hasMulti = (sr.left != sr.right || sr.top != sr.bottom);
+			(new CsvExportWindow(BMessenger(this), hasMulti))->Show();
+			break;
+		}
+		case kMsgCsvExportStart:
+		{
+			message->FindInt32("encoding", &sCsvExpEnc);
+			int8 sp = ';', qt = '"'; message->FindInt8("sep", &sp); message->FindInt8("quote", &qt);
+			sCsvExpSep = (char)sp; sCsvExpQuote = (char)qt;
+			message->FindBool("visibleOnly", &sCsvExpVis); message->FindBool("selectionOnly", &sCsvExpSel);
+			BFilePanel* panel = new BFilePanel(B_SAVE_PANEL, new BMessenger(this), NULL, 0, false, new BMessage(kMsgCsvExportSaveRef));
+			BString defName = BaseNameWithoutExtension(fDocumentName); defName << ".csv";
+			panel->SetSaveText(defName.String());
+			panel->Show();
+			break;
+		}
+		case kMsgCsvExportSaveRef:
+		{
+			entry_ref dirRef; BString name;
+			if (!fDoc || !fSheetView || message->FindRef("directory", &dirRef) != B_OK || message->FindString("name", &name) != B_OK) break;
+			range b; fDoc->GetBounds(b);
+			if (sCsvExpSel) b = fSheetView->SelectionRange();
+			if (b.right < b.left || b.bottom < b.top) break;
+			std::string utf8Out;
+			for (int r = b.top; r <= b.bottom; r++) {
+				if (sCsvExpVis && fSheetView->IsRowHidden(r)) continue;
+				for (int c = b.left; c <= b.right; c++) {
+					if (c > b.left) utf8Out.push_back(sCsvExpSep);
+					BString cellStr = fSheetView->FormattedCellText(cell(c, r));
+					bool needQ = sCsvExpQuote && (cellStr.FindFirst(sCsvExpSep) >= 0 || cellStr.FindFirst(sCsvExpQuote) >= 0 || cellStr.FindFirst('\n') >= 0);
+					if (needQ) {
+						BString q2; q2 << sCsvExpQuote << sCsvExpQuote;
+						BString s1; s1 << sCsvExpQuote;
+						cellStr.ReplaceAll(s1.String(), q2.String());
+						utf8Out.push_back(sCsvExpQuote); utf8Out.append(cellStr.String()); utf8Out.push_back(sCsvExpQuote);
+					} else utf8Out.append(cellStr.String());
+				}
+				utf8Out.push_back('\n');
+			}
+			std::string finalBytes;
+			if (sCsvExpEnc == 0) { finalBytes = "\xEF\xBB\xBF" + utf8Out; }
+			else if (sCsvExpEnc == 1) { finalBytes = utf8Out; }
+			else {
+				static const struct { const char* u8; uint8 cp1250; uint8 iso2; } kPlMap[] = {
+					{"\xC4\x84",0xA5,0xA1},{"\xC4\x85",0xB9,0xB1},{"\xC4\x86",0xC6,0xC6},{"\xC4\x87",0xE6,0xE6},
+					{"\xC4\x98",0xCA,0xCA},{"\xC4\x99",0xEA,0xEA},{"\xC5\x81",0xA3,0xA3},{"\xC5\x82",0xB3,0xB3},
+					{"\xC5\x83",0xD1,0xD1},{"\xC5\x84",0xF1,0xF1},{"\xC3\x93",0xD3,0xD3},{"\xC3\xB3",0xF3,0xF3},
+					{"\xC5\x9A",0x8C,0xA6},{"\xC5\x9B",0x9C,0xB6},{"\xC5\xB9",0x8F,0xAC},{"\xC5\xBA",0x9F,0xBC},
+					{"\xC5\xBB",0xAF,0xAF},{"\xC5\xBC",0xBF,0xBF}
+				};
+				for (size_t i = 0; i < utf8Out.size(); ) {
+					uint8 b0 = (uint8)utf8Out[i];
+					if (b0 < 0x80) { finalBytes.push_back((char)b0); i++; continue; }
+					bool matched = false;
+					for (size_t m = 0; m < 18; m++) {
+						if (i + 1 < utf8Out.size() && utf8Out[i] == kPlMap[m].u8[0] && utf8Out[i+1] == kPlMap[m].u8[1]) {
+							finalBytes.push_back((char)(sCsvExpEnc == 2 ? kPlMap[m].cp1250 : kPlMap[m].iso2));
+							i += 2; matched = true; break;
+						}
+					}
+					if (!matched) { finalBytes.push_back('?'); i += (b0 >= 0xE0 ? 3 : 2); }
+				}
+			}
+			BDirectory dir(&dirRef); BFile outF(&dir, name.String(), B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
+			if (outF.InitCheck() == B_OK) {
+				outF.Write(finalBytes.data(), finalBytes.size());
+				BNodeInfo ni(&outF); ni.SetType("text/csv");
+			}
+			break;
+		}
 		case kMsgPrint:
 			PrintDocument();
 			break;

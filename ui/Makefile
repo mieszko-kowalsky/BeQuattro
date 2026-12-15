@@ -65,7 +65,7 @@ SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp
 	src/WhatIfWindow.cpp \
 	src/ScenarioWindow.cpp \
 	src/GoalSeekWindow.cpp \
-	src/MacroListWindow.cpp src/MacroEditorWindow.cpp src/FunctionWizardWindow.cpp src/CsvImportWindow.cpp src/AutoFilterWindow.cpp \
+	src/MacroListWindow.cpp src/MacroEditorWindow.cpp src/FunctionWizardWindow.cpp src/CsvImportWindow.cpp src/CsvExportWindow.cpp src/AutoFilterWindow.cpp \
 	src/NamedStyleWindow.cpp \
 	src/ConditionalFormatWindow.cpp \
 	src/PasswordWindow.cpp \

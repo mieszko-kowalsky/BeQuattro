@@ -68,6 +68,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Excel-style AutoFilter popup (`AutoFilterWindow`):** Replaced the flat popup menu with an interactive filter dialog featuring column sorting (A→Z / Z→A), live search box, *(Select All)* toggle, scrollable checkbox value list, and blue active-filter header indicators.
 
+* **Filtered CSV Export dialog (`CsvExportWindow`, `File > Export CSV…`):** Added configurable CSV export supporting *Visible rows only* (respecting active AutoFilter exclusions), *Selected range only*, UTF-8 (with/without BOM), Windows-1250, ISO-8859-2, custom delimiters, and proper field quoting.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

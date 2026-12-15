@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	3082707938
+1	Russian	x-vnd.BeQuatro-BeQuatro	3548216345
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -48,6 +48,7 @@ Questo file contiene macro VBA. Le macro possono eseguire codice con pieno acces
 Stampa griglia	PageSetupWindow		Печатать сетку
 Collegamento ipertestuale	MainWindow		Гиперссылка
 Imposta area di stampa	MainWindow		Задать область печати
+Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		Специальная вставка…
 Data	FormatCellsWindow		Date
@@ -248,6 +249,7 @@ Ricerca obiettivo…	MainWindow		Подбор параметра…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Значки панели инструментов с hvif-store.art — спасибо!
 Elimina	MainWindow		Удалить
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
+Tabulazione (Tab)	CsvExportWindow		Tab
 Massimo	MainWindow		Максимум
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		Файл был преобразован, но полученные данные недействительны.
 Al centro	FormatCellsWindow		Middle
@@ -355,6 +357,7 @@ Categoria:	FormatCellsWindow		Category:
 Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Установить в ячейке (должна содержать формулу):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
+Nessuno	CsvExportWindow		Нет
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P страница, &N всего страниц, &D дата
@@ -362,6 +365,7 @@ Cambiando la cella:	GoalSeekWindow		Изменяя значение ячейки
 Contiene errori	ConditionalFormatWindow		Содержит ошибки
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		«%s» не входит в число допустимых значений:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Снимите выделение с ряда, чтобы скрыть только его числовые подписи на диаграмме; сам ряд останется видимым.
+Annulla	CsvExportWindow		Отмена
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		Значение:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Цветовая шкала (минимум -> максимум)
@@ -372,6 +376,7 @@ Stampa	PageSetupWindow		Печать
 Nessuna	ChartSeriesOptionsWindow		Нет
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Стили ячеек…
+Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		Отмена
 Colore bordo…	FormatCellsWindow		Border color…
@@ -380,6 +385,7 @@ Pivot	MainWindow		Сводная
 Applica	NamedStyleWindow		Применить
 Ordine pagine	PageSetupWindow		Порядок страниц
 Colore testo…	FormatCellsWindow		Text color…
+Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		Максимум
 Apertura del file in corso...	MainWindow		Открытие файла...
 Formato	MainWindow		Формат
@@ -416,6 +422,7 @@ La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più
 Colore testo…	MainWindow		Цвет текста…
 Impossibile avviare il caricamento del file.	MainWindow		Не удалось начать загрузку файла.
 Dimensione carattere	MainWindow		Размер шрифта
+Esporta CSV…	MainWindow		Export CSV…
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Изменяемые ячейки (только один смежный диапазон):
 Alte:	PageSetupWindow		По высоте:
 Lineare	ChartSeriesOptionsWindow		Линейная
@@ -463,7 +470,9 @@ Trova successivo	FindWindow		Найти далее
 Intestazione:	PageSetupWindow		Верхний колонтитул:
 %d cella/e sostituita/e.	MainWindow		Заменено ячеек: %d.
 Formattazione condizionale	MainWindow		Условное форматирование
+Esporta…	CsvExportWindow		Export…
 Errore	MainWindow		Ошибка
+Codifica:	CsvExportWindow		Encoding:
 Colore testo…	SheetView		Цвет текста…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Ниже среднего (вместо выше)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Неверный диапазон данных или целевая ячейка: диапазон должен содержать два столбца (подписи, значения) как минимум с одной числовой строкой, например A1:B5.
@@ -498,6 +507,7 @@ Incolla speciale	PasteSpecialWindow		Специальная вставка
 La cella da cambiare e' protetta.	MainWindow		Изменяемая ячейка защищена.
 Commento cella	CommentWindow		Примечание к ячейке
 OK	SheetView		ОК
+Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		Ни один установленный транслятор не может экспортировать в этот формат.
 Valore:	ChartSeriesOptionsWindow		Значение:
@@ -516,6 +526,7 @@ Esegui	GoalSeekWindow		Выполнить
 Ordina decrescente	SheetView		Сортировка по убыванию
 Mostra	ScenarioWindow		Показать
 Nessun bordo	MainWindow		Без границы
+Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		По центру
 Colore scheda…	SheetTabView		Цвет ярлычка…
@@ -620,6 +631,7 @@ Rinomina	RenameSheetWindow		Переименовать
 Massimo	PreferencesWindow		Максимум
 Somma	Pivot		Сумма
 Contiene celle vuote	ConditionalFormatWindow		Содержит пустые ячейки
+Separatore:	CsvExportWindow		Delimiter:
 Inferiore	FormatCellsWindow		Bottom
 Inserisci colonna	SheetView		Вставить столбец
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
@@ -634,6 +646,7 @@ Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Примечание к ячейке
+Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
 Sottolineato	SheetView		Подчёркнутый
 Colore sfondo…	SheetView		Цвет фона…
@@ -654,6 +667,7 @@ Abilita il salvataggio automatico (backup)	PreferencesWindow		Включить �
 Lettura del file...	MainWindow		Чтение файла...
 Tipo:	ConditionalFormatWindow		Тип:
 Ordina decrescente	MainWindow		Сортировка по убыванию
+Esporta CSV	CsvExportWindow		Export CSV
 Copia	MainWindow		Копировать
 Tutto (come Incolla)	PasteSpecialWindow		Всё (как обычная вставка)
 Piè di pagina:	PageSetupWindow		Нижний колонтитул:
