@@ -282,6 +282,7 @@ void PreferencesWindow::MessageReceived(BMessage* message)
 		request.AddBool("restoreSession", fRestoreSessionBox->Value() == B_CONTROL_ON);
 		request.AddInt32("language", language);
 		fTarget.SendMessage(&request);
+		Hide();
 		return;
 	}
 

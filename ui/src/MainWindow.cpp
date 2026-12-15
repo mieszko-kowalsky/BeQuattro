@@ -1869,101 +1869,24 @@ MainWindow::~MainWindow()
 	delete fFooterProgressPulseRunner;
 	delete fOpenPanel;
 	delete fSavePanel;
-	if (fFindWindow)
-	{
-		// FindWindow::QuitRequested() la nasconde soltanto (per
-		// restare riusabile finche' l'app e' viva): qui invece va
-		// davvero distrutta, quindi si chiama Quit() direttamente
-		// (non tramite il messaggio B_QUIT_REQUESTED che passerebbe
-		// da quell'hook).
-		fFindWindow->Lock();
-		fFindWindow->Quit();
-	}
-	if (fChartWindow)
-	{
-		fChartWindow->Lock();
-		fChartWindow->Quit();
-	}
-	if (fPivotWindow)
-	{
-		fPivotWindow->Lock();
-		fPivotWindow->Quit();
-	}
-	if (fNameWindow)
-	{
-		fNameWindow->Lock();
-		fNameWindow->Quit();
-	}
-	if (fWatchWindow)
-	{
-		fWatchWindow->Lock();
-		fWatchWindow->Quit();
-	}
-	if (fPasteSpecialWindow)
-	{
-		fPasteSpecialWindow->Lock();
-		fPasteSpecialWindow->Quit();
-	}
-	if (fGoToWindow)
-	{
-		fGoToWindow->Lock();
-		fGoToWindow->Quit();
-	}
-	if (fRenameSheetWindow)
-	{
-		fRenameSheetWindow->Lock();
-		fRenameSheetWindow->Quit();
-	}
-	if (fCommentWindow)
-	{
-		fCommentWindow->Lock();
-		fCommentWindow->Quit();
-	}
-	if (fHyperlinkWindow)
-	{
-		fHyperlinkWindow->Lock();
-		fHyperlinkWindow->Quit();
-	}
-	if (fValidationWindow)
-	{
-		fValidationWindow->Lock();
-		fValidationWindow->Quit();
-	}
-	if (fConditionalFormatWindow)
-	{
-		fConditionalFormatWindow->Lock();
-		fConditionalFormatWindow->Quit();
-	}
-	if (fColorWindow)
-	{
-		fColorWindow->Lock();
-		fColorWindow->Quit();
-	}
-	if (fPreferencesWindow)
-	{
-		fPreferencesWindow->Lock();
-		fPreferencesWindow->Quit();
-	}
-	if (fBorderWindow)
-	{
-		fBorderWindow->Lock();
-		fBorderWindow->Quit();
-	}
-	if (fPageSetupWindow)
-	{
-		fPageSetupWindow->Lock();
-		fPageSetupWindow->Quit();
-	}
-	if (fScenarioWindow)
-	{
-		fScenarioWindow->Lock();
-		fScenarioWindow->Quit();
-	}
-	if (fNamedStyleWindow)
-	{
-		fNamedStyleWindow->Lock();
-		fNamedStyleWindow->Quit();
-	}
+	if (fFindWindow && fFindWindow->Lock()) fFindWindow->Quit();
+	if (fChartWindow && fChartWindow->Lock()) fChartWindow->Quit();
+	if (fPivotWindow && fPivotWindow->Lock()) fPivotWindow->Quit();
+	if (fNameWindow && fNameWindow->Lock()) fNameWindow->Quit();
+	if (fWatchWindow && fWatchWindow->Lock()) fWatchWindow->Quit();
+	if (fPasteSpecialWindow && fPasteSpecialWindow->Lock()) fPasteSpecialWindow->Quit();
+	if (fGoToWindow && fGoToWindow->Lock()) fGoToWindow->Quit();
+	if (fRenameSheetWindow && fRenameSheetWindow->Lock()) fRenameSheetWindow->Quit();
+	if (fCommentWindow && fCommentWindow->Lock()) fCommentWindow->Quit();
+	if (fHyperlinkWindow && fHyperlinkWindow->Lock()) fHyperlinkWindow->Quit();
+	if (fValidationWindow && fValidationWindow->Lock()) fValidationWindow->Quit();
+	if (fConditionalFormatWindow && fConditionalFormatWindow->Lock()) fConditionalFormatWindow->Quit();
+	if (fColorWindow && fColorWindow->Lock()) fColorWindow->Quit();
+	if (fPreferencesWindow && fPreferencesWindow->Lock()) fPreferencesWindow->Quit();
+	if (fBorderWindow && fBorderWindow->Lock()) fBorderWindow->Quit();
+	if (fPageSetupWindow && fPageSetupWindow->Lock()) fPageSetupWindow->Quit();
+	if (fScenarioWindow && fScenarioWindow->Lock()) fScenarioWindow->Quit();
+	if (fNamedStyleWindow && fNamedStyleWindow->Lock()) fNamedStyleWindow->Quit();
 	// fDoc e' sempre lo stesso puntatore di fSheets[fActiveSheetIndex]
 	// .doc (mai un CContainer a parte): rilasciare solo fDoc
 	// perderebbe (memory leak, non un doppio Release) tutti gli altri
