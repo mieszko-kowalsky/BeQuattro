@@ -1,4 +1,4 @@
-1	Spanish	application/x-vnd.Atomo-Atomo123	1449736760
+1	Spanish	application/x-vnd.Atomo-Atomo123	387584499
 Password	PasswordWindow		Contraseña
 Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
 Modifica	MainWindow		Editar
@@ -25,6 +25,7 @@ Nessun valore positivo da mostrare.	Chart		No hay ningún valor positivo para mo
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		Preferencias…
 Bordo superiore	MainWindow		Borde superior
+Intervallo dati:	ChartWindow		Data range:
 Elimina riga	MainWindow		Eliminar fila
 Incolla	PasteSpecialWindow		Pegar
 Cartella backup (vuota = accanto al file):	PreferencesWindow		Carpeta de copia de seguridad (vacía = junto al archivo):
@@ -67,7 +68,6 @@ Lingua (al prossimo avvio):	PreferencesWindow		Idioma (en el próximo inicio):
 Ogni quanti minuti:	PreferencesWindow		Cada cuántos minutos:
 Elimina foglio	MainWindow		Eliminar hoja
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		No hay datos válidos en el rango (se necesitan al menos dos columnas: una o más de categoría de texto, luego el valor numérico).
-Intervallo (due colonne: etichette, valori):	ChartWindow		Rango (dos columnas: etiquetas, valores):
 Colore sfondo	MainWindow		Color de fondo
 Riempi a destra	MainWindow		Rellenar a la derecha
 Elimina foglio	SheetTabView		Eliminar hoja

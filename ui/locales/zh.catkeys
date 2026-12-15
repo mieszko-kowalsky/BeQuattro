@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	1449736760
+1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	387584499
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -25,6 +25,7 @@ Nessun valore positivo da mostrare.	Chart		没有可显示的正值。
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		首选项…
 Bordo superiore	MainWindow		上边框
+Intervallo dati:	ChartWindow		Data range:
 Elimina riga	MainWindow		删除行
 Incolla	PasteSpecialWindow		粘贴
 Cartella backup (vuota = accanto al file):	PreferencesWindow		备份文件夹（留空表示与文件相同位置）：
@@ -67,7 +68,6 @@ Lingua (al prossimo avvio):	PreferencesWindow		语言（下次启动时生效）
 Ogni quanti minuti:	PreferencesWindow		间隔分钟数：
 Elimina foglio	MainWindow		删除工作表
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		区域内没有有效数据（至少需要两列：一列或多列文本类别，后跟数值列）。
-Intervallo (due colonne: etichette, valori):	ChartWindow		区域（两列：标签、数值）：
 Colore sfondo	MainWindow		背景颜色
 Riempi a destra	MainWindow		向右填充
 Elimina foglio	SheetTabView		删除工作表

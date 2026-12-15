@@ -1,4 +1,4 @@
-1	Japanese	application/x-vnd.Atomo-Atomo123	1449736760
+1	Japanese	application/x-vnd.Atomo-Atomo123	387584499
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -25,6 +25,7 @@ Nessun valore positivo da mostrare.	Chart		表示できる正の値がありま�
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		環境設定…
 Bordo superiore	MainWindow		上罫線
+Intervallo dati:	ChartWindow		Data range:
 Elimina riga	MainWindow		行の削除
 Incolla	PasteSpecialWindow		貼り付け
 Cartella backup (vuota = accanto al file):	PreferencesWindow		バックアップフォルダー (空欄 = ファイルと同じ場所):
@@ -67,7 +68,6 @@ Lingua (al prossimo avvio):	PreferencesWindow		言語 (次回起動時に適用)
 Ogni quanti minuti:	PreferencesWindow		保存間隔 (分):
 Elimina foglio	MainWindow		シートの削除
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		範囲に有効なデータがありません (1 つ以上のテキストの分類列と、その後に数値の列が必要なため、少なくとも 2 列必要です)。
-Intervallo (due colonne: etichette, valori):	ChartWindow		範囲 (2 列: ラベル、値):
 Colore sfondo	MainWindow		塗りつぶしの色
 Riempi a destra	MainWindow		右方向へコピー
 Elimina foglio	SheetTabView		シートの削除

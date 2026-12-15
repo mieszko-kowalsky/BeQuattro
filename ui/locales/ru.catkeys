@@ -1,4 +1,4 @@
-1	Russian	application/x-vnd.Atomo-Atomo123	1449736760
+1	Russian	application/x-vnd.Atomo-Atomo123	387584499
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -25,6 +25,7 @@ Nessun valore positivo da mostrare.	Chart		Нет положительных з�
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		Параметры…
 Bordo superiore	MainWindow		Верхняя граница
+Intervallo dati:	ChartWindow		Data range:
 Elimina riga	MainWindow		Удалить строку
 Incolla	PasteSpecialWindow		Вставить
 Cartella backup (vuota = accanto al file):	PreferencesWindow		Папка для резервных копий (пусто = рядом с файлом):
@@ -67,7 +68,6 @@ Lingua (al prossimo avvio):	PreferencesWindow		Язык (после следую
 Ogni quanti minuti:	PreferencesWindow		Интервал в минутах:
 Elimina foglio	MainWindow		Удалить лист
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		Нет допустимых данных в диапазоне (нужно как минимум два столбца: один или более текстовых столбцов категории, затем числовое значение).
-Intervallo (due colonne: etichette, valori):	ChartWindow		Диапазон (два столбца: подписи, значения):
 Colore sfondo	MainWindow		Цвет фона
 Riempi a destra	MainWindow		Заполнить вправо
 Elimina foglio	SheetTabView		Удалить лист

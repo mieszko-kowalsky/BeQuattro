@@ -1,4 +1,4 @@
-1	Polish	application/x-vnd.Atomo-Atomo123	1449736760
+1	Polish	application/x-vnd.Atomo-Atomo123	387584499
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -25,6 +25,7 @@ Nessun valore positivo da mostrare.	Chart		Brak wartości dodatnich do wyświetl
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		Preferencje…
 Bordo superiore	MainWindow		Obramowanie górne
+Intervallo dati:	ChartWindow		Zakres danych:
 Elimina riga	MainWindow		Usuń wiersz
 Incolla	PasteSpecialWindow		Wklej
 Cartella backup (vuota = accanto al file):	PreferencesWindow		Folder kopii zapasowych (pusty = obok pliku):
@@ -67,7 +68,6 @@ Lingua (al prossimo avvio):	PreferencesWindow		Język (po ponownym uruchomieniu)
 Ogni quanti minuti:	PreferencesWindow		Co ile minut:
 Elimina foglio	MainWindow		Usuń arkusz
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		Brak prawidłowych danych w zakresie (wymagane są co najmniej dwie kolumny: jedna lub więcej kategorii tekstowych, a następnie wartość liczbowa).
-Intervallo (due colonne: etichette, valori):	ChartWindow		Zakres (dwie kolumny: etykiety, wartości):
 Colore sfondo	MainWindow		Kolor tła
 Riempi a destra	MainWindow		Wypełnij w prawo
 Elimina foglio	SheetTabView		Usuń arkusz

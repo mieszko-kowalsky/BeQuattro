@@ -1,4 +1,4 @@
-1	Korean	application/x-vnd.Atomo-Atomo123	1449736760
+1	Korean	application/x-vnd.Atomo-Atomo123	387584499
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -25,6 +25,7 @@ Nessun valore positivo da mostrare.	Chart		표시할 양수 값이 없습니다.
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		환경설정…
 Bordo superiore	MainWindow		위쪽 테두리
+Intervallo dati:	ChartWindow		Data range:
 Elimina riga	MainWindow		행 삭제
 Incolla	PasteSpecialWindow		붙여넣기
 Cartella backup (vuota = accanto al file):	PreferencesWindow		백업 폴더(비워 두면 파일과 같은 위치):
@@ -67,7 +68,6 @@ Lingua (al prossimo avvio):	PreferencesWindow		언어(다음 실행 시 적용):
 Ogni quanti minuti:	PreferencesWindow		저장 간격(분):
 Elimina foglio	MainWindow		시트 삭제
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		범위에 유효한 데이터가 없습니다(텍스트 범주 열이 하나 이상, 그다음에 숫자 값 열이 있어야 하므로 최소 두 열이 필요합니다).
-Intervallo (due colonne: etichette, valori):	ChartWindow		범위(두 열: 레이블, 값):
 Colore sfondo	MainWindow		채우기 색
 Riempi a destra	MainWindow		오른쪽으로 채우기
 Elimina foglio	SheetTabView		시트 삭제

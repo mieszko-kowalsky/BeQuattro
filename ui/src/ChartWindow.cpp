@@ -254,8 +254,9 @@ protected:
 			menu->SetDrawingMode(B_OP_COPY);
 			loc.x += fIcon->Bounds().Width() + 1 + kIconTextGap;
 		}
+		menu->SetHighColor(ui_color(IsSelected() ? B_MENU_SELECTED_ITEM_TEXT_COLOR : B_MENU_ITEM_TEXT_COLOR));
 		menu->MovePenTo(loc);
-		menu->DrawString(Label());
+		BMenuItem::DrawContent();
 	}
 
 private:
@@ -267,9 +268,9 @@ const float ChartTypeMenuItem::kIconTextGap = 6.0f;
 
 ChartWindow::ChartWindow(BMessenger target)
 	:
-	BWindow(BRect(140, 120, 780, 680), B_TRANSLATE("Grafico"),
+	BWindow(BRect(140, 110, 840, 670), B_TRANSLATE("Grafico"),
 		B_FLOATING_WINDOW_LOOK, B_FLOATING_APP_WINDOW_FEEL,
-		B_ASYNCHRONOUS_CONTROLS),
+		B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS),
 	fPickingRange(false),
 	fTarget(target),
 	fEditingChartIndex(-1),
@@ -284,10 +285,12 @@ ChartWindow::ChartWindow(BMessenger target)
 	fTitleField = new BTextControl("title", B_TRANSLATE("Titolo (facoltativo):"),
 		"", new BMessage(kMsgDrawLocal));
 	fTitleField->SetTarget(this);
+	fTitleField->SetModificationMessage(new BMessage(kMsgDrawLocal));
 
-	fRangeField = new BTextControl("range", B_TRANSLATE("Intervallo (due colonne: etichette, valori):"),
+	fRangeField = new BTextControl("range", B_TRANSLATE("Intervallo dati:"),
 		"A1:B5", new BMessage(kMsgDrawLocal));
 	fRangeField->SetTarget(this);
+	fRangeField->SetModificationMessage(new BMessage(kMsgDrawLocal));
 	fRangeField->MakeFocus(true);
 
 	// "..." (Fase selettore di intervallo): un solo pulsante per armare E
@@ -397,24 +400,28 @@ ChartWindow::ChartWindow(BMessenger target)
 		new BMessage(kMsgInsertLocal));
 	fInsertButton->SetTarget(this);
 
+	fRangePickButton->SetExplicitMaxSize(BSize(40, B_SIZE_UNSET));
 	BLayoutBuilder::Group<>(this, B_VERTICAL, 8)
-		.SetInsets(8, 8, 8, 8)
-		.Add(fTitleField)
-		.AddGroup(B_HORIZONTAL)
-			.Add(fRangeField)
-			.Add(fRangePickButton)
+		.SetInsets(10, 10, 10, 10)
+		.AddGroup(B_HORIZONTAL, 8)
+			.Add(fTitleField)
 			.Add(fTypeField)
 			.Add(fChartColorSwatch)
-			.Add(drawButton)
 		.End()
-		.Add(fRowOrientedCheckbox)
+		.AddGroup(B_HORIZONTAL, 8)
+			.Add(fRangeField)
+			.Add(fRangePickButton)
+			.Add(drawButton)
+			.Add(fRowOrientedCheckbox)
+		.End()
 		.Add(fSeriesCheckboxBox)
-		.Add(fChartView)
-		.AddGroup(B_HORIZONTAL)
+		.Add(fChartView, 1.0f)
+		.AddGroup(B_HORIZONTAL, 8)
 			.Add(fDestField)
 			.AddGlue()
 			.Add(fInsertButton)
 		.End();
+	RequestDraw();
 }
 
 BMenu* ChartWindow::TypeMenu() const
@@ -725,6 +732,7 @@ void ChartWindow::MessageReceived(BMessage* message)
 
 		case kMsgTypeChangedLocal:
 			fChartView->SetChartType(SelectedType());
+			RequestDraw();
 			return;
 
 		case kMsgInsertLocal:
