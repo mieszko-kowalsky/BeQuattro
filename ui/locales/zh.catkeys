@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	1845112430
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3342313911
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		删除链接
 Grassetto	NamedStyleWindow		加粗
 Collegamento ipertestuale…	MainWindow		超链接…
 Testo:	NamedStyleWindow		文本：
+Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		运行宏
 Conteggio	MainWindow		计数
@@ -47,6 +48,7 @@ Stampa griglia	PageSetupWindow		打印网格线
 Collegamento ipertestuale	MainWindow		超链接
 Imposta area di stampa	MainWindow		设置打印区域
 Incolla speciale…	MainWindow		选择性粘贴…
+Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		所选内容中的重复值
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		值的数量与区域中的单元格数量不匹配。
 URL:	HyperlinkWindow		URL：
@@ -439,6 +441,7 @@ Errore	MainWindow		错误
 Colore testo…	SheetView		字体颜色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		低于平均值（而非高于）
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域或目标单元格无效：区域必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text

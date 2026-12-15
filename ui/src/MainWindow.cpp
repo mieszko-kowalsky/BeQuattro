@@ -67,6 +67,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <ctime>
 #include <cstdlib>
 #include <cstring>
 #include <vector>
@@ -264,6 +265,8 @@ static const uint32 kMsgAutoSum = 'asum';
 static const uint32 kMsgShowFunctionWizard = 'shfw';
 static const uint32 kMsgShowCommentWindow = 'shcw';
 static const uint32 kMsgShowHyperlinkWindow = 'shlw';
+static const uint32 kMsgInsertCurrentDate = 'insd';
+static const uint32 kMsgInsertCurrentTime = 'inst';
 static const uint32 kMsgShowValidationWindow = 'shvw';
 static const uint32 kMsgShowRemoveDuplicates = 'shrd';
 static const uint32 kMsgShowTextToColumns = 'shtt';
@@ -1654,6 +1657,8 @@ MainWindow::MainWindow()
 	// Revisione, non presente qui, Inserisci resta il posto migliore.
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Commento cella" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCommentWindow), kIconComment));
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Collegamento ipertestuale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowHyperlinkWindow), kIconHyperlink));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Data odierna"), new BMessage(kMsgInsertCurrentDate), kIconComment, ';'));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ora corrente"), new BMessage(kMsgInsertCurrentTime), kIconComment, ';', B_SHIFT_KEY));
 	insertMenu->AddSeparatorItem();
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Intervalli con nome" B_UTF8_ELLIPSIS), new BMessage(kMsgShowNames), kIconNamedRange));
 	menuBar->AddItem(insertMenu);
@@ -9415,6 +9420,23 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case kMsgInsertCurrentDate:
+		case kMsgInsertCurrentTime:
+		{
+			if (!fDoc || !fSheetView) break;
+			cell sel = fSheetView->Selection();
+			if (!fSheetView->GuardProtectedEdit(range(sel.h, sel.v, sel.h, sel.v))) break;
+			fSheetView->SaveUndoState(sel);
+			time_t now = time(NULL); struct tm tmBuf; localtime_r(&now, &tmBuf);
+			char buf[32];
+			if (message->what == kMsgInsertCurrentDate)
+				snprintf(buf, sizeof(buf), "%04d-%02d-%02d", tmBuf.tm_year + 1900, tmBuf.tm_mon + 1, tmBuf.tm_mday);
+			else
+				snprintf(buf, sizeof(buf), "%02d:%02d", tmBuf.tm_hour, tmBuf.tm_min);
+			fDoc->NewCell(sel, Value(buf), NULL);
+			RecalculateActiveWorkbook(&sel); fSheetView->Invalidate(); SelectionChanged(sel); DocumentChanged();
+			break;
+		}
 		case kMsgShowHyperlinkWindow:
 		{
 			if (!fDoc)

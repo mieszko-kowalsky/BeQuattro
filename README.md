@@ -60,6 +60,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Unified Format Cells dialog (`FormatCellsWindow`, `Ctrl+1` & context menu):** Added a 3-tab dialog (*Numbers* with live preview, *Font & Alignment*, and *Borders & Fill* with an interactive clickable cell-edge preview and color swatch tiles) accessible from `Format > Format cells…` (`Ctrl+1`) and right-click cell context menu.
 
+* **Automatic URL/mailto link detection & quick Date/Time insertion (`Ctrl+;` / `Ctrl+Shift+;`):** Typing `http://`, `https://`, or `mailto:` into any cell automatically creates a clickable hyperlink; added `Insert > Current Date` (`Ctrl+;`) and `Insert > Current Time` (`Ctrl+Shift+;`).
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

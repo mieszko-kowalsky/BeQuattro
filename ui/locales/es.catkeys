@@ -1,4 +1,4 @@
-1	Spanish	x-vnd.BeQuatro-BeQuatro	1845112430
+1	Spanish	x-vnd.BeQuatro-BeQuatro	3342313911
 Password	PasswordWindow		Contraseña
 Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
 Modifica	MainWindow		Editar
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		Quitar hipervínculo
 Grassetto	NamedStyleWindow		Negrita
 Collegamento ipertestuale…	MainWindow		Hipervínculo…
 Testo:	NamedStyleWindow		Texto:
+Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Ejecutar macro
 Conteggio	MainWindow		Recuento
@@ -47,6 +48,7 @@ Stampa griglia	PageSetupWindow		Imprimir líneas de cuadrícula
 Collegamento ipertestuale	MainWindow		Hipervínculo
 Imposta area di stampa	MainWindow		Establecer área de impresión
 Incolla speciale…	MainWindow		Pegado especial…
+Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		Valores duplicados en la selección
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		El número de valores no coincide con el número de celdas en el rango.
 URL:	HyperlinkWindow		URL:
@@ -439,6 +441,7 @@ Errore	MainWindow		Error
 Colore testo…	SheetView		Color de texto…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Por debajo del promedio (en lugar de por encima)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Rango de datos o celda de destino no válidos: el rango debe tener dos columnas (etiquetas, valores) con al menos una fila numérica, p. ej. A1:B5.
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text

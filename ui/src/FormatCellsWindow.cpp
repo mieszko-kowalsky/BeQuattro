@@ -112,8 +112,8 @@ FormatCellsWindow::FormatCellsWindow(BMessenger target)
 
 	// 1. Zakladka Liczby
 	BPopUpMenu* catM = new BPopUpMenu("cat");
-	const char* cats[] = { B_TRANSLATE("Generale"), B_TRANSLATE("Numero"), B_TRANSLATE("Valuta"), B_TRANSLATE("Percentuale"), B_TRANSLATE("Scientifico") };
-	for (int i = 0; i < 5; i++) catM->AddItem(new BMenuItem(cats[i], new BMessage(kMsgFcPreview)));
+	const char* cats[] = { B_TRANSLATE("Generale"), B_TRANSLATE("Numero"), B_TRANSLATE("Valuta"), B_TRANSLATE("Percentuale"), B_TRANSLATE("Scientifico"), B_TRANSLATE("Data") };
+	for (int i = 0; i < 6; i++) catM->AddItem(new BMenuItem(cats[i], new BMessage(kMsgFcPreview)));
 	catM->ItemAt(0)->SetMarked(true);
 	fCatField = new BMenuField("cat", B_TRANSLATE("Categoria:"), catM);
 	fDecimalsField = new BTextControl("dec", B_TRANSLATE("Posizioni decimali:"), "2", new BMessage(kMsgFcPreview));

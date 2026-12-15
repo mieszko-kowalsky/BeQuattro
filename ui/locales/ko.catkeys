@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	1845112430
+1	Korean	x-vnd.BeQuatro-BeQuatro	3342313911
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		링크 제거
 Grassetto	NamedStyleWindow		굵게
 Collegamento ipertestuale…	MainWindow		하이퍼링크…
 Testo:	NamedStyleWindow		텍스트:
+Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		매크로 실행
 Conteggio	MainWindow		개수
@@ -47,6 +48,7 @@ Stampa griglia	PageSetupWindow		눈금선 인쇄
 Collegamento ipertestuale	MainWindow		하이퍼링크
 Imposta area di stampa	MainWindow		인쇄 영역 설정
 Incolla speciale…	MainWindow		선택하여 붙여넣기…
+Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		선택 영역의 중복 값
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		값의 개수가 범위의 셀 개수와 일치하지 않습니다.
 URL:	HyperlinkWindow		URL:
@@ -439,6 +441,7 @@ Errore	MainWindow		오류
 Colore testo…	SheetView		글꼴 색…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		평균 미만(초과 대신)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		데이터 범위 또는 대상 셀이 올바르지 않습니다. 범위는 두 열(레이블, 값)이어야 하며 숫자 행이 하나 이상 있어야 합니다(예: A1:B5).
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text

@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	1845112430
+1	Arabic	x-vnd.BeQuatro-BeQuatro	3342313911
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		إزالة الارتباط
 Grassetto	NamedStyleWindow		غامق
 Collegamento ipertestuale…	MainWindow		ارتباط تشعبي…
 Testo:	NamedStyleWindow		النص:
+Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		تشغيل الماكرو
 Conteggio	MainWindow		العدد
@@ -47,6 +48,7 @@ Stampa griglia	PageSetupWindow		طباعة خطوط الشبكة
 Collegamento ipertestuale	MainWindow		ارتباط تشعبي
 Imposta area di stampa	MainWindow		تعيين منطقة الطباعة
 Incolla speciale…	MainWindow		لصق خاص…
+Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		القيم المكررة في التحديد
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		عدد القيم لا يتطابق مع عدد الخلايا في النطاق.
 URL:	HyperlinkWindow		URL:
@@ -439,6 +441,7 @@ Errore	MainWindow		خطأ
 Colore testo…	SheetView		لون الخط…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		أقل من المتوسط (بدلًا من أعلى منه)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة: يجب أن يحتوي النطاق على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text

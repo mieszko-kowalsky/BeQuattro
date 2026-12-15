@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	1845112430
+1	English	x-vnd.BeQuatro-BeQuatro	3342313911
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		Remove link
 Grassetto	NamedStyleWindow		Bold
 Collegamento ipertestuale…	MainWindow		Hyperlink…
 Testo:	NamedStyleWindow		Text:
+Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Run Macro
 Conteggio	MainWindow		Count
@@ -47,6 +48,7 @@ Stampa griglia	PageSetupWindow		Print gridlines
 Collegamento ipertestuale	MainWindow		Hyperlink
 Imposta area di stampa	MainWindow		Set print area
 Incolla speciale…	MainWindow		Paste special…
+Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		Duplicate values in selection
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		The number of values doesn't match the number of cells in the range.
 URL:	HyperlinkWindow		URL:
@@ -439,6 +441,7 @@ Errore	MainWindow		Error
 Colore testo…	SheetView		Text color…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Below average (instead of above)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Invalid data range or destination cell: the range must have two columns (labels, values) with at least one numeric row, e.g. A1:B5.
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text

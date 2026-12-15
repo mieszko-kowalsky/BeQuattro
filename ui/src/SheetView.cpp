@@ -1569,8 +1569,11 @@ void SheetView::FillDown()
 	for (int col = sel.left; col <= sel.right; col++)
 	{
 		cell src(col, sel.top);
-		for (int row = sel.top + 1; row <= sel.bottom; row++)
+		std::string srcLink = fDoc->GetHyperlink(src);
+		for (int row = sel.top + 1; row <= sel.bottom; row++) {
 			fDoc->CopyCell(fDoc, src, cell(col, row));
+			if (!srcLink.empty()) fDoc->SetHyperlink(cell(col, row), srcLink);
+		}
 	}
 
 	RecalculateOwningWorkbook(sel);
@@ -1598,8 +1601,11 @@ void SheetView::FillRight()
 	for (int row = sel.top; row <= sel.bottom; row++)
 	{
 		cell src(sel.left, row);
-		for (int col = sel.left + 1; col <= sel.right; col++)
+		std::string srcLink = fDoc->GetHyperlink(src);
+		for (int col = sel.left + 1; col <= sel.right; col++) {
 			fDoc->CopyCell(fDoc, src, cell(col, row));
+			if (!srcLink.empty()) fDoc->SetHyperlink(cell(col, row), srcLink);
+		}
 	}
 
 	RecalculateOwningWorkbook(sel);
@@ -5287,7 +5293,8 @@ void SheetView::MouseDown(BPoint where)
 	// selezionare/modificare una cella con un URL senza lanciare ogni
 	// volta il browser. Seleziona comunque la cella prima di uscire,
 	// stesso comportamento di un click normale.
-	if ((mods & B_CONTROL_KEY) && fDoc && fDoc->HasHyperlink(c))
+	int32 hlBtns = 0; if (msg) msg->FindInt32("buttons", &hlBtns);
+	if (!(mods & B_SHIFT_KEY) && !(hlBtns & B_SECONDARY_MOUSE_BUTTON) && clicks == 1 && fDoc && fDoc->HasHyperlink(c))
 	{
 		SetSelection(c);
 		MainWindow* win = dynamic_cast<MainWindow*>(Window());
@@ -5871,6 +5878,11 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 			BCursor cursor(B_CURSOR_ID_RESIZE_NORTH_WEST_SOUTH_EAST);
 			SetViewCursor(&cursor);
 		}
+		else if (hoverCursor == 5)
+		{
+			BCursor cursor(B_CURSOR_ID_FOLLOW_LINK);
+			SetViewCursor(&cursor);
+		}
 		else
 		{
 			BCursor cursor(B_CURSOR_ID_SYSTEM_DEFAULT);
@@ -5899,6 +5911,9 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 		cell hover(0, 0);
 		if (!overHeaders && fDoc) {
 			hover = CellAt(where);
+			if (fDoc->HasHyperlink(hover) && hoverCursor == 0) {
+				fHoverCursor = 5; BCursor lc(B_CURSOR_ID_FOLLOW_LINK); SetViewCursor(&lc);
+			}
 			// Cella unita: il commento vive sull'angolo in alto a sinistra
 			// (stesso principio di MouseDown/Draw), ma l'hover deve scattare
 			// ovunque dentro l'intervallo unito.
@@ -6000,6 +6015,13 @@ bool SheetView::HandleKey(char key, bool ctrl, bool shift)
 				c.h++;
 			SetSelection(c);
 			return true;
+		case ';':
+		case ':':
+			if (ctrl && Window()) {
+				Window()->PostMessage((shift || key == ':') ? 'inst' : 'insd');
+				return true;
+			}
+			return false;
 		case B_HOME:
 			c.Set(1, 1);
 			SetSelection(c);
@@ -6894,6 +6916,15 @@ void SheetView::CommitEditing(bool cancel, int moveH, int moveV)
 		try
 		{
 			TryToParseString(finalExpr.String(), editedCell, fDoc, true);
+		BString trimmedUrl(finalExpr);
+		trimmedUrl.Trim();
+		if (trimmedUrl.FindFirst(' ') < 0 && trimmedUrl.FindFirst('\t') < 0
+			&& (trimmedUrl.IFindFirst("http://") == 0
+				|| trimmedUrl.IFindFirst("https://") == 0
+				|| trimmedUrl.IFindFirst("mailto:") == 0))
+		{
+			fDoc->SetHyperlink(editedCell, trimmedUrl.String());
+		}
 		}
 		catch (...)
 		{

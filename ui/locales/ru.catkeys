@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	1845112430
+1	Russian	x-vnd.BeQuatro-BeQuatro	3342313911
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		Удалить ссылку
 Grassetto	NamedStyleWindow		Полужирный
 Collegamento ipertestuale…	MainWindow		Гиперссылка…
 Testo:	NamedStyleWindow		Текст:
+Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Выполнить макрос
 Conteggio	MainWindow		Счёт
@@ -47,6 +48,7 @@ Stampa griglia	PageSetupWindow		Печатать сетку
 Collegamento ipertestuale	MainWindow		Гиперссылка
 Imposta area di stampa	MainWindow		Задать область печати
 Incolla speciale…	MainWindow		Специальная вставка…
+Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		Повторяющиеся значения в выделении
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		Количество значений не совпадает с количеством ячеек в диапазоне.
 URL:	HyperlinkWindow		URL:
@@ -439,6 +441,7 @@ Errore	MainWindow		Ошибка
 Colore testo…	SheetView		Цвет текста…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Ниже среднего (вместо выше)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Неверный диапазон данных или целевая ячейка: диапазон должен содержать два столбца (подписи, значения) как минимум с одной числовой строкой, например A1:B5.
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
