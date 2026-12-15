@@ -78,6 +78,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Subtotals (`Data > Subtotals…`), Polish UTF-8 sorting & lossless Undo/Redo:** Added group subtotal and grand total insertion/removal (`SubtotalsWindow`), Polish diacritic alphabetical ordering (`Ą Ć Ę Ł Ń Ó Ś Ź Ż`), and `Ctrl+Z` / `Ctrl+Y` lossless `Value` snapshots.
 
+* **Row grouping & outline (`Data > Group Rows / Ungroup Rows` & row-header context menu):** Added interactive `[+]` / `[-]` collapse/expand brackets in the row header margin, keeping the group's top summary row visible when collapsed and automatically adjusting vertical scroll.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

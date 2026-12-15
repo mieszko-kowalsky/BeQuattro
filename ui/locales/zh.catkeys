@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	1774149523
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3270512173
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -56,6 +56,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		所选内容中的重�
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		值的数量与区域中的单元格数量不匹配。
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL：
+Raggruppa righe	MainWindow		Group Rows
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		数量：
 Scientifico	FormatCellsWindow		Scientific
@@ -295,8 +296,8 @@ Senza titolo	MainWindow		未命名
 Continua senza salvare	MainWindow		继续但不保存
 Intervallo numerico	ValidationWindow		数字范围
 Nome:	ScenarioWindow		名称：
-Abilita	MainWindow		启用
 Medio	MainWindow		中等
+Abilita	MainWindow		启用
 Collegamento ipertestuale	HyperlinkWindow		超链接
 Aggiorna	NamedStyleWindow		刷新
 Valori (separati da virgola):	ValidationWindow		值（以逗号分隔）：
@@ -399,6 +400,7 @@ Applica	NamedStyleWindow		应用
 Ordine pagine	PageSetupWindow		打印顺序
 Colore testo…	FormatCellsWindow		Text color…
 Personalizzato	CsvExportWindow		Custom
+Separa righe	SheetView		Ungroup Rows
 Massimo	Pivot		最大值
 Apertura del file in corso...	MainWindow		正在打开文件…
 Formato	MainWindow		格式
@@ -430,8 +432,8 @@ Nuovo dalla selezione	NamedStyleWindow		根据所选内容新建
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Combinato (barre+linee)	ChartWindow		组合图（柱形图+折线图）
 Elimina	ScenarioWindow		删除
+Combinato (barre+linee)	ChartWindow		组合图（柱形图+折线图）
 Impossibile aprire il file selezionato.	MainWindow		无法打开所选文件。
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		单变量求解可能未能找到 %s 的解。得到的最接近值为：%.6g（目标：%.6g）。%s 未被修改。
 Colore testo…	MainWindow		字体颜色…
@@ -543,8 +545,8 @@ Orizzontale	PageSetupWindow		水平
 Formattazione condizionale…	MainWindow		条件格式…
 Medio	BorderWindow		中等
 Esegui	GoalSeekWindow		求解
-Ordina decrescente	SheetView		降序排序
 Mostra	ScenarioWindow		显示
+Ordina decrescente	SheetView		降序排序
 Nessun bordo	MainWindow		无边框
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
@@ -560,6 +562,7 @@ Rinomina foglio	RenameSheetWindow		重命名工作表
 Opzioni serie	ChartSeriesOptionsWindow		系列选项
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		原生格式 (.ascd)
+Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		斜体
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		您尝试编辑的单元格受保护。要编辑它，请先解除单元格锁定（数据 > 解除锁定选定单元格），或取消工作表保护（数据 > 保护工作表）。
 Somma	MainWindow		求和
@@ -587,7 +590,6 @@ Ordina crescente	SheetView		升序排序
 Inserisci	MainWindow		插入
 Aggiungi/Aggiorna	ScenarioWindow		添加/更新
 Dati	MainWindow		数据
-Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		无法排序：所选内容包含合并单元格。请先取消合并单元格再排序。
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		表格样式
 Elimina colonna	SheetView		删除列
@@ -607,7 +609,6 @@ Colore sfondo…	MainWindow		背景颜色…
 Spesso	BorderWindow		粗
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
-Ordina	SheetView		排序
 Seleziona una cella dentro una tabella strutturata.	MainWindow		请选择结构化表格内的一个单元格。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		已找到 %s 的值，使 %s 达到 %.6g（实际得到：%.6g）。
 Area	ChartWindow		面积图
@@ -631,6 +632,7 @@ Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		运行宏 \"%s\" 时�
 Apri	MainWindow		打开
 Mostra lo splash screen all'avvio	PreferencesWindow		启动时显示启动画面
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
+Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A

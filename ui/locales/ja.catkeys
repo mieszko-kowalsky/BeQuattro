@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	1774149523
+1	Japanese	x-vnd.BeQuatro-BeQuatro	3270512173
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -56,6 +56,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		選択範囲内の重�
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		値の数が範囲内のセルの数と一致しません。
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
+Raggruppa righe	MainWindow		Group Rows
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		値の数:
 Scientifico	FormatCellsWindow		Scientific
@@ -295,8 +296,8 @@ Senza titolo	MainWindow		名称未設定
 Continua senza salvare	MainWindow		保存しないで続ける
 Intervallo numerico	ValidationWindow		数値の範囲
 Nome:	ScenarioWindow		名前:
-Abilita	MainWindow		有効にする
 Medio	MainWindow		中線
+Abilita	MainWindow		有効にする
 Collegamento ipertestuale	HyperlinkWindow		ハイパーリンク
 Aggiorna	NamedStyleWindow		更新
 Valori (separati da virgola):	ValidationWindow		元の値 (カンマ区切り):
@@ -399,6 +400,7 @@ Applica	NamedStyleWindow		適用
 Ordine pagine	PageSetupWindow		ページの方向
 Colore testo…	FormatCellsWindow		Text color…
 Personalizzato	CsvExportWindow		Custom
+Separa righe	SheetView		Ungroup Rows
 Massimo	Pivot		最大
 Apertura del file in corso...	MainWindow		ファイルを開いています...
 Formato	MainWindow		書式
@@ -430,8 +432,8 @@ Nuovo dalla selezione	NamedStyleWindow		選択範囲から新規作成
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Combinato (barre+linee)	ChartWindow		組み合わせ (棒+折れ線)
 Elimina	ScenarioWindow		削除
+Combinato (barre+linee)	ChartWindow		組み合わせ (棒+折れ線)
 Impossibile aprire il file selezionato.	MainWindow		選択したファイルを開けませんでした。
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		ゴールシークは %s の解を見つけられなかった可能性があります。得られた最も近い値: %.6g (目標値: %.6g)。%s は変更されていません。
 Colore testo…	MainWindow		フォントの色…
@@ -543,8 +545,8 @@ Orizzontale	PageSetupWindow		水平
 Formattazione condizionale…	MainWindow		条件付き書式…
 Medio	BorderWindow		中線
 Esegui	GoalSeekWindow		実行
-Ordina decrescente	SheetView		降順で並べ替え
 Mostra	ScenarioWindow		表示
+Ordina decrescente	SheetView		降順で並べ替え
 Nessun bordo	MainWindow		枠なし
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
@@ -560,6 +562,7 @@ Rinomina foglio	RenameSheetWindow		シート名の変更
 Opzioni serie	ChartSeriesOptionsWindow		系列のオプション
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		ネイティブ形式 (.ascd)
+Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		斜体
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		変更しようとしているセルは保護されています。変更するには、まずセルのロックを解除する (データ > 選択したセルのロックを解除) か、シートの保護を解除してください (データ > シートの保護)。
 Somma	MainWindow		合計
@@ -587,7 +590,6 @@ Ordina crescente	SheetView		昇順で並べ替え
 Inserisci	MainWindow		挿入
 Aggiungi/Aggiorna	ScenarioWindow		追加/更新
 Dati	MainWindow		データ
-Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		並べ替えできません。選択範囲に結合されたセルが含まれています。並べ替える前にセルの結合を解除してください。
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		テーブルスタイル
 Elimina colonna	SheetView		列の削除
@@ -607,7 +609,6 @@ Colore sfondo…	MainWindow		塗りつぶしの色…
 Spesso	BorderWindow		太線
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
-Ordina	SheetView		並べ替え
 Seleziona una cella dentro una tabella strutturata.	MainWindow		テーブル内のセルを選択してください。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s を %.6g にする %s の値が見つかりました (結果: %.6g)。
 Area	ChartWindow		面
@@ -631,6 +632,7 @@ Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		マクロ \"%s\" の�
 Apri	MainWindow		開く
 Mostra lo splash screen all'avvio	PreferencesWindow		起動時にスプラッシュ画面を表示
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
+Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A

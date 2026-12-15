@@ -267,6 +267,8 @@ static const uint32 kMsgSortAscending = 'asta';
 static const uint32 kMsgSortDescending = 'astd';
 static const uint32 kMsgShowMultiSort = 'shms';
 static const uint32 kMsgShowSubtotals = 'shsb';
+static const uint32 kMsgGroupRows = 'grpr';
+static const uint32 kMsgUngroupRows = 'ugrp';
 static const uint32 kMsgInsertRows = 'ainr';
 static const uint32 kMsgInsertColumns = 'ainc';
 static const uint32 kMsgDeleteRows = 'adlr';
@@ -1520,6 +1522,9 @@ MainWindow::MainWindow()
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina decrescente"), new BMessage(kMsgSortDescending), kIconSortDescending));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina personalizzato" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMultiSort), kIconSortAscending));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Subtotali" B_UTF8_ELLIPSIS), new BMessage(kMsgShowSubtotals), kIconAutoSum));
+	dataMenu->AddSeparatorItem();
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Raggruppa righe"), new BMessage(kMsgGroupRows), kIconInsertRow));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Separa righe"), new BMessage(kMsgUngroupRows), kIconDelete));
 	dataMenu->AddSeparatorItem();
 	// Convalida dati (Fase 13, spostata qui da Formato -- vedi il
 	// commento li'): si applica a tutta la selezione, come il vero
@@ -9019,6 +9024,12 @@ void MainWindow::MessageReceived(BMessage* message)
 			fSheetView->FillRight();
 			break;
 
+		case kMsgGroupRows:
+			if (fSheetView) fSheetView->GroupSelectedRows();
+			break;
+		case kMsgUngroupRows:
+			if (fSheetView) fSheetView->UngroupSelectedRows();
+			break;
 		case kMsgShowSubtotals:
 		{
 			if (!fDoc || !fSheetView) break;

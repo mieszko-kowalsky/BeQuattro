@@ -597,6 +597,9 @@ public:
 	// che condivide le stesse colonne).
 	void SetAutoFilter(range headerRange);
 	void ClearAutoFilter();
+	void GroupSelectedRows();
+	void UngroupSelectedRows();
+	void ToggleRowGroup(int idx);
 	void RecomputeAutoFilterVisibility();
 	bool HasAutoFilter() const { return fHasAutoFilter; }
 	range AutoFilterRange() const { return fAutoFilterRange; }
@@ -1299,6 +1302,8 @@ private:
 	// Stessa idea, per eCondIconSet (Tier 3, Fase C).
 	std::map<cell, IconSetInfo> fCondFormatIcons;
 
+	struct RowGroup { int top; int bottom; bool collapsed; };
+	std::vector<RowGroup> fRowGroups;
 	bool fHasAutoFilter;
 	range fAutoFilterRange;
 	std::map<int, std::vector<BString> > fFilterHiddenValues;

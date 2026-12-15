@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	1774149523
+1	English	x-vnd.BeQuatro-BeQuatro	3270512173
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -56,6 +56,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		Duplicate values in se
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		The number of values doesn't match the number of cells in the range.
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
+Raggruppa righe	MainWindow		Group Rows
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		How many values:
 Scientifico	FormatCellsWindow		Scientific
@@ -295,8 +296,8 @@ Senza titolo	MainWindow		Untitled
 Continua senza salvare	MainWindow		Continue without saving
 Intervallo numerico	ValidationWindow		Number range
 Nome:	ScenarioWindow		Name:
-Abilita	MainWindow		Enable
 Medio	MainWindow		Medium
+Abilita	MainWindow		Enable
 Collegamento ipertestuale	HyperlinkWindow		Hyperlink
 Aggiorna	NamedStyleWindow		Update
 Valori (separati da virgola):	ValidationWindow		Values (comma-separated):
@@ -399,6 +400,7 @@ Applica	NamedStyleWindow		Apply
 Ordine pagine	PageSetupWindow		Page order
 Colore testo…	FormatCellsWindow		Text color…
 Personalizzato	CsvExportWindow		Custom
+Separa righe	SheetView		Ungroup Rows
 Massimo	Pivot		Maximum
 Apertura del file in corso...	MainWindow		Opening file...
 Formato	MainWindow		Format
@@ -430,8 +432,8 @@ Nuovo dalla selezione	NamedStyleWindow		New from selection
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Combinato (barre+linee)	ChartWindow		Combo (bars+lines)
 Elimina	ScenarioWindow		Delete
+Combinato (barre+linee)	ChartWindow		Combo (bars+lines)
 Impossibile aprire il file selezionato.	MainWindow		Couldn't open the selected file.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Goal Seek may not have found a solution for %s. Closest value reached: %.6g (target: %.6g). %s was not changed.
 Colore testo…	MainWindow		Text color…
@@ -543,8 +545,8 @@ Orizzontale	PageSetupWindow		Horizontal
 Formattazione condizionale…	MainWindow		Conditional formatting…
 Medio	BorderWindow		Medium
 Esegui	GoalSeekWindow		Run
-Ordina decrescente	SheetView		Sort descending
 Mostra	ScenarioWindow		Show
+Ordina decrescente	SheetView		Sort descending
 Nessun bordo	MainWindow		No border
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
@@ -560,6 +562,7 @@ Rinomina foglio	RenameSheetWindow		Rename sheet
 Opzioni serie	ChartSeriesOptionsWindow		Series options
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		Native format (.ascd)
+Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		Italic
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		The cell you're trying to edit is protected. To edit it, first unlock the cell (Data > Unlock selected cells) or turn off sheet protection (Data > Protect sheet).
 Somma	MainWindow		Sum
@@ -587,7 +590,6 @@ Ordina crescente	SheetView		Sort ascending
 Inserisci	MainWindow		Insert
 Aggiungi/Aggiorna	ScenarioWindow		Add/Update
 Dati	MainWindow		Data
-Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		Can't sort: the selection contains a merged cell. Split the cells before sorting.
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Table style
 Elimina colonna	SheetView		Delete column
@@ -607,7 +609,6 @@ Colore sfondo…	MainWindow		Background color…
 Spesso	BorderWindow		Thick
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
-Ordina	SheetView		Sort
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Select a cell inside a structured table.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Found a value for %s that drives %s to %.6g (reached: %.6g).
 Area	ChartWindow		Area
@@ -631,6 +632,7 @@ Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Error running macro \
 Apri	MainWindow		Open
 Mostra lo splash screen all'avvio	PreferencesWindow		Show the splash screen at startup
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
+Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		Vertical
 Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A

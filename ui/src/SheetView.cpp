@@ -823,6 +823,46 @@ void SheetView::SetAutoFilter(range headerRange)
 	Invalidate();
 }
 
+void SheetView::GroupSelectedRows()
+{
+	range sel = SelectionRange();
+	if (sel.bottom <= sel.top) return;
+	for (size_t i = 0; i < fRowGroups.size(); i++)
+		if (fRowGroups[i].top == sel.top && fRowGroups[i].bottom == sel.bottom) return;
+	RowGroup g = { sel.top, sel.bottom, false };
+	fRowGroups.push_back(g);
+	std::sort(fRowGroups.begin(), fRowGroups.end(), [](const RowGroup& a, const RowGroup& b) { return a.top < b.top; });
+	Invalidate();
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
+}
+
+void SheetView::UngroupSelectedRows()
+{
+	range sel = SelectionRange();
+	for (int i = (int)fRowGroups.size() - 1; i >= 0; i--) {
+		if (fRowGroups[i].bottom >= sel.top && fRowGroups[i].top <= sel.bottom) {
+			for (int r = fRowGroups[i].top; r <= fRowGroups[i].bottom; r++) fRowHidden[r - 1] = false;
+			fRowGroups.erase(fRowGroups.begin() + i);
+		}
+	}
+	RebuildRowOffsets(); UpdateCanvasSize(); FixupScrollBars(); Invalidate();
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
+}
+
+void SheetView::ToggleRowGroup(int idx)
+{
+	if (idx < 0 || idx >= (int)fRowGroups.size()) return;
+	fRowGroups[idx].collapsed = !fRowGroups[idx].collapsed;
+	fRowHidden[fRowGroups[idx].top - 1] = false;
+	for (int r = fRowGroups[idx].top + 1; r <= fRowGroups[idx].bottom; r++)
+		fRowHidden[r - 1] = fRowGroups[idx].collapsed;
+	RebuildRowOffsets(); UpdateCanvasSize(); FixupScrollBars();
+	float grpTopY = fRowOffsets[fRowGroups[idx].top - 1];
+	if (grpTopY < Bounds().top) ScrollTo(BPoint(Bounds().left, grpTopY));
+	Invalidate();
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
+}
+
 void SheetView::ClearAutoFilter()
 {
 	fHasAutoFilter = false;
@@ -1103,6 +1143,11 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	menu.AddItem(insertColItem);
 	BMenuItem* deleteRowItem = new CtxIconItem(B_TRANSLATE("Elimina riga"), NULL, kIconDelete);
 	menu.AddItem(deleteRowItem);
+	menu.AddSeparatorItem();
+	BMenuItem* groupRowItem = new CtxIconItem(B_TRANSLATE("Raggruppa righe"), NULL, kIconInsertRow);
+	menu.AddItem(groupRowItem);
+	BMenuItem* ungroupRowItem = new CtxIconItem(B_TRANSLATE("Separa righe"), NULL, kIconDelete);
+	menu.AddItem(ungroupRowItem);
 	BMenuItem* deleteColItem = new CtxIconItem(B_TRANSLATE("Elimina colonna"), NULL, kIconDelete);
 	menu.AddItem(deleteColItem);
 	menu.AddSeparatorItem();
@@ -1182,6 +1227,10 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 		InsertColumns();
 	else if (chosen == deleteRowItem)
 		DeleteRows();
+	else if (chosen == groupRowItem)
+		GroupSelectedRows();
+	else if (chosen == ungroupRowItem)
+		UngroupSelectedRows();
 	else if (chosen == deleteColItem)
 		DeleteColumns();
 	else if (chosen == sortAscItem)
@@ -7256,6 +7305,26 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 	for (int r = 1; r <= fFrozenRows && r < kRowCount; r++) { if (fRowHidden[r - 1]) continue; float y = fRowOffsets[r]; v->StrokeLine(BPoint(0, y), BPoint(b.right, y)); }
 	for (int r = fr; r <= lr && r < kRowCount; r++) { if (fRowHidden[r - 1]) continue; float y = fRowOffsets[r] - sy; v->StrokeLine(BPoint(0, y), BPoint(b.right, y)); }
 	range sel = SelectionRange();
+	for (size_t i = 0; i < fRowGroups.size(); i++) {
+		const RowGroup& g = fRowGroups[i];
+		float y1 = fRowOffsets[g.top - 1] - (g.top <= fFrozenRows ? 0 : sy);
+		float y2 = fRowOffsets[g.bottom] - (g.bottom <= fFrozenRows ? 0 : sy);
+		if (y2 < 0 || y1 > b.bottom) continue;
+		float bx = b.right - 13.0f;
+		BRect btn(bx, y1 + 3.0f, bx + 9.0f, y1 + 12.0f);
+		if (!g.collapsed && y2 > btn.bottom + 3.0f) {
+			v->SetHighColor(60, 105, 185);
+			v->StrokeLine(BPoint(bx + 4.5f, btn.bottom), BPoint(bx + 4.5f, y2 - 3.0f));
+			v->StrokeLine(BPoint(bx + 4.5f, y2 - 3.0f), BPoint(b.right - 2.0f, y2 - 3.0f));
+		}
+		v->SetHighColor(g.collapsed ? rgb_color{225, 236, 252, 255} : rgb_color{248, 250, 253, 255});
+		v->FillRect(btn);
+		v->SetHighColor(45, 90, 175);
+		v->StrokeRect(btn);
+		v->StrokeLine(BPoint(btn.left + 2.0f, btn.top + 4.5f), BPoint(btn.right - 2.0f, btn.top + 4.5f));
+		if (g.collapsed)
+			v->StrokeLine(BPoint(btn.left + 4.5f, btn.top + 2.0f), BPoint(btn.left + 4.5f, btn.bottom - 2.0f));
+	}
 	if (sel.top >= 1 && sel.bottom <= kRowCount) {
 		float y1 = fRowOffsets[sel.top - 1] - (sel.top <= fFrozenRows ? 0 : sy);
 		float y2 = fRowOffsets[sel.bottom] - (sel.bottom <= fFrozenRows ? 0 : sy);
@@ -7302,6 +7371,13 @@ void SheetView::HandleExternalColumnHeaderMouseUp(BPoint w) { MouseUp(w); }
 
 void SheetView::HandleExternalRowHeaderMouseDown(BView* v, BPoint w)
 {
+	float sy = Bounds().top;
+	for (size_t i = 0; i < fRowGroups.size(); i++) {
+		const RowGroup& g = fRowGroups[i];
+		float y1 = fRowOffsets[g.top - 1] - (g.top <= fFrozenRows ? 0 : sy);
+		BRect btn(v->Bounds().right - 15, y1, v->Bounds().right - 1, y1 + 15);
+		if (btn.Contains(w)) { ToggleRowGroup((int)i); return; }
+	}
 	BPoint mapped(Bounds().left, w.y + Bounds().top);
 	int32 btns = 0; if (Window() && Window()->CurrentMessage()) Window()->CurrentMessage()->FindInt32("buttons", &btns);
 	if (btns & B_SECONDARY_MOUSE_BUTTON) { ShowRowHeaderContextMenu(RowAtY(mapped.y), ConvertFromScreen(v->ConvertToScreen(w))); return; }

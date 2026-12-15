@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	1774149523
+1	Arabic	x-vnd.BeQuatro-BeQuatro	3270512173
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -56,6 +56,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		القيم المكر�
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		عدد القيم لا يتطابق مع عدد الخلايا في النطاق.
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
+Raggruppa righe	MainWindow		Group Rows
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		عدد القيم:
 Scientifico	FormatCellsWindow		Scientific
@@ -295,8 +296,8 @@ Senza titolo	MainWindow		بلا عنوان
 Continua senza salvare	MainWindow		المتابعة دون حفظ
 Intervallo numerico	ValidationWindow		نطاق رقمي
 Nome:	ScenarioWindow		الاسم:
-Abilita	MainWindow		تفعيل
 Medio	MainWindow		متوسط
+Abilita	MainWindow		تفعيل
 Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
 Aggiorna	NamedStyleWindow		تحديث
 Valori (separati da virgola):	ValidationWindow		القيم (مفصولة بفواصل):
@@ -399,6 +400,7 @@ Applica	NamedStyleWindow		تطبيق
 Ordine pagine	PageSetupWindow		ترتيب الصفحات
 Colore testo…	FormatCellsWindow		Text color…
 Personalizzato	CsvExportWindow		Custom
+Separa righe	SheetView		Ungroup Rows
 Massimo	Pivot		الحد الأقصى
 Apertura del file in corso...	MainWindow		جارٍ فتح الملف...
 Formato	MainWindow		تنسيق
@@ -430,8 +432,8 @@ Nuovo dalla selezione	NamedStyleWindow		جديد من التحديد
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Elimina	ScenarioWindow		حذف
+Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Impossibile aprire il file selezionato.	MainWindow		تعذر فتح الملف المحدد.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		قد لا تكون عملية الوصول إلى الهدف قد وجدت حلًا لـ %s. أقرب قيمة تم الحصول عليها: %.6g (الهدف: %.6g). لم يتم تعديل %s.
 Colore testo…	MainWindow		لون الخط…
@@ -543,8 +545,8 @@ Orizzontale	PageSetupWindow		أفقي
 Formattazione condizionale…	MainWindow		التنسيق الشرطي…
 Medio	BorderWindow		متوسط
 Esegui	GoalSeekWindow		تشغيل
-Ordina decrescente	SheetView		فرز تنازلي
 Mostra	ScenarioWindow		إظهار
+Ordina decrescente	SheetView		فرز تنازلي
 Nessun bordo	MainWindow		بلا حدود
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
@@ -560,6 +562,7 @@ Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
 Opzioni serie	ChartSeriesOptionsWindow		خيارات السلسلة
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		التنسيق الأصلي (.ascd)
+Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		مائل
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		الخلية التي تحاول تعديلها محمية. لتعديلها، قم أولًا بإلغاء تأمين الخلية (البيانات > إلغاء تأمين الخلايا المحددة) أو قم بإلغاء حماية الورقة (البيانات > حماية الورقة).
 Somma	MainWindow		المجموع
@@ -587,7 +590,6 @@ Ordina crescente	SheetView		فرز تصاعدي
 Inserisci	MainWindow		إدراج
 Aggiungi/Aggiorna	ScenarioWindow		إضافة/تحديث
 Dati	MainWindow		البيانات
-Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		لا يمكن الفرز: يحتوي التحديد على خلية مدمجة. قم بإلغاء دمج الخلايا قبل الفرز.
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		نمط الجدول
 Elimina colonna	SheetView		حذف عمود
@@ -607,7 +609,6 @@ Colore sfondo…	MainWindow		لون التعبئة…
 Spesso	BorderWindow		سميك
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
-Ordina	SheetView		فرز
 Seleziona una cella dentro una tabella strutturata.	MainWindow		حدد خلية داخل جدول منظم.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		تم العثور على قيمة لـ %s تؤدي بـ %s إلى %.6g (تم الحصول على: %.6g).
 Area	ChartWindow		منطقة
@@ -631,6 +632,7 @@ Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		خطأ في تشغي�
 Apri	MainWindow		فتح
 Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة البدء عند التشغيل
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
+Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		رأسي
 Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A

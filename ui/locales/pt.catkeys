@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuatro-BeQuatro	1774149523
+1	Portuguese	x-vnd.BeQuatro-BeQuatro	3270512173
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -56,6 +56,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		Valores duplicados na 
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		O número de valores não corresponde ao número de células no intervalo.
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
+Raggruppa righe	MainWindow		Group Rows
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		Quantos valores:
 Scientifico	FormatCellsWindow		Scientific
@@ -295,8 +296,8 @@ Senza titolo	MainWindow		Sem título
 Continua senza salvare	MainWindow		Continuar sem guardar
 Intervallo numerico	ValidationWindow		Intervalo numérico
 Nome:	ScenarioWindow		Nome:
-Abilita	MainWindow		Ativar
 Medio	MainWindow		Médio
+Abilita	MainWindow		Ativar
 Collegamento ipertestuale	HyperlinkWindow		Hiperligação
 Aggiorna	NamedStyleWindow		Atualizar
 Valori (separati da virgola):	ValidationWindow		Valores (separados por vírgula):
@@ -399,6 +400,7 @@ Applica	NamedStyleWindow		Aplicar
 Ordine pagine	PageSetupWindow		Ordem das páginas
 Colore testo…	FormatCellsWindow		Text color…
 Personalizzato	CsvExportWindow		Custom
+Separa righe	SheetView		Ungroup Rows
 Massimo	Pivot		Máximo
 Apertura del file in corso...	MainWindow		A abrir o ficheiro...
 Formato	MainWindow		Format & Numbers
@@ -430,8 +432,8 @@ Nuovo dalla selezione	NamedStyleWindow		Novo a partir da seleção
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Combinato (barre+linee)	ChartWindow		Combinado (barras+linhas)
 Elimina	ScenarioWindow		Eliminar
+Combinato (barre+linee)	ChartWindow		Combinado (barras+linhas)
 Impossibile aprire il file selezionato.	MainWindow		Não foi possível abrir o ficheiro selecionado.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		A funcionalidade Atingir meta pode não ter encontrado uma solução para %s. Valor mais próximo obtido: %.6g (meta: %.6g). %s não foi alterada.
 Colore testo…	MainWindow		Cor do texto…
@@ -543,8 +545,8 @@ Orizzontale	PageSetupWindow		Horizontal
 Formattazione condizionale…	MainWindow		Formatação condicional…
 Medio	BorderWindow		Médio
 Esegui	GoalSeekWindow		Executar
-Ordina decrescente	SheetView		Ordenar de forma decrescente
 Mostra	ScenarioWindow		Mostrar
+Ordina decrescente	SheetView		Ordenar de forma decrescente
 Nessun bordo	MainWindow		Sem contorno
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
@@ -560,6 +562,7 @@ Rinomina foglio	RenameSheetWindow		Mudar o nome da folha
 Opzioni serie	ChartSeriesOptionsWindow		Opções da série
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Formato nativo (.ascd)	MainWindow		Formato nativo (.ascd)
+Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		Itálico
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		A célula que está a tentar editar está protegida. Para a editar, desbloqueie primeiro a célula (Dados > Desbloquear células selecionadas) ou desative a proteção da folha (Dados > Proteger folha).
 Somma	MainWindow		Soma
@@ -587,7 +590,6 @@ Ordina crescente	SheetView		Ordenar de forma crescente
 Inserisci	MainWindow		Inserir
 Aggiungi/Aggiorna	ScenarioWindow		Adicionar/Atualizar
 Dati	MainWindow		Dados
-Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		Não é possível ordenar: a seleção contém uma célula combinada. Divida as células antes de ordenar.
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Estilo de tabela
 Elimina colonna	SheetView		Eliminar coluna
@@ -607,7 +609,6 @@ Colore sfondo…	MainWindow		Cor de fundo…
 Spesso	BorderWindow		Grosso
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
-Ordina	SheetView		Ordenar
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Selecione uma célula dentro de uma tabela estruturada.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Encontrado um valor para %s que leva %s a %.6g (obtido: %.6g).
 Area	ChartWindow		Área
@@ -631,6 +632,7 @@ Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Erro ao executar a ma
 Apri	MainWindow		Abrir
 Mostra lo splash screen all'avvio	PreferencesWindow		Mostrar o ecrã inicial ao arrancar
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
+Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		Vertical
 Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A
