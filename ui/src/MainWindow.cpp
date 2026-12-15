@@ -994,6 +994,35 @@ static const float kFontSizeChoices[] = {
 // puo' essere una costante fissa, dipende da cosa e' davvero
 // installato. "target" riceve kMsgSetFontFamily con la famiglia scelta
 // in "family" (stringa).
+class FontPreviewMenuItem : public BMenuItem {
+public:
+	FontPreviewMenuItem(const char* family, BMessage* msg)
+		: BMenuItem(family, msg), fPreviewFont(be_plain_font)
+	{
+		BString s(family);
+		if (s.IFindFirst("Emoji") < 0 && s.IFindFirst("Symbol") < 0)
+			fPreviewFont.SetFamilyAndStyle(family, NULL);
+	}
+protected:
+	virtual void GetContentSize(float* w, float* h) {
+		BMenuItem::GetContentSize(w, h);
+		if (w) *w = std::max(*w, fPreviewFont.StringWidth(Label()) + 8.0f);
+		font_height fh; fPreviewFont.GetHeight(&fh);
+		float needed = ceilf(fh.ascent + fh.descent + fh.leading) + 4.0f;
+		if (h && *h < needed) *h = needed;
+	}
+	virtual void DrawContent() {
+		if (BMenu* m = Menu()) {
+			BFont old; m->GetFont(&old);
+			m->SetFont(&fPreviewFont);
+			BMenuItem::DrawContent();
+			m->SetFont(&old);
+		} else BMenuItem::DrawContent();
+	}
+private:
+	BFont fPreviewFont;
+};
+
 static BMenuField* BuildFontFamilyField(BHandler* target)
 {
 	BPopUpMenu* menu = new BPopUpMenu("fontFamilyMenu");
@@ -1005,7 +1034,7 @@ static BMenuField* BuildFontFamilyField(BHandler* target)
 			continue;
 		BMessage* msg = new BMessage(kMsgSetFontFamily);
 		msg->AddString("family", name);
-		BMenuItem* item = new BMenuItem(name, msg);
+		BMenuItem* item = new FontPreviewMenuItem(name, msg);
 		item->SetTarget(target);
 		menu->AddItem(item);
 	}

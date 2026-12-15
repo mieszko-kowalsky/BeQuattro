@@ -48,6 +48,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **External disk-based `.catalog` localization & stripped release binary (~1.8 MB):** Built `.catalog` files into `locale/catalogs/<signature>/` on disk instead of embedding all 13 languages into the executable, and stripped debug symbols prior to `xres` resource attachment so the binary shrinks from ~20 MB to ~1.8 MB while keeping full HVIF icon and function table resources.
 
+* **Live font family preview in toolbar dropdown (`FontPreviewMenuItem`):** Renders each installed font family name in its own typeface inside the toolbar font selector (with safe plain-font fallback for symbolic/emoji fonts).
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan
