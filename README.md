@@ -80,6 +80,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Row grouping & outline (`Data > Group Rows / Ungroup Rows` & row-header context menu):** Added interactive `[+]` / `[-]` collapse/expand brackets in the row header margin, keeping the group's top summary row visible when collapsed and automatically adjusting vertical scroll.
 
+* **Formula parenthesis matching (`HighlightMatchingParens`):** Highlights matching `(` and `)` pairs in bold blue (or unmatched parentheses in red) in both the in-cell editor and the top formula bar.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

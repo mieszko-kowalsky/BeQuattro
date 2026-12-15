@@ -8524,10 +8524,61 @@ void MainWindow::CommitFormulaBar()
 	fSheetView->MakeFocus(true);
 }
 
+static void HighlightMatchingParens(BTextView* tv) {
+	if (!tv) return;
+	const char* t = tv->Text();
+	int32 len = tv->TextLength();
+	rgb_color black = (tv->ViewColor().red < 128) ? ui_color(B_DOCUMENT_TEXT_COLOR) : rgb_color{0, 0, 0, 255};
+	tv->SetStylable(true);
+	tv->SetFontAndColor(0, len, be_plain_font, B_FONT_ALL, &black);
+	if (!t || len == 0 || t[0] != '=') return;
+	int32 s = 0, e = 0; tv->GetSelection(&s, &e);
+	if (s != e) return;
+	int32 p = -1;
+	if (s > 0 && (t[s - 1] == '(' || t[s - 1] == ')')) p = s - 1;
+	else if (s < len && (t[s] == '(' || t[s] == ')')) p = s;
+	if (p < 0) return;
+	int32 match = -1;
+	if (t[p] == '(') {
+		int d = 0;
+		for (int32 i = p; i < len; i++) {
+			if (t[i] == '(') d++;
+			else if (t[i] == ')') { d--; if (d == 0) { match = i; break; } }
+		}
+	} else {
+		int d = 0;
+		for (int32 i = p; i >= 0; i--) {
+			if (t[i] == ')') d++;
+			else if (t[i] == '(') { d--; if (d == 0) { match = i; break; } }
+		}
+	}
+	bool dark = (tv->ViewColor().red < 128);
+	rgb_color okCol = dark ? rgb_color{95, 175, 255, 255} : rgb_color{20, 95, 215, 255};
+	rgb_color errCol = dark ? rgb_color{255, 95, 95, 255} : rgb_color{215, 35, 35, 255};
+	if (match >= 0) {
+		tv->SetFontAndColor(p, p + 1, be_bold_font, B_FONT_ALL, &okCol);
+		tv->SetFontAndColor(match, match + 1, be_bold_font, B_FONT_ALL, &okCol);
+	} else {
+		tv->SetFontAndColor(p, p + 1, be_bold_font, B_FONT_ALL, &errCol);
+	}
+}
+
 void MainWindow::SyncFormulaBarFromEditor(const char* text)
 {
-	if (fFormulaBar && strcmp(fFormulaBar->Text(), text ? text : "") != 0)
-		fFormulaBar->SetText(text ? text : "");
+	if (fFormulaBar) {
+		if (strcmp(fFormulaBar->Text(), text ? text : "") != 0)
+			fFormulaBar->SetText(text ? text : "");
+		if (fFormulaBar->TextView()) {
+			int32 l = fFormulaBar->TextView()->TextLength();
+			fFormulaBar->TextView()->Select(l, l);
+			HighlightMatchingParens(fFormulaBar->TextView());
+		}
+	}
+		if (fFormulaBar->TextView()) {
+			int32 l = fFormulaBar->TextView()->TextLength();
+			fFormulaBar->TextView()->Select(l, l);
+			HighlightMatchingParens(fFormulaBar->TextView());
+		}
 }
 
 void MainWindow::SetCellMode(bool editing)
@@ -8973,6 +9024,7 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 
 		case kMsgFormulaModified:
+			if (fFormulaBar) HighlightMatchingParens(fFormulaBar->TextView());
 			SetCellMode(true);
 			if (fFormulaBar && fFormulaBar->TextView() && fFormulaBar->TextView()->IsFocus()) {
 				BString txt(fFormulaBar->Text());
