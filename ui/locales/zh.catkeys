@@ -1,9 +1,10 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	130059987
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	1845112430
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
 (nessuno)	MainWindow		(无)
 Salva	HyperlinkWindow		保存
+Tutti i bordi	FormatCellsWindow		All borders
 Esegui macro…	MainWindow		运行宏…
 Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		数值计数
@@ -11,10 +12,13 @@ Rimuovi collegamento	HyperlinkWindow		删除链接
 Grassetto	NamedStyleWindow		加粗
 Collegamento ipertestuale…	MainWindow		超链接…
 Testo:	NamedStyleWindow		文本：
+Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		运行宏
 Conteggio	MainWindow		计数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		查找能使公式单元格达到目标值的变化单元格的值：
+Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
+Destra	FormatCellsWindow		Right
 Corsivo	SheetView		斜体
 Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
@@ -27,6 +31,7 @@ Nessun valore positivo da mostrare.	Chart		没有可显示的正值。
 Preferenze…	MainWindow		首选项…
 Bordo superiore	MainWindow		上边框
 Intervallo dati:	ChartWindow		Data range:
+Anteprima:	FormatCellsWindow		Preview:
 Elimina riga	MainWindow		删除行
 Incolla	PasteSpecialWindow		粘贴
 Cartella backup (vuota = accanto al file):	PreferencesWindow		备份文件夹（留空表示与文件相同位置）：
@@ -48,6 +53,7 @@ URL:	HyperlinkWindow		URL：
 Esegui	MacroEditorWindow		Run
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		数量：
+Scientifico	FormatCellsWindow		Scientific
 Trasponi righe e colonne	PasteSpecialWindow		转置行和列
 Inserisci esempio	MacroEditorWindow		Insert example
 Spazio ( )	PreferencesWindow		空格 ( )
@@ -57,10 +63,12 @@ Minimo:	ValidationWindow		最小值：
 E:	ConditionalFormatWindow		且：
 Separatore di elenco:	PreferencesWindow		列表分隔符：
 Tabella pivot	PivotWindow		数据透视表
+Posizioni decimali:	FormatCellsWindow		Decimal places:
 Serie	Chart		系列
 Mostra griglia	PreferencesWindow		显示网格线
 Applica	PageSetupWindow		应用
 Trova e sostituisci	FindWindow		查找和替换
+Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
 Inferiore:	PageSetupWindow		下：
 Seleziona tutto	MainWindow		全选
 Sinistro	BorderWindow		左
@@ -73,8 +81,11 @@ Colore sfondo	MainWindow		背景颜色
 Riempi a destra	MainWindow		向右填充
 Elimina foglio	SheetTabView		删除工作表
 Stampa…	PageSetupWindow		打印…
+Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		清除打印区域
+Sinistra	FormatCellsWindow		Left
 Stampa intestazioni righe/colonne	PageSetupWindow		打印行/列标题
+Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		插入切片器需要启用自动筛选。
 Esiste già un foglio con questo nome.	MainWindow		已存在同名工作表。
 Scambia righe/colonne	ChartWindow		切换行/列
@@ -135,6 +146,7 @@ Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		追踪从属单元格
 Tabulazione	DataToolsWindows		Tab
+Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		列输入单元格引用无效。
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		插入到工作表
@@ -148,6 +160,7 @@ Immagine PNG	SheetView		PNG 图片
 \"%s\" non è un numero compreso fra %g e %g.	MainWindow		\"%s\" 不是介于 %g 和 %g 之间的数字。
 Foglio	MainWindow		Foglio
 Tipo:	ValidationWindow		类型：
+Numero	FormatCellsWindow		Number
 Ripeti	MainWindow		重做
 Apri recenti	MainWindow		打开最近使用的文件
 Esegui	MacroListWindow		运行
@@ -161,11 +174,13 @@ Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		升序排序
 Centratura	PageSetupWindow		居中方式
 Scala	PageSetupWindow		缩放
+Centro	FormatCellsWindow		Center
 Tabella pivot…	MainWindow		数据透视表…
 Rimuovi tutte le regole	ConditionalFormatWindow		删除所有规则
 Percentuale (%):	ChartSeriesOptionsWindow		百分比 (%)：
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		公式和函数 · XLSX/XLSM/ODS/CSV/XLS 导入/导出 · 图表和数据透视表 · 多工作表
 Serializzazione del documento fallita.	MainWindow		文档序列化失败。
+Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		分号 (;)
 Impossibile creare il file.	MainWindow		无法创建文件。
 Disabilita	MainWindow		禁用
@@ -216,8 +231,10 @@ Elimina	MainWindow		删除
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Massimo	MainWindow		最大值
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		文件已转换，但生成的数据无效。
+Al centro	FormatCellsWindow		Middle
 Sottile	BorderWindow		细
 Slicer	MainWindow		切片器
+Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		标题
 Virgola (,)	PreferencesWindow		逗号 (,)
@@ -234,6 +251,7 @@ di	PageSetupWindow		共
 Applica alla selezione	ConditionalFormatWindow		应用于所选内容
 Barre orizzontali	ChartWindow		条形图
 Nuovo foglio	MainWindow		新工作表
+In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		数据区域（一列或多列类别，后跟数值）：
 Offrimi un caffe' ☕	AboutWindow		请我喝杯咖啡 ☕
 Trova	MainWindow		查找
@@ -266,8 +284,10 @@ Uguale a	ConditionalFormatWindow		等于
 Unisci celle	MainWindow		合并单元格
 Aggiorna tabelle pivot	MainWindow		刷新数据透视表
 Sostituisci tutto	FindWindow		全部替换
+Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		区域无效：需要正好两列（标签、数值），且至少有一行数值，例如 A1:B5。
+Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		柱形图
 Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		没有已安装的转换器能识别此文件格式。
@@ -308,7 +328,9 @@ Stampa…	MainWindow		打印…
 Commento cella…	SheetView		单元格批注…
 Minimo	Pivot		最小值
 Generale	MainWindow		常规
+Categoria:	FormatCellsWindow		Category:
 Imposta cella (deve contenere una formula):	GoalSeekWindow		目标单元格（必须包含公式）：
+Bordi e sfondo	FormatCellsWindow		Borders & Fill
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		第 &P 页，共 &N 页，&D 日期
@@ -325,13 +347,16 @@ Stampa	PageSetupWindow		打印
 Nessuna	ChartSeriesOptionsWindow		无
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		单元格样式…
+Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		图片.png
 Pivot	MainWindow		数据透视
 Applica	NamedStyleWindow		应用
 Ordine pagine	PageSetupWindow		打印顺序
+Colore testo…	FormatCellsWindow		Text color…
 Massimo	Pivot		最大值
 Apertura del file in corso...	MainWindow		正在打开文件…
 Formato	MainWindow		格式
+In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		值：
 Margini	PageSetupWindow		页边距
 Spesso	MainWindow		粗
@@ -349,12 +374,13 @@ Riferimento della cella \"Imposta\" non valido.	MainWindow		\"目标\"单元格�
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		删除行
 OK	PasswordWindow		确定
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		区域无效：每个系列行中至少需要一列数值。
 Tutte	FunctionWizardWindow		All
+Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		区域无效：每个系列行中至少需要一列数值。
 Grafico non implementato	MainWindow		未实现的图表
 Versione %u.%u.%u	AboutWindow		版本 %u.%u.%u
 Ricalcolo in corso...	MainWindow		正在重新计算…
 Nuovo dalla selezione	NamedStyleWindow		根据所选内容新建
+Verticale:	FormatCellsWindow		Vertical:
 Combinato (barre+linee)	ChartWindow		组合图（柱形图+折线图）
 Elimina	ScenarioWindow		删除
 Impossibile aprire il file selezionato.	MainWindow		无法打开所选文件。
@@ -413,6 +439,9 @@ Errore	MainWindow		错误
 Colore testo…	SheetView		字体颜色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		低于平均值（而非高于）
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域或目标单元格无效：区域必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
+Orizzontale:	FormatCellsWindow		Horizontal:
+Destro	FormatCellsWindow		Right
+A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		可变单元格区域无效。
 Domyślny kolor tekstu	ColorWindow		Default text color
 Rileva colonne	PivotWindow		检测列
@@ -425,6 +454,7 @@ Diverso da	ConditionalFormatWindow		不等于
 Bordo inferiore	MainWindow		下边框
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	取消
 Inferiore	BorderWindow		下
+Applica	FormatCellsWindow		Apply
 Allinea al centro	SheetView		居中对齐
 Blocca riquadri	MainWindow		冻结窗格
 Inserisci colonna	MainWindow		插入列
@@ -467,10 +497,12 @@ Formato nativo (.ascd)	MainWindow		原生格式 (.ascd)
 Corsivo	NamedStyleWindow		斜体
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		您尝试编辑的单元格受保护。要编辑它，请先解除单元格锁定（数据 > 解除锁定选定单元格），或取消工作表保护（数据 > 保护工作表）。
 Somma	MainWindow		求和
+Sinistro	FormatCellsWindow		Left
 OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Formato celle	SheetView		设置单元格格式
 Campo Colonne:	PivotWindow		列字段：
 Minimo	PreferencesWindow		最小值
+Percentuale	FormatCellsWindow		Percent
 Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		区域无效：散点图需要正好两列数值（X、Y），且至少有一行有效数据，例如 A1:B5。
 Punto (.)	PreferencesWindow		句点 (.)
 Cancella	SheetView		清除
@@ -478,6 +510,7 @@ Linee	ChartWindow		折线图
 Superiore	BorderWindow		上
 Preferenze	PreferencesWindow		首选项
 Crea	WhatIfWindow		创建
+Nessun bordo	FormatCellsWindow		No border
 Password errata: impossibile aprire il file.	MainWindow		密码错误：无法打开文件。
 Intervallo:	NameWindow		区域：
 OK	AboutWindow		确定
@@ -502,6 +535,7 @@ Sfondo:	NamedStyleWindow		背景：
 Sottolineato	MainWindow		下划线
 Valuta	MainWindow		货币
 Ordina A-Z	MainWindow		按 A 到 Z 排序
+Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		背景颜色…
 Spesso	BorderWindow		粗
 Ordina	SheetView		排序
@@ -514,6 +548,9 @@ Convalida dati	SheetView		数据验证
 Media	MainWindow		平均值
 Sottile	MainWindow		细
 Incolla	SheetView		粘贴
+Colore sfondo…	FormatCellsWindow		Fill color…
+Sottolineato	FormatCellsWindow		Underline
+Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		替代值（每行一个，顺序与区域一致）：
 Separatore decimale:	PreferencesWindow		小数点符号：
@@ -544,15 +581,19 @@ Rinomina	RenameSheetWindow		重命名
 Massimo	PreferencesWindow		最大值
 Somma	Pivot		求和
 Contiene celle vuote	ConditionalFormatWindow		包含空单元格
+Inferiore	FormatCellsWindow		Bottom
 Inserisci colonna	SheetView		插入列
+Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		误差线：
 La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目标\"单元格必须包含公式。
 Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
 Salva con nome…	MainWindow		另存为…
 Riferimento della cella da cambiare non valido.	MainWindow		要更改的单元格引用无效。
 Grafico	ChartWindow		图表
+Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		单元格批注
+Formato celle…	SheetView		Format Cells…
 Sottolineato	SheetView		下划线
 Colore sfondo…	SheetView		背景颜色…
 Massimo	PivotWindow		最大值
@@ -562,10 +603,12 @@ Colore testo	MainWindow		字体颜色
 Riapri i file recenti all'avvio	PreferencesWindow		启动时重新打开最近的文件
 Annulla	PasswordWindow		取消
 Operazione con la cella di destinazione:	PasteSpecialWindow		与目标单元格的运算：
+Corsivo	FormatCellsWindow		Italic
 Opzioni...	ChartWindow		选项...
 Seleziona...	ScenarioWindow		选择...
 Apri…	MainWindow		打开…
 Cerca:	FunctionWizardWindow		Search:
+Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		启用自动保存（备份）
 Lettura del file...	MainWindow		正在读取文件…
 Tipo:	ConditionalFormatWindow		类型：
@@ -576,5 +619,6 @@ Piè di pagina:	PageSetupWindow		页脚：
 Valori in centimetri	PageSetupWindow		数值以厘米为单位
 Specifica almeno una cella input (riga o colonna).	MainWindow		请至少指定一个输入单元格（行或列）。
 Altezza di una pagina	PageSetupWindow		调整为页高
+Generale	FormatCellsWindow		General
 Filtro automatico	MainWindow		自动筛选
 Aggiungi/Aggiorna	NameWindow		添加/更新

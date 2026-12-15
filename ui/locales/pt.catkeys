@@ -1,9 +1,10 @@
-1	Portuguese	x-vnd.BeQuatro-BeQuatro	130059987
+1	Portuguese	x-vnd.BeQuatro-BeQuatro	1845112430
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
 (nessuno)	MainWindow		(nenhum)
 Salva	HyperlinkWindow		Guardar
+Tutti i bordi	FormatCellsWindow		All borders
 Esegui macro…	MainWindow		Executar macro…
 Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		Contagem numérica
@@ -11,10 +12,13 @@ Rimuovi collegamento	HyperlinkWindow		Remover ligação
 Grassetto	NamedStyleWindow		Negrito
 Collegamento ipertestuale…	MainWindow		Hiperligação…
 Testo:	NamedStyleWindow		Texto:
+Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Executar macro
 Conteggio	MainWindow		Contagem
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Encontra o valor da célula a alterar que leva a célula de fórmula ao valor pretendido:
+Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparação numérica (ver Operador)
+Destra	FormatCellsWindow		Right
 Corsivo	SheetView		Itálico
 Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
@@ -27,6 +31,7 @@ Nessun valore positivo da mostrare.	Chart		Nenhum valor positivo para mostrar.
 Preferenze…	MainWindow		Preferências…
 Bordo superiore	MainWindow		Contorno superior
 Intervallo dati:	ChartWindow		Data range:
+Anteprima:	FormatCellsWindow		Preview:
 Elimina riga	MainWindow		Eliminar linha
 Incolla	PasteSpecialWindow		Colar
 Cartella backup (vuota = accanto al file):	PreferencesWindow		Pasta de cópia de segurança (vazia = junto ao ficheiro):
@@ -48,6 +53,7 @@ URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		Quantos valores:
+Scientifico	FormatCellsWindow		Scientific
 Trasponi righe e colonne	PasteSpecialWindow		Transpor linhas e colunas
 Inserisci esempio	MacroEditorWindow		Insert example
 Spazio ( )	PreferencesWindow		Espaço ( )
@@ -57,10 +63,12 @@ Minimo:	ValidationWindow		Mínimo:
 E:	ConditionalFormatWindow		E:
 Separatore di elenco:	PreferencesWindow		Separador de lista:
 Tabella pivot	PivotWindow		Tabela dinâmica
+Posizioni decimali:	FormatCellsWindow		Decimal places:
 Serie	Chart		Série
 Mostra griglia	PreferencesWindow		Mostrar grelha
 Applica	PageSetupWindow		Aplicar
 Trova e sostituisci	FindWindow		Localizar e substituir
+Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
 Inferiore:	PageSetupWindow		Inferior:
 Seleziona tutto	MainWindow		Selecionar tudo
 Sinistro	BorderWindow		Esquerdo
@@ -73,8 +81,11 @@ Colore sfondo	MainWindow		Cor de fundo
 Riempi a destra	MainWindow		Preencher à direita
 Elimina foglio	SheetTabView		Eliminar folha
 Stampa…	PageSetupWindow		Imprimir…
+Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		Limpar área de impressão
+Sinistra	FormatCellsWindow		Left
 Stampa intestazioni righe/colonne	PageSetupWindow		Imprimir cabeçalhos de linhas/colunas
+Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		É necessário um Filtro Automático ativo para inserir um slicer.
 Esiste già un foglio con questo nome.	MainWindow		Já existe uma folha com este nome.
 Scambia righe/colonne	ChartWindow		Trocar linhas/colunas
@@ -135,6 +146,7 @@ Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		Rastrear dependentes
 Tabulazione	DataToolsWindows		Tab
+Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		Referência da célula de entrada de coluna inválida.
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		Inserir na folha
@@ -148,6 +160,7 @@ Immagine PNG	SheetView		Imagem PNG
 \"%s\" non è un numero compreso fra %g e %g.	MainWindow		\"%s\" não é um número entre %g e %g.
 Foglio	MainWindow		Foglio
 Tipo:	ValidationWindow		Tipo:
+Numero	FormatCellsWindow		Number
 Ripeti	MainWindow		Refazer
 Apri recenti	MainWindow		Abrir recentes
 Esegui	MacroListWindow		Executar
@@ -161,11 +174,13 @@ Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		Ordenar de forma crescente
 Centratura	PageSetupWindow		Centragem
 Scala	PageSetupWindow		Escala
+Centro	FormatCellsWindow		Center
 Tabella pivot…	MainWindow		Tabela dinâmica…
 Rimuovi tutte le regole	ConditionalFormatWindow		Remover todas as regras
 Percentuale (%):	ChartSeriesOptionsWindow		Percentagem (%):
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		Fórmulas e funções · importação/exportação XLSX/XLSM/ODS/CSV/XLS · gráficos e tabelas dinâmicas · várias folhas
 Serializzazione del documento fallita.	MainWindow		Falha ao serializar o documento.
+Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		Ponto e vírgula (;)
 Impossibile creare il file.	MainWindow		Não foi possível criar o ficheiro.
 Disabilita	MainWindow		Desativar
@@ -216,8 +231,10 @@ Elimina	MainWindow		Eliminar
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Massimo	MainWindow		Máximo
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		O ficheiro foi convertido, mas os dados resultantes não são válidos.
+Al centro	FormatCellsWindow		Middle
 Sottile	BorderWindow		Fino
 Slicer	MainWindow		Slicer
+Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		Cabeçalhos
 Virgola (,)	PreferencesWindow		Vírgula (,)
@@ -234,6 +251,7 @@ di	PageSetupWindow		de
 Applica alla selezione	ConditionalFormatWindow		Aplicar à seleção
 Barre orizzontali	ChartWindow		Barras horizontais
 Nuovo foglio	MainWindow		Nova folha
+In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		Intervalo de dados (uma ou mais colunas de categoria e depois o valor):
 Offrimi un caffe' ☕	AboutWindow		Ofereça-me um café ☕
 Trova	MainWindow		Localizar
@@ -266,8 +284,10 @@ Uguale a	ConditionalFormatWindow		Igual a
 Unisci celle	MainWindow		Combinar células
 Aggiorna tabelle pivot	MainWindow		Atualizar tabelas dinâmicas
 Sostituisci tutto	FindWindow		Substituir tudo
+Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		Direito
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Intervalo inválido: são necessárias exatamente duas colunas (etiquetas, valores) com pelo menos uma linha numérica, por ex. A1:B5.
+Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		Barras
 Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Formato de ficheiro não reconhecido por nenhum tradutor instalado.
@@ -308,7 +328,9 @@ Stampa…	MainWindow		Imprimir…
 Commento cella…	SheetView		Comentário da célula…
 Minimo	Pivot		Mínimo
 Generale	MainWindow		Geral
+Categoria:	FormatCellsWindow		Category:
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Definir célula (deve conter uma fórmula):
+Bordi e sfondo	FormatCellsWindow		Borders & Fill
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P página, &N total de páginas, &D data
@@ -325,13 +347,16 @@ Stampa	PageSetupWindow		Imprimir
 Nessuna	ChartSeriesOptionsWindow		Nenhuma
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Estilos de célula…
+Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		imagem.png
 Pivot	MainWindow		Tabela dinâmica
 Applica	NamedStyleWindow		Aplicar
 Ordine pagine	PageSetupWindow		Ordem das páginas
+Colore testo…	FormatCellsWindow		Text color…
 Massimo	Pivot		Máximo
 Apertura del file in corso...	MainWindow		A abrir o ficheiro...
-Formato	MainWindow		Formato
+Formato	MainWindow		Format & Numbers
+In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		Valor:
 Margini	PageSetupWindow		Margens
 Spesso	MainWindow		Grosso
@@ -349,12 +374,13 @@ Riferimento della cella \"Imposta\" non valido.	MainWindow		Referência da célu
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		Eliminar linha
 OK	PasswordWindow		OK
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Intervalo inválido: é necessária pelo menos uma coluna numérica em cada linha de série.
 Tutte	FunctionWizardWindow		All
+Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Intervalo inválido: é necessária pelo menos uma coluna numérica em cada linha de série.
 Grafico non implementato	MainWindow		Gráfico não implementado
 Versione %u.%u.%u	AboutWindow		Versão %u.%u.%u
 Ricalcolo in corso...	MainWindow		A recalcular...
 Nuovo dalla selezione	NamedStyleWindow		Novo a partir da seleção
+Verticale:	FormatCellsWindow		Vertical:
 Combinato (barre+linee)	ChartWindow		Combinado (barras+linhas)
 Elimina	ScenarioWindow		Eliminar
 Impossibile aprire il file selezionato.	MainWindow		Não foi possível abrir o ficheiro selecionado.
@@ -413,6 +439,9 @@ Errore	MainWindow		Erro
 Colore testo…	SheetView		Cor do texto…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Abaixo da média (em vez de acima)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Intervalo de dados ou célula de destino inválidos: o intervalo deve ter duas colunas (etiquetas, valores) com pelo menos uma linha numérica, por ex. A1:B5.
+Orizzontale:	FormatCellsWindow		Horizontal:
+Destro	FormatCellsWindow		Right
+A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Intervalo das células variáveis inválido.
 Domyślny kolor tekstu	ColorWindow		Default text color
 Rileva colonne	PivotWindow		Detetar colunas
@@ -425,6 +454,7 @@ Diverso da	ConditionalFormatWindow		Diferente de
 Bordo inferiore	MainWindow		Contorno inferior
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Cancelar
 Inferiore	BorderWindow		Inferior
+Applica	FormatCellsWindow		Apply
 Allinea al centro	SheetView		Alinhar ao centro
 Blocca riquadri	MainWindow		Congelar painéis
 Inserisci colonna	MainWindow		Inserir coluna
@@ -467,10 +497,12 @@ Formato nativo (.ascd)	MainWindow		Formato nativo (.ascd)
 Corsivo	NamedStyleWindow		Itálico
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		A célula que está a tentar editar está protegida. Para a editar, desbloqueie primeiro a célula (Dados > Desbloquear células selecionadas) ou desative a proteção da folha (Dados > Proteger folha).
 Somma	MainWindow		Soma
+Sinistro	FormatCellsWindow		Left
 OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Formato celle	SheetView		Formato de células
 Campo Colonne:	PivotWindow		Campo Colunas:
 Minimo	PreferencesWindow		Mínimo
+Percentuale	FormatCellsWindow		Percent
 Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		Intervalo inválido: um gráfico de dispersão requer exatamente duas colunas NUMÉRICAS (X, Y) com pelo menos uma linha válida, por ex. A1:B5.
 Punto (.)	PreferencesWindow		Ponto (.)
 Cancella	SheetView		Limpar
@@ -478,6 +510,7 @@ Linee	ChartWindow		Linhas
 Superiore	BorderWindow		Superior
 Preferenze	PreferencesWindow		Preferências
 Crea	WhatIfWindow		Criar
+Nessun bordo	FormatCellsWindow		No border
 Password errata: impossibile aprire il file.	MainWindow		Palavra-passe incorreta: não foi possível abrir o ficheiro.
 Intervallo:	NameWindow		Intervalo:
 OK	AboutWindow		OK
@@ -502,6 +535,7 @@ Sfondo:	NamedStyleWindow		Fundo:
 Sottolineato	MainWindow		Sublinhado
 Valuta	MainWindow		Moeda
 Ordina A-Z	MainWindow		Ordenar A-Z
+Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		Cor de fundo…
 Spesso	BorderWindow		Grosso
 Ordina	SheetView		Ordenar
@@ -514,6 +548,9 @@ Convalida dati	SheetView		Validação de dados
 Media	MainWindow		Média
 Sottile	MainWindow		Fino
 Incolla	SheetView		Colar
+Colore sfondo…	FormatCellsWindow		Fill color…
+Sottolineato	FormatCellsWindow		Underline
+Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Valores substitutos (um por linha, pela mesma ordem do intervalo):
 Separatore decimale:	PreferencesWindow		Separador decimal:
@@ -544,15 +581,19 @@ Rinomina	RenameSheetWindow		Mudar o nome
 Massimo	PreferencesWindow		Máximo
 Somma	Pivot		Soma
 Contiene celle vuote	ConditionalFormatWindow		Contém células vazias
+Inferiore	FormatCellsWindow		Bottom
 Inserisci colonna	SheetView		Inserir coluna
+Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		Barras de erro:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		A célula \"Definir\" deve conter uma fórmula.
 Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
 Salva con nome…	MainWindow		Guardar como…
 Riferimento della cella da cambiare non valido.	MainWindow		Referência da célula a alterar inválida.
 Grafico	ChartWindow		Gráfico
+Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Comentário da célula
+Formato celle…	SheetView		Format Cells…
 Sottolineato	SheetView		Sublinhado
 Colore sfondo…	SheetView		Cor de fundo…
 Massimo	PivotWindow		Máximo
@@ -562,10 +603,12 @@ Colore testo	MainWindow		Cor do texto
 Riapri i file recenti all'avvio	PreferencesWindow		Reabrir os ficheiros recentes ao arrancar
 Annulla	PasswordWindow		Cancelar
 Operazione con la cella di destinazione:	PasteSpecialWindow		Operação com a célula de destino:
+Corsivo	FormatCellsWindow		Italic
 Opzioni...	ChartWindow		Opções...
 Seleziona...	ScenarioWindow		Selecionar...
 Apri…	MainWindow		Abrir…
 Cerca:	FunctionWizardWindow		Search:
+Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Ativar a gravação automática (cópia de segurança)
 Lettura del file...	MainWindow		A ler o ficheiro...
 Tipo:	ConditionalFormatWindow		Tipo:
@@ -576,5 +619,6 @@ Piè di pagina:	PageSetupWindow		Rodapé:
 Valori in centimetri	PageSetupWindow		Valores em centímetros
 Specifica almeno una cella input (riga o colonna).	MainWindow		Especifique pelo menos uma célula de entrada (linha ou coluna).
 Altezza di una pagina	PageSetupWindow		Ajustar à altura da página
+Generale	FormatCellsWindow		General
 Filtro automatico	MainWindow		Filtro automático
 Aggiungi/Aggiorna	NameWindow		Adicionar/Atualizar

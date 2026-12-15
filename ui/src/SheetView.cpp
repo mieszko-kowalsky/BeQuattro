@@ -1045,6 +1045,8 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	// colore, bordo, allineamento...) e' gia' la sua azione a se'
 	// stante, quindi il sottomenu si limita a raccoglierle nello stesso
 	// posto invece di duplicarne la logica.
+	BMenuItem* fmtDlgItem = new CtxIconItem(B_TRANSLATE("Formato celle" B_UTF8_ELLIPSIS), NULL, kIconHighlight);
+	menu.AddItem(fmtDlgItem);
 	BMenu* formatMenu = new BMenu(B_TRANSLATE("Formato celle"));
 	BMenuItem* boldItem = new CtxIconItem(B_TRANSLATE("Grassetto"), NULL, kIconBold);
 	formatMenu->AddItem(boldItem);
@@ -1111,6 +1113,8 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 		SortSelection(true);
 	else if (chosen == sortDescItem)
 		SortSelection(false);
+	else if (chosen == fmtDlgItem)
+		win->PostMessage('shfc');
 	else if (chosen == boldItem)
 		win->ToggleBold();
 	else if (chosen == italicItem)

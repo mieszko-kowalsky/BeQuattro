@@ -58,6 +58,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Quattro Pro 9 / WordPerfect 9 style 72-swatch color picker (`ColorWindow`):** Replaced the cramped horizontal RGB sliders with a 12×6 curated swatch grid (grayscale + 5 luminance tiers across 12 hues), live `#RRGGBB` preview, double-click instant apply, and one-click *Default / None* reset.
 
+* **Unified Format Cells dialog (`FormatCellsWindow`, `Ctrl+1` & context menu):** Added a 3-tab dialog (*Numbers* with live preview, *Font & Alignment*, and *Borders & Fill* with an interactive clickable cell-edge preview and color swatch tiles) accessible from `Format > Format cells…` (`Ctrl+1`) and right-click cell context menu.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

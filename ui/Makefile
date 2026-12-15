@@ -72,7 +72,7 @@ SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp
 	src/ColorWindow.cpp \
 	src/ChartSeriesOptionsWindow.cpp \
 	src/PreferencesWindow.cpp src/AboutWindow.cpp src/ClickableStringView.cpp \
-	src/BorderWindow.cpp src/PageSetupWindow.cpp src/PrintPreviewView.cpp \
+	src/BorderWindow.cpp src/FormatCellsWindow.cpp src/PageSetupWindow.cpp src/PrintPreviewView.cpp \
 	src/SplashWindow.cpp src/AtomGLView.cpp src/AtomTheme.cpp src/TextTexture.cpp
 OBJECTS := $(SOURCES:.cpp=.o)
 RDEF := BeQuatro.rdef

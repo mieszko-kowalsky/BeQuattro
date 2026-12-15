@@ -48,6 +48,7 @@
 #include "ColorWindow.h"
 #include "PreferencesWindow.h"
 #include "BorderWindow.h"
+#include "FormatCellsWindow.h"
 #include "PageSetupWindow.h"
 #include "FooterProgressBar.h"
 #include "AboutWindow.h"
@@ -304,6 +305,7 @@ static const uint32 kMsgClearBorders = 'cbrd';
 static const uint32 kMsgShowBorderColor = 'shbd';
 static const uint32 kMsgSetBorderThickness = 'sbth';
 static const uint32 kMsgShowBorderWindow = 'shbw';
+static const uint32 kMsgShowFormatCells = 'shfc';
 static const uint32 kMsgFormulaModified = 'afmd';
 static const uint32 kMsgToggleFooterStat = 'tfst';
 // Formula auditing views (Path to full Excel parity, Tier 2): vedi il
@@ -1304,6 +1306,8 @@ MainWindow::MainWindow()
 	// visualizzazione). Valuta e percentuale sfruttano anche le
 	// formattazioni dedicate del Locale Kit in SheetView::Draw.
 	BMenu* formatMenu = new BMenu(B_TRANSLATE("Formato"));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato celle" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFormatCells), kIconHighlight, '1'));
+	formatMenu->AddSeparatorItem();
 	BMessage* generalMsg = new BMessage(kMsgSetFormat);
 	generalMsg->AddInt32("format", eGeneral);
 	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Generale"), generalMsg, kIconCurrency));
@@ -9985,6 +9989,35 @@ void MainWindow::MessageReceived(BMessage* message)
 			ShowColorWindow(eBorderColor);
 			break;
 
+		case kMsgShowFormatCells: {
+			if (!fDoc || !fSheetView) break;
+			CellStyle cs; fDoc->GetCellStyle(fSheetView->Selection(), cs);
+			Value v; double sv = (fDoc->GetValue(fSheetView->Selection(), v) && v.fType == eNumData && !v.IsNan()) ? (double)v : 1234.56;
+			FormatCellsWindow* w = new FormatCellsWindow(BMessenger(this)); w->LoadFromStyle(cs, sv); w->Show(); break;
+		}
+		case kMsgFormatCellsApply: {
+			if (!fDoc || !fSheetView) break;
+			range sel = fSheetView->SelectionRange(); if (!fSheetView->GuardProtectedEdit(sel)) break;
+			fSheetView->SaveUndoState(sel);
+			int32 fmt = 0, ha = 0, va = 0, tb = 0, bb = 0, lb = 0, rb = 0; bool wrap = false, bld = false, ita = false, und = false, lck = true; BString fam; float sz = 12.0f;
+			message->FindInt32("format", &fmt); message->FindInt32("halign", &ha); message->FindInt32("valign", &va);
+			message->FindBool("wrap", &wrap); message->FindString("family", &fam); message->FindFloat("size", &sz);
+			message->FindBool("bold", &bld); message->FindBool("italic", &ita); message->FindBool("underline", &und);
+			message->FindInt32("tbrd", &tb); message->FindInt32("bbrd", &bb); message->FindInt32("lbrd", &lb); message->FindInt32("rbrd", &rb); message->FindBool("locked", &lck);
+			const char* sty = (bld && ita) ? "Bold Italic" : (bld ? "Bold" : (ita ? "Italic" : "Regular"));
+			rgb_color tc = {0,0,0,255}, bc = {255,255,255,255}, rc = {0,0,0,255}; const void* p = NULL; ssize_t s = 0;
+			if (message->FindData("tcol", B_RGB_COLOR_TYPE, &p, &s) == B_OK && p) tc = *(const rgb_color*)p;
+			if (message->FindData("bcol", B_RGB_COLOR_TYPE, &p, &s) == B_OK && p) bc = *(const rgb_color*)p;
+			if (message->FindData("rcol", B_RGB_COLOR_TYPE, &p, &s) == B_OK && p) rc = *(const rgb_color*)p;
+			int fid = (int)gFontSizeTable.GetFontID(fam.String(), sty, sz, tc);
+			for (int r = sel.top; r <= sel.bottom; r++) for (int c = sel.left; c <= sel.right; c++) {
+				cell cc(c, r); CellStyle cs; fDoc->GetCellStyle(cc, cs);
+				cs.fFormat = fmt; cs.fAlignment = (char)ha; cs.fVerticalAlignment = (char)va; cs.fWrapText = wrap; cs.fFont = fid; cs.fUnderline = und;
+				cs.fTBorderColor = (uchar)tb; cs.fBBorderColor = (uchar)bb; cs.fLBorderColor = (uchar)lb; cs.fRBorderColor = (uchar)rb;
+				cs.fHighColor = tc; cs.fLowColor = bc; cs.fBorderColor = rc; cs.fLocked = lck; fDoc->SetCellStyle(cc, cs);
+			}
+			fSheetView->RecalculateWrappedRowHeights(); fSheetView->Invalidate(); MarkModified(); break;
+		}
 		case kMsgShowBorderWindow:
 			ShowBorderWindow();
 			break;
