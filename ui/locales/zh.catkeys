@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3079311566
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3015630542
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -48,6 +48,7 @@ Questo file contiene macro VBA. Le macro possono eseguire codice con pieno acces
 Stampa griglia	PageSetupWindow		打印网格线
 Collegamento ipertestuale	MainWindow		超链接
 Imposta area di stampa	MainWindow		设置打印区域
+Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		选择性粘贴…
 Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		所选内容中的重复值
@@ -60,6 +61,7 @@ Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		转置行和列
 Spazio ( )	PreferencesWindow		空格 ( )
+Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		顶端对齐
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		未保存的更改将丢失。是否继续？
 Minimo:	ValidationWindow		最小值：
@@ -79,8 +81,10 @@ Larghe:	PageSetupWindow		宽：
 Lingua (al prossimo avvio):	PreferencesWindow		语言（下次启动时生效）：
 Ogni quanti minuti:	PreferencesWindow		间隔分钟数：
 Elimina foglio	MainWindow		删除工作表
+Importazione testo / CSV	MainWindow		Text / CSV Import
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		区域内没有有效数据（至少需要两列：一列或多列文本类别，后跟数值列）。
 Colore sfondo	MainWindow		背景颜色
+Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		向右填充
 Elimina foglio	SheetTabView		删除工作表
 Stampa…	PageSetupWindow		打印…
@@ -88,6 +92,8 @@ Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		清除打印区域
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
+Separatore:	CsvImportWindow		Separator:
+Dalla riga:	CsvImportWindow		From row:
 Stampa intestazioni righe/colonne	PageSetupWindow		打印行/列标题
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		插入切片器需要启用自动筛选。
@@ -104,6 +110,7 @@ Scegli una macro da eseguire:	MacroListWindow		选择要运行的宏：
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		名称（用于\"根据所选内容新建\"）：
 Spessore:	BorderWindow		粗细：
 Mostra valori per serie	ChartWindow		显示每个系列的数值
+Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		前/后 N 个值
 Allinea a sinistra	SheetView		左对齐
 Centra verticalmente	SheetView		垂直居中
@@ -159,6 +166,7 @@ Elenco di valori	ValidationWindow		值列表
 Bordo cella…	SheetView		单元格边框…
 Trova e sostituisci…	MainWindow		查找和替换…
 Nessun dato da mostrare.	Chart		没有可显示的数据。
+Importa	CsvImportWindow		Import
 Le due password non corrispondono.	PasswordWindow		两次输入的密码不一致。
 Convalida dati…	MainWindow		数据验证…
 Immagine PNG	SheetView		PNG 图片
@@ -172,11 +180,13 @@ Esegui	MacroListWindow		运行
 Blocca celle selezionate	MainWindow		锁定选定单元格
 Grassetto	MainWindow		加粗
 Somma	PivotWindow		求和
+Adatta larghezza colonne	CsvImportWindow		Auto-fit column widths
 Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域无效：必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		所选的列/度量字段组合在该区域内没有有效数据。
 Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		升序排序
+Appunti	MainWindow		Clipboard
 Centratura	PageSetupWindow		居中方式
 Scala	PageSetupWindow		缩放
 Centro	FormatCellsWindow		Center
@@ -191,8 +201,10 @@ Impossibile creare il file.	MainWindow		无法创建文件。
 Disabilita	MainWindow		禁用
 Percentuale:	PageSetupWindow		百分比：
 Stampa	MainWindow		打印
+Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		图表…
 Bordo cella…	MainWindow		单元格边框…
+Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		命名区域…
 Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		此文件原来受打开密码保护。使用\"保存\"保存会移除该保护：文件将变为无需密码即可读取。使用\"另存为\"可保留原始加密文件不变。
@@ -290,6 +302,7 @@ Uguale a	ConditionalFormatWindow		等于
 Unisci celle	MainWindow		合并单元格
 Aggiorna tabelle pivot	MainWindow		刷新数据透视表
 Sostituisci tutto	FindWindow		全部替换
+Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		区域无效：需要正好两列（标签、数值），且至少有一行数值，例如 A1:B5。
@@ -304,6 +317,7 @@ Sostituisci tutto	MainWindow		全部替换
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		图标集（3 个等级）
 Salva	MacroEditorWindow		Save
+Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
 Logica	FunctionWizardWindow		Logical
@@ -346,6 +360,7 @@ Contiene errori	ConditionalFormatWindow		包含错误
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" 不是允许的值之一：\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		取消选择某个系列可仅隐藏其在图表中的数值标签；该系列本身仍然可见。
 Mostra tutto	SheetView		全部显示
+Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		目标值：
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		色阶（最小值 -> 最大值）
 Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
@@ -355,6 +370,7 @@ Stampa	PageSetupWindow		打印
 Nessuna	ChartSeriesOptionsWindow		无
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		单元格样式…
+Tabulazione (Tab)	CsvImportWindow		Tab
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		图片.png
 Pivot	MainWindow		数据透视
@@ -389,6 +405,7 @@ Versione %u.%u.%u	AboutWindow		版本 %u.%u.%u
 Ricalcolo in corso...	MainWindow		正在重新计算…
 Nuovo dalla selezione	NamedStyleWindow		根据所选内容新建
 Verticale:	FormatCellsWindow		Vertical:
+Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Combinato (barre+linee)	ChartWindow		组合图（柱形图+折线图）
 Elimina	ScenarioWindow		删除
 Impossibile aprire il file selezionato.	MainWindow		无法打开所选文件。
@@ -453,6 +470,8 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		可变单元格区域无效。
 Domyślny kolor tekstu	ColorWindow		Default text color
+Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
+Nessuno	CsvImportWindow		无
 Rileva colonne	PivotWindow		检测列
 Il file di esempio non e' installato su questo sistema.	MainWindow		此系统未安装示例文件。
 Foglio di calcolo nativo per Haiku.	AboutWindow		适用于 Haiku 的原生电子表格。
@@ -467,6 +486,7 @@ Applica	FormatCellsWindow		Apply
 Allinea al centro	SheetView		居中对齐
 Blocca riquadri	MainWindow		冻结窗格
 Inserisci colonna	MainWindow		插入列
+Annulla	CsvImportWindow		Cancel
 Riferimento della cella input riga non valido.	MainWindow		行输入单元格引用无效。
 Mostra formule nei fogli nuovi	PreferencesWindow		在新工作表中显示公式
   ·  per Haiku	AboutWindow		  ·  面向 Haiku
@@ -483,6 +503,7 @@ Tabella dati…	MainWindow		模拟运算表…
 Una sola pagina	PageSetupWindow		缩至一页
 Prima a destra, poi giù	PageSetupWindow		先列后行
 Cella o intervallo:	GoToWindow		单元格或区域：
+Personalizzato	CsvImportWindow		Custom
 Tabella dati	WhatIfWindow		模拟运算表
 Orizzontale	PageSetupWindow		水平
 Formattazione condizionale…	MainWindow		条件格式…
@@ -547,6 +568,7 @@ Ordina A-Z	MainWindow		按 A 到 Z 排序
 Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		背景颜色…
 Spesso	BorderWindow		粗
+Opzioni	CsvImportWindow		Import Options
 Ordina	SheetView		排序
 Seleziona una cella dentro una tabella strutturata.	MainWindow		请选择结构化表格内的一个单元格。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		已找到 %s 的值，使 %s 达到 %.6g（实际得到：%.6g）。
@@ -562,6 +584,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		替代值（每行一个，顺序与区域一致）：
+Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		小数点符号：
 Salva	CommentWindow		保存
 OK	MainWindow		确定
@@ -581,6 +604,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目标值不是数字。
 Brak wypełnienia	ColorWindow		No fill
+Codifica:	CsvImportWindow		Encoding:
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		不包含文本
@@ -599,6 +623,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		另存为…
 Riferimento della cella da cambiare non valido.	MainWindow		要更改的单元格引用无效。
 Grafico	ChartWindow		图表
+Prima riga come intestazione	CsvImportWindow		First row as header
 Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
@@ -630,5 +655,6 @@ Valori in centimetri	PageSetupWindow		数值以厘米为单位
 Specifica almeno una cella input (riga o colonna).	MainWindow		请至少指定一个输入单元格（行或列）。
 Altezza di una pagina	PageSetupWindow		调整为页高
 Generale	FormatCellsWindow		General
+Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		自动筛选
 Aggiungi/Aggiorna	NameWindow		添加/更新

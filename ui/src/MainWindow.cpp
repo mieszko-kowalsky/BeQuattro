@@ -37,6 +37,7 @@
 #include "MacroListWindow.h"
 #include "MacroEditorWindow.h"
 #include "FunctionWizardWindow.h"
+#include "CsvImportWindow.h"
 #include "VbaMacroRunner.h"
 #include "VbaModuleSource.h"
 #include "NamedStyleWindow.h"
@@ -249,6 +250,7 @@ static const uint32 kMsgShowPivot = 'shpv';
 static const uint32 kMsgRefreshPivotTables = 'rfpv';
 static const uint32 kMsgShowNames = 'shnm';
 static const uint32 kMsgShowPasteSpecial = 'shps';
+static const uint32 kMsgPasteCsvClipboard = 'pscv';
 static const uint32 kMsgShowGoTo = 'shgt';
 static const uint32 kMsgToggleFreeze = 'frzp';
 static const uint32 kMsgToggleProtectSheet = 'prsh';
@@ -1292,6 +1294,7 @@ MainWindow::MainWindow()
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Copia"), new BMessage(kMsgCopy), kIconCopy, 'C'));
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla"), new BMessage(kMsgPaste), kIconPaste, 'V'));
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla speciale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPasteSpecial), kIconPaste));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla CSV da appunti" B_UTF8_ELLIPSIS), new BMessage(kMsgPasteCsvClipboard), kIconPaste));
 	editMenu->AddSeparatorItem();
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Cancella"), new BMessage(kMsgClear), kIconDelete));
 	editMenu->AddSeparatorItem();
@@ -3119,6 +3122,19 @@ void MainWindow::OpenFileAsync(const entry_ref& ref)
 	// aprire) prima di passare la parte lenta al thread di lavoro --
 	// niente finestra di avanzamento per un errore che si scopre
 	// subito.
+	BString fnLower(ref.name); fnLower.ToLower();
+	if (fnLower.EndsWith(".csv") || fnLower.EndsWith(".tsv") || fnLower.EndsWith(".txt")) {
+		BFile f(&ref, B_READ_ONLY); off_t sz = 0;
+		if (f.InitCheck() == B_OK && f.GetSize(&sz) == B_OK && sz >= 0 && sz <= 32 * 1024 * 1024) {
+			std::string buf((size_t)sz, '\0');
+			if (sz > 0) f.Read(&buf[0], (size_t)sz);
+			CsvImportWindow* cw = new CsvImportWindow(BMessenger(this));
+			cw->LoadRawData(buf.data(), buf.size(), ref.name, false); cw->Show();
+			AddToRecentFiles(ref);
+			return;
+		}
+	}
+
 	BFile checkFile(&ref, B_READ_ONLY);
 	if (checkFile.InitCheck() != B_OK)
 	{
@@ -9097,6 +9113,80 @@ void MainWindow::MessageReceived(BMessage* message)
 			ShowNameWindow();
 			break;
 
+		case kMsgPasteCsvClipboard:
+		{
+			if (!be_clipboard->Lock()) break;
+			BMessage* cd = be_clipboard->Data(); const char* txt = NULL; ssize_t len = 0;
+			bool ok = cd && cd->FindData("text/plain", B_MIME_TYPE, (const void**)&txt, &len) == B_OK && len > 0;
+			std::string raw = ok ? std::string(txt, (size_t)len) : std::string();
+			be_clipboard->Unlock();
+			if (!ok) { (new BAlert(B_TRANSLATE("Importazione testo / CSV"), B_TRANSLATE("Gli appunti non contengono testo."), B_TRANSLATE("OK")))->Go(); break; }
+			CsvImportWindow* cw = new CsvImportWindow(BMessenger(this));
+			cw->LoadRawData(raw.data(), raw.size(), B_TRANSLATE("Appunti"), true); cw->Show();
+			break;
+		}
+		case kMsgCsvImportCommit:
+		{
+			bool isClip = false, detectNum = true, firstHdr = false, autoFit = false; BString title; int32 rCnt = 0;
+			message->FindBool("clipboard", &isClip); message->FindBool("detectNumbers", &detectNum);
+			message->FindBool("firstRowHeader", &firstHdr); message->FindBool("autoFitCols", &autoFit);
+			message->FindString("title", &title); message->FindInt32("rowCount", &rCnt);
+			if (rCnt <= 0) break;
+			if (!isClip) {
+				if (IsUntouched()) { RenameSheet(0, BaseNameWithoutExtension(title).String()); }
+				else { NewSheet(); RenameSheet(fActiveSheetIndex, BaseNameWithoutExtension(title).String()); }
+			}
+			cell base = isClip ? fSheetView->Selection() : cell(1, 1);
+			int32 cellIdx = 0, maxCols = 1;
+			for (int32 r = 0; r < rCnt && base.v + r <= kRowCount; r++) {
+				int32 cCnt = 0; message->FindInt32("colCount", r, &cCnt);
+				maxCols = std::max(maxCols, cCnt);
+				for (int32 c = 0; c < cCnt; c++) {
+					BString val; message->FindString("cell", cellIdx++, &val);
+					if (base.h + c > kColCount || val.Length() == 0) continue;
+					cell dst(base.h + c, base.v + r);
+					if (!detectNum) { fDoc->NewCell(dst, Value(val.String()), NULL); continue; }
+					// Rozpoznawanie liczb (z przecinkiem lub kropka) i procentow; daty YYYY-MM-DD zostaja tekstem
+					BString numNorm(val); numNorm.Trim();
+					bool isDateLike = (numNorm.Length() == 10 && numNorm.ByteAt(4) == '-' && numNorm.ByteAt(7) == '-');
+					bool isPct = numNorm.EndsWith("%");
+					if (isPct) numNorm.Truncate(numNorm.Length() - 1);
+					numNorm.ReplaceAll(" ", ""); numNorm.ReplaceAll("\xC2\xA0", ""); numNorm.ReplaceAll(",", ".");
+					char* ep = NULL; double dv = strtod(numNorm.String(), &ep);
+					if (!isDateLike && ep && ep != numNorm.String() && *ep == '\0') {
+						if (isPct) {
+							fDoc->NewCell(dst, Value(dv / 100.0), NULL);
+							CellStyle cs; fDoc->GetCellStyle(dst, cs); cs.fFormat = CFormatter(ePercent, 1, false).FormatID(); fDoc->SetCellStyle(dst, cs);
+						} else fDoc->NewCell(dst, Value(dv), NULL);
+					} else fDoc->NewCell(dst, Value(val.String()), NULL);
+				}
+			}
+			int lastCol = std::min((int)kColCount, base.h + maxCols - 1);
+			int lastRow = std::min((int)kRowCount, base.v + rCnt - 1);
+			if (firstHdr) {
+				font_family ff; font_style fs; be_plain_font->GetFamilyAndStyle(&ff, &fs);
+				int hdrFont = (int)gFontSizeTable.GetFontID(ff, "Bold", be_plain_font->Size(), rgb_color{20, 30, 50, 255});
+				for (int c = base.h; c <= lastCol; c++) {
+					cell hc(c, base.v); CellStyle cs; fDoc->GetCellStyle(hc, cs);
+					cs.fFont = hdrFont; cs.fLowColor = rgb_color{228, 234, 242, 255};
+					cs.fBBorderColor = 1; cs.fBorderColor = rgb_color{150, 165, 185, 255};
+					fDoc->SetCellStyle(hc, cs);
+				}
+			}
+			if (autoFit) {
+				for (int c = base.h; c <= lastCol; c++) {
+					float bestW = 52.0f;
+					for (int r = base.v; r <= lastRow; r++) {
+						BString txt = fSheetView->FormattedCellText(cell(c, r));
+						if (txt.Length() > 0) bestW = std::max(bestW, std::min(320.0f, be_bold_font->StringWidth(txt.String()) + 16.0f));
+					}
+					fSheetView->SetSingleColumnWidth(c, bestW);
+				}
+			}
+			RecalculateActiveWorkbook(range(base.h, base.v, lastCol, lastRow));
+			fSheetView->Invalidate(); SelectionChanged(base); if (isClip) DocumentChanged(); else { fModified = false; fDocumentName = title; UpdateTitle(); }
+			break;
+		}
 		case kMsgShowPasteSpecial:
 			ShowPasteSpecialWindow();
 			break;

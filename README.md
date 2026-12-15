@@ -64,6 +64,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Chart Wizard color palettes & auto-hide range picker (`ChartWindow`):** Added 5 one-click color palette presets (*Default*, *Vivid*, *Pastel*, *Ocean*, *Warm*), automatic window hiding during mouse range selection on the sheet, and automatic closing upon chart insertion.
 
+* **Interactive Text / CSV Import Wizard (`CsvImportWindow`):** Added a live-preview CSV import dialog for `.csv`/`.tsv`/`.txt` files and `Edit > Paste CSV from clipboard…` supporting UTF-8, Windows-1250, ISO-8859-2, Windows-1252, auto/custom delimiters, quoted fields with embedded separators, start-row offset, automatic number/percentage detection, optional styled header row formatting, and automatic column-width fitting.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

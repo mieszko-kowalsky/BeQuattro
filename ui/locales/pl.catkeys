@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	3079311566
+1	Polish	x-vnd.BeQuatro-BeQuatro	3015630542
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -48,6 +48,7 @@ Questo file contiene macro VBA. Le macro possono eseguire codice con pieno acces
 Stampa griglia	PageSetupWindow		Drukuj linie siatki
 Collegamento ipertestuale	MainWindow		Hiperłącze
 Imposta area di stampa	MainWindow		Ustaw obszar wydruku
+Gli appunti non contengono testo.	MainWindow		Schowek nie zawiera tekstu.
 Incolla speciale…	MainWindow		Wklej specjalnie…
 Data	FormatCellsWindow		Data
 Valori duplicati nella selezione	ConditionalFormatWindow		Duplikaty wartości w zaznaczeniu
@@ -60,6 +61,7 @@ Scientifico	FormatCellsWindow		Naukowy
 Inserisci esempio	MacroEditorWindow		Wstaw przykład
 Trasponi righe e colonne	PasteSpecialWindow		Transponuj wiersze i kolumny
 Spazio ( )	PreferencesWindow		Spacja ( )
+Spazio	CsvImportWindow		Spacja
 Allinea in alto	SheetView		Wyrównaj do góry
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Niezapisane zmiany zostaną utracone. Kontynuować?
 Minimo:	ValidationWindow		Minimum:
@@ -79,8 +81,10 @@ Larghe:	PageSetupWindow		Na szerokość:
 Lingua (al prossimo avvio):	PreferencesWindow		Język (po ponownym uruchomieniu):
 Ogni quanti minuti:	PreferencesWindow		Co ile minut:
 Elimina foglio	MainWindow		Usuń arkusz
+Importazione testo / CSV	MainWindow		Import tekstu / CSV
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		Brak prawidłowych danych w zakresie (wymagane są co najmniej dwie kolumny: jedna lub więcej kategorii tekstowych, a następnie wartość liczbowa).
 Colore sfondo	MainWindow		Kolor tła
+Formato file	CsvImportWindow		Format pliku i separatory
 Riempi a destra	MainWindow		Wypełnij w prawo
 Elimina foglio	SheetTabView		Usuń arkusz
 Stampa…	PageSetupWindow		Drukuj…
@@ -88,6 +92,8 @@ Usa separatore migliaia	FormatCellsWindow		Użyj separatora tysięcy (1 000)
 Cancella area di stampa	MainWindow		Wyczyść obszar wydruku
 Sinistra	FormatCellsWindow		Do lewej
 Usate di recente	FunctionWizardWindow		Ostatnio używane
+Separatore:	CsvImportWindow		Separator:
+Dalla riga:	CsvImportWindow		Od wiersza:
 Stampa intestazioni righe/colonne	PageSetupWindow		Drukuj nagłówki wierszy i kolumn
 Dimensione:	FormatCellsWindow		Rozmiar:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Do wstawienia fragmentatora wymagany jest aktywny Autofiltr.
@@ -104,6 +110,7 @@ Scegli una macro da eseguire:	MacroListWindow		Wybierz makro do uruchomienia:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Nazwa (dla \"Nowy z zaznaczenia\"):
 Spessore:	BorderWindow		Grubość:
 Mostra valori per serie	ChartWindow		Pokaż wartości dla serii
+Punto e virgola (;)	CsvImportWindow		Średnik (;)
 Primi/ultimi N valori	ConditionalFormatWindow		Pierwsze/ostatnie N wartości
 Allinea a sinistra	SheetView		Wyrównaj do lewej
 Centra verticalmente	SheetView		Wyśrodkuj w pionie
@@ -159,6 +166,7 @@ Elenco di valori	ValidationWindow		Lista wartości
 Bordo cella…	SheetView		Obramowanie komórki…
 Trova e sostituisci…	MainWindow		Znajdź i zamień…
 Nessun dato da mostrare.	Chart		Brak danych do wyświetlenia.
+Importa	CsvImportWindow		Importuj
 Le due password non corrispondono.	PasswordWindow		Podane hasła nie są identyczne.
 Convalida dati…	MainWindow		Sprawdzanie poprawności danych…
 Immagine PNG	SheetView		Obraz PNG
@@ -172,11 +180,13 @@ Esegui	MacroListWindow		Uruchom
 Blocca celle selezionate	MainWindow		Zablokuj zaznaczone komórki
 Grassetto	MainWindow		Pogrubienie
 Somma	PivotWindow		Suma
+Adatta larghezza colonne	CsvImportWindow		Dopasuj szerokość kolumn do danych
 Data e ora	FunctionWizardWindow		Data i czas
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Nieprawidłowy zakres danych: musi zawierać dwie kolumny (etykiety, wartości) z co najmniej jednym wierszem liczbowym, np. A1:B5.
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		Brak prawidłowych danych w zakresie dla wybranej kombinacji pola Kolumny i miar.
 Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		Sortuj rosnąco
+Appunti	MainWindow		Schowek
 Centratura	PageSetupWindow		Wyśrodkowanie
 Scala	PageSetupWindow		Skala
 Centro	FormatCellsWindow		Do środka
@@ -191,8 +201,10 @@ Impossibile creare il file.	MainWindow		Nie można utworzyć pliku.
 Disabilita	MainWindow		Wyłącz
 Percentuale:	PageSetupWindow		Procent:
 Stampa	MainWindow		Drukuj
+Virgola (,)	CsvImportWindow		Przecinek (,)
 Grafico…	MainWindow		Wykres…
 Bordo cella…	MainWindow		Obramowanie komórki…
+Automatico	CsvImportWindow		Automatyczny
 Intervalli con nome…	MainWindow		Nazwane zakresy…
 Argomenti:	FunctionWizardWindow		Argumenty:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		Ten plik był chroniony hasłem otwarcia. Zapisanie go poleceniem \"Zapisz\" usunie ochronę i plik będzie można otworzyć bez hasła. Użyj \"Zapisz jako\", aby zachować oryginalny zaszyfrowany plik.
@@ -290,6 +302,7 @@ Uguale a	ConditionalFormatWindow		Równe
 Unisci celle	MainWindow		Scal komórki
 Aggiorna tabelle pivot	MainWindow		Odśwież tabele przestawne
 Sostituisci tutto	FindWindow		Zamień wszystko
+Incolla CSV da appunti…	MainWindow		Wklej CSV…
 Spessore:	FormatCellsWindow		Grubość:
 Destro	BorderWindow		Prawy
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Nieprawidłowy zakres: wymagane są dokładnie dwie kolumny (etykiety, wartości) z co najmniej jednym wierszem liczbowym, np. A1:B5.
@@ -304,6 +317,7 @@ Sostituisci tutto	MainWindow		Zamień wszystko
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Usunięto zduplikowanych wierszy: %d. Pozostało unikatowych: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		Zestaw ikon (3 poziomy)
 Salva	MacroEditorWindow		Zapisz
+Incolla CSV da appunti…	SheetView		Wklej CSV…
 Anteprima:	DataToolsWindows		Podgląd:
 Formato	PreferencesWindow		Format i liczby
 Logica	FunctionWizardWindow		Logiczne
@@ -346,6 +360,7 @@ Contiene errori	ConditionalFormatWindow		Zawiera błędy
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" nie jest jedną z dozwolonych wartości:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Odznacz serię, aby ukryć tylko jej etykiety liczbowe na wykresie; sama seria pozostanie widoczna.
 Mostra tutto	SheetView		Pokaż wszystko
+Anteprima dati (prime 20 righe):	CsvImportWindow		Podgląd danych (pierwsze 20 wierszy):
 Al valore:	GoalSeekWindow		Na wartość:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Skala kolorów (minimum -> maksimum)
 Seleziona intervallo sul foglio	FunctionWizardWindow		Wybierz zakres myszką na arkuszu
@@ -355,6 +370,7 @@ Stampa	PageSetupWindow		Drukuj
 Nessuna	ChartSeriesOptionsWindow		Brak
 Testo in colonne	DataToolsWindows		Tekst jako kolumny
 Stili cella…	MainWindow		Style komórek…
+Tabulazione (Tab)	CsvImportWindow		Tabulator (Tab)
 Colore bordo…	FormatCellsWindow		Kolor krawędzi…
 immagine.png	SheetView		obraz.png
 Pivot	MainWindow		Tabela przestawna
@@ -389,6 +405,7 @@ Versione %u.%u.%u	AboutWindow		Wersja %u.%u.%u
 Ricalcolo in corso...	MainWindow		Przeliczanie...
 Nuovo dalla selezione	NamedStyleWindow		Nowy z zaznaczenia
 Verticale:	FormatCellsWindow		W pionie:
+Importazione testo / CSV	CsvImportWindow		Import tekstu / CSV
 Combinato (barre+linee)	ChartWindow		Kombinowany (słupki+linie)
 Elimina	ScenarioWindow		Usuń
 Impossibile aprire il file selezionato.	MainWindow		Nie można otworzyć wybranego pliku.
@@ -453,6 +470,8 @@ Destro	FormatCellsWindow		Prawa
 A capo automatico	FormatCellsWindow		Zawijaj tekst
 Intervallo delle celle variabili non valido.	MainWindow		Nieprawidłowy zakres komórek zmienianych.
 Domyślny kolor tekstu	ColorWindow		Domyślny kolor tekstu
+Unisci separatori consecutivi	CsvImportWindow		Scal kolejne separatory
+Nessuno	CsvImportWindow		Brak
 Rileva colonne	PivotWindow		Wykryj kolumny
 Il file di esempio non e' installato su questo sistema.	MainWindow		Plik przykładowy nie jest zainstalowany w tym systemie.
 Foglio di calcolo nativo per Haiku.	AboutWindow		Natywny arkusz kalkulacyjny dla Haiku.
@@ -467,6 +486,7 @@ Applica	FormatCellsWindow		Zastosuj
 Allinea al centro	SheetView		Wyśrodkuj
 Blocca riquadri	MainWindow		Zablokuj okienka
 Inserisci colonna	MainWindow		Wstaw kolumnę
+Annulla	CsvImportWindow		Anuluj
 Riferimento della cella input riga non valido.	MainWindow		Nieprawidłowe odwołanie do wierszowej komórki wejściowej.
 Mostra formule nei fogli nuovi	PreferencesWindow		Pokazuj formuły w nowych arkuszach
   ·  per Haiku	AboutWindow		  ·  dla Haiku
@@ -483,6 +503,7 @@ Tabella dati…	MainWindow		Tabela danych…
 Una sola pagina	PageSetupWindow		Dopasuj do jednej strony
 Prima a destra, poi giù	PageSetupWindow		Najpierw w prawo, potem w dół
 Cella o intervallo:	GoToWindow		Komórka lub zakres:
+Personalizzato	CsvImportWindow		Własny znak
 Tabella dati	WhatIfWindow		Tabela danych
 Orizzontale	PageSetupWindow		Poziomo
 Formattazione condizionale…	MainWindow		Formatowanie warunkowe…
@@ -547,6 +568,7 @@ Ordina A-Z	MainWindow		Sortuj A–Z
 Formato celle…	MainWindow		Formatuj komórki…
 Colore sfondo…	MainWindow		Kolor tła…
 Spesso	BorderWindow		Gruba
+Opzioni	CsvImportWindow		Opcje importu
 Ordina	SheetView		Sortuj
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Zaznacz komórkę wewnątrz tabeli strukturalnej.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Znaleziono wartość dla %s, która doprowadza %s do %.6g (uzyskano: %.6g).
@@ -562,6 +584,7 @@ Sottolineato	FormatCellsWindow		Podkreślenie
 Valuta	FormatCellsWindow		Waluta
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		Kod VBA (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Wartości zastępcze (po jednej w wierszu, w kolejności zakresu):
+Rileva numeri e date	CsvImportWindow		Rozpoznawaj liczby i daty
 Separatore decimale:	PreferencesWindow		Separator dziesiętny:
 Salva	CommentWindow		Zapisz
 OK	MainWindow		OK
@@ -581,6 +604,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		Wartość docelowa nie jest liczbą.
 Brak wypełnienia	ColorWindow		Brak wypełnienia
+Codifica:	CsvImportWindow		Kodowanie:
 Altro:	DataToolsWindows		Inny:
 Inserisci funzione (fx)…	MainWindow		Wstaw funkcję (fx)…
 Non contiene testo	ConditionalFormatWindow		Nie zawiera tekstu
@@ -599,6 +623,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		Zapisz jako…
 Riferimento della cella da cambiare non valido.	MainWindow		Nieprawidłowe odwołanie do komórki zmienianej.
 Grafico	ChartWindow		Wykres
+Prima riga come intestazione	CsvImportWindow		Pierwszy wiersz jako nagłówek
 Calda	ChartWindow		Ciepła
 Medio	FormatCellsWindow		Średnia
 Virgola (,)	DataToolsWindows		Przecinek (,)
@@ -630,5 +655,6 @@ Valori in centimetri	PageSetupWindow		Wartości w centymetrach
 Specifica almeno una cella input (riga o colonna).	MainWindow		Określ co najmniej jedną komórkę wejściową (wierszową lub kolumnową).
 Altezza di una pagina	PageSetupWindow		Dopasuj do wysokości jednej strony
 Generale	FormatCellsWindow		Ogólny
+Delimitatore testo:	CsvImportWindow		Ogranicznik tekstu:
 Filtro automatico	MainWindow		Autofiltr
 Aggiungi/Aggiorna	NameWindow		Dodaj/Aktualizuj

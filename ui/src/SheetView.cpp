@@ -1020,6 +1020,8 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	menu.AddItem(copyItem);
 	BMenuItem* pasteItem = new CtxIconItem(B_TRANSLATE("Incolla"), NULL, kIconPaste);
 	menu.AddItem(pasteItem);
+	BMenuItem* pasteCsvItem = new CtxIconItem(B_TRANSLATE("Incolla CSV da appunti" B_UTF8_ELLIPSIS), NULL, kIconPaste);
+	menu.AddItem(pasteCsvItem);
 	menu.AddSeparatorItem();
 	BMenuItem* clearItem = new CtxIconItem(B_TRANSLATE("Cancella"), NULL, kIconDelete);
 	menu.AddItem(clearItem);
@@ -1099,6 +1101,8 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 		win->CopySelection(false);
 	else if (chosen == pasteItem)
 		win->PasteSelection();
+	else if (chosen == pasteCsvItem)
+		win->PostMessage('pscv');
 	else if (chosen == clearItem)
 		ClearSelection();
 	else if (chosen == insertRowItem)

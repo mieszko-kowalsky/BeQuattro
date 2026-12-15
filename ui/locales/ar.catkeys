@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	3079311566
+1	Arabic	x-vnd.BeQuatro-BeQuatro	3015630542
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -48,6 +48,7 @@ Questo file contiene macro VBA. Le macro possono eseguire codice con pieno acces
 Stampa griglia	PageSetupWindow		طباعة خطوط الشبكة
 Collegamento ipertestuale	MainWindow		ارتباط تشعبي
 Imposta area di stampa	MainWindow		تعيين منطقة الطباعة
+Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		لصق خاص…
 Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		القيم المكررة في التحديد
@@ -60,6 +61,7 @@ Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		نقل الصفوف والأعمدة
 Spazio ( )	PreferencesWindow		مسافة ( )
+Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		محاذاة للأعلى
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		ستُفقد التغييرات غير المحفوظة. هل تريد المتابعة؟
 Minimo:	ValidationWindow		الحد الأدنى:
@@ -79,8 +81,10 @@ Larghe:	PageSetupWindow		عرضًا:
 Lingua (al prossimo avvio):	PreferencesWindow		اللغة (عند التشغيل التالي):
 Ogni quanti minuti:	PreferencesWindow		كل عدد الدقائق:
 Elimina foglio	MainWindow		حذف الورقة
+Importazione testo / CSV	MainWindow		Text / CSV Import
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		لا توجد بيانات صالحة في النطاق (يلزم عمودان على الأقل: عمود أو أكثر للفئة النصية، ثم القيمة الرقمية).
 Colore sfondo	MainWindow		لون التعبئة
+Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		تعبئة لليمين
 Elimina foglio	SheetTabView		حذف الورقة
 Stampa…	PageSetupWindow		طباعة…
@@ -88,6 +92,8 @@ Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		مسح منطقة الطباعة
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
+Separatore:	CsvImportWindow		Separator:
+Dalla riga:	CsvImportWindow		From row:
 Stampa intestazioni righe/colonne	PageSetupWindow		طباعة عناوين الصفوف/الأعمدة
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		يلزم تفعيل التصفية التلقائية لإدراج شريحة تصفية.
@@ -104,6 +110,7 @@ Scegli una macro da eseguire:	MacroListWindow		اختر ماكرو لتشغيل�
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		الاسم (لـ \"جديد من التحديد\"):
 Spessore:	BorderWindow		السماكة:
 Mostra valori per serie	ChartWindow		إظهار القيم لكل سلسلة
+Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		أول/آخر N من القيم
 Allinea a sinistra	SheetView		محاذاة لليسار
 Centra verticalmente	SheetView		محاذاة للوسط رأسيًا
@@ -159,6 +166,7 @@ Elenco di valori	ValidationWindow		قائمة القيم
 Bordo cella…	SheetView		حد الخلية…
 Trova e sostituisci…	MainWindow		بحث واستبدال…
 Nessun dato da mostrare.	Chart		لا توجد بيانات لعرضها.
+Importa	CsvImportWindow		Import
 Le due password non corrispondono.	PasswordWindow		كلمتا المرور غير متطابقتين.
 Convalida dati…	MainWindow		التحقق من صحة البيانات…
 Immagine PNG	SheetView		صورة PNG
@@ -172,11 +180,13 @@ Esegui	MacroListWindow		تشغيل
 Blocca celle selezionate	MainWindow		تأمين الخلايا المحددة
 Grassetto	MainWindow		غامق
 Somma	PivotWindow		المجموع
+Adatta larghezza colonne	CsvImportWindow		Auto-fit column widths
 Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق بيانات غير صالح: يجب أن يحتوي على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		لا توجد بيانات صالحة في النطاق لتركيبة حقل الأعمدة/المقاييس المحددة.
 Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		فرز تصاعدي
+Appunti	MainWindow		Clipboard
 Centratura	PageSetupWindow		التوسيط
 Scala	PageSetupWindow		المقياس
 Centro	FormatCellsWindow		Center
@@ -191,8 +201,10 @@ Impossibile creare il file.	MainWindow		تعذر إنشاء الملف.
 Disabilita	MainWindow		تعطيل
 Percentuale:	PageSetupWindow		النسبة المئوية:
 Stampa	MainWindow		طباعة
+Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		مخطط…
 Bordo cella…	MainWindow		حد الخلية…
+Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		النطاقات المسماة…
 Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		كان هذا الملف محميًا بكلمة مرور للفتح. حفظه باستخدام \"حفظ\" يزيل الحماية: يصبح الملف قابلًا للقراءة بدون كلمة مرور. استخدم \"حفظ باسم\" للحفاظ على النسخة الأصلية المشفرة سليمة.
@@ -290,6 +302,7 @@ Uguale a	ConditionalFormatWindow		يساوي
 Unisci celle	MainWindow		دمج الخلايا
 Aggiorna tabelle pivot	MainWindow		تحديث الجداول المحورية
 Sostituisci tutto	FindWindow		استبدال الكل
+Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		يمين
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق غير صالح: يلزم عمودان بالضبط (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
@@ -304,6 +317,7 @@ Sostituisci tutto	MainWindow		استبدال الكل
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		مجموعة الأيقونات (3 مستويات)
 Salva	MacroEditorWindow		Save
+Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
 Logica	FunctionWizardWindow		Logical
@@ -346,6 +360,7 @@ Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ليست إحدى القيم المسموح بها:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		قم بإلغاء تحديد سلسلة لإخفاء تسمياتها الرقمية فقط في المخطط؛ تظل السلسلة نفسها مرئية.
 Mostra tutto	SheetView		إظهار الكل
+Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		إلى القيمة:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		مقياس لوني (الحد الأدنى -> الحد الأقصى)
 Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
@@ -355,6 +370,7 @@ Stampa	PageSetupWindow		طباعة
 Nessuna	ChartSeriesOptionsWindow		بلا
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		أنماط الخلايا…
+Tabulazione (Tab)	CsvImportWindow		Tab
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		صورة.png
 Pivot	MainWindow		محوري
@@ -389,6 +405,7 @@ Versione %u.%u.%u	AboutWindow		الإصدار %u.%u.%u
 Ricalcolo in corso...	MainWindow		جارٍ إعادة الحساب...
 Nuovo dalla selezione	NamedStyleWindow		جديد من التحديد
 Verticale:	FormatCellsWindow		Vertical:
+Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Elimina	ScenarioWindow		حذف
 Impossibile aprire il file selezionato.	MainWindow		تعذر فتح الملف المحدد.
@@ -453,6 +470,8 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		نطاق الخلايا المتغيرة غير صالح.
 Domyślny kolor tekstu	ColorWindow		Default text color
+Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
+Nessuno	CsvImportWindow		بلا
 Rileva colonne	PivotWindow		اكتشاف الأعمدة
 Il file di esempio non e' installato su questo sistema.	MainWindow		الملف النموذجي غير مثبت على هذا النظام.
 Foglio di calcolo nativo per Haiku.	AboutWindow		جدول بيانات أصلي لنظام Haiku.
@@ -467,6 +486,7 @@ Applica	FormatCellsWindow		Apply
 Allinea al centro	SheetView		محاذاة للوسط
 Blocca riquadri	MainWindow		تجميد الأجزاء
 Inserisci colonna	MainWindow		إدراج عمود
+Annulla	CsvImportWindow		Cancel
 Riferimento della cella input riga non valido.	MainWindow		مرجع خلية إدخال الصف غير صالح.
 Mostra formule nei fogli nuovi	PreferencesWindow		إظهار الصيغ في الأوراق الجديدة
   ·  per Haiku	AboutWindow		  ·  لنظام Haiku
@@ -483,6 +503,7 @@ Tabella dati…	MainWindow		جدول البيانات…
 Una sola pagina	PageSetupWindow		ملاءمة في صفحة واحدة
 Prima a destra, poi giù	PageSetupWindow		لليمين ثم لأسفل
 Cella o intervallo:	GoToWindow		الخلية أو النطاق:
+Personalizzato	CsvImportWindow		Custom
 Tabella dati	WhatIfWindow		جدول البيانات
 Orizzontale	PageSetupWindow		أفقي
 Formattazione condizionale…	MainWindow		التنسيق الشرطي…
@@ -547,6 +568,7 @@ Ordina A-Z	MainWindow		فرز من أ إلى ي
 Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		لون التعبئة…
 Spesso	BorderWindow		سميك
+Opzioni	CsvImportWindow		Import Options
 Ordina	SheetView		فرز
 Seleziona una cella dentro una tabella strutturata.	MainWindow		حدد خلية داخل جدول منظم.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		تم العثور على قيمة لـ %s تؤدي بـ %s إلى %.6g (تم الحصول على: %.6g).
@@ -562,6 +584,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		القيم البديلة (قيمة واحدة لكل صف، بنفس ترتيب النطاق):
+Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		الفاصلة العشرية:
 Salva	CommentWindow		حفظ
 OK	MainWindow		موافق
@@ -581,6 +604,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
 Brak wypełnienia	ColorWindow		No fill
+Codifica:	CsvImportWindow		Encoding:
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
@@ -599,6 +623,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		حفظ باسم…
 Riferimento della cella da cambiare non valido.	MainWindow		مرجع الخلية المتغيرة غير صالح.
 Grafico	ChartWindow		مخطط
+Prima riga come intestazione	CsvImportWindow		First row as header
 Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
@@ -630,5 +655,6 @@ Valori in centimetri	PageSetupWindow		القيم بالسنتيمتر
 Specifica almeno una cella input (riga o colonna).	MainWindow		حدد خلية إدخال واحدة على الأقل (صف أو عمود).
 Altezza di una pagina	PageSetupWindow		ارتفاع صفحة واحدة
 Generale	FormatCellsWindow		General
+Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		تصفية تلقائية
 Aggiungi/Aggiorna	NameWindow		إضافة/تحديث

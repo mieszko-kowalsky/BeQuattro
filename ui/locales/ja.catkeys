@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	3079311566
+1	Japanese	x-vnd.BeQuatro-BeQuatro	3015630542
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -48,6 +48,7 @@ Questo file contiene macro VBA. Le macro possono eseguire codice con pieno acces
 Stampa griglia	PageSetupWindow		枠線を印刷
 Collegamento ipertestuale	MainWindow		ハイパーリンク
 Imposta area di stampa	MainWindow		印刷範囲の設定
+Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		形式を選択して貼り付け…
 Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		選択範囲内の重複する値
@@ -60,6 +61,7 @@ Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		行/列の入れ替え
 Spazio ( )	PreferencesWindow		スペース ( )
+Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		上揃え
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		保存されていない変更は失われます。続けますか？
 Minimo:	ValidationWindow		最小値:
@@ -79,8 +81,10 @@ Larghe:	PageSetupWindow		横:
 Lingua (al prossimo avvio):	PreferencesWindow		言語 (次回起動時に適用):
 Ogni quanti minuti:	PreferencesWindow		保存間隔 (分):
 Elimina foglio	MainWindow		シートの削除
+Importazione testo / CSV	MainWindow		Text / CSV Import
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		範囲に有効なデータがありません (1 つ以上のテキストの分類列と、その後に数値の列が必要なため、少なくとも 2 列必要です)。
 Colore sfondo	MainWindow		塗りつぶしの色
+Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		右方向へコピー
 Elimina foglio	SheetTabView		シートの削除
 Stampa…	PageSetupWindow		印刷…
@@ -88,6 +92,8 @@ Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		印刷範囲のクリア
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
+Separatore:	CsvImportWindow		Separator:
+Dalla riga:	CsvImportWindow		From row:
 Stampa intestazioni righe/colonne	PageSetupWindow		行列番号を印刷
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		スライサーを挿入するには、オートフィルターを有効にする必要があります。
@@ -104,6 +110,7 @@ Scegli una macro da eseguire:	MacroListWindow		実行するマクロを選択し
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		名前 (\"選択範囲から新規作成\" 用):
 Spessore:	BorderWindow		太さ:
 Mostra valori per serie	ChartWindow		系列ごとに値を表示
+Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		上位/下位の N 個の値
 Allinea a sinistra	SheetView		左揃え
 Centra verticalmente	SheetView		上下中央揃え
@@ -159,6 +166,7 @@ Elenco di valori	ValidationWindow		リスト
 Bordo cella…	SheetView		セルの罫線…
 Trova e sostituisci…	MainWindow		検索と置換…
 Nessun dato da mostrare.	Chart		表示するデータがありません。
+Importa	CsvImportWindow		Import
 Le due password non corrispondono.	PasswordWindow		2 つのパスワードが一致しません。
 Convalida dati…	MainWindow		データの入力規則…
 Immagine PNG	SheetView		PNG 画像
@@ -172,11 +180,13 @@ Esegui	MacroListWindow		実行
 Blocca celle selezionate	MainWindow		選択したセルをロック
 Grassetto	MainWindow		太字
 Somma	PivotWindow		合計
+Adatta larghezza colonne	CsvImportWindow		Auto-fit column widths
 Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲が正しくありません。2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		選択した列フィールド/メジャーの組み合わせに対して、範囲内に有効なデータがありません。
 Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		昇順で並べ替え
+Appunti	MainWindow		Clipboard
 Centratura	PageSetupWindow		ページ中央
 Scala	PageSetupWindow		拡大縮小
 Centro	FormatCellsWindow		Center
@@ -191,8 +201,10 @@ Impossibile creare il file.	MainWindow		ファイルを作成できませんで�
 Disabilita	MainWindow		無効にする
 Percentuale:	PageSetupWindow		倍率 (%):
 Stampa	MainWindow		印刷
+Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		グラフ…
 Bordo cella…	MainWindow		セルの罫線…
+Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		名前付き範囲…
 Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		このファイルは開くためのパスワードで保護されていました。\"保存\" で保存すると保護が解除され、パスワードなしで読み取れるファイルになります。暗号化された元のファイルをそのまま残すには \"名前を付けて保存\" を使用してください。
@@ -290,6 +302,7 @@ Uguale a	ConditionalFormatWindow		次の値に等しい
 Unisci celle	MainWindow		セルを結合
 Aggiorna tabelle pivot	MainWindow		ピボットテーブルの更新
 Sostituisci tutto	FindWindow		すべて置換
+Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		範囲が正しくありません。ちょうど 2 列 (ラベル、値) と、数値の行が 1 行以上必要です (例: A1:B5)。
@@ -304,6 +317,7 @@ Sostituisci tutto	MainWindow		すべて置換
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		アイコンセット (3 段階)
 Salva	MacroEditorWindow		Save
+Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
 Logica	FunctionWizardWindow		Logical
@@ -346,6 +360,7 @@ Contiene errori	ConditionalFormatWindow		エラーを含む
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" は許可された値ではありません。許可された値:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		系列の選択を解除すると、グラフ上でその系列の数値ラベルだけが非表示になります。系列自体は表示されたままです。
 Mostra tutto	SheetView		すべて表示
+Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		目標値:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		カラースケール (最小値 -> 最大値)
 Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
@@ -355,6 +370,7 @@ Stampa	PageSetupWindow		印刷
 Nessuna	ChartSeriesOptionsWindow		なし
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		セルのスタイル…
+Tabulazione (Tab)	CsvImportWindow		Tab
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		ピボット
@@ -389,6 +405,7 @@ Versione %u.%u.%u	AboutWindow		バージョン %u.%u.%u
 Ricalcolo in corso...	MainWindow		再計算しています...
 Nuovo dalla selezione	NamedStyleWindow		選択範囲から新規作成
 Verticale:	FormatCellsWindow		Vertical:
+Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Combinato (barre+linee)	ChartWindow		組み合わせ (棒+折れ線)
 Elimina	ScenarioWindow		削除
 Impossibile aprire il file selezionato.	MainWindow		選択したファイルを開けませんでした。
@@ -453,6 +470,8 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		変化させるセルの範囲が正しくありません。
 Domyślny kolor tekstu	ColorWindow		Default text color
+Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
+Nessuno	CsvImportWindow		なし
 Rileva colonne	PivotWindow		列を検出
 Il file di esempio non e' installato su questo sistema.	MainWindow		このシステムにはサンプルファイルがインストールされていません。
 Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku 用のネイティブ スプレッドシート。
@@ -467,6 +486,7 @@ Applica	FormatCellsWindow		Apply
 Allinea al centro	SheetView		中央揃え
 Blocca riquadri	MainWindow		ウィンドウ枠の固定
 Inserisci colonna	MainWindow		列の挿入
+Annulla	CsvImportWindow		Cancel
 Riferimento della cella input riga non valido.	MainWindow		行の入力セルの参照が正しくありません。
 Mostra formule nei fogli nuovi	PreferencesWindow		新しいシートで数式を表示
   ·  per Haiku	AboutWindow		  ·  Haiku 版
@@ -483,6 +503,7 @@ Tabella dati…	MainWindow		データ テーブル…
 Una sola pagina	PageSetupWindow		1 ページに収める
 Prima a destra, poi giù	PageSetupWindow		左から右
 Cella o intervallo:	GoToWindow		セルまたは範囲:
+Personalizzato	CsvImportWindow		Custom
 Tabella dati	WhatIfWindow		データ テーブル
 Orizzontale	PageSetupWindow		水平
 Formattazione condizionale…	MainWindow		条件付き書式…
@@ -547,6 +568,7 @@ Ordina A-Z	MainWindow		A-Z で並べ替え
 Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		塗りつぶしの色…
 Spesso	BorderWindow		太線
+Opzioni	CsvImportWindow		Import Options
 Ordina	SheetView		並べ替え
 Seleziona una cella dentro una tabella strutturata.	MainWindow		テーブル内のセルを選択してください。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s を %.6g にする %s の値が見つかりました (結果: %.6g)。
@@ -562,6 +584,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		置換する値 (1 行に 1 つ、範囲と同じ順序):
+Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		小数点の記号:
 Salva	CommentWindow		保存
 OK	MainWindow		OK
@@ -581,6 +604,7 @@ Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目標値が数値ではありません。
 Brak wypełnienia	ColorWindow		No fill
+Codifica:	CsvImportWindow		Encoding:
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		文字列を含まない
@@ -599,6 +623,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		名前を付けて保存…
 Riferimento della cella da cambiare non valido.	MainWindow		変化させるセルの参照が正しくありません。
 Grafico	ChartWindow		グラフ
+Prima riga come intestazione	CsvImportWindow		First row as header
 Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
@@ -630,5 +655,6 @@ Valori in centimetri	PageSetupWindow		単位: センチメートル
 Specifica almeno una cella input (riga o colonna).	MainWindow		行または列の入力セルを少なくとも 1 つ指定してください。
 Altezza di una pagina	PageSetupWindow		ページの高さに合わせる
 Generale	FormatCellsWindow		General
+Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		オートフィルター
 Aggiungi/Aggiorna	NameWindow		追加/更新
