@@ -203,7 +203,7 @@ run: $(APP)
 # locales/en.catkeys quando si aggiunge testo, non viene mai letto a
 # runtime ne' committato.
 catkeys: $(SOURCES)
-	-cat $(SOURCES) | $(CXX) -E -x c++ $(INCLUDES) $(CXXFLAGS) -DB_COLLECTING_CATKEYS - | grep -av '^#' > $(CATKEYS_DIR)/atomo123.pre
+	-cat $(SOURCES) | $(CXX) -E -x c++ $(INCLUDES) $(filter-out -MMD -MP,$(CXXFLAGS)) -DB_COLLECTING_CATKEYS - | grep -av '^#' > $(CATKEYS_DIR)/atomo123.pre
 	collectcatkeys -s $(APP_MIME_SIG) $(CATKEYS_DIR)/atomo123.pre -o $(CATKEYS_DIR)/it.catkeys
 	rm -f $(CATKEYS_DIR)/atomo123.pre
 
