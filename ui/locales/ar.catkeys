@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	3015630542
+1	Arabic	x-vnd.BeQuatro-BeQuatro	3082707938
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -94,6 +94,7 @@ Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
+Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		طباعة عناوين الصفوف/الأعمدة
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		يلزم تفعيل التصفية التلقائية لإدراج شريحة تصفية.
@@ -102,6 +103,7 @@ Scambia righe/colonne	ChartWindow		تبديل الصفوف/الأعمدة
 Continua comunque	MainWindow		المتابعة على أي حال
 Modifiche non salvate	MainWindow		تغييرات غير محفوظة
 Titolo (facoltativo):	ChartWindow		العنوان (اختياري):
+(Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		الفئة
 Ordina Z-A	MainWindow		فرز من ي إلى أ
 Salva	ValidationWindow		حفظ
@@ -268,6 +270,7 @@ di	PageSetupWindow		من
 Applica alla selezione	ConditionalFormatWindow		تطبيق على التحديد
 Barre orizzontali	ChartWindow		أعمدة أفقية
 Nuovo foglio	MainWindow		ورقة جديدة
+(Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		نطاق البيانات (عمود فئة واحد أو أكثر، ثم القيمة):
 Offrimi un caffe' ☕	AboutWindow		اشترِ لي قهوة ☕
@@ -359,7 +362,6 @@ Cambiando la cella:	GoalSeekWindow		بتغيير الخلية:
 Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ليست إحدى القيم المسموح بها:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		قم بإلغاء تحديد سلسلة لإخفاء تسمياتها الرقمية فقط في المخطط؛ تظل السلسلة نفسها مرئية.
-Mostra tutto	SheetView		إظهار الكل
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		إلى القيمة:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		مقياس لوني (الحد الأدنى -> الحد الأقصى)
@@ -371,6 +373,7 @@ Nessuna	ChartSeriesOptionsWindow		بلا
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		أنماط الخلايا…
 Tabulazione (Tab)	CsvImportWindow		Tab
+Annulla	AutoFilterWindow		إلغاء
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		صورة.png
 Pivot	MainWindow		محوري
@@ -478,6 +481,7 @@ Foglio di calcolo nativo per Haiku.	AboutWindow		جدول بيانات أصلي 
 A capo automatico	MainWindow		التفاف النص
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		الملف لم يعد متوفرًا في الموقع المسجل.
 Tipo:	ChartWindow		النوع:
+Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		مختلف عن
 Bordo inferiore	MainWindow		الحد السفلي
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	إلغاء
@@ -594,6 +598,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة الب�
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		رأسي
 Generale	PreferencesWindow		General
+Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		عدد الملفات الأخيرة المراد تذكرها:
 Bordo cella	MainWindow		حد الخلية
@@ -602,6 +607,7 @@ Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	Sh
 Riempi in basso	MainWindow		تعبئة لأسفل
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		هل تريد حذف الورقة \"%s\"؟ لا يمكن التراجع عن هذا الإجراء.
 CSV (.csv)	MainWindow		CSV (.csv)
+Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:

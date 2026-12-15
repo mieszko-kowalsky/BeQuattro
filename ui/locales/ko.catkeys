@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	3015630542
+1	Korean	x-vnd.BeQuatro-BeQuatro	3082707938
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -94,6 +94,7 @@ Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
+Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		행/열 머리글 인쇄
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		슬라이서를 삽입하려면 자동 필터가 활성화되어 있어야 합니다.
@@ -102,6 +103,7 @@ Scambia righe/colonne	ChartWindow		행/열 전환
 Continua comunque	MainWindow		계속 진행
 Modifiche non salvate	MainWindow		저장하지 않은 변경 사항
 Titolo (facoltativo):	ChartWindow		제목(선택 사항):
+(Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		범주
 Ordina Z-A	MainWindow		Z-A 정렬
 Salva	ValidationWindow		저장
@@ -268,6 +270,7 @@ di	PageSetupWindow		/
 Applica alla selezione	ConditionalFormatWindow		선택 영역에 적용
 Barre orizzontali	ChartWindow		가로 막대형
 Nuovo foglio	MainWindow		새 시트
+(Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		데이터 범위(범주 열 하나 이상, 그다음 값 열):
 Offrimi un caffe' ☕	AboutWindow		커피 한 잔 사주기 ☕
@@ -359,7 +362,6 @@ Cambiando la cella:	GoalSeekWindow		값을 바꿀 셀:
 Contiene errori	ConditionalFormatWindow		오류 포함
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\"은(는) 허용된 값이 아닙니다. 허용된 값:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		계열을 선택 해제하면 차트에서 해당 계열의 값 레이블만 숨겨지며, 계열 자체는 계속 표시됩니다.
-Mostra tutto	SheetView		모두 표시
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		목표값:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		색조(최소값 -> 최대값)
@@ -371,6 +373,7 @@ Nessuna	ChartSeriesOptionsWindow		없음
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		셀 스타일…
 Tabulazione (Tab)	CsvImportWindow		Tab
+Annulla	AutoFilterWindow		취소
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		피벗
@@ -478,6 +481,7 @@ Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku용 네이티브 스프레
 A capo automatico	MainWindow		텍스트 줄 바꿈
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		기록된 위치에 파일이 더 이상 없습니다.
 Tipo:	ChartWindow		종류:
+Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		다음 값과 다름
 Bordo inferiore	MainWindow		아래쪽 테두리
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	취소
@@ -594,6 +598,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		시작 시 스플래시 화
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		세로
 Generale	PreferencesWindow		General
+Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		기억할 최근 파일 수:
 Bordo cella	MainWindow		셀 테두리
@@ -602,6 +607,7 @@ Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	Sh
 Riempi in basso	MainWindow		아래로 채우기
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		\"%s\" 시트를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
 CSV (.csv)	MainWindow		CSV (.csv)
+Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		목표값이 숫자가 아닙니다.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:

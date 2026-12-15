@@ -1,4 +1,4 @@
-1	German	x-vnd.BeQuatro-BeQuatro	3015630542
+1	German	x-vnd.BeQuatro-BeQuatro	3082707938
 Password	PasswordWindow		Passwort
 Intestazione/piè di pagina	PageSetupWindow		Kopf-/Fußzeile
 Modifica	MainWindow		Bearbeiten
@@ -94,6 +94,7 @@ Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
+Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		Zeilen-/Spaltenüberschriften drucken
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Zum Einfügen eines Slicers ist ein aktiver AutoFilter erforderlich.
@@ -102,6 +103,7 @@ Scambia righe/colonne	ChartWindow		Zeilen/Spalten vertauschen
 Continua comunque	MainWindow		Trotzdem fortfahren
 Modifiche non salvate	MainWindow		Nicht gespeicherte Änderungen
 Titolo (facoltativo):	ChartWindow		Titel (optional):
+(Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		Kategorie
 Ordina Z-A	MainWindow		Sortieren Z-A
 Salva	ValidationWindow		Speichern
@@ -268,6 +270,7 @@ di	PageSetupWindow		von
 Applica alla selezione	ConditionalFormatWindow		Auf Auswahl anwenden
 Barre orizzontali	ChartWindow		Horizontale Balken
 Nuovo foglio	MainWindow		Neues Blatt
+(Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		Datenbereich (eine oder mehrere Kategoriespalten, dann der Wert):
 Offrimi un caffe' ☕	AboutWindow		Spendiere mir einen Kaffee ☕
@@ -359,7 +362,6 @@ Cambiando la cella:	GoalSeekWindow		Veränderbare Zelle:
 Contiene errori	ConditionalFormatWindow		Enthält Fehler
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ist keiner der zulässigen Werte:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Deaktivieren Sie eine Reihe, um nur ihre Zahlenbeschriftungen im Diagramm auszublenden; die Reihe selbst bleibt sichtbar.
-Mostra tutto	SheetView		Alle anzeigen
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		Zielwert:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Farbskala (Minimum -> Maximum)
@@ -371,6 +373,7 @@ Nessuna	ChartSeriesOptionsWindow		Keine
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Zellenstile…
 Tabulazione (Tab)	CsvImportWindow		Tab
+Annulla	AutoFilterWindow		Abbrechen
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		bild.png
 Pivot	MainWindow		Pivot
@@ -478,6 +481,7 @@ Foglio di calcolo nativo per Haiku.	AboutWindow		Natives Tabellenkalkulationspro
 A capo automatico	MainWindow		Textumbruch
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		Die Datei ist am gespeicherten Speicherort nicht mehr verfügbar.
 Tipo:	ChartWindow		Typ:
+Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		Ungleich
 Bordo inferiore	MainWindow		Unterer Rahmen
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Abbrechen
@@ -594,6 +598,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Startbildschirm beim Start 
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Vertikal
 Generale	PreferencesWindow		General
+Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Zu merkende zuletzt verwendete Dateien:
 Bordo cella	MainWindow		Zellrahmen
@@ -602,6 +607,7 @@ Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	Sh
 Riempi in basso	MainWindow		Nach unten ausfüllen
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Blatt \"%s\" löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.
 CSV (.csv)	MainWindow		CSV (.csv)
+Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		Der Zielwert ist keine Zahl.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:

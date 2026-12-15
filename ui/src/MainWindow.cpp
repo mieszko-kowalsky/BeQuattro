@@ -9221,7 +9221,14 @@ void MainWindow::MessageReceived(BMessage* message)
 				// e' sempre una riga sola) -- una selezione multi-riga
 				// usa solo la sua prima riga, non tutto l'intervallo.
 				range sel = fSheetView->SelectionRange();
-				fSheetView->SetAutoFilter(range(sel.left, sel.top, sel.right, sel.top));
+				int leftCol = sel.left, rightCol = sel.right, hdrRow = sel.top;
+				if (leftCol == rightCol && fDoc) {
+					while (leftCol > 1 && fSheetView->FormattedCellText(cell(leftCol - 1, hdrRow)).Length() > 0)
+						leftCol--;
+					while (rightCol < kColCount && fSheetView->FormattedCellText(cell(rightCol + 1, hdrRow)).Length() > 0)
+						rightCol++;
+				}
+				fSheetView->SetAutoFilter(range(leftCol, hdrRow, rightCol, hdrRow));
 			}
 			fAutoFilterMenuItem->SetMarked(fSheetView->HasAutoFilter());
 			MarkModified();

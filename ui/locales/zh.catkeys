@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3015630542
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3082707938
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -94,6 +94,7 @@ Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
+Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		打印行/列标题
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		插入切片器需要启用自动筛选。
@@ -102,6 +103,7 @@ Scambia righe/colonne	ChartWindow		切换行/列
 Continua comunque	MainWindow		仍然继续
 Modifiche non salvate	MainWindow		未保存的更改
 Titolo (facoltativo):	ChartWindow		标题（可选）：
+(Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		类别
 Ordina Z-A	MainWindow		按 Z 到 A 排序
 Salva	ValidationWindow		保存
@@ -268,6 +270,7 @@ di	PageSetupWindow		共
 Applica alla selezione	ConditionalFormatWindow		应用于所选内容
 Barre orizzontali	ChartWindow		条形图
 Nuovo foglio	MainWindow		新工作表
+(Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		数据区域（一列或多列类别，后跟数值）：
 Offrimi un caffe' ☕	AboutWindow		请我喝杯咖啡 ☕
@@ -359,7 +362,6 @@ Cambiando la cella:	GoalSeekWindow		可变单元格：
 Contiene errori	ConditionalFormatWindow		包含错误
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" 不是允许的值之一：\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		取消选择某个系列可仅隐藏其在图表中的数值标签；该系列本身仍然可见。
-Mostra tutto	SheetView		全部显示
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		目标值：
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		色阶（最小值 -> 最大值）
@@ -371,6 +373,7 @@ Nessuna	ChartSeriesOptionsWindow		无
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		单元格样式…
 Tabulazione (Tab)	CsvImportWindow		Tab
+Annulla	AutoFilterWindow		取消
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		图片.png
 Pivot	MainWindow		数据透视
@@ -478,6 +481,7 @@ Foglio di calcolo nativo per Haiku.	AboutWindow		适用于 Haiku 的原生电子
 A capo automatico	MainWindow		自动换行
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		文件在记录的位置已不可用。
 Tipo:	ChartWindow		类型：
+Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		不等于
 Bordo inferiore	MainWindow		下边框
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	取消
@@ -594,6 +598,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		启动时显示启动画面
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
+Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		要记住的最近文件数：
 Bordo cella	MainWindow		单元格边框
@@ -602,6 +607,7 @@ Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	Sh
 Riempi in basso	MainWindow		向下填充
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		是否删除工作表 \"%s\"？此操作无法撤销。
 CSV (.csv)	MainWindow		CSV (.csv)
+Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		目标值不是数字。
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:

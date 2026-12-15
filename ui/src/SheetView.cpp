@@ -11,6 +11,7 @@
 #include "IconCatalog.h"
 #include "MainWindow.h"
 #include "AutoFill.h"
+#include "AutoFilterWindow.h"
 
 #include <algorithm>
 #include <cctype>
@@ -741,6 +742,9 @@ void SheetView::ClearAutoFilter()
 {
 	fHasAutoFilter = false;
 	fFilterHiddenValues.clear();
+	std::fill(fRowHidden.begin(), fRowHidden.end(), false);
+	RebuildRowOffsets();
+	UpdateCanvasSize();
 	Invalidate();
 }
 
@@ -869,49 +873,31 @@ void SheetView::RecomputeAutoFilterVisibility()
 
 void SheetView::ShowAutoFilterMenu(int col, BPoint screenAnchor)
 {
-	std::vector<BString> values = UniqueColumnValues(col);
-
-	BPopUpMenu menu("autofilter");
-	std::vector<BMenuItem*> valueItems;
-	for (size_t i = 0; i < values.size(); i++)
-	{
-		BMenuItem* item = new BMenuItem(values[i].String(), NULL);
-		item->SetMarked(IsColumnValueVisible(col, values[i]));
-		menu.AddItem(item);
-		valueItems.push_back(item);
-	}
-	if (!values.empty())
-		menu.AddSeparatorItem();
-	BMenuItem* clearItem = new BMenuItem(B_TRANSLATE("Mostra tutto"), NULL);
-	menu.AddItem(clearItem);
-
-	ConvertToScreen(&screenAnchor);
-	// Sincrono (asynchronous=false): Go() blocca finche' l'utente non
-	// sceglie una voce o chiude il menu, restituendo direttamente la
-	// voce scelta (o NULL) -- niente passaggio di messaggi da gestire
-	// altrove in MessageReceived, tutta la logica resta qui.
-	BMenuItem* chosen = menu.Go(screenAnchor, false, false, false);
-	if (!chosen)
-		return;
-
-	if (chosen == clearItem)
-	{
-		ClearColumnFilters();
-		return;
-	}
-	for (size_t i = 0; i < valueItems.size(); i++)
-	{
-		if (valueItems[i] == chosen)
-		{
-			// Un clic su una voce sempre visibile la nasconde e
-			// viceversa -- lo stesso significato di "spuntato" nel
-			// menu (IsColumnValueVisible sopra, usato anche per
-			// SetMarked qualche riga fa).
-			bool wasVisible = IsColumnValueVisible(col, values[i]);
-			SetColumnValueHidden(col, values[i], wasVisible);
-			break;
+	std::map<std::string, int> freq;
+	std::vector<BString> values;
+	if (fHasAutoFilter && fDoc && col >= fAutoFilterRange.left && col <= fAutoFilterRange.right) {
+		int bottom = AutoFilterDataBottom();
+		for (int row = fAutoFilterRange.top + 1; row <= bottom; row++) {
+			char text[4096]; fDoc->GetCellResult(cell(col, row), text, sizeof(text), true);
+			std::string key(text);
+			if (freq.find(key) == freq.end()) values.push_back(BString(text));
+			freq[key]++;
 		}
 	}
+	std::sort(values.begin(), values.end(), [](const BString& a, const BString& b) {
+		return strcasecmp(a.String(), b.String()) < 0;
+	});
+	std::vector<bool> visFlags(values.size(), true);
+	std::vector<int> counts(values.size(), 1);
+	for (size_t i = 0; i < values.size(); i++) {
+		visFlags[i] = IsColumnValueVisible(col, values[i]);
+		counts[i] = freq[std::string(values[i].String())];
+	}
+
+	ConvertToScreen(&screenAnchor);
+	AutoFilterWindow* win = new AutoFilterWindow(BMessenger(this), col, values, visFlags, counts);
+	win->MoveTo(screenAnchor.x - 10, screenAnchor.y + 8);
+	win->Show();
 }
 
 void SheetView::ShowValidationMenu(cell c, BPoint screenAnchor)
@@ -3937,9 +3923,10 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 	{
 		int col1 = std::max(firstCol, (int)fAutoFilterRange.left);
 		int col2 = std::min(lastCol, (int)fAutoFilterRange.right);
-		SetHighColor(90, 90, 90);
 		for (int col = col1; col <= col2; col++)
 		{
+			bool colFiltered = fFilterHiddenValues.count(col) > 0 && !fFilterHiddenValues.at(col).empty();
+			SetHighColor(colFiltered ? rgb_color{20, 100, 220, 255} : rgb_color{90, 90, 90, 255});
 			BRect r = AutoFilterArrowRect(col).OffsetByCopy(xOrigin, yOrigin);
 			FillTriangle(BPoint(r.left, r.top), BPoint(r.right, r.top),
 				BPoint((r.left + r.right) / 2, r.bottom));
@@ -6110,6 +6097,63 @@ void SheetView::MessageReceived(BMessage* message)
 {
 	switch (message->what)
 	{
+		case kMsgAutoFilterApply:
+		{
+			int32 col = -1;
+			if (message->FindInt32("col", &col) == B_OK) {
+				std::vector<BString>& hv = fFilterHiddenValues[col];
+				hv.clear();
+				BString s;
+				for (int32 i = 0; message->FindString("hiddenVal", i, &s) == B_OK; i++)
+					hv.push_back(s);
+				RecomputeAutoFilterVisibility();
+			}
+			break;
+		}
+		case kMsgAutoFilterClearAll:
+			ClearColumnFilters();
+			break;
+		case kMsgAutoFilterSort:
+		{
+			int32 col = -1; bool asc = true;
+			if (message->FindInt32("col", &col) == B_OK && fHasAutoFilter && fDoc) {
+				message->FindBool("asc", &asc);
+				int bottom = AutoFilterDataBottom();
+				if (bottom > fAutoFilterRange.top + 1) {
+					// Sortowanie calego zakresu tabeli wedlug wybranej kolumny "col"
+					SaveUndoState(range(fAutoFilterRange.left, fAutoFilterRange.top + 1, fAutoFilterRange.right, bottom));
+					int nRows = bottom - fAutoFilterRange.top;
+					struct AfRow { std::vector<std::string> cells; bool isNum; double num; std::string key; int idx; };
+					std::vector<AfRow> rows(nRows);
+					for (int r = 0; r < nRows; r++) {
+						int row = fAutoFilterRange.top + 1 + r; rows[r].idx = r;
+						for (int c = fAutoFilterRange.left; c <= fAutoFilterRange.right; c++) {
+							char fb[4096]; fDoc->GetCellFormula(cell(c, row), fb, sizeof(fb), false); rows[r].cells.push_back(fb);
+						}
+						Value kv; fDoc->GetValue(cell(col, row), kv);
+						rows[r].isNum = (kv.fType == eNumData && !kv.IsNan());
+						rows[r].num = rows[r].isNum ? (double)kv : 0.0;
+						char kb[1024]; fDoc->GetCellResult(cell(col, row), kb, sizeof(kb), true); rows[r].key = kb;
+					}
+					std::stable_sort(rows.begin(), rows.end(), [asc](const AfRow& a, const AfRow& b) {
+						int cmp = (a.isNum && b.isNum) ? ((a.num < b.num) ? -1 : (a.num > b.num ? 1 : 0))
+							: (a.isNum != b.isNum ? (a.isNum ? -1 : 1) : strcasecmp(a.key.c_str(), b.key.c_str()));
+						if (cmp == 0) return a.idx < b.idx;
+						return asc ? (cmp < 0) : (cmp > 0);
+					});
+					for (int r = 0; r < nRows; r++) {
+						int row = fAutoFilterRange.top + 1 + r;
+						for (int c = fAutoFilterRange.left; c <= fAutoFilterRange.right; c++) {
+							cell cc(c, row); const std::string& tx = rows[r].cells[c - fAutoFilterRange.left];
+							if (tx.empty()) fDoc->DisposeCell(cc); else { try { TryToParseString(tx.c_str(), cc, fDoc, true); } catch (...) {} }
+						}
+					}
+					RecalculateOwningWorkbook(range(fAutoFilterRange.left, fAutoFilterRange.top + 1, fAutoFilterRange.right, bottom));
+					RecomputeAutoFilterVisibility(); Invalidate(); NotifyDocumentChanged();
+				}
+			}
+			break;
+		}
 		case kMsgCellEditCommit:
 			CommitEditing(false);
 			break;

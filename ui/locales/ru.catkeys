@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	3015630542
+1	Russian	x-vnd.BeQuatro-BeQuatro	3082707938
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -94,6 +94,7 @@ Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
+Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		Печатать заголовки строк/столбцов
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Для вставки срез нужен активный автофильтр.
@@ -102,6 +103,7 @@ Scambia righe/colonne	ChartWindow		Поменять строки/столбцы
 Continua comunque	MainWindow		Продолжить всё равно
 Modifiche non salvate	MainWindow		Несохранённые изменения
 Titolo (facoltativo):	ChartWindow		Заголовок (необязательно):
+(Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		Категория
 Ordina Z-A	MainWindow		Сортировка от Я до А
 Salva	ValidationWindow		Сохранить
@@ -268,6 +270,7 @@ di	PageSetupWindow		из
 Applica alla selezione	ConditionalFormatWindow		Применить к выделению
 Barre orizzontali	ChartWindow		Линейчатая
 Nuovo foglio	MainWindow		Новый лист
+(Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		Диапазон данных (один или более столбцов категории, затем значение):
 Offrimi un caffe' ☕	AboutWindow		Угостить меня кофе ☕
@@ -359,7 +362,6 @@ Cambiando la cella:	GoalSeekWindow		Изменяя значение ячейки
 Contiene errori	ConditionalFormatWindow		Содержит ошибки
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		«%s» не входит в число допустимых значений:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Снимите выделение с ряда, чтобы скрыть только его числовые подписи на диаграмме; сам ряд останется видимым.
-Mostra tutto	SheetView		Показать всё
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		Значение:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Цветовая шкала (минимум -> максимум)
@@ -371,6 +373,7 @@ Nessuna	ChartSeriesOptionsWindow		Нет
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Стили ячеек…
 Tabulazione (Tab)	CsvImportWindow		Tab
+Annulla	AutoFilterWindow		Отмена
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		изображение.png
 Pivot	MainWindow		Сводная
@@ -478,6 +481,7 @@ Foglio di calcolo nativo per Haiku.	AboutWindow		Нативная электро
 A capo automatico	MainWindow		Переносить текст
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		Файл больше недоступен по сохранённому расположению.
 Tipo:	ChartWindow		Тип:
+Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		Не равно
 Bordo inferiore	MainWindow		Нижняя граница
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Отмена
@@ -594,6 +598,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Показывать зас
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Вертикально
 Generale	PreferencesWindow		General
+Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Запоминать последних файлов:
 Bordo cella	MainWindow		Граница ячейки
@@ -602,6 +607,7 @@ Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	Sh
 Riempi in basso	MainWindow		Заполнить вниз
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Удалить лист «%s»? Это действие нельзя отменить.
 CSV (.csv)	MainWindow		CSV (.csv)
+Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		Целевое значение не является числом.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:

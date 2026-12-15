@@ -66,6 +66,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Interactive Text / CSV Import Wizard (`CsvImportWindow`):** Added a live-preview CSV import dialog for `.csv`/`.tsv`/`.txt` files and `Edit > Paste CSV from clipboard…` supporting UTF-8, Windows-1250, ISO-8859-2, Windows-1252, auto/custom delimiters, quoted fields with embedded separators, start-row offset, automatic number/percentage detection, optional styled header row formatting, and automatic column-width fitting.
 
+* **Excel-style AutoFilter popup (`AutoFilterWindow`):** Replaced the flat popup menu with an interactive filter dialog featuring column sorting (A→Z / Z→A), live search box, *(Select All)* toggle, scrollable checkbox value list, and blue active-filter header indicators.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

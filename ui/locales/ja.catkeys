@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	3015630542
+1	Japanese	x-vnd.BeQuatro-BeQuatro	3082707938
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -94,6 +94,7 @@ Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
+Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		行列番号を印刷
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		スライサーを挿入するには、オートフィルターを有効にする必要があります。
@@ -102,6 +103,7 @@ Scambia righe/colonne	ChartWindow		行/列の切り替え
 Continua comunque	MainWindow		続行する
 Modifiche non salvate	MainWindow		保存されていない変更
 Titolo (facoltativo):	ChartWindow		タイトル (省略可):
+(Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		カテゴリ
 Ordina Z-A	MainWindow		Z-A で並べ替え
 Salva	ValidationWindow		保存
@@ -268,6 +270,7 @@ di	PageSetupWindow		/
 Applica alla selezione	ConditionalFormatWindow		選択範囲に適用
 Barre orizzontali	ChartWindow		横棒
 Nuovo foglio	MainWindow		新しいシート
+(Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		データ範囲 (1 つ以上の分類列、その後に値の列):
 Offrimi un caffe' ☕	AboutWindow		コーヒーをおごる ☕
@@ -359,7 +362,6 @@ Cambiando la cella:	GoalSeekWindow		変化させるセル:
 Contiene errori	ConditionalFormatWindow		エラーを含む
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" は許可された値ではありません。許可された値:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		系列の選択を解除すると、グラフ上でその系列の数値ラベルだけが非表示になります。系列自体は表示されたままです。
-Mostra tutto	SheetView		すべて表示
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		目標値:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		カラースケール (最小値 -> 最大値)
@@ -371,6 +373,7 @@ Nessuna	ChartSeriesOptionsWindow		なし
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		セルのスタイル…
 Tabulazione (Tab)	CsvImportWindow		Tab
+Annulla	AutoFilterWindow		キャンセル
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		ピボット
@@ -478,6 +481,7 @@ Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku 用のネイティブ ス
 A capo automatico	MainWindow		折り返して全体を表示する
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		記録されている場所にファイルが見つかりません。
 Tipo:	ChartWindow		種類:
+Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		次の値に等しくない
 Bordo inferiore	MainWindow		下罫線
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	キャンセル
@@ -594,6 +598,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		起動時にスプラッシ
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
+Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		記憶する最近使ったファイルの数:
 Bordo cella	MainWindow		セルの罫線
@@ -602,6 +607,7 @@ Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	Sh
 Riempi in basso	MainWindow		下方向へコピー
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		シート \"%s\" を削除しますか？この操作は元に戻せません。
 CSV (.csv)	MainWindow		CSV (.csv)
+Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		目標値が数値ではありません。
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:

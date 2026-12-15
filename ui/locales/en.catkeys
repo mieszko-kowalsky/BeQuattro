@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	3015630542
+1	English	x-vnd.BeQuatro-BeQuatro	3082707938
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -94,6 +94,7 @@ Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
+Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		Print row/column headings
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		An active AutoFilter is required to insert a slicer.
@@ -102,6 +103,7 @@ Scambia righe/colonne	ChartWindow		Swap rows/columns
 Continua comunque	MainWindow		Continue anyway
 Modifiche non salvate	MainWindow		Unsaved changes
 Titolo (facoltativo):	ChartWindow		Title (optional):
+(Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		Category
 Ordina Z-A	MainWindow		Sort Z-A
 Salva	ValidationWindow		Save
@@ -268,6 +270,7 @@ di	PageSetupWindow		of
 Applica alla selezione	ConditionalFormatWindow		Apply to selection
 Barre orizzontali	ChartWindow		Horizontal bars
 Nuovo foglio	MainWindow		New sheet
+(Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		Data range (one or more category columns, then the value):
 Offrimi un caffe' ☕	AboutWindow		Buy me a coffee ☕
@@ -359,7 +362,6 @@ Cambiando la cella:	GoalSeekWindow		By changing cell:
 Contiene errori	ConditionalFormatWindow		Contains errors
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" is not one of the allowed values:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Deselect a series to hide only its numeric labels on the chart; the series itself stays visible.
-Mostra tutto	SheetView		Show all
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		To value:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Color scale (minimum -> maximum)
@@ -371,6 +373,7 @@ Nessuna	ChartSeriesOptionsWindow		None
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Cell styles…
 Tabulazione (Tab)	CsvImportWindow		Tab
+Annulla	AutoFilterWindow		Cancel
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		Pivot
@@ -478,6 +481,7 @@ Foglio di calcolo nativo per Haiku.	AboutWindow		Native spreadsheet for Haiku.
 A capo automatico	MainWindow		Wrap text
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		The file is no longer available at its recorded location.
 Tipo:	ChartWindow		Type:
+Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		Not equal to
 Bordo inferiore	MainWindow		Bottom border
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Cancel
@@ -594,6 +598,7 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Show the splash screen at s
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Vertical
 Generale	PreferencesWindow		General
+Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Recent files to remember:
 Bordo cella	MainWindow		Cell border
@@ -602,6 +607,7 @@ Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	Sh
 Riempi in basso	MainWindow		Fill down
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Delete sheet \"%s\"? This operation cannot be undone.
 CSV (.csv)	MainWindow		CSV (.csv)
+Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		The target value is not a number.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
