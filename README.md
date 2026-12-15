@@ -41,6 +41,9 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 ### Stage 4: Built-in VBA Macro Editor
 * **In-app VBA Macro Editor (`MacroEditorWindow`):** Added `Data > VBA macro editor…` with a fixed-width code editor with live light/dark-aware VBA syntax highlighting (keywords, spreadsheet objects, strings, comments, numbers), starter template, live `Run` execution on the active sheet, and native `.ascd` persistence (`ATMVBA1` inline module storage alongside existing `.xlsm` binary `vbaProject.bin` support).
 
+### Stage 5: Interactive Function Wizard (`fx`)
+* **Insert Function Dialog (`FunctionWizardWindow`):** Added an `fx` button next to the formula bar and `Formulas > Insert function (fx)…` with live search, category filtering (Math, Statistical, Logical, Text, Date & Time, Lookup, Financial, Information), signature/description preview, and pre-filled argument insertion.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

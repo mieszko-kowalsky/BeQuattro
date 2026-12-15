@@ -1,4 +1,4 @@
-1	Portuguese	application/x-vnd.Atomo-Atomo123	3868899293
+1	Portuguese	application/x-vnd.Atomo-Atomo123	1449736760
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -8,8 +8,8 @@ Esegui macro…	MainWindow		Executar macro…
 Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		Contagem numérica
 Rimuovi collegamento	HyperlinkWindow		Remover ligação
-Collegamento ipertestuale…	MainWindow		Hiperligação…
 Grassetto	NamedStyleWindow		Negrito
+Collegamento ipertestuale…	MainWindow		Hiperligação…
 Testo:	NamedStyleWindow		Texto:
 Esegui macro	MainWindow		Executar macro
 Conteggio	MainWindow		Contagem
@@ -83,6 +83,7 @@ Titolo (facoltativo):	ChartWindow		Título (opcional):
 Categoria	Pivot		Categoria
 Ordina Z-A	MainWindow		Ordenar Z-A
 Salva	ValidationWindow		Guardar
+Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		Escolha uma macro para executar:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Nome (para \"Novo a partir da seleção\"):
 Spessore:	BorderWindow		Espessura:
@@ -104,6 +105,7 @@ Gestione stili cella	NamedStyleWindow		Gestão de estilos de célula
 Tra	ConditionalFormatWindow		Entre
 Bordo destro	MainWindow		Contorno direito
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		A célula de destino sobrepõe-se ao intervalo de dados: escolha uma fora dos dados de origem.
+Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Contorno esquerdo
 Annulla	MainWindow		Desfazer
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Especifique a célula de fórmula, o valor pretendido e a célula a alterar.
@@ -133,6 +135,7 @@ Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		Rastrear dependentes
 Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		Referência da célula de entrada de coluna inválida.
+Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		Inserir na folha
 Elenco di valori	ValidationWindow		Lista de valores
 Bordo cella…	SheetView		Contorno da célula…
@@ -150,6 +153,7 @@ Esegui	MacroListWindow		Executar
 Blocca celle selezionate	MainWindow		Bloquear células selecionadas
 Grassetto	MainWindow		Negrito
 Somma	PivotWindow		Soma
+Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Intervalo de dados inválido: deve ter duas colunas (etiquetas, valores) com pelo menos uma linha numérica, por ex. A1:B5.
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		Não há dados válidos no intervalo para a combinação de campo Colunas/medidas escolhida.
 Przywróć 100%	MainWindow		Przywróć 100%
@@ -170,6 +174,7 @@ Stampa	MainWindow		Imprimir
 Grafico…	MainWindow		Gráfico…
 Bordo cella…	MainWindow		Contorno da célula…
 Intervalli con nome…	MainWindow		Intervalos com nome…
+Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		Este ficheiro estava protegido por uma palavra-passe de abertura. Guardá-lo com \"Guardar\" remove a proteção: o ficheiro passa a ser legível sem palavra-passe. Use \"Guardar como\" para manter o original cifrado intacto.
 Password	MainWindow		Palavra-passe
 Sovrascrivi	PasteSpecialWindow		Substituir
@@ -201,6 +206,7 @@ Finisce con	ConditionalFormatWindow		Termina com
 Torta	ChartWindow		Circular
 Asse 2	ChartWindow		Eixo 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Linhas como 1:3, colunas como A:C (vazio = nenhum)
+Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		Substituir
 Password errata: il foglio resta protetto.	MainWindow		Palavra-passe incorreta: a folha continua protegida.
 Solo valori	PasteSpecialWindow		Apenas valores
@@ -219,6 +225,7 @@ Virgola (,)	PreferencesWindow		Vírgula (,)
 Finestra di controllo	WatchWindow		Janela de observação
 Percentuale	ChartSeriesOptionsWindow		Percentagem
 Cella input riga (opzionale):	WhatIfWindow		Célula de entrada de linha (opcional):
+Inserisci	FunctionWizardWindow		Insert
 Linea di tendenza:	ChartSeriesOptionsWindow		Linha de tendência:
 Inizia con	ConditionalFormatWindow		Começa com
 Simbolo valuta:	PreferencesWindow		Símbolo da moeda:
@@ -271,6 +278,7 @@ Icon set (3 livelli)	ConditionalFormatWindow		Conjunto de ícones (3 níveis)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		Ir para…
+Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		Títulos a repetir
@@ -278,12 +286,15 @@ Cerca:	FindWindow		Procurar:
 Taglia	SheetView		Cortar
 Nome:	NameWindow		Nome:
 Sinistro:	PageSetupWindow		Esquerdo:
+Inserisci funzione (fx)	MainWindow		Insert function (fx)
 Percentuale	ConditionalFormatWindow		Percentagem
+Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		Este documento não contém macros VBA.
 Pronto	MainWindow		Pronto
 Rimuovi commento	SheetView		Remover comentário
 Pagina	PageSetupWindow		Página
 Taglia	MainWindow		Cortar
+Matematica	FunctionWizardWindow		Math
 Dividi	PasteSpecialWindow		Dividir
 Nuovo documento	MainWindow		Novo documento
 Sostituisci con:	FindWindow		Substituir por:
@@ -332,9 +343,11 @@ Nuovo	MainWindow		Novo
 Scrittura del file fallita.	MainWindow		Falha ao escrever o ficheiro.
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		Referência da célula \"Definir\" inválida.
+Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		Eliminar linha
 OK	PasswordWindow		OK
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Intervalo inválido: é necessária pelo menos uma coluna numérica em cada linha de série.
+Tutte	FunctionWizardWindow		All
 Grafico non implementato	MainWindow		Gráfico não implementado
 Versione %u.%u.%u	AboutWindow		Versão %u.%u.%u
 Ricalcolo in corso...	MainWindow		A recalcular...
@@ -365,8 +378,8 @@ Imposta pagina	PageSetupWindow		Configurar página
 Applica	PreferencesWindow		Aplicar
 Prima giù, poi a destra	PageSetupWindow		Primeiro para baixo, depois para a direita
 Cella input colonna (opzionale):	WhatIfWindow		Célula de entrada de coluna (opcional):
-Rimuovi convalida	ValidationWindow		Remover validação
 Colore personalizzato	NamedStyleWindow		Cor personalizada
+Rimuovi convalida	ValidationWindow		Remover validação
 Famiglia carattere	MainWindow		Família do tipo de letra
 Minimo	MainWindow		Mínimo
 Applica	BorderWindow		Aplicar
@@ -379,6 +392,7 @@ Somma	PreferencesWindow		Soma
 Conteggio	Pivot		Contagem
 Modifica commento…	SheetView		Editar comentário…
 Minore di	ConditionalFormatWindow		Menor que
+Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		Ajustar à largura da página
 Cella di destinazione:	PivotWindow		Célula de destino:
@@ -519,6 +533,7 @@ CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		O valor pretendido não é um número.
 Colore scheda	ColorWindow		Cor do separador
 Altro:	DataToolsWindows		Other:
+Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Não contém texto
 Centra verticalmente	MainWindow		Centrar verticalmente
 Allinea a sinistra	MainWindow		Alinhar à esquerda
@@ -546,6 +561,7 @@ Operazione con la cella di destinazione:	PasteSpecialWindow		Operação com a c�
 Opzioni...	ChartWindow		Opções...
 Seleziona...	ScenarioWindow		Selecionar...
 Apri…	MainWindow		Abrir…
+Cerca:	FunctionWizardWindow		Search:
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Ativar a gravação automática (cópia de segurança)
 Lettura del file...	MainWindow		A ler o ficheiro...
 Tipo:	ConditionalFormatWindow		Tipo:

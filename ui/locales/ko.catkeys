@@ -1,4 +1,4 @@
-1	Korean	application/x-vnd.Atomo-Atomo123	3868899293
+1	Korean	application/x-vnd.Atomo-Atomo123	1449736760
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -8,8 +8,8 @@ Esegui macro…	MainWindow		매크로 실행…
 Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		숫자 셀 수
 Rimuovi collegamento	HyperlinkWindow		링크 제거
-Collegamento ipertestuale…	MainWindow		하이퍼링크…
 Grassetto	NamedStyleWindow		굵게
+Collegamento ipertestuale…	MainWindow		하이퍼링크…
 Testo:	NamedStyleWindow		텍스트:
 Esegui macro	MainWindow		매크로 실행
 Conteggio	MainWindow		개수
@@ -83,6 +83,7 @@ Titolo (facoltativo):	ChartWindow		제목(선택 사항):
 Categoria	Pivot		범주
 Ordina Z-A	MainWindow		Z-A 정렬
 Salva	ValidationWindow		저장
+Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		실행할 매크로를 선택하세요:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		이름(\"선택 영역에서 새로 만들기\"용):
 Spessore:	BorderWindow		두께:
@@ -104,6 +105,7 @@ Gestione stili cella	NamedStyleWindow		셀 스타일 관리
 Tra	ConditionalFormatWindow		해당 범위 내
 Bordo destro	MainWindow		오른쪽 테두리
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		대상 셀이 데이터 범위와 겹칩니다. 원본 데이터 밖의 셀을 선택하세요.
+Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		왼쪽 테두리
 Annulla	MainWindow		실행 취소
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		수식 셀, 목표값, 변경할 셀을 지정하세요.
@@ -133,6 +135,7 @@ Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		참조하는 셀 추적
 Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		열 입력 셀 참조가 올바르지 않습니다.
+Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		시트에 삽입
 Elenco di valori	ValidationWindow		목록
 Bordo cella…	SheetView		셀 테두리…
@@ -150,6 +153,7 @@ Esegui	MacroListWindow		실행
 Blocca celle selezionate	MainWindow		선택한 셀 잠금
 Grassetto	MainWindow		굵게
 Somma	PivotWindow		합계
+Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		데이터 범위가 올바르지 않습니다. 두 열(레이블, 값)이어야 하며 숫자 행이 하나 이상 있어야 합니다(예: A1:B5).
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		선택한 열/측정값 필드 조합에 대해 범위에 유효한 데이터가 없습니다.
 Przywróć 100%	MainWindow		Przywróć 100%
@@ -170,6 +174,7 @@ Stampa	MainWindow		인쇄
 Grafico…	MainWindow		차트…
 Bordo cella…	MainWindow		셀 테두리…
 Intervalli con nome…	MainWindow		명명된 범위…
+Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		이 파일은 열기 비밀번호로 보호되어 있었습니다. \"저장\"으로 저장하면 보호가 제거되어 비밀번호 없이 읽을 수 있는 파일이 됩니다. 암호화된 원본을 그대로 유지하려면 \"다른 이름으로 저장\"을 사용하세요.
 Password	MainWindow		비밀번호
 Sovrascrivi	PasteSpecialWindow		없음
@@ -201,6 +206,7 @@ Finisce con	ConditionalFormatWindow		다음 문자로 끝남
 Torta	ChartWindow		원형
 Asse 2	ChartWindow		보조 축
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		행은 1:3, 열은 A:C 형식(비워 두면 없음)
+Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		바꾸기
 Password errata: il foglio resta protetto.	MainWindow		비밀번호가 올바르지 않습니다. 시트는 계속 보호됩니다.
 Solo valori	PasteSpecialWindow		값만
@@ -219,6 +225,7 @@ Virgola (,)	PreferencesWindow		쉼표 (,)
 Finestra di controllo	WatchWindow		조사식 창
 Percentuale	ChartSeriesOptionsWindow		백분율
 Cella input riga (opzionale):	WhatIfWindow		행 입력 셀(선택 사항):
+Inserisci	FunctionWizardWindow		Insert
 Linea di tendenza:	ChartSeriesOptionsWindow		추세선:
 Inizia con	ConditionalFormatWindow		다음 문자로 시작함
 Simbolo valuta:	PreferencesWindow		통화 기호:
@@ -271,6 +278,7 @@ Icon set (3 livelli)	ConditionalFormatWindow		아이콘 집합(3단계)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		이동…
+Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		인쇄 제목
@@ -278,12 +286,15 @@ Cerca:	FindWindow		찾을 내용:
 Taglia	SheetView		잘라내기
 Nome:	NameWindow		이름:
 Sinistro:	PageSetupWindow		왼쪽:
+Inserisci funzione (fx)	MainWindow		Insert function (fx)
 Percentuale	ConditionalFormatWindow		백분율
+Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		이 문서에는 VBA 매크로가 없습니다.
 Pronto	MainWindow		준비
 Rimuovi commento	SheetView		메모 삭제
 Pagina	PageSetupWindow		페이지
 Taglia	MainWindow		잘라내기
+Matematica	FunctionWizardWindow		Math
 Dividi	PasteSpecialWindow		나누기
 Nuovo documento	MainWindow		새 문서
 Sostituisci con:	FindWindow		바꿀 내용:
@@ -332,9 +343,11 @@ Nuovo	MainWindow		새로 만들기
 Scrittura del file fallita.	MainWindow		파일을 쓰지 못했습니다.
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"수식 셀\" 참조가 올바르지 않습니다.
+Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		행 삭제
 OK	PasswordWindow		확인
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		범위가 올바르지 않습니다. 각 계열 행에 숫자 열이 하나 이상 있어야 합니다.
+Tutte	FunctionWizardWindow		All
 Grafico non implementato	MainWindow		지원하지 않는 차트
 Versione %u.%u.%u	AboutWindow		버전 %u.%u.%u
 Ricalcolo in corso...	MainWindow		다시 계산하는 중...
@@ -365,8 +378,8 @@ Imposta pagina	PageSetupWindow		페이지 설정
 Applica	PreferencesWindow		적용
 Prima giù, poi a destra	PageSetupWindow		열 우선
 Cella input colonna (opzionale):	WhatIfWindow		열 입력 셀(선택 사항):
-Rimuovi convalida	ValidationWindow		유효성 검사 제거
 Colore personalizzato	NamedStyleWindow		사용자 지정 색
+Rimuovi convalida	ValidationWindow		유효성 검사 제거
 Famiglia carattere	MainWindow		글꼴
 Minimo	MainWindow		최소값
 Applica	BorderWindow		적용
@@ -379,6 +392,7 @@ Somma	PreferencesWindow		합계
 Conteggio	Pivot		개수
 Modifica commento…	SheetView		메모 편집…
 Minore di	ConditionalFormatWindow		다음 값보다 작음
+Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		페이지 너비에 맞추기
 Cella di destinazione:	PivotWindow		대상 셀:
@@ -519,6 +533,7 @@ CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		목표값이 숫자가 아닙니다.
 Colore scheda	ColorWindow		시트 탭 색
 Altro:	DataToolsWindows		Other:
+Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		텍스트 포함 안 함
 Centra verticalmente	MainWindow		세로 가운데 맞춤
 Allinea a sinistra	MainWindow		왼쪽 맞춤
@@ -546,6 +561,7 @@ Operazione con la cella di destinazione:	PasteSpecialWindow		대상 셀과의 �
 Opzioni...	ChartWindow		옵션...
 Seleziona...	ScenarioWindow		선택...
 Apri…	MainWindow		열기…
+Cerca:	FunctionWizardWindow		Search:
 Abilita il salvataggio automatico (backup)	PreferencesWindow		자동 저장 사용(백업)
 Lettura del file...	MainWindow		파일을 읽는 중...
 Tipo:	ConditionalFormatWindow		유형:

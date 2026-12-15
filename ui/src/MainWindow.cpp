@@ -36,6 +36,7 @@
 #include "GoalSeekWindow.h"
 #include "MacroListWindow.h"
 #include "MacroEditorWindow.h"
+#include "FunctionWizardWindow.h"
 #include "VbaMacroRunner.h"
 #include "VbaModuleSource.h"
 #include "NamedStyleWindow.h"
@@ -255,6 +256,7 @@ static const uint32 kMsgSetFontSize = 'sfsz';
 static const uint32 kMsgToggleWrapText = 'twrp';
 static const uint32 kMsgMergeCells = 'mrgc';
 static const uint32 kMsgAutoSum = 'asum';
+static const uint32 kMsgShowFunctionWizard = 'shfw';
 static const uint32 kMsgShowCommentWindow = 'shcw';
 static const uint32 kMsgShowHyperlinkWindow = 'shlw';
 static const uint32 kMsgShowValidationWindow = 'shvw';
@@ -1513,6 +1515,7 @@ MainWindow::MainWindow()
 	// impostato finche' l'utente non lo toglie, indipendentemente dal
 	// foglio attivo).
 	BMenu* formulaMenu = new BMenu(B_TRANSLATE("Formule"));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci funzione (fx)" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFunctionWizard), kIconAutoSum));
 	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Somma automatica"), new BMessage(kMsgAutoSum), kIconAutoSum, 'T'));
 	formulaMenu->AddSeparatorItem();
 	fShowFormulasMenuItem = new IconMenuItem(B_TRANSLATE("Mostra formule"), new BMessage(kMsgToggleShowFormulas), kIconAutoSum, '`');
@@ -1701,6 +1704,7 @@ MainWindow::MainWindow()
 		.AddGroup(B_HORIZONTAL, 4)
 			.SetInsets(4, 4, 4, 4)
 			.Add(fCellLabel)
+			.Add([&]() { BButton* fx = new BButton("fxBtn", "fx", new BMessage(kMsgShowFunctionWizard)); fx->SetExplicitMinSize(BSize(32, B_SIZE_UNSET)); fx->SetExplicitMaxSize(BSize(32, B_SIZE_UNSET)); fx->SetToolTip(B_TRANSLATE("Inserisci funzione (fx)")); return fx; }())
 			.Add(fFormulaBar)
 		.End()
 		.AddGroup(B_HORIZONTAL, 0)
@@ -9002,6 +9006,16 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case kMsgShowFunctionWizard:
+			(new FunctionWizardWindow(BMessenger(this)))->Show();
+			break;
+		case kMsgInsertFunctionFormula:
+		{
+			BString f;
+			if (message->FindString("formula", &f) == B_OK && fSheetView)
+				fSheetView->StartEditing(fSheetView->Selection(), f.String());
+			break;
+		}
 		case kMsgAutoSum:
 			AutoSum();
 			break;

@@ -1,4 +1,4 @@
-1	Japanese	application/x-vnd.Atomo-Atomo123	3868899293
+1	Japanese	application/x-vnd.Atomo-Atomo123	1449736760
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -8,8 +8,8 @@ Esegui macro…	MainWindow		マクロの実行…
 Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		数値の個数
 Rimuovi collegamento	HyperlinkWindow		リンクの削除
-Collegamento ipertestuale…	MainWindow		ハイパーリンク…
 Grassetto	NamedStyleWindow		太字
+Collegamento ipertestuale…	MainWindow		ハイパーリンク…
 Testo:	NamedStyleWindow		テキスト:
 Esegui macro	MainWindow		マクロの実行
 Conteggio	MainWindow		データの個数
@@ -83,6 +83,7 @@ Titolo (facoltativo):	ChartWindow		タイトル (省略可):
 Categoria	Pivot		カテゴリ
 Ordina Z-A	MainWindow		Z-A で並べ替え
 Salva	ValidationWindow		保存
+Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		実行するマクロを選択してください:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		名前 (\"選択範囲から新規作成\" 用):
 Spessore:	BorderWindow		太さ:
@@ -104,6 +105,7 @@ Gestione stili cella	NamedStyleWindow		セルのスタイルの管理
 Tra	ConditionalFormatWindow		次の値の間
 Bordo destro	MainWindow		右罫線
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		出力先のセルがデータ範囲と重なっています。元のデータ範囲外のセルを選択してください。
+Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		左罫線
 Annulla	MainWindow		元に戻す
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		数式セル、目標値、変化させるセルを指定してください。
@@ -133,6 +135,7 @@ Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		参照先のトレース
 Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		列の入力セルの参照が正しくありません。
+Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		シートに挿入
 Elenco di valori	ValidationWindow		リスト
 Bordo cella…	SheetView		セルの罫線…
@@ -150,6 +153,7 @@ Esegui	MacroListWindow		実行
 Blocca celle selezionate	MainWindow		選択したセルをロック
 Grassetto	MainWindow		太字
 Somma	PivotWindow		合計
+Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲が正しくありません。2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		選択した列フィールド/メジャーの組み合わせに対して、範囲内に有効なデータがありません。
 Przywróć 100%	MainWindow		Przywróć 100%
@@ -170,6 +174,7 @@ Stampa	MainWindow		印刷
 Grafico…	MainWindow		グラフ…
 Bordo cella…	MainWindow		セルの罫線…
 Intervalli con nome…	MainWindow		名前付き範囲…
+Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		このファイルは開くためのパスワードで保護されていました。\"保存\" で保存すると保護が解除され、パスワードなしで読み取れるファイルになります。暗号化された元のファイルをそのまま残すには \"名前を付けて保存\" を使用してください。
 Password	MainWindow		パスワード
 Sovrascrivi	PasteSpecialWindow		しない
@@ -201,6 +206,7 @@ Finisce con	ConditionalFormatWindow		次の文字列で終わる
 Torta	ChartWindow		円
 Asse 2	ChartWindow		軸 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		行は 1:3、列は A:C の形式 (空欄 = なし)
+Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		置換
 Password errata: il foglio resta protetto.	MainWindow		パスワードが正しくありません。シートは保護されたままです。
 Solo valori	PasteSpecialWindow		値のみ
@@ -219,6 +225,7 @@ Virgola (,)	PreferencesWindow		カンマ (,)
 Finestra di controllo	WatchWindow		ウォッチ ウィンドウ
 Percentuale	ChartSeriesOptionsWindow		パーセンテージ
 Cella input riga (opzionale):	WhatIfWindow		行の入力セル (省略可):
+Inserisci	FunctionWizardWindow		Insert
 Linea di tendenza:	ChartSeriesOptionsWindow		トレンドライン:
 Inizia con	ConditionalFormatWindow		次の文字列で始まる
 Simbolo valuta:	PreferencesWindow		通貨記号:
@@ -271,6 +278,7 @@ Icon set (3 livelli)	ConditionalFormatWindow		アイコンセット (3 段階)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		ジャンプ…
+Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		印刷タイトル
@@ -278,12 +286,15 @@ Cerca:	FindWindow		検索する文字列:
 Taglia	SheetView		切り取り
 Nome:	NameWindow		名前:
 Sinistro:	PageSetupWindow		左:
+Inserisci funzione (fx)	MainWindow		Insert function (fx)
 Percentuale	ConditionalFormatWindow		パーセンテージ
+Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		このドキュメントにはVBAマクロがありません。
 Pronto	MainWindow		準備完了
 Rimuovi commento	SheetView		コメントの削除
 Pagina	PageSetupWindow		ページ
 Taglia	MainWindow		切り取り
+Matematica	FunctionWizardWindow		Math
 Dividi	PasteSpecialWindow		除算
 Nuovo documento	MainWindow		新規ドキュメント
 Sostituisci con:	FindWindow		置換後の文字列:
@@ -332,9 +343,11 @@ Nuovo	MainWindow		新規
 Scrittura del file fallita.	MainWindow		ファイルの書き込みに失敗しました。
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"目標値を設定するセル\" の参照が正しくありません。
+Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		行の削除
 OK	PasswordWindow		OK
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		範囲が正しくありません。各系列の行に数値の列が 1 列以上必要です。
+Tutte	FunctionWizardWindow		All
 Grafico non implementato	MainWindow		未対応のグラフ
 Versione %u.%u.%u	AboutWindow		バージョン %u.%u.%u
 Ricalcolo in corso...	MainWindow		再計算しています...
@@ -365,8 +378,8 @@ Imposta pagina	PageSetupWindow		ページ設定
 Applica	PreferencesWindow		適用
 Prima giù, poi a destra	PageSetupWindow		上から下
 Cella input colonna (opzionale):	WhatIfWindow		列の入力セル (省略可):
-Rimuovi convalida	ValidationWindow		入力規則の削除
 Colore personalizzato	NamedStyleWindow		色をカスタマイズ
+Rimuovi convalida	ValidationWindow		入力規則の削除
 Famiglia carattere	MainWindow		フォント
 Minimo	MainWindow		最小値
 Applica	BorderWindow		適用
@@ -379,6 +392,7 @@ Somma	PreferencesWindow		合計
 Conteggio	Pivot		個数
 Modifica commento…	SheetView		コメントの編集…
 Minore di	ConditionalFormatWindow		次の値より小さい
+Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		ページの幅に合わせる
 Cella di destinazione:	PivotWindow		出力先のセル:
@@ -519,6 +533,7 @@ CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目標値が数値ではありません。
 Colore scheda	ColorWindow		シート見出しの色
 Altro:	DataToolsWindows		Other:
+Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		文字列を含まない
 Centra verticalmente	MainWindow		上下中央揃え
 Allinea a sinistra	MainWindow		左揃え
@@ -546,6 +561,7 @@ Operazione con la cella di destinazione:	PasteSpecialWindow		貼り付け先の�
 Opzioni...	ChartWindow		オプション...
 Seleziona...	ScenarioWindow		選択...
 Apri…	MainWindow		開く…
+Cerca:	FunctionWizardWindow		Search:
 Abilita il salvataggio automatico (backup)	PreferencesWindow		自動保存を有効にする (バックアップ)
 Lettura del file...	MainWindow		ファイルを読み込んでいます...
 Tipo:	ConditionalFormatWindow		種類:

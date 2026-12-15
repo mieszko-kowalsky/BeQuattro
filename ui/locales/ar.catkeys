@@ -1,4 +1,4 @@
-1	Arabic	application/x-vnd.Atomo-Atomo123	3868899293
+1	Arabic	application/x-vnd.Atomo-Atomo123	1449736760
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -8,8 +8,8 @@ Esegui macro…	MainWindow		تشغيل الماكرو…
 Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		العدد الرقمي
 Rimuovi collegamento	HyperlinkWindow		إزالة الارتباط
-Collegamento ipertestuale…	MainWindow		ارتباط تشعبي…
 Grassetto	NamedStyleWindow		غامق
+Collegamento ipertestuale…	MainWindow		ارتباط تشعبي…
 Testo:	NamedStyleWindow		النص:
 Esegui macro	MainWindow		تشغيل الماكرو
 Conteggio	MainWindow		العدد
@@ -83,6 +83,7 @@ Titolo (facoltativo):	ChartWindow		العنوان (اختياري):
 Categoria	Pivot		الفئة
 Ordina Z-A	MainWindow		فرز من ي إلى أ
 Salva	ValidationWindow		حفظ
+Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		اختر ماكرو لتشغيله:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		الاسم (لـ \"جديد من التحديد\"):
 Spessore:	BorderWindow		السماكة:
@@ -104,6 +105,7 @@ Gestione stili cella	NamedStyleWindow		إدارة أنماط الخلايا
 Tra	ConditionalFormatWindow		بين
 Bordo destro	MainWindow		الحد الأيمن
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		تتداخل خلية الوجهة مع نطاق البيانات: اختر خلية خارج بيانات المصدر.
+Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		الحد الأيسر
 Annulla	MainWindow		تراجع
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		حدد خلية الصيغة والقيمة المطلوبة والخلية المتغيرة.
@@ -133,6 +135,7 @@ Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		تتبع التابعات
 Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		مرجع خلية إدخال العمود غير صالح.
+Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		إدراج في الورقة
 Elenco di valori	ValidationWindow		قائمة القيم
 Bordo cella…	SheetView		حد الخلية…
@@ -150,6 +153,7 @@ Esegui	MacroListWindow		تشغيل
 Blocca celle selezionate	MainWindow		تأمين الخلايا المحددة
 Grassetto	MainWindow		غامق
 Somma	PivotWindow		المجموع
+Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق بيانات غير صالح: يجب أن يحتوي على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		لا توجد بيانات صالحة في النطاق لتركيبة حقل الأعمدة/المقاييس المحددة.
 Przywróć 100%	MainWindow		Przywróć 100%
@@ -170,6 +174,7 @@ Stampa	MainWindow		طباعة
 Grafico…	MainWindow		مخطط…
 Bordo cella…	MainWindow		حد الخلية…
 Intervalli con nome…	MainWindow		النطاقات المسماة…
+Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		كان هذا الملف محميًا بكلمة مرور للفتح. حفظه باستخدام \"حفظ\" يزيل الحماية: يصبح الملف قابلًا للقراءة بدون كلمة مرور. استخدم \"حفظ باسم\" للحفاظ على النسخة الأصلية المشفرة سليمة.
 Password	MainWindow		كلمة المرور
 Sovrascrivi	PasteSpecialWindow		استبدال
@@ -201,6 +206,7 @@ Finisce con	ConditionalFormatWindow		ينتهي بـ
 Torta	ChartWindow		دائري
 Asse 2	ChartWindow		المحور 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		الصفوف مثل 1:3، الأعمدة مثل A:C (فارغ = بلا)
+Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		استبدال
 Password errata: il foglio resta protetto.	MainWindow		كلمة مرور خاطئة: تبقى الورقة محمية.
 Solo valori	PasteSpecialWindow		القيم فقط
@@ -219,6 +225,7 @@ Virgola (,)	PreferencesWindow		فاصلة (,)
 Finestra di controllo	WatchWindow		نافذة المراقبة
 Percentuale	ChartSeriesOptionsWindow		نسبة مئوية
 Cella input riga (opzionale):	WhatIfWindow		خلية إدخال الصف (اختياري):
+Inserisci	FunctionWizardWindow		Insert
 Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
 Inizia con	ConditionalFormatWindow		يبدأ بـ
 Simbolo valuta:	PreferencesWindow		رمز العملة:
@@ -271,6 +278,7 @@ Icon set (3 livelli)	ConditionalFormatWindow		مجموعة الأيقونات (3
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		الانتقال إلى…
+Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		العناوين المتكررة
@@ -278,12 +286,15 @@ Cerca:	FindWindow		بحث عن:
 Taglia	SheetView		قص
 Nome:	NameWindow		الاسم:
 Sinistro:	PageSetupWindow		يسار:
+Inserisci funzione (fx)	MainWindow		Insert function (fx)
 Percentuale	ConditionalFormatWindow		نسبة مئوية
+Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		لا يحتوي هذا المستند على ماكرو VBA.
 Pronto	MainWindow		جاهز
 Rimuovi commento	SheetView		إزالة التعليق
 Pagina	PageSetupWindow		صفحة
 Taglia	MainWindow		قص
+Matematica	FunctionWizardWindow		Math
 Dividi	PasteSpecialWindow		قسمة
 Nuovo documento	MainWindow		مستند جديد
 Sostituisci con:	FindWindow		استبدال بـ:
@@ -332,9 +343,11 @@ Nuovo	MainWindow		جديد
 Scrittura del file fallita.	MainWindow		فشلت كتابة الملف.
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		مرجع خلية \"الصيغة\" غير صالح.
+Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		حذف صف
 OK	PasswordWindow		موافق
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		نطاق غير صالح: يلزم عمود رقمي واحد على الأقل في كل صف سلسلة.
+Tutte	FunctionWizardWindow		All
 Grafico non implementato	MainWindow		مخطط غير مدعوم
 Versione %u.%u.%u	AboutWindow		الإصدار %u.%u.%u
 Ricalcolo in corso...	MainWindow		جارٍ إعادة الحساب...
@@ -365,8 +378,8 @@ Imposta pagina	PageSetupWindow		إعداد الصفحة
 Applica	PreferencesWindow		تطبيق
 Prima giù, poi a destra	PageSetupWindow		لأسفل ثم لليمين
 Cella input colonna (opzionale):	WhatIfWindow		خلية إدخال العمود (اختياري):
-Rimuovi convalida	ValidationWindow		إزالة التحقق من الصحة
 Colore personalizzato	NamedStyleWindow		لون مخصص
+Rimuovi convalida	ValidationWindow		إزالة التحقق من الصحة
 Famiglia carattere	MainWindow		نوع الخط
 Minimo	MainWindow		الحد الأدنى
 Applica	BorderWindow		تطبيق
@@ -379,6 +392,7 @@ Somma	PreferencesWindow		المجموع
 Conteggio	Pivot		العدد
 Modifica commento…	SheetView		تحرير التعليق…
 Minore di	ConditionalFormatWindow		أصغر من
+Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		عرض صفحة واحدة
 Cella di destinazione:	PivotWindow		خلية الوجهة:
@@ -519,6 +533,7 @@ CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
 Colore scheda	ColorWindow		لون علامة التبويب
 Altro:	DataToolsWindows		Other:
+Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
 Centra verticalmente	MainWindow		محاذاة للوسط رأسيًا
 Allinea a sinistra	MainWindow		محاذاة لليسار
@@ -546,6 +561,7 @@ Operazione con la cella di destinazione:	PasteSpecialWindow		العملية مع
 Opzioni...	ChartWindow		خيارات...
 Seleziona...	ScenarioWindow		تحديد...
 Apri…	MainWindow		فتح…
+Cerca:	FunctionWizardWindow		Search:
 Abilita il salvataggio automatico (backup)	PreferencesWindow		تفعيل الحفظ التلقائي (نسخة احتياطية)
 Lettura del file...	MainWindow		جارٍ قراءة الملف...
 Tipo:	ConditionalFormatWindow		النوع:

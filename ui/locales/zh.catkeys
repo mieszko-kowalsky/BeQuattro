@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	3868899293
+1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	1449736760
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -8,8 +8,8 @@ Esegui macro…	MainWindow		运行宏…
 Deseleziona tutto	DataToolsWindows		Clear all
 Conteggio numerico	PreferencesWindow		数值计数
 Rimuovi collegamento	HyperlinkWindow		删除链接
-Collegamento ipertestuale…	MainWindow		超链接…
 Grassetto	NamedStyleWindow		加粗
+Collegamento ipertestuale…	MainWindow		超链接…
 Testo:	NamedStyleWindow		文本：
 Esegui macro	MainWindow		运行宏
 Conteggio	MainWindow		计数
@@ -83,6 +83,7 @@ Titolo (facoltativo):	ChartWindow		标题（可选）：
 Categoria	Pivot		类别
 Ordina Z-A	MainWindow		按 Z 到 A 排序
 Salva	ValidationWindow		保存
+Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		选择要运行的宏：
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		名称（用于\"根据所选内容新建\"）：
 Spessore:	BorderWindow		粗细：
@@ -104,6 +105,7 @@ Gestione stili cella	NamedStyleWindow		单元格样式管理
 Tra	ConditionalFormatWindow		介于
 Bordo destro	MainWindow		右边框
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		目标单元格与数据区域重叠：请选择源数据之外的单元格。
+Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		左边框
 Annulla	MainWindow		撤销
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		请指定公式单元格、目标值和要更改的单元格。
@@ -133,6 +135,7 @@ Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		追踪从属单元格
 Tabulazione	DataToolsWindows		Tab
 Riferimento della cella input colonna non valido.	MainWindow		列输入单元格引用无效。
+Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		插入到工作表
 Elenco di valori	ValidationWindow		值列表
 Bordo cella…	SheetView		单元格边框…
@@ -150,6 +153,7 @@ Esegui	MacroListWindow		运行
 Blocca celle selezionate	MainWindow		锁定选定单元格
 Grassetto	MainWindow		加粗
 Somma	PivotWindow		求和
+Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域无效：必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		所选的列/度量字段组合在该区域内没有有效数据。
 Przywróć 100%	MainWindow		Przywróć 100%
@@ -170,6 +174,7 @@ Stampa	MainWindow		打印
 Grafico…	MainWindow		图表…
 Bordo cella…	MainWindow		单元格边框…
 Intervalli con nome…	MainWindow		命名区域…
+Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		此文件原来受打开密码保护。使用\"保存\"保存会移除该保护：文件将变为无需密码即可读取。使用\"另存为\"可保留原始加密文件不变。
 Password	MainWindow		密码
 Sovrascrivi	PasteSpecialWindow		覆盖
@@ -201,6 +206,7 @@ Finisce con	ConditionalFormatWindow		结尾为
 Torta	ChartWindow		饼图
 Asse 2	ChartWindow		轴 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		行如 1:3，列如 A:C（留空表示无）
+Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		替换
 Password errata: il foglio resta protetto.	MainWindow		密码错误：工作表仍处于保护状态。
 Solo valori	PasteSpecialWindow		仅数值
@@ -219,6 +225,7 @@ Virgola (,)	PreferencesWindow		逗号 (,)
 Finestra di controllo	WatchWindow		监视窗口
 Percentuale	ChartSeriesOptionsWindow		百分比
 Cella input riga (opzionale):	WhatIfWindow		行输入单元格（可选）：
+Inserisci	FunctionWizardWindow		Insert
 Linea di tendenza:	ChartSeriesOptionsWindow		趋势线：
 Inizia con	ConditionalFormatWindow		开头为
 Simbolo valuta:	PreferencesWindow		货币符号：
@@ -271,6 +278,7 @@ Icon set (3 livelli)	ConditionalFormatWindow		图标集（3 个等级）
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		定位…
+Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		打印标题
@@ -278,12 +286,15 @@ Cerca:	FindWindow		查找内容：
 Taglia	SheetView		剪切
 Nome:	NameWindow		名称：
 Sinistro:	PageSetupWindow		左：
+Inserisci funzione (fx)	MainWindow		Insert function (fx)
 Percentuale	ConditionalFormatWindow		百分比
+Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		此文档不包含 VBA 宏。
 Pronto	MainWindow		就绪
 Rimuovi commento	SheetView		删除批注
 Pagina	PageSetupWindow		页
 Taglia	MainWindow		剪切
+Matematica	FunctionWizardWindow		Math
 Dividi	PasteSpecialWindow		除
 Nuovo documento	MainWindow		新建文档
 Sostituisci con:	FindWindow		替换为:
@@ -332,9 +343,11 @@ Nuovo	MainWindow		新建
 Scrittura del file fallita.	MainWindow		写入文件失败。
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"目标\"单元格引用无效。
+Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		删除行
 OK	PasswordWindow		确定
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		区域无效：每个系列行中至少需要一列数值。
+Tutte	FunctionWizardWindow		All
 Grafico non implementato	MainWindow		未实现的图表
 Versione %u.%u.%u	AboutWindow		版本 %u.%u.%u
 Ricalcolo in corso...	MainWindow		正在重新计算…
@@ -365,8 +378,8 @@ Imposta pagina	PageSetupWindow		页面设置
 Applica	PreferencesWindow		应用
 Prima giù, poi a destra	PageSetupWindow		先行后列
 Cella input colonna (opzionale):	WhatIfWindow		列输入单元格（可选）：
-Rimuovi convalida	ValidationWindow		删除验证
 Colore personalizzato	NamedStyleWindow		自定义颜色
+Rimuovi convalida	ValidationWindow		删除验证
 Famiglia carattere	MainWindow		字体
 Minimo	MainWindow		最小值
 Applica	BorderWindow		应用
@@ -379,6 +392,7 @@ Somma	PreferencesWindow		求和
 Conteggio	Pivot		计数
 Modifica commento…	SheetView		编辑批注…
 Minore di	ConditionalFormatWindow		小于
+Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		调整为页宽
 Cella di destinazione:	PivotWindow		目标单元格：
@@ -519,6 +533,7 @@ CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目标值不是数字。
 Colore scheda	ColorWindow		工作表标签颜色
 Altro:	DataToolsWindows		Other:
+Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		不包含文本
 Centra verticalmente	MainWindow		垂直居中
 Allinea a sinistra	MainWindow		左对齐
@@ -546,6 +561,7 @@ Operazione con la cella di destinazione:	PasteSpecialWindow		与目标单元格�
 Opzioni...	ChartWindow		选项...
 Seleziona...	ScenarioWindow		选择...
 Apri…	MainWindow		打开…
+Cerca:	FunctionWizardWindow		Search:
 Abilita il salvataggio automatico (backup)	PreferencesWindow		启用自动保存（备份）
 Lettura del file...	MainWindow		正在读取文件…
 Tipo:	ConditionalFormatWindow		类型：
