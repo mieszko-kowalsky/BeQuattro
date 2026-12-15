@@ -234,7 +234,7 @@ static const uint32 kMsgOpen = 'aopn';
 static const uint32 kMsgOpenRecent = 'aorc';
 // File dimostrativo installato con il pacchetto (packaging/
 // build-hpkg.sh / atomo123-0.4.2.recipe copiano Financial_Sample_CdA.ascd
-// in documentation/BeQuatro/ dell'albero del pacchetto) -- vedi il
+// in documentation/BeQuattro/ dell'albero del pacchetto) -- vedi il
 // gestore sotto per dove viene cercato a runtime. Sostituisce
 // Welcome.xlsx: lo showcase CdA (generate_cda_report.cpp) copre molte
 // piu' funzionalita' del progetto (pivot, grafici, formattazione
@@ -504,7 +504,7 @@ static const char* kAtomoNativeMimeType = "application/x-vnd.atomo-sheet-data";
 // Solo funzioni gia' implementate da un comando vero (menu o
 // scorciatoia): niente pulsanti per funzioni ancora "da disegnare"
 // nel catalogo (bordi cella, unisci celle, inserisci riga/colonna...)
-// o non ancora presenti in BeQuatro (filtro, zoom...).
+// o non ancora presenti in BeQuattro (filtro, zoom...).
 struct ToolbarButtonDef {
 	const char* name;
 	const char* label;
@@ -1230,7 +1230,7 @@ MainWindow::MainWindow()
 		float l = std::max(16.0f, (sf.Width() - w) * 0.5f);
 		float t = std::max(28.0f, (sf.Height() - h) * 0.5f);
 		return BRect(l, t, l + w, t + h);
-	}(), "BeQuatro", B_TITLED_WINDOW,
+	}(), "BeQuattro", B_TITLED_WINDOW,
 		B_ASYNCHRONOUS_CONTROLS)
 {
 	// fSheetView/fSheetTabView vanno azzerati ESPLICITAMENTE prima di
@@ -1318,7 +1318,7 @@ MainWindow::MainWindow()
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPreferences), kIconValidate));
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Informazioni su BeQuatro" B_UTF8_ELLIPSIS), new BMessage(B_ABOUT_REQUESTED), kIconComment));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Informazioni su BeQuattro" B_UTF8_ELLIPSIS), new BMessage(B_ABOUT_REQUESTED), kIconComment));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esci"), new BMessage(B_QUIT_REQUESTED), kIconDelete, 'Q'));
 	menuBar->AddItem(fileMenu);
@@ -1592,7 +1592,7 @@ MainWindow::MainWindow()
 	dataMenu->AddSeparatorItem();
 	// Il numero di righe/colonne e il punto vengono dalla selezione
 	// corrente (SheetView::SelectionRange()), non da una selezione di
-	// intestazione -- BeQuatro non ha ancora un modo per selezionare
+	// intestazione -- BeQuattro non ha ancora un modo per selezionare
 	// un'intera riga/colonna cliccando l'intestazione. Quattro voci
 	// separate ed esplicite invece dell'unico comando "Inserisci"/
 	// "Elimina" di Sum-It storico (che inferiva riga o colonna dal
@@ -1963,7 +1963,7 @@ void MainWindow::UpdateTitle()
 	if (fModified)
 		title << "* ";
 	title << (fDocumentName.Length() > 0 ? fDocumentName : BString(B_TRANSLATE("Nuovo documento")));
-	title << " \xE2\x80\x94 BeQuatro"; // em dash (U+2014) in UTF-8
+	title << " \xE2\x80\x94 BeQuattro"; // em dash (U+2014) in UTF-8
 	SetTitle(title.String());
 
 	// Stesso "* " del titolo, anche nell'indicatore di modalita' del
@@ -2721,7 +2721,7 @@ static int32 OpenFileThreadEntry(void* data)
 		// MainWindow prima di avviare questo thread (vedi
 		// kMsgPasswordCommit, ramo file-open): il vero pacchetto
 		// ZIP/OOXML e' gia' in memoria, MAI un documento ASCD nativo
-		// (BeQuatro non sa ancora scrivere un .ascd cifrato, solo
+		// (BeQuattro non sa ancora scrivere un .ascd cifrato, solo
 		// leggere un .xlsx cifrato) -- si passa dritti al Translation
 		// Kit, saltando i controlli IsASCDBookFile/IsASCDFile che non si
 		// applicano mai qui.
@@ -3113,9 +3113,9 @@ void MainWindow::OpenFile(const entry_ref& ref)
 	{
 		BString text;
 		if (unsupportedCount == 1)
-			text = B_TRANSLATE("Il file conteneva un grafico non implementato in BeQuatro:\n");
+			text = B_TRANSLATE("Il file conteneva un grafico non implementato in BeQuattro:\n");
 		else
-			text = B_TRANSLATE("Il file conteneva grafici non implementati in BeQuatro:\n");
+			text = B_TRANSLATE("Il file conteneva grafici non implementati in BeQuattro:\n");
 		text << unsupportedList;
 		BAlert* alert = new BAlert(B_TRANSLATE("Grafico non implementato"), text,
 			B_TRANSLATE("OK"));
@@ -3267,7 +3267,7 @@ void MainWindow::SpawnOpenFileJob(const entry_ref& ref, BMallocIO* preDecryptedZ
 	job->target = BMessenger(this);
 	job->preDecryptedZip = preDecryptedZip;
 
-	thread_id workerThread = spawn_thread(OpenFileThreadEntry, "BeQuatro file loader",
+	thread_id workerThread = spawn_thread(OpenFileThreadEntry, "BeQuattro file loader",
 		B_NORMAL_PRIORITY, job);
 	if (workerThread < 0 || resume_thread(workerThread) != B_OK)
 	{
@@ -3443,9 +3443,9 @@ void MainWindow::HandleFileLoadResult(BMessage* message)
 	{
 		BString text;
 		if (unsupportedCount == 1)
-			text = B_TRANSLATE("Il file conteneva un grafico non implementato in BeQuatro:\n");
+			text = B_TRANSLATE("Il file conteneva un grafico non implementato in BeQuattro:\n");
 		else
-			text = B_TRANSLATE("Il file conteneva grafici non implementati in BeQuatro:\n");
+			text = B_TRANSLATE("Il file conteneva grafici non implementati in BeQuattro:\n");
 		text << unsupportedList;
 		BAlert* alert = new BAlert(B_TRANSLATE("Grafico non implementato"), text,
 			B_TRANSLATE("OK"));
@@ -3614,7 +3614,7 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 
 		// Vedi il commento su kAtomoNativeMimeType sopra: senza questo,
 		// un doppio clic su questo stesso file in Tracker non apre
-		// BeQuatro (nessuna applicazione preferita per il tipo generico
+		// BeQuattro (nessuna applicazione preferita per il tipo generico
 		// a cui il file ricadrebbe altrimenti). Esito ignorato apposta:
 		// un fallimento qui (BFS non disponibile, permessi) non deve
 		// impedire il salvataggio vero e proprio, gia' riuscito sopra.
@@ -3915,7 +3915,7 @@ void MainWindow::CopySelection(bool cut)
 	// altra applicazione Haiku). Un intervallo piu' grande usa il
 	// formato TSV classico -- colonne separate da tabulazione, righe
 	// da ritorno a capo -- lo stesso capito da Excel/LibreOffice
-	// Calc, cosi' copiare/incollare fra BeQuatro e loro tramite gli
+	// Calc, cosi' copiare/incollare fra BeQuattro e loro tramite gli
 	// appunti di sistema funziona gia' da solo, senza bisogno di un
 	// formato proprietario.
 	// "text/x-atomo-values" affianca lo stesso testo ma con
@@ -8381,7 +8381,7 @@ void MainWindow::PrintDocument()
 	AscdPrintSettings printSettings;
 	GetActivePrintSettings(&printSettings);
 
-	BPrintJob printJob("BeQuatro");
+	BPrintJob printJob("BeQuattro");
 
 	// ConfigJob mostra il dialogo di stampa di sistema (scelta
 	// stampante/opzioni): se l'utente annulla, o non c'e' nessuna
@@ -8914,7 +8914,7 @@ void MainWindow::MessageReceived(BMessage* message)
 			BPath path;
 			status_t err = find_directory(B_SYSTEM_DOCUMENTATION_DIRECTORY, &path);
 			if (err == B_OK)
-				err = path.Append("BeQuatro/Financial_Sample_CdA.ascd");
+				err = path.Append("BeQuattro/Financial_Sample_CdA.ascd");
 
 			BEntry entry;
 			entry_ref ref;

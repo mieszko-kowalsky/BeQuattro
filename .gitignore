@@ -25,11 +25,11 @@ translators/*/OdsTranslator
 translators/*/tests/test_*_translator
 
 # Build artifacts (ui/ Makefile)
-ui/BeQuatro
+ui/BeQuattro
 ui/src/*.o
 ui/src/*.d
 ui/tests/*.d
-ui/BeQuatro.rsrc
+ui/BeQuattro.rsrc
 # Generato a ogni "make" da "git rev-parse" (hash del commit corrente,
 # mostrato nello splash screen) -- mai lo stesso da un checkout
 # all'altro, quindi mai versionato.

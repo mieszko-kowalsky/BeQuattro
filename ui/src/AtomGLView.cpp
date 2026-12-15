@@ -39,7 +39,7 @@ glColorRGBA(rgb_color c, float alpha)
 }
 
 // "v0.9.0" ecc., letta dalla vera risorsa app_version del binario in
-// esecuzione (BeQuatro.rdef) invece che scritta qui a mano: resta
+// esecuzione (BeQuattro.rdef) invece che scritta qui a mano: resta
 // sempre allineata alla release vera, non a un numero facile da
 // dimenticare di aggiornare. Stringa vuota (nessun testo disegnato) se
 // per qualche motivo l'informazione non e' disponibile (es. eseguito
@@ -130,7 +130,7 @@ AtomGLView::_Init()
 	fQuadric = gluNewQuadric();
 	gluQuadricNormals(fQuadric, GLU_SMOOTH);
 
-	fTitleTex.Build("BeQuatro", 60.0f, (rgb_color){255, 255, 255, 255}, true);
+	fTitleTex.Build("BeQuattro", 60.0f, (rgb_color){255, 255, 255, 255}, true);
 	fSubtitleTex.Build(B_TRANSLATE("Sviluppato da StudioBernardi.eu"), 22.0f,
 		(rgb_color){255, 255, 255, 255}, false);
 

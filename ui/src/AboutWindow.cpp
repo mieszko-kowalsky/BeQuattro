@@ -217,7 +217,7 @@ public:
 		title.SetSize(24);
 		SetFont(&title);
 		SetHighColor(kTitleCol);
-		DrawString("BeQuatro", BPoint(tx, b.Height() / 2 - 2));
+		DrawString("BeQuattro", BPoint(tx, b.Height() / 2 - 2));
 
 		BFont sub(be_plain_font);
 		sub.SetSize(12);
@@ -234,7 +234,7 @@ private:
 
 AboutWindow::AboutWindow()
 	:
-	BWindow(BRect(0, 0, 460, 320), B_TRANSLATE("Informazioni su BeQuatro"), B_TITLED_WINDOW,
+	BWindow(BRect(0, 0, 460, 320), B_TRANSLATE("Informazioni su BeQuattro"), B_TITLED_WINDOW,
 		B_NOT_RESIZABLE | B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS)
 {
 	AboutHero* hero = new AboutHero(AppVersionText().String());

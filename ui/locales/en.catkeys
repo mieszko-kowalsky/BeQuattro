@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	3270512173
+1	English	x-vnd.BeQuattro-BeQuattro	3270512173
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -57,7 +57,7 @@ Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWind
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
 Raggruppa righe	MainWindow		Group Rows
-Informazioni su BeQuatro…	MainWindow		About BeQuatro…
+Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Quanti valori:	ConditionalFormatWindow		How many values:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -324,7 +324,7 @@ Destro	BorderWindow		Right
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Invalid range: exactly two columns are needed (labels, values) with at least one numeric row, e.g. A1:B5.
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		Bars
-Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		File format not recognized by any installed translator.
 Colonne:	PageSetupWindow		Columns:
 Versione	AboutWindow		Version
@@ -455,7 +455,7 @@ Foglio protetto	SheetView		Protected sheet
 Conferma password:	PasswordWindow		Confirm password:
 Applica	PreferencesWindow		Apply
 Prima giù, poi a destra	PageSetupWindow		Down, then over
-Informazioni su BeQuatro	AboutWindow		About BeQuatro
+Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Cella input colonna (opzionale):	WhatIfWindow		Column input cell (optional):
 Colore personalizzato	NamedStyleWindow		Custom color
 Rimuovi convalida	ValidationWindow		Remove validation
@@ -664,7 +664,7 @@ Inserisci colonna	SheetView		Insert column
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		Error bars:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		The \"Set\" cell must contain a formula.
-Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Salva con nome…	MainWindow		Save As…
 Riferimento della cella da cambiare non valido.	MainWindow		Invalid changing cell reference.
 Grafico	ChartWindow		Chart

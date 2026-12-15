@@ -3,7 +3,7 @@
 
 	Finestra "Incolla speciale" (Fase 7, sul modello di Sum-It storico
 	PasteSpecialDialog, con un perimetro ridotto -- niente formato,
-	dato che BeQuatro non lo copia ancora negli appunti, ne'
+	dato che BeQuattro non lo copia ancora negli appunti, ne'
 	"References"/link, un'opzione di nicchia): cosa incollare (Tutto o
 	Solo valori), come combinarlo con la cella di destinazione
 	(Sovrascrivi o un'operazione aritmetica), e se trasporre righe e

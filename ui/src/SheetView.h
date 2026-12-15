@@ -160,7 +160,7 @@ public:
 	// Inserisci/elimina riga e colonna: il numero di righe/colonne
 	// coinvolte e il punto di inserimento/cancellazione vengono da
 	// SelectionRange() (una selezione di 3 righe inserisce/elimina 3
-	// righe, non serve selezionare l'intestazione -- BeQuatro non ha
+	// righe, non serve selezionare l'intestazione -- BeQuattro non ha
 	// ancora un modo per farlo). Sposta le celle esistenti oltre il
 	// punto E aggiorna i riferimenti nelle formule di OGNI cella del
 	// documento, non solo di quelle che si spostano fisicamente (una

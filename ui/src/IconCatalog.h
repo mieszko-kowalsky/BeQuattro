@@ -28,6 +28,7 @@ class BView;
 struct IconData {
 	const uint8* bytes;
 	size_t length;
+	void (*customDraw)(BView*) = NULL;
 };
 
 extern const IconData kIconNew;

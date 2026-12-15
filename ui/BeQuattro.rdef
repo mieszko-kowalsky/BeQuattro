@@ -1,4 +1,4 @@
-resource app_signature "application/x-vnd.BeQuatro-BeQuatro";
+resource app_signature "application/x-vnd.BeQuattro-BeQuattro";
 
 resource app_flags B_SINGLE_LAUNCH;
 
@@ -19,8 +19,8 @@ resource app_version {
 	variety = B_APPV_FINAL,
 	internal = 0,
 
-	short_info = "BeQuatro",
-	long_info = "BeQuatro - Natywny arkusz kalkulacyjny dla Haiku (fork Atomo123)"
+	short_info = "BeQuattro",
+	long_info = "BeQuattro - Natywny arkusz kalkulacyjny dla Haiku (fork Atomo123)"
 };
 
 resource(101, "BEOS:ICON") #'VICN' array {

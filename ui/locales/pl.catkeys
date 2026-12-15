@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	3270512173
+1	Polish	x-vnd.BeQuattro-BeQuattro	3270512173
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -57,7 +57,7 @@ Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWind
 Esegui	MacroEditorWindow		Uruchom
 URL:	HyperlinkWindow		Adres URL:
 Raggruppa righe	MainWindow		Grupuj wiersze
-Informazioni su BeQuatro…	MainWindow		O programie BeQuatro…
+Informazioni su BeQuattro…	MainWindow		O programie BeQuattro…
 Quanti valori:	ConditionalFormatWindow		Ile wartości:
 Scientifico	FormatCellsWindow		Naukowy
 Inserisci esempio	MacroEditorWindow		Wstaw przykład
@@ -324,7 +324,7 @@ Destro	BorderWindow		Prawy
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Nieprawidłowy zakres: wymagane są dokładnie dwie kolumny (etykiety, wartości) z co najmniej jednym wierszem liczbowym, np. A1:B5.
 Carattere:	FormatCellsWindow		Czcionka:
 Barre	ChartWindow		Słupkowy
-Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Format pliku nie został rozpoznany przez żaden zainstalowany translator.
 Colonne:	PageSetupWindow		Kolumny:
 Versione	AboutWindow		Wersja
@@ -455,7 +455,7 @@ Foglio protetto	SheetView		Arkusz chroniony
 Conferma password:	PasswordWindow		Potwierdź hasło:
 Applica	PreferencesWindow		Zastosuj
 Prima giù, poi a destra	PageSetupWindow		Najpierw w dół, potem w prawo
-Informazioni su BeQuatro	AboutWindow		O programie BeQuatro
+Informazioni su BeQuattro	AboutWindow		O programie BeQuattro
 Cella input colonna (opzionale):	WhatIfWindow		Kolumnowa komórka wejściowa (opcjonalnie):
 Colore personalizzato	NamedStyleWindow		Kolor niestandardowy
 Rimuovi convalida	ValidationWindow		Usuń sprawdzanie poprawności
@@ -664,7 +664,7 @@ Inserisci colonna	SheetView		Wstaw kolumnę
 Carattere e allineamento	FormatCellsWindow		Czcionka i wyrównanie
 Barre d'errore:	ChartSeriesOptionsWindow		Słupki błędów:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		Komórka \"Ustaw\" musi zawierać formułę.
-Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Salva con nome…	MainWindow		Zapisz jako…
 Riferimento della cella da cambiare non valido.	MainWindow		Nieprawidłowe odwołanie do komórki zmienianej.
 Grafico	ChartWindow		Wykres

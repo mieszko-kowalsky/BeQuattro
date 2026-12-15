@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3270512173
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuattro	3270512173
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -57,7 +57,7 @@ Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWind
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL：
 Raggruppa righe	MainWindow		Group Rows
-Informazioni su BeQuatro…	MainWindow		About BeQuatro…
+Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Quanti valori:	ConditionalFormatWindow		数量：
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -324,7 +324,7 @@ Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		区域无效：需要正好两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		柱形图
-Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		没有已安装的转换器能识别此文件格式。
 Colonne:	PageSetupWindow		列：
 Versione	AboutWindow		版本
@@ -455,7 +455,7 @@ Foglio protetto	SheetView		受保护的工作表
 Conferma password:	PasswordWindow		确认密码：
 Applica	PreferencesWindow		应用
 Prima giù, poi a destra	PageSetupWindow		先行后列
-Informazioni su BeQuatro	AboutWindow		About BeQuatro
+Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Cella input colonna (opzionale):	WhatIfWindow		列输入单元格（可选）：
 Colore personalizzato	NamedStyleWindow		自定义颜色
 Rimuovi convalida	ValidationWindow		删除验证
@@ -664,7 +664,7 @@ Inserisci colonna	SheetView		插入列
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		误差线：
 La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目标\"单元格必须包含公式。
-Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Salva con nome…	MainWindow		另存为…
 Riferimento della cella da cambiare non valido.	MainWindow		要更改的单元格引用无效。
 Grafico	ChartWindow		图表

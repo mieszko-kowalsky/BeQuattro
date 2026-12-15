@@ -1,7 +1,7 @@
 /*
 	AboutWindow.h
 
-	Finestra "Informazioni su BeQuatro": banner con sfondo sfumato,
+	Finestra "Informazioni su BeQuattro": banner con sfondo sfumato,
 	icona dell'app su un riquadro blu arrotondato, titolo/versione,
 	una breve descrizione, autore, link cliccabile al progetto e
 	crediti -- stesso stile (e stessi componenti) della finestra

@@ -1,7 +1,7 @@
 /*
 	App.h
 
-	BApplication dell'app BeQuatro: crea la finestra principale e
+	BApplication dell'app BeQuattro: crea la finestra principale e
 	inoltra i file aperti da Tracker/riga di comando (B_REFS_RECEIVED)
 	a una finestra (nuova o riusata) tramite MainWindow::OpenFile. Piu'
 	MainWindow possono coesistere -- l'elenco autorevole e' quello che
@@ -54,12 +54,12 @@ private:
 	int RestoreSession();
 
 
-	// Registra BeQuatro come applicazione preferita per i tipi MIME
-	// che sa aprire (vedi BeQuatro.rdef, risorsa file_types), ma SOLO
+	// Registra BeQuattro come applicazione preferita per i tipi MIME
+	// che sa aprire (vedi BeQuattro.rdef, risorsa file_types), ma SOLO
 	// per un tipo che non ne ha ancora una -- mai forzare una scelta
 	// gia' fatta dall'utente o da un'altra applicazione. Chiamata a
 	// ogni avvio (economica, idempotente): senza questo passo Tracker
-	// elenca comunque BeQuatro in "Apri con..." (grazie alla risorsa
+	// elenca comunque BeQuattro in "Apri con..." (grazie alla risorsa
 	// file_types), ma non lo sceglierebbe mai da solo al doppio clic.
 	void RegisterFileTypes();
 

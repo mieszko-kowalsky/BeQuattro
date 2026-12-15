@@ -49,7 +49,7 @@ INCLUDES := $(addprefix -I, $(ENGINE_SRCDIRS)) -Isrc
 # analizza l'XML di EncryptionInfo di un workbook cifrato.
 LIBS := -L$(ENGINE_DIR) -lengine -lbe -llocalestub -ltranslation -ltracker -lGL -lGLU -lcrypto -lexpat -lz
 
-APP := BeQuatro
+APP := BeQuattro
 SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp src/SheetTabView.cpp \
 	src/ToolbarView.cpp \
 	src/AscdIO.cpp src/FindWindow.cpp src/ChartWindow.cpp src/ChartView.cpp src/Chart.cpp \
@@ -75,8 +75,8 @@ SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp
 	src/BorderWindow.cpp src/FormatCellsWindow.cpp src/PageSetupWindow.cpp src/PrintPreviewView.cpp \
 	src/SplashWindow.cpp src/AtomGLView.cpp src/AtomTheme.cpp src/TextTexture.cpp
 OBJECTS := $(SOURCES:.cpp=.o)
-RDEF := BeQuatro.rdef
-RSRC := BeQuatro.rsrc
+RDEF := BeQuattro.rdef
+RSRC := BeQuattro.rsrc
 
 # Strumenti storici di compilazione risorse (rez/bsl, dalla stessa
 # Sum-It da cui deriva l'engine), ricompilati per questo sistema in
@@ -105,7 +105,7 @@ FUNC_RESOURCES := ../engine/resources
 # stringhe, rigenerare il fingerprint corretto con "make catkeys" e
 # copiare il 4o campo dell'intestazione di locales/it.catkeys (mai il
 # contenuto delle traduzioni, solo quel numero) in locales/en.catkeys.
-APP_MIME_SIG := application/x-vnd.BeQuatro-BeQuatro
+APP_MIME_SIG := application/x-vnd.BeQuattro-BeQuattro
 CATKEYS_DIR := locales
 EN_CATKEYS := $(CATKEYS_DIR)/en.catkeys
 PL_CATKEYS := $(CATKEYS_DIR)/pl.catkeys
@@ -160,12 +160,12 @@ $(BUILD_INFO_H): FORCE
 
 src/AtomGLView.o: $(BUILD_INFO_H)
 
-# rc compila l'icona/firma/versione da BeQuatro.rdef; rez e bsl
+# rc compila l'icona/firma/versione da BeQuattro.rdef; rez e bsl
 # aggiungono (per fusione nello stesso file, non sovrascrivendolo --
 # comportamento verificato a mano invocandoli in sequenza su un file
 # di prova) la risorsa 'Func' (tabella delle funzioni) e due risorse
 # 'StrL' (nomi/descrizioni delle funzioni, usate da InitFunctions()
-# in App.cpp) allo stesso BeQuatro.rsrc, cosi' xres le allega tutte
+# in App.cpp) allo stesso BeQuattro.rsrc, cosi' xres le allega tutte
 # insieme in un solo passaggio.
 $(RSRC): $(RDEF) $(REZ) $(BSL) $(FUNC_RESOURCES)/funcs_by_nr.r \
 		$(FUNC_RESOURCES)/FuncNames.txt $(FUNC_RESOURCES)/FuncDescs.txt
@@ -175,10 +175,10 @@ $(RSRC): $(RDEF) $(REZ) $(BSL) $(FUNC_RESOURCES)/funcs_by_nr.r \
 	$(BSL) -o $(RSRC) -id 8 -name "FuncDescs" $(FUNC_RESOURCES)/FuncDescs.txt
 
 # L'icona (risorsa VICN/BEOS:ICON, disegnata in icons/atomo123.svg e
-# convertita in HVIF con Icon-O-Matic, incorporata in BeQuatro.rdef)
+# convertita in HVIF con Icon-O-Matic, incorporata in BeQuattro.rdef)
 # va allegata al binario con xres DOPO il link, non prima: xres opera
 # sul file eseguibile finito.
-CATALOG_OUT_DIR := locale/catalogs/x-vnd.BeQuatro-BeQuatro
+CATALOG_OUT_DIR := locale/catalogs/x-vnd.BeQuattro-BeQuattro
 ALL_LANGS := en pl it ko ja es fr de pt zh ru ar
 
 $(APP): $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC) $(wildcard $(CATKEYS_DIR)/*.catkeys)
@@ -1423,7 +1423,7 @@ test-comments: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 # toolbar): stesso schema di test-comments sopra, senza bitmap -- solo
 # formule scritte e valori ricalcolati. La tabella delle funzioni con
 # nome (SUM) vive nelle risorse 'Func' del binario (vedi App::
-# ReadyToRun): qui si allega BeQuatro.rsrc all'eseguibile di prova con
+# ReadyToRun): qui si allega BeQuattro.rsrc all'eseguibile di prova con
 # xres, altrimenti ogni =SUM() resterebbe un identificatore sconosciuto
 # (stesso limite documentato in test_unary_plus.cpp).
 test-autosum: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)

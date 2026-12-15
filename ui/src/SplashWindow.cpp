@@ -9,7 +9,7 @@
 
 #include "AtomGLView.h"
 
-// Stessa dimensione della demo standalone (dist/BeQuatroSplash):
+// Stessa dimensione della demo standalone (dist/BeQuattroSplash):
 // l'utente l'ha vista e preferita alla versione ridotta provata prima.
 static const float kWidth = 720.0f;
 static const float kHeight = 440.0f;
@@ -22,7 +22,7 @@ SplashWindow::SplashWindow()
 	// che la MainWindow esista -- risultato: non compariva affatto.
 	// Restare sempre davanti si ottiene invece riattivandolo a mano
 	// dopo aver mostrato la MainWindow, vedi App::ReadyToRun.
-	BWindow(BRect(0, 0, kWidth - 1, kHeight - 1), "BeQuatro",
+	BWindow(BRect(0, 0, kWidth - 1, kHeight - 1), "BeQuattro",
 		B_NO_BORDER_WINDOW_LOOK, B_NORMAL_WINDOW_FEEL,
 		B_NOT_RESIZABLE | B_NOT_ZOOMABLE | B_ASYNCHRONOUS_CONTROLS)
 {
