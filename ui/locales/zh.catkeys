@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	1178873930
+1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	3868899293
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -44,8 +44,10 @@ Incolla speciale…	MainWindow		选择性粘贴…
 Valori duplicati nella selezione	ConditionalFormatWindow		所选内容中的重复值
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		值的数量与区域中的单元格数量不匹配。
 URL:	HyperlinkWindow		URL：
+Esegui	MacroEditorWindow		Run
 Quanti valori:	ConditionalFormatWindow		数量：
 Trasponi righe e colonne	PasteSpecialWindow		转置行和列
+Inserisci esempio	MacroEditorWindow		Insert example
 Spazio ( )	PreferencesWindow		空格 ( )
 Allinea in alto	SheetView		顶端对齐
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		未保存的更改将丢失。是否继续？
@@ -150,6 +152,7 @@ Grassetto	MainWindow		加粗
 Somma	PivotWindow		求和
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域无效：必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		所选的列/度量字段组合在该区域内没有有效数据。
+Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		升序排序
 Centratura	PageSetupWindow		居中方式
 Scala	PageSetupWindow		缩放
@@ -242,13 +245,14 @@ Convalida dati	MainWindow		验证
 File	MainWindow		文件
 Vai a	MainWindow		定位
 Allinea a destra	MainWindow		右对齐
-Conteggio	PivotWindow		计数
 Elimina	NamedStyleWindow		删除
+Conteggio	PivotWindow		计数
 Incolla	MainWindow		粘贴
 Colore testo	ColorWindow		字体颜色
 Esegui macro	MacroListWindow		运行宏
 Applica	ChartSeriesOptionsWindow		应用
 Traccia precedenti	MainWindow		追踪引用单元格
+Editor macro VBA…	MainWindow		VBA macro editor…
 Password:	PasswordWindow		密码：
 Uguale a	ConditionalFormatWindow		等于
 Unisci celle	MainWindow		合并单元格
@@ -264,8 +268,10 @@ Traduzione del file in corso...	MainWindow		正在转换文件…
 Sostituisci tutto	MainWindow		全部替换
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		图标集（3 个等级）
+Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		定位…
+Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		打印标题
 Cerca:	FindWindow		查找内容：
@@ -321,6 +327,7 @@ Tabella pivot	MainWindow		数据透视表
 Allinea in alto	MainWindow		顶端对齐
 Salva	MainWindow		保存
 Sottolineato	NamedStyleWindow		下划线
+Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		新建
 Scrittura del file fallita.	MainWindow		写入文件失败。
 Rimuovi duplicati…	MainWindow		Remove duplicates…
@@ -430,11 +437,13 @@ Mostra	ScenarioWindow		显示
 Nessun bordo	MainWindow		无边框
 Allinea al centro	MainWindow		居中对齐
 Colore scheda…	SheetTabView		工作表标签颜色…
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		运算符：
 Sopra/sotto la media	ConditionalFormatWindow		高于/低于平均值
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		重命名工作表…
 File	PreferencesWindow		文件
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		重命名工作表
 Opzioni serie	ChartSeriesOptionsWindow		系列选项
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
@@ -469,8 +478,8 @@ Somma automatica	MainWindow		自动求和
 Somma	PasteSpecialWindow		求和
 Adatta al:	PageSetupWindow		调整为：
 (nessuna)	PivotWindow		（无）
-Aggiungi alla finestra di controllo	MainWindow		添加到监视窗口
 Formattazione condizionale	ConditionalFormatWindow		条件格式
+Aggiungi alla finestra di controllo	MainWindow		添加到监视窗口
 Pagine:	PageSetupWindow		页数：
 Sfondo:	NamedStyleWindow		背景：
 Sottolineato	MainWindow		下划线
@@ -488,6 +497,7 @@ Convalida dati	SheetView		数据验证
 Media	MainWindow		平均值
 Sottile	MainWindow		细
 Incolla	SheetView		粘贴
+Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		替代值（每行一个，顺序与区域一致）：
 Separatore decimale:	PreferencesWindow		小数点符号：
 Salva	CommentWindow		保存

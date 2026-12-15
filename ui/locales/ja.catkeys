@@ -1,4 +1,4 @@
-1	Japanese	application/x-vnd.Atomo-Atomo123	1178873930
+1	Japanese	application/x-vnd.Atomo-Atomo123	3868899293
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -44,8 +44,10 @@ Incolla speciale…	MainWindow		形式を選択して貼り付け…
 Valori duplicati nella selezione	ConditionalFormatWindow		選択範囲内の重複する値
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		値の数が範囲内のセルの数と一致しません。
 URL:	HyperlinkWindow		URL:
+Esegui	MacroEditorWindow		Run
 Quanti valori:	ConditionalFormatWindow		値の数:
 Trasponi righe e colonne	PasteSpecialWindow		行/列の入れ替え
+Inserisci esempio	MacroEditorWindow		Insert example
 Spazio ( )	PreferencesWindow		スペース ( )
 Allinea in alto	SheetView		上揃え
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		保存されていない変更は失われます。続けますか？
@@ -150,6 +152,7 @@ Grassetto	MainWindow		太字
 Somma	PivotWindow		合計
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲が正しくありません。2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		選択した列フィールド/メジャーの組み合わせに対して、範囲内に有効なデータがありません。
+Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		昇順で並べ替え
 Centratura	PageSetupWindow		ページ中央
 Scala	PageSetupWindow		拡大縮小
@@ -242,13 +245,14 @@ Convalida dati	MainWindow		入力規則
 File	MainWindow		ファイル
 Vai a	MainWindow		ジャンプ
 Allinea a destra	MainWindow		右揃え
-Conteggio	PivotWindow		個数
 Elimina	NamedStyleWindow		削除
+Conteggio	PivotWindow		個数
 Incolla	MainWindow		貼り付け
 Colore testo	ColorWindow		フォントの色
 Esegui macro	MacroListWindow		マクロの実行
 Applica	ChartSeriesOptionsWindow		適用
 Traccia precedenti	MainWindow		参照元のトレース
+Editor macro VBA…	MainWindow		VBA macro editor…
 Password:	PasswordWindow		パスワード:
 Uguale a	ConditionalFormatWindow		次の値に等しい
 Unisci celle	MainWindow		セルを結合
@@ -264,8 +268,10 @@ Traduzione del file in corso...	MainWindow		ファイルを変換しています
 Sostituisci tutto	MainWindow		すべて置換
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		アイコンセット (3 段階)
+Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		ジャンプ…
+Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		印刷タイトル
 Cerca:	FindWindow		検索する文字列:
@@ -321,6 +327,7 @@ Tabella pivot	MainWindow		ピボットテーブル
 Allinea in alto	MainWindow		上揃え
 Salva	MainWindow		保存
 Sottolineato	NamedStyleWindow		下線
+Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		新規
 Scrittura del file fallita.	MainWindow		ファイルの書き込みに失敗しました。
 Rimuovi duplicati…	MainWindow		Remove duplicates…
@@ -430,11 +437,13 @@ Mostra	ScenarioWindow		表示
 Nessun bordo	MainWindow		枠なし
 Allinea al centro	MainWindow		中央揃え
 Colore scheda…	SheetTabView		シート見出しの色…
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		演算子:
 Sopra/sotto la media	ConditionalFormatWindow		平均より上/下
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		シート名の変更…
 File	PreferencesWindow		ファイル
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		シート名の変更
 Opzioni serie	ChartSeriesOptionsWindow		系列のオプション
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
@@ -469,8 +478,8 @@ Somma automatica	MainWindow		オート SUM
 Somma	PasteSpecialWindow		加算
 Adatta al:	PageSetupWindow		拡大/縮小:
 (nessuna)	PivotWindow		(なし)
-Aggiungi alla finestra di controllo	MainWindow		ウォッチ ウィンドウに追加
 Formattazione condizionale	ConditionalFormatWindow		条件付き書式
+Aggiungi alla finestra di controllo	MainWindow		ウォッチ ウィンドウに追加
 Pagine:	PageSetupWindow		次のページ数に合わせて印刷:
 Sfondo:	NamedStyleWindow		背景:
 Sottolineato	MainWindow		下線
@@ -488,6 +497,7 @@ Convalida dati	SheetView		データの入力規則
 Media	MainWindow		平均
 Sottile	MainWindow		細線
 Incolla	SheetView		貼り付け
+Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		置換する値 (1 行に 1 つ、範囲と同じ順序):
 Separatore decimale:	PreferencesWindow		小数点の記号:
 Salva	CommentWindow		保存

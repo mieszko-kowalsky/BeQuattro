@@ -1,4 +1,4 @@
-1	Russian	application/x-vnd.Atomo-Atomo123	1178873930
+1	Russian	application/x-vnd.Atomo-Atomo123	3868899293
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -44,8 +44,10 @@ Incolla speciale…	MainWindow		Специальная вставка…
 Valori duplicati nella selezione	ConditionalFormatWindow		Повторяющиеся значения в выделении
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		Количество значений не совпадает с количеством ячеек в диапазоне.
 URL:	HyperlinkWindow		URL:
+Esegui	MacroEditorWindow		Run
 Quanti valori:	ConditionalFormatWindow		Сколько значений:
 Trasponi righe e colonne	PasteSpecialWindow		Транспонировать строки и столбцы
+Inserisci esempio	MacroEditorWindow		Insert example
 Spazio ( )	PreferencesWindow		Пробел ( )
 Allinea in alto	SheetView		По верхнему краю
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Несохранённые изменения будут потеряны. Продолжить?
@@ -150,6 +152,7 @@ Grassetto	MainWindow		Полужирный
 Somma	PivotWindow		Сумма
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Неверный диапазон данных: нужно два столбца (подписи, значения) как минимум с одной числовой строкой, например A1:B5.
 Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		Нет допустимых данных в диапазоне для выбранной комбинации поля «Столбцы»/показателей.
+Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		Сортировка по возрастанию
 Centratura	PageSetupWindow		Центрирование
 Scala	PageSetupWindow		Масштаб
@@ -242,13 +245,14 @@ Convalida dati	MainWindow		Проверить
 File	MainWindow		Файл
 Vai a	MainWindow		Перейти
 Allinea a destra	MainWindow		По правому краю
-Conteggio	PivotWindow		Счёт
 Elimina	NamedStyleWindow		Удалить
+Conteggio	PivotWindow		Счёт
 Incolla	MainWindow		Вставить
 Colore testo	ColorWindow		Цвет текста
 Esegui macro	MacroListWindow		Выполнить макрос
 Applica	ChartSeriesOptionsWindow		Применить
 Traccia precedenti	MainWindow		Отследить влияющие ячейки
+Editor macro VBA…	MainWindow		VBA macro editor…
 Password:	PasswordWindow		Пароль:
 Uguale a	ConditionalFormatWindow		Равно
 Unisci celle	MainWindow		Объединить ячейки
@@ -264,8 +268,10 @@ Traduzione del file in corso...	MainWindow		Преобразование фай�
 Sostituisci tutto	MainWindow		Заменить все
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		Набор значков (3 уровня)
+Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Vai a…	MainWindow		Перейти…
+Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		Сквозные строки/столбцы
 Cerca:	FindWindow		Поиск:
@@ -321,6 +327,7 @@ Tabella pivot	MainWindow		Сводная таблица
 Allinea in alto	MainWindow		По верхнему краю
 Salva	MainWindow		Сохранить
 Sottolineato	NamedStyleWindow		Подчёркнутый
+Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		Создать
 Scrittura del file fallita.	MainWindow		Не удалось записать файл.
 Rimuovi duplicati…	MainWindow		Remove duplicates…
@@ -430,11 +437,13 @@ Mostra	ScenarioWindow		Показать
 Nessun bordo	MainWindow		Без границы
 Allinea al centro	MainWindow		По центру
 Colore scheda…	SheetTabView		Цвет ярлычка…
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		Оператор:
 Sopra/sotto la media	ConditionalFormatWindow		Выше/ниже среднего
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		Переименовать лист…
 File	PreferencesWindow		Файл
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Переименовать лист
 Opzioni serie	ChartSeriesOptionsWindow		Параметры ряда
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
@@ -469,8 +478,8 @@ Somma automatica	MainWindow		Автосумма
 Somma	PasteSpecialWindow		Сумма
 Adatta al:	PageSetupWindow		Масштаб:
 (nessuna)	PivotWindow		(нет)
-Aggiungi alla finestra di controllo	MainWindow		Добавить в окно контрольных значений
 Formattazione condizionale	ConditionalFormatWindow		Условное форматирование
+Aggiungi alla finestra di controllo	MainWindow		Добавить в окно контрольных значений
 Pagine:	PageSetupWindow		Страницы:
 Sfondo:	NamedStyleWindow		Фон:
 Sottolineato	MainWindow		Подчёркнутый
@@ -488,6 +497,7 @@ Convalida dati	SheetView		Проверка данных
 Media	MainWindow		Среднее
 Sottile	MainWindow		Тонкий
 Incolla	SheetView		Вставить
+Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Заменяющие значения (по одному на строку, в том же порядке, что и диапазон):
 Separatore decimale:	PreferencesWindow		Разделитель дробной части:
 Salva	CommentWindow		Сохранить

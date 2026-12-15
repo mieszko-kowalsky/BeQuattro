@@ -68,13 +68,26 @@ bool FindVbaSubByName(const std::vector<VbaToken>& tokens, const std::string& su
 	return false;
 }
 
+static bool ExtractInlineOrBinaryModules(const uint8* data, size_t len, std::vector<VbaModuleSource>* out)
+{
+	if (len >= 8 && memcmp(data, "ATMVBA1\n", 8) == 0) {
+		VbaModuleSource mod;
+		mod.name = "Module1";
+		mod.sourceText.assign((const char*)(data + 8), len - 8);
+		out->clear();
+		out->push_back(mod);
+		return true;
+	}
+	return ExtractVbaModuleSources(data, len, out);
+}
+
 bool ListVbaMacroNames(const uint8* vbaProjectData, size_t vbaProjectLen,
 	std::vector<std::string>* outNames)
 {
 	outNames->clear();
 
 	std::vector<VbaModuleSource> modules;
-	if (!ExtractVbaModuleSources(vbaProjectData, vbaProjectLen, &modules))
+	if (!ExtractInlineOrBinaryModules(vbaProjectData, vbaProjectLen, &modules))
 		return false;
 
 	for (size_t m = 0; m < modules.size(); m++)
@@ -102,7 +115,7 @@ bool ExecuteVbaMacro(const uint8* vbaProjectData, size_t vbaProjectLen,
 	const std::string& macroName, CContainer* doc, VbaRuntimeError* outError)
 {
 	std::vector<VbaModuleSource> modules;
-	if (!ExtractVbaModuleSources(vbaProjectData, vbaProjectLen, &modules))
+	if (!ExtractInlineOrBinaryModules(vbaProjectData, vbaProjectLen, &modules))
 	{
 		outError->message = "vbaProject.bin non valido o illeggibile";
 		outError->line = 0;

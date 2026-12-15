@@ -35,7 +35,9 @@
 #include "ScenarioWindow.h"
 #include "GoalSeekWindow.h"
 #include "MacroListWindow.h"
+#include "MacroEditorWindow.h"
 #include "VbaMacroRunner.h"
+#include "VbaModuleSource.h"
 #include "NamedStyleWindow.h"
 #include "ConditionalFormatWindow.h"
 #include "PasswordWindow.h"
@@ -262,6 +264,7 @@ static const uint32 kMsgShowWhatIfWindow = 'shwi';
 static const uint32 kMsgShowScenarioWindow = 'shsc';
 static const uint32 kMsgShowGoalSeekWindow = 'shgs';
 static const uint32 kMsgShowMacroWindow = 'shvb';
+static const uint32 kMsgShowMacroEditor = 'shve';
 static const uint32 kMsgShowNamedStyleWindow = 'shns';
 static const uint32 kMsgShowConditionalFormatWindow = 'shcf';
 // Tier 4 "named table styles": "style" (int32) e' l'indice in
@@ -1416,6 +1419,7 @@ MainWindow::MainWindow()
 	// macro? l'utente le ha abilitate per questa sessione?) avviene al
 	// clic, in MainWindow::ShowMacroListWindow, non qui.
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esegui macro" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroWindow), kIconAutoSum));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Editor macro VBA" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroEditor), kIconComment));
 	dataMenu->AddSeparatorItem();
 	// Filtro automatico (revisione dei menu: prima non esisteva NESSUN
 	// comando per attivarlo su un foglio nativo/nuovo -- SetAutoFilter
@@ -9646,6 +9650,43 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case kMsgShowMacroEditor:
+		{
+			BString src;
+			if (const std::vector<unsigned char>* vp = WorkbookVbaProject()) {
+				if (vp->size() >= 8 && memcmp(vp->data(), "ATMVBA1\n", 8) == 0)
+					src.SetTo((const char*)(vp->data() + 8), vp->size() - 8);
+				else {
+					std::vector<VbaModuleSource> mods;
+					if (ExtractVbaModuleSources(vp->data(), vp->size(), &mods))
+						for (size_t i = 0; i < mods.size(); i++) { if (i > 0) src << "\n"; src << mods[i].sourceText.c_str(); }
+				}
+			}
+			MacroEditorWindow* ed = new MacroEditorWindow(BMessenger(this));
+			ed->SetSource(src.String());
+			ed->Show();
+			break;
+		}
+		case kMsgSaveVbaSource:
+		case kMsgRunVbaSource:
+		{
+			BString src; message->FindString("source", &src);
+			std::vector<unsigned char> blob;
+			const char hdr[] = "ATMVBA1\n";
+			blob.insert(blob.end(), hdr, hdr + 8);
+			blob.insert(blob.end(), src.String(), src.String() + src.Length());
+			for (size_t i = 0; i < fSheets.size(); i++) fSheets[i].vbaProject.clear();
+			fSheets[0].vbaProject = blob;
+			fMacrosTrustedThisSession = true;
+			DocumentChanged();
+			if (message->what == kMsgRunVbaSource) {
+				std::vector<std::string> names;
+				ListVbaMacroNames(blob.data(), blob.size(), &names);
+				if (!names.empty()) RunVbaMacro(names[0].c_str());
+				else (new BAlert(B_TRANSLATE("Editor macro VBA"), B_TRANSLATE("Nessuna procedura Sub trovata nel codice."), B_TRANSLATE("OK")))->Go();
+			}
+			break;
+		}
 		case kMsgShowMacroWindow:
 			ShowMacroListWindow();
 			break;

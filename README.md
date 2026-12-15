@@ -38,6 +38,9 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 * **Separate non-scrolling column & row headers (`SheetHeaders.h/.cpp`):** Moved column headers (`A, B, C...`), row headers (`1, 2, 3...`), and the top-left Select-All corner outside `BScrollView` so `ScrollTo()` never blits headers across the sheet, eliminating header flicker while preserving multi-header drag-selection, AutoFit double-click, and context menus.
 * **Interactive Sheet Zoom (50%–200%):** Added a graduated status-bar zoom slider (`50%`–`200%`) with magnetic snapping to `100%`, a one-click `100%` reset button, and `Ctrl + Mouse Wheel` zooming synchronized across the grid and both headers.
 * **Navigation & selection refinements:** Mapped `Home` directly to cell `A1`, updated Select-All (and the top-left corner button) to select the entire sheet (`A1:ZZ16384`), widened row headers to `48 px` for 5-digit row numbers, and added a `35 ms` off-screen drag auto-scroll timer.
+### Stage 4: Built-in VBA Macro Editor
+* **In-app VBA Macro Editor (`MacroEditorWindow`):** Added `Data > VBA macro editor…` with a fixed-width code editor, starter template, live `Run` execution on the active sheet, and native `.ascd` persistence (`ATMVBA1` inline module storage alongside existing `.xlsm` binary `vbaProject.bin` support).
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan
