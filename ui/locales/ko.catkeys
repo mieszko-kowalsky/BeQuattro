@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	3820009590
+1	Korean	x-vnd.BeQuatro-BeQuatro	3079311566
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		링크 제거
 Grassetto	NamedStyleWindow		굵게
 Collegamento ipertestuale…	MainWindow		하이퍼링크…
 Testo:	NamedStyleWindow		텍스트:
+Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		매크로 실행
@@ -51,13 +52,13 @@ Incolla speciale…	MainWindow		선택하여 붙여넣기…
 Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		선택 영역의 중복 값
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		값의 개수가 범위의 셀 개수와 일치하지 않습니다.
-URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
+URL:	HyperlinkWindow		URL:
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		값 개수:
 Scientifico	FormatCellsWindow		Scientific
-Trasponi righe e colonne	PasteSpecialWindow		행/열 바꿈
 Inserisci esempio	MacroEditorWindow		Insert example
+Trasponi righe e colonne	PasteSpecialWindow		행/열 바꿈
 Spazio ( )	PreferencesWindow		공백 ( )
 Allinea in alto	SheetView		위쪽 맞춤
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		저장하지 않은 변경 사항은 사라집니다. 계속하시겠습니까?
@@ -119,6 +120,7 @@ Gestione stili cella	NamedStyleWindow		셀 스타일 관리
 Tra	ConditionalFormatWindow		해당 범위 내
 Bordo destro	MainWindow		오른쪽 테두리
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		대상 셀이 데이터 범위와 겹칩니다. 원본 데이터 밖의 셀을 선택하세요.
+Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		왼쪽 테두리
 Annulla	MainWindow		실행 취소
@@ -261,6 +263,7 @@ Trova	MainWindow		찾기
 Misure	PivotWindow		측정값
 Cosa incollare:	PasteSpecialWindow		붙여넣을 항목:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
+Tavolozza:	ChartWindow		Palette:
 Senza titolo	MainWindow		제목 없음
 Continua senza salvare	MainWindow		저장하지 않고 계속
 Intervallo numerico	ValidationWindow		숫자 범위
@@ -332,6 +335,7 @@ Commento cella…	SheetView		셀 메모…
 Minimo	Pivot		최소
 Generale	MainWindow		일반
 Categoria:	FormatCellsWindow		Category:
+Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 ›	PageSetupWindow		›
@@ -487,9 +491,9 @@ Esegui	GoalSeekWindow		실행
 Ordina decrescente	SheetView		내림차순 정렬
 Mostra	ScenarioWindow		표시
 Nessun bordo	MainWindow		테두리 없음
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		가운데 맞춤
 Colore scheda…	SheetTabView		시트 탭 색…
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		연산자:
 Sopra/sotto la media	ConditionalFormatWindow		평균 초과/미만
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -546,8 +550,8 @@ Spesso	BorderWindow		굵은 선
 Ordina	SheetView		정렬
 Seleziona una cella dentro una tabella strutturata.	MainWindow		표 안의 셀을 선택하세요.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s을(를) %.6g(결과: %.6g)로 만드는 %s의 값을 찾았습니다.
-Seleziona...	ChartWindow		선택...
 Area	ChartWindow		영역형
+Vivace	ChartWindow		Vivid
 Maggiore o uguale a	ConditionalFormatWindow		다음 값보다 크거나 같음
 Convalida dati	SheetView		데이터 유효성 검사
 Media	MainWindow		평균
@@ -595,6 +599,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		다른 이름으로 저장…
 Riferimento della cella da cambiare non valido.	MainWindow		변경할 셀 참조가 올바르지 않습니다.
 Grafico	ChartWindow		차트
+Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		셀 메모

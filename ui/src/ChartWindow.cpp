@@ -266,6 +266,20 @@ private:
 };
 const float ChartTypeMenuItem::kIconTextGap = 6.0f;
 
+static void ApplyChartPalettePreset(int preset, std::vector<rgb_color>& colors, int count)
+{
+	static const rgb_color kPalettes[5][6] = {
+		{ {45,120,210,255},{220,75,65,255},{40,165,95,255},{235,165,30,255},{135,70,195,255},{25,165,175,255} },
+		{ {225,45,45,255},{240,130,20,255},{235,200,25,255},{45,175,70,255},{30,125,225,255},{145,60,215,255} },
+		{ {147,197,253,255},{252,165,165,255},{134,239,172,255},{253,224,71,255},{196,181,253,255},{103,232,249,255} },
+		{ {15,76,145,255},{25,115,215,255},{13,148,136,255},{6,182,212,255},{56,189,248,255},{99,102,241,255} },
+		{ {185,28,28,255},{234,88,12,255},{217,155,15,255},{180,83,9,255},{157,23,105,255},{120,53,15,255} }
+	};
+	if (preset < 0 || preset >= 5) return;
+	colors.resize(std::max(1, count));
+	for (int i = 0; i < (int)colors.size(); i++) colors[i] = kPalettes[preset][i % 6];
+}
+
 ChartWindow::ChartWindow(BMessenger target)
 	:
 	BWindow(BRect(140, 110, 840, 670), B_TRANSLATE("Grafico"),
@@ -406,6 +420,13 @@ ChartWindow::ChartWindow(BMessenger target)
 		.AddGroup(B_HORIZONTAL, 8)
 			.Add(fTitleField)
 			.Add(fTypeField)
+			.Add([&]() {
+				BPopUpMenu* pm = new BPopUpMenu("palMenu");
+				const char* pNames[] = { B_TRANSLATE("Predefinita"), B_TRANSLATE("Vivace"), B_TRANSLATE("Pastello"), B_TRANSLATE("Oceano"), B_TRANSLATE("Calda") };
+				for (int i = 0; i < 5; i++) { BMessage* m = new BMessage('chpl'); m->AddInt32("preset", i); pm->AddItem(new BMenuItem(pNames[i], m)); }
+				pm->ItemAt(0)->SetMarked(true); pm->SetTargetForItems(this);
+				return new BMenuField("palField", B_TRANSLATE("Tavolozza:"), pm);
+			}())
 			.Add(fChartColorSwatch)
 		.End()
 		.AddGroup(B_HORIZONTAL, 8)
@@ -730,6 +751,20 @@ void ChartWindow::MessageReceived(BMessage* message)
 			RequestDraw();
 			return;
 
+		case 'chpl':
+		{
+			int32 pr = 0; message->FindInt32("preset", &pr);
+			int cnt = std::max(1, (int)fSeriesColorSwatches.size());
+			ApplyChartPalettePreset(pr, fSeriesColorOverrides, cnt);
+			fChartColor = fSeriesColorOverrides[0];
+			if (fChartColorSwatch) fChartColorSwatch->SetColor(fChartColor);
+			fChartView->SetChartColor(fChartColor);
+			for (size_t i = 0; i < fSeriesColorOverrides.size(); i++) {
+				if (i < fSeriesColorSwatches.size()) fSeriesColorSwatches[i]->SetColor(fSeriesColorOverrides[i]);
+				fChartView->SetSeriesColor((int)i, fSeriesColorOverrides[i]);
+			}
+			return;
+		}
 		case kMsgTypeChangedLocal:
 			fChartView->SetChartType(SelectedType());
 			RequestDraw();
@@ -780,6 +815,7 @@ void ChartWindow::MessageReceived(BMessage* message)
 			for (size_t i = 0; i < optionsToSend.size(); i++)
 				request.AddData("seriesOptions", B_RAW_TYPE, &optionsToSend[i], sizeof(ChartSeriesOptions));
 			fTarget.SendMessage(&request);
+			Hide();
 			return;
 		}
 
@@ -973,11 +1009,12 @@ void ChartWindow::MessageReceived(BMessage* message)
 				return;
 			}
 			fPickingRange = true;
-			fRangePickButton->SetLabel(B_TRANSLATE("Seleziona..."));
+			fRangePickButton->SetLabel("...");
 			BMessage request(kMsgChartRangePickRequest);
 			request.AddBool("start", true);
 			request.AddMessenger("replyTo", BMessenger(this));
 			fTarget.SendMessage(&request);
+			Hide();
 			return;
 		}
 
@@ -996,6 +1033,8 @@ void ChartWindow::MessageReceived(BMessage* message)
 				fRangeField->SetText(rangeText.String());
 				RequestDraw();
 			}
+			if (IsHidden()) Show();
+			Activate();
 			return;
 		}
 

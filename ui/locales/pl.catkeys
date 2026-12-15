@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	3820009590
+1	Polish	x-vnd.BeQuatro-BeQuatro	3079311566
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		Usuń hiperłącze
 Grassetto	NamedStyleWindow		Pogrubienie
 Collegamento ipertestuale…	MainWindow		Hiperłącze…
 Testo:	NamedStyleWindow		Tekst:
+Pastello	ChartWindow		Pastelowa
 Data odierna	MainWindow		Bieżąca data (Ctrl+;)
 Grassetto	FormatCellsWindow		Pogrubienie
 Esegui macro	MainWindow		Uruchom makro
@@ -51,13 +52,13 @@ Incolla speciale…	MainWindow		Wklej specjalnie…
 Data	FormatCellsWindow		Data
 Valori duplicati nella selezione	ConditionalFormatWindow		Duplikaty wartości w zaznaczeniu
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		Liczba wartości nie odpowiada liczbie komórek w zakresie.
-URL:	HyperlinkWindow		Adres URL:
 Esegui	MacroEditorWindow		Uruchom
+URL:	HyperlinkWindow		Adres URL:
 Informazioni su BeQuatro…	MainWindow		O programie BeQuatro…
 Quanti valori:	ConditionalFormatWindow		Ile wartości:
 Scientifico	FormatCellsWindow		Naukowy
-Trasponi righe e colonne	PasteSpecialWindow		Transponuj wiersze i kolumny
 Inserisci esempio	MacroEditorWindow		Wstaw przykład
+Trasponi righe e colonne	PasteSpecialWindow		Transponuj wiersze i kolumny
 Spazio ( )	PreferencesWindow		Spacja ( )
 Allinea in alto	SheetView		Wyrównaj do góry
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Niezapisane zmiany zostaną utracone. Kontynuować?
@@ -119,6 +120,7 @@ Gestione stili cella	NamedStyleWindow		Menedżer stylów komórek
 Tra	ConditionalFormatWindow		Między
 Bordo destro	MainWindow		Obramowanie prawe
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		Komórka docelowa nakłada się na zakres danych: wybierz komórkę poza danymi źródłowymi.
+Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Wyszukiwanie i odwołania
 Bordo sinistro	MainWindow		Obramowanie lewe
 Annulla	MainWindow		Cofnij
@@ -261,6 +263,7 @@ Trova	MainWindow		Znajdź
 Misure	PivotWindow		Miary
 Cosa incollare:	PasteSpecialWindow		Co wkleić:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
+Tavolozza:	ChartWindow		Paleta:
 Senza titolo	MainWindow		Bez tytułu
 Continua senza salvare	MainWindow		Kontynuuj bez zapisywania
 Intervallo numerico	ValidationWindow		Zakres liczbowy
@@ -332,6 +335,7 @@ Commento cella…	SheetView		Komentarz komórki…
 Minimo	Pivot		Minimum
 Generale	MainWindow		Ogólne
 Categoria:	FormatCellsWindow		Kategoria:
+Predefinita	ChartWindow		Domyślna
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Ustaw komórkę (musi zawierać formułę):
 Bordi e sfondo	FormatCellsWindow		Obramowanie i tło
 ›	PageSetupWindow		›
@@ -487,9 +491,9 @@ Esegui	GoalSeekWindow		Uruchom
 Ordina decrescente	SheetView		Sortuj malejąco
 Mostra	ScenarioWindow		Pokaż
 Nessun bordo	MainWindow		Brak obramowania
+Editor macro VBA	MacroEditorWindow		Edytor makr VBA
 Allinea al centro	MainWindow		Wyśrodkuj
 Colore scheda…	SheetTabView		Kolor karty…
-Editor macro VBA	MacroEditorWindow		Edytor makr VBA
 Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Powyżej/poniżej średniej
 Colonne da confrontare:	DataToolsWindows		Kolumny do porównania:
@@ -546,8 +550,8 @@ Spesso	BorderWindow		Gruba
 Ordina	SheetView		Sortuj
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Zaznacz komórkę wewnątrz tabeli strukturalnej.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Znaleziono wartość dla %s, która doprowadza %s do %.6g (uzyskano: %.6g).
-Seleziona...	ChartWindow		Wybierz...
 Area	ChartWindow		Warstwowy
+Vivace	ChartWindow		Żywa
 Maggiore o uguale a	ConditionalFormatWindow		Większe lub równe
 Convalida dati	SheetView		Sprawdzanie poprawności danych
 Media	MainWindow		Średnia
@@ -595,6 +599,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		Zapisz jako…
 Riferimento della cella da cambiare non valido.	MainWindow		Nieprawidłowe odwołanie do komórki zmienianej.
 Grafico	ChartWindow		Wykres
+Calda	ChartWindow		Ciepła
 Medio	FormatCellsWindow		Średnia
 Virgola (,)	DataToolsWindows		Przecinek (,)
 Commento cella	MainWindow		Komentarz komórki

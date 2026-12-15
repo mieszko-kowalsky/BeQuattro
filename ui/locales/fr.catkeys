@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuatro-BeQuatro	3820009590
+1	French	x-vnd.BeQuatro-BeQuatro	3079311566
 Password	PasswordWindow		Mot de passe
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
 Modifica	MainWindow		Modifier
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		Supprimer le lien
 Grassetto	NamedStyleWindow		Gras
 Collegamento ipertestuale…	MainWindow		Lien hypertexte…
 Testo:	NamedStyleWindow		Texte :
+Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Exécuter la macro
@@ -51,13 +52,13 @@ Incolla speciale…	MainWindow		Collage spécial…
 Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		Valeurs en double dans la sélection
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		Le nombre de valeurs ne correspond pas au nombre de cellules dans la plage.
-URL:	HyperlinkWindow		URL :
 Esegui	MacroEditorWindow		Run
+URL:	HyperlinkWindow		URL :
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		Combien de valeurs :
 Scientifico	FormatCellsWindow		Scientific
-Trasponi righe e colonne	PasteSpecialWindow		Transposer les lignes et les colonnes
 Inserisci esempio	MacroEditorWindow		Insert example
+Trasponi righe e colonne	PasteSpecialWindow		Transposer les lignes et les colonnes
 Spazio ( )	PreferencesWindow		Espace ( )
 Allinea in alto	SheetView		Aligner en haut
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Les modifications non enregistrées seront perdues. Continuer ?
@@ -119,6 +120,7 @@ Gestione stili cella	NamedStyleWindow		Gestion des styles de cellule
 Tra	ConditionalFormatWindow		Entre
 Bordo destro	MainWindow		Bordure droite
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		La cellule de destination chevauche la plage de données : choisissez-en une en dehors des données sources.
+Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Bordure gauche
 Annulla	MainWindow		Annuler
@@ -261,6 +263,7 @@ Trova	MainWindow		Rechercher
 Misure	PivotWindow		Mesures
 Cosa incollare:	PasteSpecialWindow		Que coller :
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
+Tavolozza:	ChartWindow		Palette:
 Senza titolo	MainWindow		Sans titre
 Continua senza salvare	MainWindow		Continuer sans enregistrer
 Intervallo numerico	ValidationWindow		Plage numérique
@@ -332,6 +335,7 @@ Commento cella…	SheetView		Commentaire de cellule…
 Minimo	Pivot		Minimum
 Generale	MainWindow		Général
 Categoria:	FormatCellsWindow		Category:
+Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Cellule à définir (doit contenir une formule) :
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 ›	PageSetupWindow		›
@@ -487,9 +491,9 @@ Esegui	GoalSeekWindow		Résoudre
 Ordina decrescente	SheetView		Trier par ordre décroissant
 Mostra	ScenarioWindow		Afficher
 Nessun bordo	MainWindow		Aucune bordure
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		Centrer
 Colore scheda…	SheetTabView		Couleur d'onglet…
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		Opérateur :
 Sopra/sotto la media	ConditionalFormatWindow		Au-dessus/en dessous de la moyenne
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -546,8 +550,8 @@ Spesso	BorderWindow		Épais
 Ordina	SheetView		Trier
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Sélectionnez une cellule à l'intérieur d'un tableau structuré.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Une valeur a été trouvée pour %s qui amène %s à %.6g (obtenu : %.6g).
-Seleziona...	ChartWindow		Sélectionner...
 Area	ChartWindow		Aires
+Vivace	ChartWindow		Vivid
 Maggiore o uguale a	ConditionalFormatWindow		Supérieur ou égal à
 Convalida dati	SheetView		Validation des données
 Media	MainWindow		Moyenne
@@ -595,6 +599,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		Enregistrer sous…
 Riferimento della cella da cambiare non valido.	MainWindow		Référence de la cellule à modifier non valide.
 Grafico	ChartWindow		Graphique
+Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Commentaire de cellule

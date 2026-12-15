@@ -62,6 +62,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Automatic URL/mailto link detection & quick Date/Time insertion (`Ctrl+;` / `Ctrl+Shift+;`):** Typing `http://`, `https://`, or `mailto:` into any cell automatically creates a clickable hyperlink; added `Insert > Current Date` (`Ctrl+;`) and `Insert > Current Time` (`Ctrl+Shift+;`).
 
+* **Chart Wizard color palettes & auto-hide range picker (`ChartWindow`):** Added 5 one-click color palette presets (*Default*, *Vivid*, *Pastel*, *Ocean*, *Warm*), automatic window hiding during mouse range selection on the sheet, and automatic closing upon chart insertion.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

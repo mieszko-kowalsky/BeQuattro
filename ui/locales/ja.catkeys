@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	3820009590
+1	Japanese	x-vnd.BeQuatro-BeQuatro	3079311566
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -12,6 +12,7 @@ Rimuovi collegamento	HyperlinkWindow		リンクの削除
 Grassetto	NamedStyleWindow		太字
 Collegamento ipertestuale…	MainWindow		ハイパーリンク…
 Testo:	NamedStyleWindow		テキスト:
+Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		マクロの実行
@@ -51,13 +52,13 @@ Incolla speciale…	MainWindow		形式を選択して貼り付け…
 Data	FormatCellsWindow		Date
 Valori duplicati nella selezione	ConditionalFormatWindow		選択範囲内の重複する値
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		値の数が範囲内のセルの数と一致しません。
-URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
+URL:	HyperlinkWindow		URL:
 Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		値の数:
 Scientifico	FormatCellsWindow		Scientific
-Trasponi righe e colonne	PasteSpecialWindow		行/列の入れ替え
 Inserisci esempio	MacroEditorWindow		Insert example
+Trasponi righe e colonne	PasteSpecialWindow		行/列の入れ替え
 Spazio ( )	PreferencesWindow		スペース ( )
 Allinea in alto	SheetView		上揃え
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		保存されていない変更は失われます。続けますか？
@@ -119,6 +120,7 @@ Gestione stili cella	NamedStyleWindow		セルのスタイルの管理
 Tra	ConditionalFormatWindow		次の値の間
 Bordo destro	MainWindow		右罫線
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		出力先のセルがデータ範囲と重なっています。元のデータ範囲外のセルを選択してください。
+Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		左罫線
 Annulla	MainWindow		元に戻す
@@ -261,6 +263,7 @@ Trova	MainWindow		検索
 Misure	PivotWindow		メジャー
 Cosa incollare:	PasteSpecialWindow		貼り付ける内容:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
+Tavolozza:	ChartWindow		Palette:
 Senza titolo	MainWindow		名称未設定
 Continua senza salvare	MainWindow		保存しないで続ける
 Intervallo numerico	ValidationWindow		数値の範囲
@@ -332,6 +335,7 @@ Commento cella…	SheetView		セルのコメント…
 Minimo	Pivot		最小
 Generale	MainWindow		標準
 Categoria:	FormatCellsWindow		Category:
+Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		目標値を設定するセル (数式を含む必要があります):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 ›	PageSetupWindow		›
@@ -487,9 +491,9 @@ Esegui	GoalSeekWindow		実行
 Ordina decrescente	SheetView		降順で並べ替え
 Mostra	ScenarioWindow		表示
 Nessun bordo	MainWindow		枠なし
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		中央揃え
 Colore scheda…	SheetTabView		シート見出しの色…
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		演算子:
 Sopra/sotto la media	ConditionalFormatWindow		平均より上/下
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -546,8 +550,8 @@ Spesso	BorderWindow		太線
 Ordina	SheetView		並べ替え
 Seleziona una cella dentro una tabella strutturata.	MainWindow		テーブル内のセルを選択してください。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s を %.6g にする %s の値が見つかりました (結果: %.6g)。
-Seleziona...	ChartWindow		選択...
 Area	ChartWindow		面
+Vivace	ChartWindow		Vivid
 Maggiore o uguale a	ConditionalFormatWindow		次の値以上
 Convalida dati	SheetView		データの入力規則
 Media	MainWindow		平均
@@ -595,6 +599,7 @@ Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file
 Salva con nome…	MainWindow		名前を付けて保存…
 Riferimento della cella da cambiare non valido.	MainWindow		変化させるセルの参照が正しくありません。
 Grafico	ChartWindow		グラフ
+Calda	ChartWindow		Warm
 Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		セルのコメント
