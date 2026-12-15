@@ -16,9 +16,11 @@ public:
 	virtual void MessageReceived(BMessage* message);
 	virtual bool QuitRequested();
 	void SetSource(const char* sourceText);
+	void HighlightSyntax();
 private:
 	BMessenger fTarget;
 	BTextView* fEditor;
+	bool fHighlighting;
 };
 
 #endif
