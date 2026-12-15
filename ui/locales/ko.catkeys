@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	2826751246
+1	Korean	x-vnd.BeQuatro-BeQuatro	764857426
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -14,7 +14,6 @@ Testo:	NamedStyleWindow		텍스트:
 Esegui macro	MainWindow		매크로 실행
 Conteggio	MainWindow		개수
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
-Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		파일에 Atomo123에서 지원하지 않는 차트가 포함되어 있었습니다:\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		숫자 비교(연산자 참조)
 Corsivo	SheetView		기울임꼴
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
@@ -267,6 +266,7 @@ Sostituisci tutto	FindWindow		모두 바꾸기
 Destro	BorderWindow		오른쪽
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		범위가 올바르지 않습니다. 정확히 두 열(레이블, 값)과 숫자 행이 하나 이상 필요합니다(예: A1:B5).
 Barre	ChartWindow		막대형
+Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		설치된 변환기 중 이 파일 형식을 인식하는 것이 없습니다.
 Colonne:	PageSetupWindow		반복할 열:
 Versione	AboutWindow		버전
@@ -324,7 +324,6 @@ immagine.png	SheetView		image.png
 Pivot	MainWindow		피벗
 Applica	NamedStyleWindow		적용
 Ordine pagine	PageSetupWindow		페이지 순서
-Il file conteneva grafici non implementati in Atomo123:\n	MainWindow		파일에 Atomo123에서 지원하지 않는 차트가 포함되어 있었습니다:\n
 Massimo	Pivot		최대
 Apertura del file in corso...	MainWindow		파일을 여는 중...
 Formato	MainWindow		서식
@@ -407,13 +406,13 @@ Intestazione:	PageSetupWindow		머리글:
 %d cella/e sostituita/e.	MainWindow		셀 %d개를 바꿨습니다.
 Formattazione condizionale	MainWindow		조건부 서식
 Errore	MainWindow		오류
-Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku용 네이티브 스프레드시트.
 Colore testo…	SheetView		글꼴 색…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		평균 미만(초과 대신)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		데이터 범위 또는 대상 셀이 올바르지 않습니다. 범위는 두 열(레이블, 값)이어야 하며 숫자 행이 하나 이상 있어야 합니다(예: A1:B5).
 Intervallo delle celle variabili non valido.	MainWindow		변경 셀 범위가 올바르지 않습니다.
 Rileva colonne	PivotWindow		열 감지
 Il file di esempio non e' installato su questo sistema.	MainWindow		이 시스템에 샘플 파일이 설치되어 있지 않습니다.
+Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku용 네이티브 스프레드시트.
 A capo automatico	MainWindow		텍스트 줄 바꿈
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		기록된 위치에 파일이 더 이상 없습니다.
 Tipo:	ChartWindow		종류:
@@ -544,6 +543,7 @@ Contiene celle vuote	ConditionalFormatWindow		빈 셀 포함
 Inserisci colonna	SheetView		열 삽입
 Barre d'errore:	ChartSeriesOptionsWindow		오차 막대:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		\"수식 셀\"에는 수식이 있어야 합니다.
+Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
 Salva con nome…	MainWindow		다른 이름으로 저장…
 Riferimento della cella da cambiare non valido.	MainWindow		변경할 셀 참조가 올바르지 않습니다.
 Grafico	ChartWindow		차트

@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	2826751246
+1	Japanese	x-vnd.BeQuatro-BeQuatro	764857426
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -14,7 +14,6 @@ Testo:	NamedStyleWindow		テキスト:
 Esegui macro	MainWindow		マクロの実行
 Conteggio	MainWindow		データの個数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		数式セルを目的の値にする、変化させるセルの値を見つけます:
-Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		このファイルには Atomo123 で未対応のグラフが含まれていました:\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
 Corsivo	SheetView		斜体
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
@@ -267,6 +266,7 @@ Sostituisci tutto	FindWindow		すべて置換
 Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		範囲が正しくありません。ちょうど 2 列 (ラベル、値) と、数値の行が 1 行以上必要です (例: A1:B5)。
 Barre	ChartWindow		棒
+Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		インストールされているトランスレーターでは認識できないファイル形式です。
 Colonne:	PageSetupWindow		タイトル列:
 Versione	AboutWindow		バージョン
@@ -324,7 +324,6 @@ immagine.png	SheetView		image.png
 Pivot	MainWindow		ピボット
 Applica	NamedStyleWindow		適用
 Ordine pagine	PageSetupWindow		ページの方向
-Il file conteneva grafici non implementati in Atomo123:\n	MainWindow		このファイルには Atomo123 で未対応のグラフが含まれていました:\n
 Massimo	Pivot		最大
 Apertura del file in corso...	MainWindow		ファイルを開いています...
 Formato	MainWindow		書式
@@ -407,13 +406,13 @@ Intestazione:	PageSetupWindow		ヘッダー:
 %d cella/e sostituita/e.	MainWindow		%d 個のセルを置換しました。
 Formattazione condizionale	MainWindow		条件付き書式
 Errore	MainWindow		エラー
-Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku 用のネイティブ スプレッドシート。
 Colore testo…	SheetView		フォントの色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		平均より下 (平均より上の代わりに)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲または出力先のセルが正しくありません。範囲は 2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
 Intervallo delle celle variabili non valido.	MainWindow		変化させるセルの範囲が正しくありません。
 Rileva colonne	PivotWindow		列を検出
 Il file di esempio non e' installato su questo sistema.	MainWindow		このシステムにはサンプルファイルがインストールされていません。
+Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku 用のネイティブ スプレッドシート。
 A capo automatico	MainWindow		折り返して全体を表示する
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		記録されている場所にファイルが見つかりません。
 Tipo:	ChartWindow		種類:
@@ -544,6 +543,7 @@ Contiene celle vuote	ConditionalFormatWindow		空白を含む
 Inserisci colonna	SheetView		列の挿入
 Barre d'errore:	ChartSeriesOptionsWindow		誤差範囲:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目標値を設定するセル\" には数式が含まれている必要があります。
+Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
 Salva con nome…	MainWindow		名前を付けて保存…
 Riferimento della cella da cambiare non valido.	MainWindow		変化させるセルの参照が正しくありません。
 Grafico	ChartWindow		グラフ

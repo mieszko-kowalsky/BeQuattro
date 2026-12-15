@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuatro-BeQuatro	2826751246
+1	French	x-vnd.BeQuatro-BeQuatro	764857426
 Password	PasswordWindow		Mot de passe
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
 Modifica	MainWindow		Modifier
@@ -14,7 +14,6 @@ Testo:	NamedStyleWindow		Texte :
 Esegui macro	MainWindow		Exécuter la macro
 Conteggio	MainWindow		Nombre
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Trouve la valeur de la cellule à modifier qui amène la cellule formule à la valeur voulue :
-Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		Le fichier contenait un graphique non pris en charge par Atomo123 :\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparaison numérique (voir Opérateur)
 Corsivo	SheetView		Italique
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
@@ -267,6 +266,7 @@ Sostituisci tutto	FindWindow		Remplacer tout
 Destro	BorderWindow		Droite
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Plage non valide : exactement deux colonnes sont nécessaires (étiquettes, valeurs) avec au moins une ligne numérique, par ex. A1:B5.
 Barre	ChartWindow		Barres
+Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Format de fichier non reconnu par aucun traducteur installé.
 Colonne:	PageSetupWindow		Colonnes :
 Versione	AboutWindow		Version
@@ -324,7 +324,6 @@ immagine.png	SheetView		image.png
 Pivot	MainWindow		Tableau croisé
 Applica	NamedStyleWindow		Appliquer
 Ordine pagine	PageSetupWindow		Ordre des pages
-Il file conteneva grafici non implementati in Atomo123:\n	MainWindow		Le fichier contenait des graphiques non pris en charge par Atomo123 :\n
 Massimo	Pivot		Maximum
 Apertura del file in corso...	MainWindow		Ouverture du fichier...
 Formato	MainWindow		Format
@@ -407,13 +406,13 @@ Intestazione:	PageSetupWindow		En-tête :
 %d cella/e sostituita/e.	MainWindow		%d cellule(s) remplacée(s).
 Formattazione condizionale	MainWindow		Mise en forme conditionnelle
 Errore	MainWindow		Erreur
-Foglio di calcolo nativo per Haiku.	AboutWindow		Tableur natif pour Haiku.
 Colore testo…	SheetView		Couleur du texte…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Sous la moyenne (au lieu de au-dessus)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Plage de données ou cellule de destination non valide : la plage doit comporter deux colonnes (étiquettes, valeurs) avec au moins une ligne numérique, par ex. A1:B5.
 Intervallo delle celle variabili non valido.	MainWindow		Plage des cellules variables non valide.
 Rileva colonne	PivotWindow		Détecter les colonnes
 Il file di esempio non e' installato su questo sistema.	MainWindow		Le fichier exemple n'est pas installé sur ce système.
+Foglio di calcolo nativo per Haiku.	AboutWindow		Tableur natif pour Haiku.
 A capo automatico	MainWindow		Renvoyer à la ligne automatiquement
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		Le fichier n'est plus disponible à l'emplacement enregistré.
 Tipo:	ChartWindow		Type :
@@ -544,6 +543,7 @@ Contiene celle vuote	ConditionalFormatWindow		Contient des cellules vides
 Inserisci colonna	SheetView		Insérer une colonne
 Barre d'errore:	ChartSeriesOptionsWindow		Barres d'erreur :
 La cella \"Imposta\" deve contenere una formula.	MainWindow		La cellule \"À définir\" doit contenir une formule.
+Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
 Salva con nome…	MainWindow		Enregistrer sous…
 Riferimento della cella da cambiare non valido.	MainWindow		Référence de la cellule à modifier non valide.
 Grafico	ChartWindow		Graphique

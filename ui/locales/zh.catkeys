@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	2826751246
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	764857426
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -14,7 +14,6 @@ Testo:	NamedStyleWindow		文本：
 Esegui macro	MainWindow		运行宏
 Conteggio	MainWindow		计数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		查找能使公式单元格达到目标值的变化单元格的值：
-Il file conteneva un grafico non implementato in Atomo123:\n	MainWindow		文件中包含一个 Atomo123 未实现的图表：\n
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
 Corsivo	SheetView		斜体
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
@@ -267,6 +266,7 @@ Sostituisci tutto	FindWindow		全部替换
 Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		区域无效：需要正好两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Barre	ChartWindow		柱形图
+Il file conteneva grafici non implementati in BeQuatro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuatro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		没有已安装的转换器能识别此文件格式。
 Colonne:	PageSetupWindow		列：
 Versione	AboutWindow		版本
@@ -324,7 +324,6 @@ immagine.png	SheetView		图片.png
 Pivot	MainWindow		数据透视
 Applica	NamedStyleWindow		应用
 Ordine pagine	PageSetupWindow		打印顺序
-Il file conteneva grafici non implementati in Atomo123:\n	MainWindow		文件中包含多个 Atomo123 未实现的图表：\n
 Massimo	Pivot		最大值
 Apertura del file in corso...	MainWindow		正在打开文件…
 Formato	MainWindow		格式
@@ -407,13 +406,13 @@ Intestazione:	PageSetupWindow		页眉：
 %d cella/e sostituita/e.	MainWindow		已替换 %d 个单元格。
 Formattazione condizionale	MainWindow		条件格式
 Errore	MainWindow		错误
-Foglio di calcolo nativo per Haiku.	AboutWindow		适用于 Haiku 的原生电子表格。
 Colore testo…	SheetView		字体颜色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		低于平均值（而非高于）
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域或目标单元格无效：区域必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Intervallo delle celle variabili non valido.	MainWindow		可变单元格区域无效。
 Rileva colonne	PivotWindow		检测列
 Il file di esempio non e' installato su questo sistema.	MainWindow		此系统未安装示例文件。
+Foglio di calcolo nativo per Haiku.	AboutWindow		适用于 Haiku 的原生电子表格。
 A capo automatico	MainWindow		自动换行
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		文件在记录的位置已不可用。
 Tipo:	ChartWindow		类型：
@@ -544,6 +543,7 @@ Contiene celle vuote	ConditionalFormatWindow		包含空单元格
 Inserisci colonna	SheetView		插入列
 Barre d'errore:	ChartSeriesOptionsWindow		误差线：
 La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目标\"单元格必须包含公式。
+Il file conteneva un grafico non implementato in BeQuatro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuatro:\n
 Salva con nome…	MainWindow		另存为…
 Riferimento della cella da cambiare non valido.	MainWindow		要更改的单元格引用无效。
 Grafico	ChartWindow		图表
