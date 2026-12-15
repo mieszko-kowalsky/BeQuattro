@@ -52,6 +52,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Tabbed Preferences dialog (`BTabView`):** Reorganized `PreferencesWindow` into three clean tabs (*General*, *Format & Numbers*, and *View & Status Bar* with a two-column status-bar statistics grid).
 
+* **Refined Page Setup dialog layout (`PageSetupWindow`):** Widened the options tab pane to `440 px` and stacked page-order radio buttons vertically so multi-word translations (`Na wysokość`, `Najpierw w prawo, potem w dół`) never clip.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

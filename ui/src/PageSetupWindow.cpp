@@ -64,7 +64,7 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	// ridimensionabilita' restano il punto per gli schermi bassi, la
 	// larghezza qui e' solo comodita' su schermi normali): mai piu'
 	// piccola del minimo vero (vedi sopra), sempre restringibile a mano.
-	BWindow(BRect(150, 150, 900, 570), B_TRANSLATE("Imposta pagina"),
+	BWindow(BRect(140, 130, 960, 580), B_TRANSLATE("Imposta pagina"),
 		B_FLOATING_WINDOW_LOOK, B_FLOATING_APP_WINDOW_FEEL,
 		B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS
 			| B_ASYNCHRONOUS_CONTROLS),
@@ -245,13 +245,10 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	// dal vivo.
 	BBox* orderBox = new BBox("orderBox");
 	orderBox->SetLabel(B_TRANSLATE("Ordine pagine"));
-	BLayoutBuilder::Group<>(orderBox, B_VERTICAL, 5)
+	BLayoutBuilder::Group<>(orderBox, B_VERTICAL, 4)
 		.SetInsets(6, orderBox->TopBorderOffset() + 6, 6, 6)
-		.AddGroup(B_HORIZONTAL, 8)
-			.Add(fOrderDownRadio)
-			.Add(fOrderAcrossRadio)
-			.AddGlue()
-		.End();
+		.Add(fOrderDownRadio)
+		.Add(fOrderAcrossRadio);
 
 	// Tre tab invece di un'unica colonna -- richiesta esplicita
 	// dell'utente, con le sezioni erano gia' troppe da tenere tutte a
@@ -315,7 +312,7 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	// B_WIDTH_AS_USUAL da solo non bastava contro il fascio di tab
 	// reale). Nessun minimo sull'altezza: quello lo decide ora il vero
 	// contenuto, senza scroll a nasconderlo.
-	optionsTabs->SetExplicitMinSize(BSize(340, B_SIZE_UNSET));
+	optionsTabs->SetExplicitMinSize(BSize(440, B_SIZE_UNSET));
 
 	fPreviewView = new PrintPreviewView();
 
