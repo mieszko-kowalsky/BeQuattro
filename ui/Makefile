@@ -178,23 +178,18 @@ $(RSRC): $(RDEF) $(REZ) $(BSL) $(FUNC_RESOURCES)/funcs_by_nr.r \
 # convertita in HVIF con Icon-O-Matic, incorporata in Atomo123.rdef)
 # va allegata al binario con xres DOPO il link, non prima: xres opera
 # sul file eseguibile finito.
-$(APP): $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC) $(EN_CATKEYS) $(PL_CATKEYS) $(IT_CATKEYS) $(KO_CATKEYS) $(JA_CATKEYS) \
-		$(ES_CATKEYS) $(FR_CATKEYS) $(DE_CATKEYS) $(PT_CATKEYS) $(ZH_CATKEYS) $(RU_CATKEYS) $(AR_CATKEYS)
+CATALOG_OUT_DIR := locale/catalogs/x-vnd.Atomo-Atomo123
+ALL_LANGS := en pl it ko ja es fr de pt zh ru ar
+
+$(APP): $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC) $(wildcard $(CATKEYS_DIR)/*.catkeys)
 	$(CXX) -o $(APP) $(OBJECTS) $(INCLUDES) $(CXXFLAGS) $(LIBS)
+	strip $(APP)
 	xres -o $(APP) $(RSRC)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l en $(EN_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l pl $(PL_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l it $(IT_CATKEYS)
 	mimeset -f $(APP)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l ko $(KO_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l ja $(JA_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l es $(ES_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l fr $(FR_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l de $(DE_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l pt $(PT_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l zh $(ZH_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l ru $(RU_CATKEYS)
-	linkcatkeys -o $(APP) -s $(APP_MIME_SIG) -tr -l ar $(AR_CATKEYS)
+	mkdir -p $(CATALOG_OUT_DIR)
+	for lang in $(ALL_LANGS); do \
+		linkcatkeys -o $(CATALOG_OUT_DIR)/$$lang.catalog -s $(APP_MIME_SIG) -l $$lang $(CATKEYS_DIR)/$$lang.catkeys; \
+	done
 
 run: $(APP)
 	./$(APP)
@@ -1761,7 +1756,7 @@ test-names: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 
 clean:
 	rm -f $(OBJECTS:.o=.d) tests/*.d
-	rm -f $(APP) $(OBJECTS) $(RSRC) $(BUILD_INFO_H) tests/test_ascd_io tests/test_ascd_io.o tests/AscdIO.o tests/Pivot_ascdio.o \
+	rm -rf locale && rm -f $(APP) $(OBJECTS) $(RSRC) $(BUILD_INFO_H) tests/test_ascd_io tests/test_ascd_io.o tests/AscdIO.o tests/Pivot_ascdio.o \
 		tests/roundtrip.ascd tests/roundtrip_charts.ascd tests/roundtrip_widths.ascd \
 		tests/roundtrip_colors.ascd tests/roundtrip_border_color.ascd \
 		tests/roundtrip_condformat.ascd tests/roundtrip_databar.ascd tests/roundtrip_iconset.ascd \

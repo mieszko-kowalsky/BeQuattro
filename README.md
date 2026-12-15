@@ -44,6 +44,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 ### Stage 5: Interactive Function Wizard (`fx`)
 * **Insert Function Dialog (`FunctionWizardWindow`):** Added an `fx` button next to the formula bar and `Formulas > Insert function (fx)…` with live search, category filtering (Math, Statistical, Logical, Text, Date & Time, Lookup, Financial, Information), signature/description preview, and pre-filled argument insertion.
 
+* **External disk-based `.catalog` localization & stripped release binary (~1.8 MB):** Built `.catalog` files into `locale/catalogs/<signature>/` on disk instead of embedding all 13 languages into the executable, and stripped debug symbols prior to `xres` resource attachment so the binary shrinks from ~20 MB to ~1.8 MB while keeping full HVIF icon and function table resources.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan
