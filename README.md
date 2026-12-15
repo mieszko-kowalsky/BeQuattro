@@ -30,6 +30,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 * **Remove Duplicates (`Data > Remove Duplicates…`):** Interactive dialog allowing users to choose key columns and toggle header detection, removing duplicate rows in-place with full Undo/Redo support and summary statistics.
 * **Text to Columns (`Data > Text to Columns…`):** Splits delimited cell text (semicolon, comma, tab, space, or custom delimiter, with consecutive-delimiter merging and live preview) across adjacent columns with full Undo/Redo support.
 
+* **Multi-column & multi-row header drag selection:** Click and drag across column letters or row numbers to select multiple full columns or rows at once (with Shift-click range extension preserved).
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

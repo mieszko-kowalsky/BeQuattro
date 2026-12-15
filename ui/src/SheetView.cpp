@@ -321,6 +321,8 @@ SheetView::SheetView(CContainer* doc)
 	fSelection(1, 1),
 	fAnchor(1, 1),
 	fDragging(false),
+	fDraggingColHeader(false),
+	fDraggingRowHeader(false),
 	fAutoFilling(false),
 	fCharts(NULL),
 	fDraggingChartIndex(-1),
@@ -4865,6 +4867,8 @@ void SheetView::MouseDown(BPoint where)
 		int anchorCol = (mods & B_SHIFT_KEY) ? fAnchor.h : clickedCol;
 		SetSelection(cell(anchorCol, kRowCount));
 		ExtendSelection(cell(clickedCol, 1));
+		fDraggingColHeader = true;
+		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 		return;
 	}
 	if (where.x >= bounds.left && where.x < bounds.left + kHeaderWidth
@@ -4924,6 +4928,8 @@ void SheetView::MouseDown(BPoint where)
 		int anchorRow = (mods & B_SHIFT_KEY) ? fAnchor.v : clickedRow;
 		SetSelection(cell(kColCount, anchorRow));
 		ExtendSelection(cell(1, clickedRow));
+		fDraggingRowHeader = true;
+		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 		return;
 	}
 
@@ -5308,6 +5314,8 @@ void SheetView::MouseDown(BPoint where)
 void SheetView::MouseUp(BPoint where)
 {
 	fDragging = false;
+	fDraggingColHeader = false;
+	fDraggingRowHeader = false;
 	fMousePointDragging = false;
 	fResizingColumn = 0;
 	fResizingRow = 0;
@@ -5531,6 +5539,14 @@ void SheetView::MouseUp(BPoint where)
 
 void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessage)
 {
+	if (fDraggingColHeader) {
+		ExtendSelection(cell(ColumnAtX(where.x - kHeaderWidth), 1));
+		return;
+	}
+	if (fDraggingRowHeader) {
+		ExtendSelection(cell(1, RowAtY(where.y - kHeaderHeight)));
+		return;
+	}
 	if (fMousePointDragging && fEditor)
 	{
 		HandlePointModeMouse(CellAt(where), true);

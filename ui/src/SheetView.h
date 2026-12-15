@@ -999,6 +999,8 @@ private:
 	// per non confondere un trascinamento con un semplice movimento
 	// del mouse a bottone rilasciato.
 	bool fDragging;
+	bool fDraggingColHeader;
+	bool fDraggingRowHeader;
 
 	// Riempimento automatico (Fase 29, maniglia in basso a destra della
 	// selezione, vedi FillHandleRect pubblico sopra): stesso schema
