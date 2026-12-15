@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	3342313911
+1	Polish	x-vnd.BeQuatro-BeQuatro	3820009590
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -86,6 +86,7 @@ Stampa…	PageSetupWindow		Drukuj…
 Usa separatore migliaia	FormatCellsWindow		Użyj separatora tysięcy (1 000)
 Cancella area di stampa	MainWindow		Wyczyść obszar wydruku
 Sinistra	FormatCellsWindow		Do lewej
+Usate di recente	FunctionWizardWindow		Ostatnio używane
 Stampa intestazioni righe/colonne	PageSetupWindow		Drukuj nagłówki wierszy i kolumn
 Dimensione:	FormatCellsWindow		Rozmiar:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Do wstawienia fragmentatora wymagany jest aktywny Autofiltr.
@@ -343,6 +344,7 @@ Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico
 Mostra tutto	SheetView		Pokaż wszystko
 Al valore:	GoalSeekWindow		Na wartość:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Skala kolorów (minimum -> maksimum)
+Seleziona intervallo sul foglio	FunctionWizardWindow		Wybierz zakres myszką na arkuszu
 Formule	MainWindow		Formuły
 Spessore bordo	MainWindow		Grubość obramowania
 Stampa	PageSetupWindow		Drukuj

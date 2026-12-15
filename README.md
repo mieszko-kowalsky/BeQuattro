@@ -44,7 +44,7 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 * **In-app VBA Macro Editor (`MacroEditorWindow`):** Added `Data > VBA macro editor…` with a fixed-width code editor with live light/dark-aware VBA syntax highlighting (keywords, spreadsheet objects, strings, comments, numbers), starter template, live `Run` execution on the active sheet, and native `.ascd` persistence (`ATMVBA1` inline module storage alongside existing `.xlsm` binary `vbaProject.bin` support).
 
 ### Stage 5: Interactive Function Wizard (`fx`)
-* **Insert Function Dialog (`FunctionWizardWindow`):** Added an `fx` button next to the formula bar and `Formulas > Insert function (fx)…` with live search, category filtering (Math, Statistical, Logical, Text, Date & Time, Lookup, Financial, Information), signature/description preview, and pre-filled argument insertion.
+* **Insert Function Dialog (`FunctionWizardWindow`):** Added an `fx` button next to the formula bar and `Formulas > Insert function (fx)…` with live search, category filtering (Math, Statistical, Logical, Text, Date & Time, Lookup, Financial, Information), signature/description preview, pre-filled argument insertion, interactive mouse range picker (`...`), and *Recently Used* function tracking.
 
 * **External disk-based `.catalog` localization & stripped release binary (~1.8 MB):** Built `.catalog` files into `locale/catalogs/<signature>/` on disk instead of embedding all 13 languages into the executable, and stripped debug symbols prior to `xres` resource attachment so the binary shrinks from ~20 MB to ~1.8 MB while keeping full HVIF icon and function table resources.
 

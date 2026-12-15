@@ -263,6 +263,7 @@ static const uint32 kMsgToggleWrapText = 'twrp';
 static const uint32 kMsgMergeCells = 'mrgc';
 static const uint32 kMsgAutoSum = 'asum';
 static const uint32 kMsgShowFunctionWizard = 'shfw';
+static cell sWizardTargetCell(1, 1);
 static const uint32 kMsgShowCommentWindow = 'shcw';
 static const uint32 kMsgShowHyperlinkWindow = 'shlw';
 static const uint32 kMsgInsertCurrentDate = 'insd';
@@ -9046,13 +9047,34 @@ void MainWindow::MessageReceived(BMessage* message)
 		}
 
 		case kMsgShowFunctionWizard:
-			(new FunctionWizardWindow(BMessenger(this)))->Show();
+		{
+			char defRng[64] = "";
+			if (fSheetView) {
+				sWizardTargetCell = fSheetView->Selection();
+				range sr = fSheetView->SelectionRange();
+				if (sr.left != sr.right || sr.top != sr.bottom)
+					FormatRangeRef(sr, defRng, sizeof(defRng));
+				else if (fDoc && FindAutoSumRange(fDoc, sWizardTargetCell, &sr))
+					FormatRangeRef(sr, defRng, sizeof(defRng));
+			}
+			(new FunctionWizardWindow(BMessenger(this), defRng))->Show();
 			break;
+		}
+		case kMsgWizardRangePickRequest:
+		{
+			bool start = true; message->FindBool("start", &start);
+			BMessenger replyTo; message->FindMessenger("replyTo", &replyTo);
+			if (start && replyTo.IsValid()) fSheetView->StartRangePicker(replyTo, kMsgWizardRangePicked);
+			else fSheetView->CancelRangePicker();
+			break;
+		}
 		case kMsgInsertFunctionFormula:
 		{
 			BString f;
-			if (message->FindString("formula", &f) == B_OK && fSheetView)
-				fSheetView->StartEditing(fSheetView->Selection(), f.String());
+			if (message->FindString("formula", &f) == B_OK && fSheetView) {
+				fSheetView->SetSelection(sWizardTargetCell);
+				fSheetView->StartEditing(sWizardTargetCell, f.String());
+			}
 			break;
 		}
 		case kMsgAutoSum:

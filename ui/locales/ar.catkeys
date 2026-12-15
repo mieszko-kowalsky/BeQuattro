@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	3342313911
+1	Arabic	x-vnd.BeQuatro-BeQuatro	3820009590
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -86,6 +86,7 @@ Stampa…	PageSetupWindow		طباعة…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		مسح منطقة الطباعة
 Sinistra	FormatCellsWindow		Left
+Usate di recente	FunctionWizardWindow		Recently Used
 Stampa intestazioni righe/colonne	PageSetupWindow		طباعة عناوين الصفوف/الأعمدة
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		يلزم تفعيل التصفية التلقائية لإدراج شريحة تصفية.
@@ -343,6 +344,7 @@ Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico
 Mostra tutto	SheetView		إظهار الكل
 Al valore:	GoalSeekWindow		إلى القيمة:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		مقياس لوني (الحد الأدنى -> الحد الأقصى)
+Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
 Formule	MainWindow		الصيغ
 Spessore bordo	MainWindow		سماكة الحدود
 Stampa	PageSetupWindow		طباعة

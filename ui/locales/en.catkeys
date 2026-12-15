@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	3342313911
+1	English	x-vnd.BeQuatro-BeQuatro	3820009590
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -86,6 +86,7 @@ Stampa…	PageSetupWindow		Print…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		Clear print area
 Sinistra	FormatCellsWindow		Left
+Usate di recente	FunctionWizardWindow		Recently Used
 Stampa intestazioni righe/colonne	PageSetupWindow		Print row/column headings
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		An active AutoFilter is required to insert a slicer.
@@ -343,6 +344,7 @@ Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico
 Mostra tutto	SheetView		Show all
 Al valore:	GoalSeekWindow		To value:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Color scale (minimum -> maximum)
+Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
 Formule	MainWindow		Formulas
 Spessore bordo	MainWindow		Border thickness
 Stampa	PageSetupWindow		Print

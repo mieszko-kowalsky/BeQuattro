@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	3342313911
+1	Japanese	x-vnd.BeQuatro-BeQuatro	3820009590
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -86,6 +86,7 @@ Stampa…	PageSetupWindow		印刷…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		印刷範囲のクリア
 Sinistra	FormatCellsWindow		Left
+Usate di recente	FunctionWizardWindow		Recently Used
 Stampa intestazioni righe/colonne	PageSetupWindow		行列番号を印刷
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		スライサーを挿入するには、オートフィルターを有効にする必要があります。
@@ -343,6 +344,7 @@ Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico
 Mostra tutto	SheetView		すべて表示
 Al valore:	GoalSeekWindow		目標値:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		カラースケール (最小値 -> 最大値)
+Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
 Formule	MainWindow		数式
 Spessore bordo	MainWindow		罫線の太さ
 Stampa	PageSetupWindow		印刷

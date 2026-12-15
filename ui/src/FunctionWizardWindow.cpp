@@ -1,3 +1,4 @@
+#include <vector>
 #include "FunctionWizardWindow.h"
 #include <Button.h>
 #include <Catalog.h>
@@ -76,17 +77,19 @@ static const FuncCatalogEntry kFuncCatalog[] = {
 	{"ISBLANK", 8, "ISBLANK(value)", "A1", "Sprawdza, czy komórka jest pusta."}
 };
 
+static std::vector<BString> sRecentFuncs;
+
 class FuncItem : public BStringItem {
 public:
 	FuncItem(int idx) : BStringItem(kFuncCatalog[idx].name), fIdx(idx) {}
 	int fIdx;
 };
 
-FunctionWizardWindow::FunctionWizardWindow(BMessenger target)
+FunctionWizardWindow::FunctionWizardWindow(BMessenger target, const char* defaultRange)
 	: BWindow(BRect(180, 140, 660, 520), B_TRANSLATE("Inserisci funzione (fx)"),
 		B_FLOATING_WINDOW_LOOK, B_FLOATING_APP_WINDOW_FEEL,
 		B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS),
-	fTarget(target)
+	fTarget(target), fPicking(false), fDefaultRange(defaultRange ? defaultRange : "")
 {
 	fSearchBox = new BTextControl("search", B_TRANSLATE("Cerca:"), "", new BMessage(kMsgFilterChanged));
 	fSearchBox->SetModificationMessage(new BMessage(kMsgFilterChanged));
@@ -95,7 +98,8 @@ FunctionWizardWindow::FunctionWizardWindow(BMessenger target)
 	const char* kCats[] = {
 		B_TRANSLATE("Tutte"), B_TRANSLATE("Matematica"), B_TRANSLATE("Statistica"),
 		B_TRANSLATE("Logica"), B_TRANSLATE("Testo"), B_TRANSLATE("Data e ora"),
-		B_TRANSLATE("Ricerca e riferimento"), B_TRANSLATE("Finanziarie"), B_TRANSLATE("Informazioni")
+		B_TRANSLATE("Ricerca e riferimento"), B_TRANSLATE("Finanziarie"), B_TRANSLATE("Informazioni"),
+		B_TRANSLATE("Usate di recente")
 	};
 	for (size_t i = 0; i < sizeof(kCats)/sizeof(kCats[0]); i++)
 		catMenu->AddItem(new BMenuItem(kCats[i], new BMessage(kMsgFilterChanged)));
@@ -106,18 +110,24 @@ FunctionWizardWindow::FunctionWizardWindow(BMessenger target)
 	fFuncList->SetSelectionMessage(new BMessage(kMsgFuncSelected));
 	fFuncList->SetInvocationMessage(new BMessage(kMsgInsertClicked));
 	BScrollView* scroll = new BScrollView("funcScroll", fFuncList, 0, false, true);
-	scroll->SetExplicitMinSize(BSize(420, 150));
+	scroll->SetExplicitMinSize(BSize(440, 150));
 
 	fSignatureView = new BStringView("sig", "");
 	fSignatureView->SetFont(be_bold_font);
 	fSignatureView->SetTruncation(B_TRUNCATE_END);
 	fSignatureView->SetExplicitMinSize(BSize(100, B_SIZE_UNSET));
 	fSignatureView->SetExplicitMaxSize(BSize(460, B_SIZE_UNSET));
+
 	fDescView = new BStringView("desc", "");
 	fDescView->SetTruncation(B_TRUNCATE_END);
 	fDescView->SetExplicitMinSize(BSize(100, B_SIZE_UNSET));
 	fDescView->SetExplicitMaxSize(BSize(460, B_SIZE_UNSET));
+
 	fArgsBox = new BTextControl("args", B_TRANSLATE("Argomenti:"), "", new BMessage(kMsgInsertClicked));
+	fPickBtn = new BButton("pick", "...", new BMessage('fwpk'));
+	fPickBtn->SetExplicitMinSize(BSize(34, B_SIZE_UNSET));
+	fPickBtn->SetExplicitMaxSize(BSize(34, B_SIZE_UNSET));
+	fPickBtn->SetToolTip(B_TRANSLATE("Seleziona intervallo sul foglio"));
 
 	BButton* insertBtn = new BButton("ins", B_TRANSLATE("Inserisci"), new BMessage(kMsgInsertClicked));
 	insertBtn->MakeDefault(true);
@@ -127,7 +137,7 @@ FunctionWizardWindow::FunctionWizardWindow(BMessenger target)
 		.Add(scroll)
 		.Add(fSignatureView)
 		.Add(fDescView)
-		.Add(fArgsBox)
+		.AddGroup(B_HORIZONTAL, 4).Add(fArgsBox).Add(fPickBtn).End()
 		.AddGroup(B_HORIZONTAL, 6).AddGlue().Add(insertBtn).End();
 
 	RebuildList();
@@ -138,7 +148,11 @@ void FunctionWizardWindow::RebuildList() {
 	int cat = fCategoryField->Menu()->IndexOf(fCategoryField->Menu()->FindMarked());
 	BString q(fSearchBox->Text());
 	for (size_t i = 0; i < sizeof(kFuncCatalog)/sizeof(kFuncCatalog[0]); i++) {
-		if (cat > 0 && kFuncCatalog[i].cat != cat) continue;
+		if (cat == 9) {
+			bool isRec = false;
+			for (size_t r = 0; r < sRecentFuncs.size(); r++) if (sRecentFuncs[r] == kFuncCatalog[i].name) isRec = true;
+			if (!isRec) continue;
+		} else if (cat > 0 && kFuncCatalog[i].cat != cat) continue;
 		if (q.Length() > 0 && BString(kFuncCatalog[i].name).IFindFirst(q) < 0 && BString(kFuncCatalog[i].desc).IFindFirst(q) < 0)
 			continue;
 		fFuncList->AddItem(new FuncItem((int)i));
@@ -153,21 +167,52 @@ void FunctionWizardWindow::UpdateSelectionDetails() {
 	int idx = ((FuncItem*)fFuncList->ItemAt(sel))->fIdx;
 	fSignatureView->SetText(kFuncCatalog[idx].sig);
 	fDescView->SetText(kFuncCatalog[idx].desc);
-	fArgsBox->SetText(kFuncCatalog[idx].argsDefault);
+	BString args(kFuncCatalog[idx].argsDefault);
+	if (fDefaultRange.Length() > 0)
+		args.ReplaceAll("A1:A10", fDefaultRange.String());
+	fArgsBox->SetText(args.String());
 }
 
-bool FunctionWizardWindow::QuitRequested() { Hide(); return false; }
+bool FunctionWizardWindow::QuitRequested() {
+	if (fPicking) {
+		BMessage m(kMsgWizardRangePickRequest); m.AddBool("start", false); fTarget.SendMessage(&m);
+		fPicking = false;
+	}
+	Hide(); return false;
+}
 
 void FunctionWizardWindow::MessageReceived(BMessage* msg) {
 	switch (msg->what) {
 		case kMsgFilterChanged: RebuildList(); break;
 		case kMsgFuncSelected: UpdateSelectionDetails(); break;
+		case 'fwpk': {
+			fPicking = true;
+			BMessage req(kMsgWizardRangePickRequest);
+			req.AddBool("start", true);
+			req.AddMessenger("replyTo", BMessenger(this));
+			fTarget.SendMessage(&req);
+			Hide();
+			break;
+		}
+		case kMsgWizardRangePicked: {
+			fPicking = false;
+			BString r;
+			if (msg->FindString("range", &r) == B_OK)
+				fArgsBox->SetText(r.String());
+			if (IsHidden()) Show();
+			Activate();
+			break;
+		}
 		case kMsgInsertClicked: {
 			int32 sel = fFuncList->CurrentSelection();
 			if (sel < 0) break;
 			int idx = ((FuncItem*)fFuncList->ItemAt(sel))->fIdx;
+			BString fn(kFuncCatalog[idx].name);
+			for (size_t r = 0; r < sRecentFuncs.size(); r++) if (sRecentFuncs[r] == fn) { sRecentFuncs.erase(sRecentFuncs.begin() + r); break; }
+			sRecentFuncs.insert(sRecentFuncs.begin(), fn);
+			if (sRecentFuncs.size() > 12) sRecentFuncs.resize(12);
 			BString formula("=");
-			formula << kFuncCatalog[idx].name << "(" << fArgsBox->Text() << ")";
+			formula << fn << "(" << fArgsBox->Text() << ")";
 			BMessage out(kMsgInsertFunctionFormula);
 			out.AddString("formula", formula);
 			fTarget.SendMessage(&out);

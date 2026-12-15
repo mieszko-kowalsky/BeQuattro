@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	3342313911
+1	Russian	x-vnd.BeQuatro-BeQuatro	3820009590
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -86,6 +86,7 @@ Stampa…	PageSetupWindow		Печать…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Cancella area di stampa	MainWindow		Очистить область печати
 Sinistra	FormatCellsWindow		Left
+Usate di recente	FunctionWizardWindow		Recently Used
 Stampa intestazioni righe/colonne	PageSetupWindow		Печатать заголовки строк/столбцов
 Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Для вставки срез нужен активный автофильтр.
@@ -343,6 +344,7 @@ Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico
 Mostra tutto	SheetView		Показать всё
 Al valore:	GoalSeekWindow		Значение:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Цветовая шкала (минимум -> максимум)
+Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
 Formule	MainWindow		Формулы
 Spessore bordo	MainWindow		Толщина границы
 Stampa	PageSetupWindow		Печать
