@@ -240,7 +240,7 @@ AboutWindow::AboutWindow()
 	AboutHero* hero = new AboutHero(AppVersionText().String());
 
 	BStringView* tagline = new BStringView("tagline",
-		B_TRANSLATE("Foglio di calcolo nativo per Haiku OS."));
+		B_TRANSLATE("Foglio di calcolo nativo per Haiku."));
 
 	BStringView* features = new BStringView("features",
 		B_TRANSLATE("Formule e funzioni \xC2\xB7 import/export XLSX/XLSM/ODS/CSV/XLS \xC2\xB7 "

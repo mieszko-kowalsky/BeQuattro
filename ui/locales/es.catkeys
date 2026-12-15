@@ -407,7 +407,7 @@ Intestazione:	PageSetupWindow		Encabezado:
 %d cella/e sostituita/e.	MainWindow		%d celda(s) reemplazada(s).
 Formattazione condizionale	MainWindow		Formato condicional
 Errore	MainWindow		Error
-Foglio di calcolo nativo per Haiku OS.	AboutWindow		Hoja de cálculo nativa para Haiku OS.
+Foglio di calcolo nativo per Haiku.	AboutWindow		Hoja de cálculo nativa para Haiku.
 Colore testo…	SheetView		Color de texto…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Por debajo del promedio (en lugar de por encima)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Rango de datos o celda de destino no válidos: el rango debe tener dos columnas (etiquetas, valores) con al menos una fila numérica, p. ej. A1:B5.

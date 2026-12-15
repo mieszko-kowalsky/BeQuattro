@@ -407,7 +407,7 @@ Intestazione:	PageSetupWindow		الرأس:
 %d cella/e sostituita/e.	MainWindow		تم استبدال %d خلية.
 Formattazione condizionale	MainWindow		التنسيق الشرطي
 Errore	MainWindow		خطأ
-Foglio di calcolo nativo per Haiku OS.	AboutWindow		جدول بيانات أصلي لنظام Haiku.
+Foglio di calcolo nativo per Haiku.	AboutWindow		جدول بيانات أصلي لنظام Haiku.
 Colore testo…	SheetView		لون الخط…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		أقل من المتوسط (بدلًا من أعلى منه)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة: يجب أن يحتوي النطاق على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.

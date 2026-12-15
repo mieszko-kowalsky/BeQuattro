@@ -2,7 +2,7 @@
 
 # Atomo123
 
-Native spreadsheet application (Excel-style) for Haiku OS, built with
+Native spreadsheet application (Excel-style) for Haiku, built with
 Haiku's own APIs (Interface/Layout Kit, Locale Kit, Translation Kit) —
 compatible with files produced by Microsoft Excel and
 OpenOffice/LibreOffice through Translation Kit conversion add-ons.

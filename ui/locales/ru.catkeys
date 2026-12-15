@@ -407,7 +407,7 @@ Intestazione:	PageSetupWindow		Верхний колонтитул:
 %d cella/e sostituita/e.	MainWindow		Заменено ячеек: %d.
 Formattazione condizionale	MainWindow		Условное форматирование
 Errore	MainWindow		Ошибка
-Foglio di calcolo nativo per Haiku OS.	AboutWindow		Нативная электронная таблица для Haiku OS.
+Foglio di calcolo nativo per Haiku.	AboutWindow		Нативная электронная таблица для Haiku.
 Colore testo…	SheetView		Цвет текста…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Ниже среднего (вместо выше)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Неверный диапазон данных или целевая ячейка: диапазон должен содержать два столбца (подписи, значения) как минимум с одной числовой строкой, например A1:B5.

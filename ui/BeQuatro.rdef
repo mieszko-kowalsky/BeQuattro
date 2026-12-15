@@ -20,7 +20,7 @@ resource app_version {
 	internal = 0,
 
 	short_info = "BeQuatro",
-	long_info = "BeQuatro - Natywny arkusz kalkulacyjny dla Haiku OS (fork Atomo123)"
+	long_info = "BeQuatro - Natywny arkusz kalkulacyjny dla Haiku (fork Atomo123)"
 };
 
 resource(101, "BEOS:ICON") #'VICN' array {

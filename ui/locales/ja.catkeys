@@ -407,7 +407,7 @@ Intestazione:	PageSetupWindow		ヘッダー:
 %d cella/e sostituita/e.	MainWindow		%d 個のセルを置換しました。
 Formattazione condizionale	MainWindow		条件付き書式
 Errore	MainWindow		エラー
-Foglio di calcolo nativo per Haiku OS.	AboutWindow		Haiku OS 用のネイティブ スプレッドシート。
+Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku 用のネイティブ スプレッドシート。
 Colore testo…	SheetView		フォントの色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		平均より下 (平均より上の代わりに)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲または出力先のセルが正しくありません。範囲は 2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
