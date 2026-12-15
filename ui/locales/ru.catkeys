@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuattro	3270512173
+1	Russian	x-vnd.BeQuattro-BeQuattro	3380171217
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -20,6 +20,7 @@ Esegui macro	MainWindow		Выполнить макрос
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Найдите значение изменяемой ячейки, которое приводит ячейку формулы к нужному значению:
 Conteggio	MainWindow		Счёт
 Spesso	FormatCellsWindow		Thick
+Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
 Destra	FormatCellsWindow		Right
 Corsivo	SheetView		Курсив
@@ -57,7 +58,6 @@ Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWind
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
 Raggruppa righe	MainWindow		Group Rows
-Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Quanti valori:	ConditionalFormatWindow		Сколько значений:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -250,6 +250,7 @@ Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		Заменить
 Password errata: il foglio resta protetto.	MainWindow		Неверный пароль: лист остаётся защищённым.
 Solo valori	PasteSpecialWindow		Только значения
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		Подбор параметра…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Значки панели инструментов с hvif-store.art — спасибо!
 Elimina	MainWindow		Удалить
@@ -324,7 +325,6 @@ Destro	BorderWindow		Правая
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Неверный диапазон: нужно ровно два столбца (подписи, значения) как минимум с одной числовой строкой, например A1:B5.
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		Гистограмма
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Формат файла не распознан ни одним установленным транслятором.
 Colonne:	PageSetupWindow		Столбцы:
 Versione	AboutWindow		Версия
@@ -455,7 +455,6 @@ Foglio protetto	SheetView		Защищённый лист
 Conferma password:	PasswordWindow		Подтверждение пароля:
 Applica	PreferencesWindow		Применить
 Prima giù, poi a destra	PageSetupWindow		Сверху вниз, затем поперёк
-Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Cella input colonna (opzionale):	WhatIfWindow		Ячейка ввода столбца (необязательно):
 Colore personalizzato	NamedStyleWindow		Настраиваемый цвет
 Rimuovi convalida	ValidationWindow		Удалить проверку данных
@@ -500,6 +499,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Неверный диапазон изменяемых ячеек.
 Domyślny kolor tekstu	ColorWindow		Default text color
+Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		Нет
@@ -664,8 +664,8 @@ Inserisci colonna	SheetView		Вставить столбец
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		Планки погрешностей:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		Ячейка \"Установить\" должна содержать формулу.
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Salva con nome…	MainWindow		Сохранить как…
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		Недопустимая ссылка на изменяемую ячейку.
 Grafico	ChartWindow		Диаграмма
 Prima riga come intestazione	CsvImportWindow		First row as header

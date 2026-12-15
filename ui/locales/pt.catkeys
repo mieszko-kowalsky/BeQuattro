@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuattro	3270512173
+1	Portuguese	x-vnd.BeQuattro-BeQuattro	3380171217
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -20,6 +20,7 @@ Esegui macro	MainWindow		Executar macro
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Encontra o valor da célula a alterar que leva a célula de fórmula ao valor pretendido:
 Conteggio	MainWindow		Contagem
 Spesso	FormatCellsWindow		Thick
+Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparação numérica (ver Operador)
 Destra	FormatCellsWindow		Right
 Corsivo	SheetView		Itálico
@@ -57,7 +58,6 @@ Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWind
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
 Raggruppa righe	MainWindow		Group Rows
-Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Quanti valori:	ConditionalFormatWindow		Quantos valores:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -250,6 +250,7 @@ Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		Substituir
 Password errata: il foglio resta protetto.	MainWindow		Palavra-passe incorreta: a folha continua protegida.
 Solo valori	PasteSpecialWindow		Apenas valores
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		Atingir meta…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Ícones da barra de ferramentas de hvif-store.art — obrigado!
 Elimina	MainWindow		Eliminar
@@ -324,7 +325,6 @@ Destro	BorderWindow		Direito
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Intervalo inválido: são necessárias exatamente duas colunas (etiquetas, valores) com pelo menos uma linha numérica, por ex. A1:B5.
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		Barras
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Formato de ficheiro não reconhecido por nenhum tradutor instalado.
 Colonne:	PageSetupWindow		Colunas:
 Versione	AboutWindow		Versão
@@ -455,7 +455,6 @@ Foglio protetto	SheetView		Folha protegida
 Conferma password:	PasswordWindow		Confirmar palavra-passe:
 Applica	PreferencesWindow		Aplicar
 Prima giù, poi a destra	PageSetupWindow		Primeiro para baixo, depois para a direita
-Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Cella input colonna (opzionale):	WhatIfWindow		Célula de entrada de coluna (opcional):
 Colore personalizzato	NamedStyleWindow		Cor personalizada
 Rimuovi convalida	ValidationWindow		Remover validação
@@ -500,6 +499,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Intervalo das células variáveis inválido.
 Domyślny kolor tekstu	ColorWindow		Default text color
+Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		Nenhum
@@ -664,8 +664,8 @@ Inserisci colonna	SheetView		Inserir coluna
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		Barras de erro:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		A célula \"Definir\" deve conter uma fórmula.
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Salva con nome…	MainWindow		Guardar como…
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		Referência da célula a alterar inválida.
 Grafico	ChartWindow		Gráfico
 Prima riga come intestazione	CsvImportWindow		First row as header

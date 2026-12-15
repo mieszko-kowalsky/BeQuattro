@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuattro	3270512173
+1	Arabic	x-vnd.BeQuattro-BeQuattro	3380171217
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -20,6 +20,7 @@ Esegui macro	MainWindow		تشغيل الماكرو
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
 Conteggio	MainWindow		العدد
 Spesso	FormatCellsWindow		Thick
+Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Destra	FormatCellsWindow		Right
 Corsivo	SheetView		مائل
@@ -57,7 +58,6 @@ Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWind
 Esegui	MacroEditorWindow		Run
 URL:	HyperlinkWindow		URL:
 Raggruppa righe	MainWindow		Group Rows
-Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Quanti valori:	ConditionalFormatWindow		عدد القيم:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -250,6 +250,7 @@ Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		استبدال
 Password errata: il foglio resta protetto.	MainWindow		كلمة مرور خاطئة: تبقى الورقة محمية.
 Solo valori	PasteSpecialWindow		القيم فقط
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		الوصول إلى الهدف…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		أيقونات شريط الأدوات من hvif-store.art — شكرًا!
 Elimina	MainWindow		حذف
@@ -324,7 +325,6 @@ Destro	BorderWindow		يمين
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق غير صالح: يلزم عمودان بالضبط (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		أعمدة
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Formato file non riconosciuto da nessun translator installato.	MainWindow		تنسيق الملف غير معروف لدى أي محوّل مثبت.
 Colonne:	PageSetupWindow		الأعمدة:
 Versione	AboutWindow		الإصدار
@@ -455,7 +455,6 @@ Foglio protetto	SheetView		ورقة محمية
 Conferma password:	PasswordWindow		تأكيد كلمة المرور:
 Applica	PreferencesWindow		تطبيق
 Prima giù, poi a destra	PageSetupWindow		لأسفل ثم لليمين
-Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Cella input colonna (opzionale):	WhatIfWindow		خلية إدخال العمود (اختياري):
 Colore personalizzato	NamedStyleWindow		لون مخصص
 Rimuovi convalida	ValidationWindow		إزالة التحقق من الصحة
@@ -500,6 +499,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		نطاق الخلايا المتغيرة غير صالح.
 Domyślny kolor tekstu	ColorWindow		Default text color
+Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		بلا
@@ -664,8 +664,8 @@ Inserisci colonna	SheetView		إدراج عمود
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		أعمدة الخطأ:
 La cella \"Imposta\" deve contenere una formula.	MainWindow		يجب أن تحتوي خلية \"الصيغة\" على صيغة.
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
 Salva con nome…	MainWindow		حفظ باسم…
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		مرجع الخلية المتغيرة غير صالح.
 Grafico	ChartWindow		مخطط
 Prima riga come intestazione	CsvImportWindow		First row as header
