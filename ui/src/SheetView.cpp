@@ -62,6 +62,40 @@
 #include "PrintLayout.h"
 #include "RangeRef.h"
 
+static int LocaleCompareUtf8(const char* a, const char* b) {
+	// Waga polskiego alfabetu (A, Aogonek, B, C, Cacute, ..., L, Lslash, ..., Z, Zacute, Zdotaccent)
+	auto weight = [](const char*& p) -> uint32 {
+		uint8 c0 = (uint8)*p;
+		if (!c0) return 0;
+		p++;
+		if (c0 < 0x80) {
+			uint8 u = (uint8)toupper(c0);
+			if (u >= 'A' && u <= 'Z') return (uint32)(u - 'A' + 1) * 10;
+			return 1000 + u;
+		}
+		uint8 c1 = (uint8)*p;
+		if (c1) p++;
+		uint16 seq = ((uint16)c0 << 8) | c1;
+		switch (seq) {
+			case 0xC484: case 0xC485: return 15;  // Ą ą
+			case 0xC486: case 0xC487: return 35;  // Ć ć
+			case 0xC498: case 0xC499: return 55;  // Ę ę
+			case 0xC581: case 0xC582: return 125; // Ł ł
+			case 0xC583: case 0xC584: return 145; // Ń ń
+			case 0xC393: case 0xC3B3: return 155; // Ó ó
+			case 0xC59A: case 0xC59B: return 195; // Ś ś
+			case 0xC5B9: case 0xC5BA: return 263; // Ź ź
+			case 0xC5BB: case 0xC5BC: return 267; // Ż ż
+			default: return 2000 + seq;
+		}
+	};
+	while (*a || *b) {
+		uint32 wa = weight(a), wb = weight(b);
+		if (wa != wb) return (wa < wb) ? -1 : 1;
+	}
+	return 0;
+}
+
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "SheetView"
 
@@ -1655,166 +1689,64 @@ void SheetView::FillRight()
 	NotifyDocumentChanged();
 }
 
-namespace {
-	// Una riga dell'intervallo da ordinare: il testo grezzo di ogni
-	// cella (stesso formato di GetCellFormula/TryToParseString, cosi'
-	// spostare una riga non tocca ne' appiattisce le formule che
-	// contiene) piu' il valore della colonna chiave, gia' estratto una
-	// volta sola per non dover rileggere il documento a ogni confronto
-	// durante l'ordinamento.
-	struct SortRow {
-		std::vector<std::string> cellText;
-		bool keyIsNum;
-		double keyNum;
-		std::string keyText;
-		int originalIndex; // per l'ordinamento stabile
-	};
-
-	bool CompareSortRows(const SortRow& a, const SortRow& b, bool ascending)
-	{
-		int cmp;
-		if (a.keyIsNum && b.keyIsNum)
-			cmp = (a.keyNum < b.keyNum) ? -1 : (a.keyNum > b.keyNum) ? 1 : 0;
-		else if (a.keyIsNum != b.keyIsNum)
-			// I numeri vengono sempre prima del testo, indipendentemente
-			// dalla direzione -- stessa convenzione di Excel/LibreOffice
-			// Calc per un confronto tra tipi diversi.
-			cmp = a.keyIsNum ? -1 : 1;
-		else
-			cmp = strcasecmp(a.keyText.c_str(), b.keyText.c_str());
-
-		if (cmp == 0)
-			// Ordinamento stabile: a parita' di chiave, mantiene
-			// l'ordine originale invece di uno arbitrario (std::sort
-			// non e' stabile di suo).
-			return a.originalIndex < b.originalIndex;
-
-		return ascending ? (cmp < 0) : (cmp > 0);
-	}
-}
-
 void SheetView::SortSelection(bool ascending)
 {
-	if (!fDoc)
-		return;
-
-	range sel = SelectionRange();
-	if (sel.top == sel.bottom)
-		return; // una sola riga: niente da ordinare
-
-	// Un intervallo unito dentro la selezione non segue le celle che
-	// riordina (e' per foglio, non per cella, vedi il commento su
-	// MainWindow::MergeCells): ordinare lo lascerebbe puntare a righe
-	// ormai occupate da altro contenuto -- bug reale di corruzione dati
-	// trovato in un audit. Come Excel vero ("This operation requires
-	// the merged cells to be identically sized"), si rifiuta invece di
-	// tentare un riordino "consapevole" delle celle unite, che
-	// richiederebbe trattarle come blocco atomico -- fuori scopo qui.
-	{
-		const std::vector<range>& merges = fDoc->GetMergedRanges();
-		for (size_t i = 0; i < merges.size(); i++)
-		{
-			const range& m = merges[i];
-			bool overlaps = m.left <= sel.right && m.right >= sel.left
-				&& m.top <= sel.bottom && m.bottom >= sel.top;
-			if (overlaps)
-			{
-				BAlert* alert = new BAlert(B_TRANSLATE("Ordina"),
-					B_TRANSLATE("Non si puo' ordinare: la selezione contiene una cella unita. "
-					"Dividi le celle prima di ordinare."), B_TRANSLATE("OK"));
-				alert->Go();
-				return;
-			}
-		}
+	if (!fDoc) return;
+	range sel = SelectionRange(), db; fDoc->GetBounds(db);
+	if (db.right < 1 || db.bottom < 1) return;
+	int sortKeyCol = sel.left;
+	bool fullColSelected = (sel.top == 1 && sel.bottom >= kRowCount && sel.left == sel.right);
+	if (sel.right > db.right) sel.right = db.right;
+	if (sel.bottom > db.bottom) sel.bottom = db.bottom;
+	if (fullColSelected) {
+		while (sel.left > 1 && FormattedCellText(cell(sel.left - 1, 1)).Length() > 0) sel.left--;
+		while (sel.right < db.right && FormattedCellText(cell(sel.right + 1, 1)).Length() > 0) sel.right++;
+		if (sel.bottom > 1 && FormattedCellText(cell(sortKeyCol, 1)).Length() > 0) sel.top = 2;
 	}
+	if (sel.top >= sel.bottom) return;
 
 	SaveUndoState(sel);
-
-	int numRows = sel.bottom - sel.top + 1;
-	int numCols = sel.right - sel.left + 1;
-
-	std::vector<SortRow> rows(numRows);
-	for (int i = 0; i < numRows; i++)
-	{
-		int row = sel.top + i;
-		rows[i].cellText.resize(numCols);
-		rows[i].originalIndex = i;
-
-		for (int j = 0; j < numCols; j++)
-		{
-			char text[4096];
-			fDoc->GetCellFormula(cell(sel.left + j, row), text, sizeof(text), false);
-			rows[i].cellText[j] = text;
-		}
-
-		Value keyVal;
-		fDoc->GetValue(cell(sel.left, row), keyVal);
-		if (keyVal.fType == eNumData && !keyVal.IsNan())
-		{
-			rows[i].keyIsNum = true;
-			rows[i].keyNum = (double)keyVal;
-		}
-		else
-		{
-			rows[i].keyIsNum = false;
-			rows[i].keyText = rows[i].cellText[0];
-		}
-	}
-
-	std::stable_sort(rows.begin(), rows.end(),
-		[ascending](const SortRow& a, const SortRow& b) {
-			return CompareSortRows(a, b, ascending);
-		});
-
-	for (int i = 0; i < numRows; i++)
-	{
-		int row = sel.top + i;
-		for (int j = 0; j < numCols; j++)
-		{
+	int numRows = sel.bottom - sel.top + 1, numCols = sel.right - sel.left + 1;
+	struct SItem { std::vector<bool> hasF; std::vector<std::string> form; std::vector<Value> vals; std::vector<CellStyle> styles; bool isNum; double num; std::string key; int idx; };
+	std::vector<SItem> rows(numRows);
+	for (int i = 0; i < numRows; i++) {
+		int row = sel.top + i; rows[i].idx = i;
+		rows[i].hasF.resize(numCols); rows[i].form.resize(numCols); rows[i].vals.resize(numCols); rows[i].styles.resize(numCols);
+		for (int j = 0; j < numCols; j++) {
 			cell c(sel.left + j, row);
-			const std::string& text = rows[i].cellText[j];
-			if (text.empty())
-				fDoc->DisposeCell(c);
-			else
-			{
-				try
-				{
-					TryToParseString(text.c_str(), c, fDoc, true);
-				}
-				catch (...)
-				{
-				}
-			}
+			rows[i].hasF[j] = (fDoc->GetCellFormula(c) != NULL);
+			if (rows[i].hasF[j]) { char fb[4000]; fDoc->GetCellFormula(c, fb, sizeof(fb), false); rows[i].form[j] = std::string("=") + fb; }
+			else fDoc->GetValue(c, rows[i].vals[j]);
+			fDoc->GetCellStyle(c, rows[i].styles[j]);
+		}
+		Value kv; fDoc->GetValue(cell(sortKeyCol, row), kv);
+		rows[i].isNum = (kv.fType == eNumData && !kv.IsNan());
+		rows[i].num = rows[i].isNum ? (double)kv : 0.0;
+		char kb[4096]; fDoc->GetCellResult(cell(sortKeyCol, row), kb, sizeof(kb), true); rows[i].key = kb;
+	}
+	std::stable_sort(rows.begin(), rows.end(), [ascending](const SItem& a, const SItem& b) {
+		int cmp = (a.isNum && b.isNum) ? (a.num < b.num ? -1 : (a.num > b.num ? 1 : 0))
+			: (a.isNum != b.isNum ? (a.isNum ? -1 : 1) : LocaleCompareUtf8(a.key.c_str(), b.key.c_str()));
+		if (cmp == 0) return a.idx < b.idx;
+		return ascending ? (cmp < 0) : (cmp > 0);
+	});
+	for (int i = 0; i < numRows; i++) {
+		int row = sel.top + i;
+		for (int j = 0; j < numCols; j++) {
+			cell c(sel.left + j, row);
+			if (rows[i].hasF[j]) { try { TryToParseString(rows[i].form[j].c_str(), c, fDoc, true); } catch (...) {} }
+			else if (rows[i].vals[j].fType == eNoData) fDoc->DisposeCell(c);
+			else fDoc->NewCell(c, rows[i].vals[j], NULL);
+			fDoc->SetCellStyle(c, rows[i].styles[j]);
 		}
 	}
-
 	RecalculateOwningWorkbook(sel);
-	// Le righe filtrate nascoste (fRowHidden) sono decise dal
-	// CONTENUTO di ogni riga, che Ordina ha appena rimescolato: senza
-	// questo, la riga nascosta prima dell'ordinamento resta nascosta
-	// dopo (contenuto sbagliato, indice giusto) invece di seguire i
-	// dati -- bug reale trovato durante l'audit, stesso principio di
-	// AdjustMergedRanges sotto per gli intervalli uniti.
 	RecomputeAutoFilterVisibility();
 	Invalidate(CellRect(sel.TopLeft()) | CellRect(sel.BotRight()));
 	NotifySelectionChanged();
 	NotifyDocumentChanged();
 }
 
-// Aggiusta gli intervalli uniti (CContainer::fMergedRanges, per foglio
-// non per cella -- vedi il commento su MainWindow::MergeCells) quando
-// si inseriscono/eliminano righe o colonne: senza questo, un intervallo
-// unito dopo il punto di inserimento restava ancorato alle vecchie
-// coordinate mentre il contenuto sotto di lui si spostava, e uno
-// attraversato da un'eliminazione continuava a riferirsi a righe/
-// colonne ormai occupate da altro contenuto -- bug reale di
-// corruzione dati trovato in un audit (non solo un buco di Annulla:
-// capita anche senza mai toccare Annulla/Ripeti). "count" positivo =
-// "count" righe/colonne inserite a partire da "first"; negativo =
-// "-count" eliminate a partire da "first" -- stessa convenzione di
-// MoveCell usato da InsertRows/InsertColumns/DeleteRows/DeleteColumns
-// sotto. "vertical" sceglie se toccare top/bottom (righe) o left/right
-// (colonne).
 static void AdjustMergedRanges(CContainer* doc, int first, int count, bool vertical)
 {
 	if (!doc || count == 0)
@@ -2182,11 +2114,15 @@ SheetView::UndoSnapshot SheetView::CaptureSnapshot(range r) const
 	cell c;
 	while (iter.NextExisting(c))
 	{
-		char text[4096];
-		fDoc->GetCellFormula(c, text, sizeof(text), false);
 		UndoCellSnapshot cs;
 		cs.c = c;
-		cs.text = text;
+		cs.hasFormula = (fDoc->GetCellFormula(c) != NULL);
+		if (cs.hasFormula) {
+			char fb[4000]; fDoc->GetCellFormula(c, fb, sizeof(fb), false);
+			cs.text = std::string("=") + fb;
+		} else {
+			fDoc->GetValue(c, cs.val);
+		}
 		fDoc->GetCellStyle(c, cs.style);
 		snap.cells.push_back(cs);
 	}
@@ -2504,16 +2440,13 @@ void SheetView::ApplySnapshot(const UndoSnapshot& snap)
 	for (size_t i = 0; i < snap.cells.size(); i++)
 	{
 		const cell& c = snap.cells[i].c;
-		const std::string& text = snap.cells[i].text;
-		if (!text.empty())
+		if (snap.cells[i].hasFormula)
 		{
-			try
-			{
-				TryToParseString(text.c_str(), c, fDoc, true);
-			}
-			catch (...)
-			{
-			}
+			try { TryToParseString(snap.cells[i].text.c_str(), c, fDoc, true); } catch (...) {}
+		}
+		else if (snap.cells[i].val.fType != eNoData)
+		{
+			fDoc->NewCell(c, snap.cells[i].val, NULL);
 		}
 		// Lo stile va riapplicato SEMPRE, non solo se il testo non era
 		// vuoto: una cella puo' essere formattata (es. sfondo colorato)
@@ -6057,6 +5990,16 @@ bool SheetView::HandleKey(char key, bool ctrl, bool shift)
 				c.h++;
 			SetSelection(c);
 			return true;
+		case 0x1a: // Ctrl+Z
+		case 'z':
+		case 'Z':
+			if (ctrl) { if (shift) Redo(); else Undo(); return true; }
+			return false;
+		case 0x19: // Ctrl+Y
+		case 'y':
+		case 'Y':
+			if (ctrl) { Redo(); return true; }
+			return false;
 		case ';':
 		case ':':
 			if (ctrl && Window()) {
@@ -6188,7 +6131,7 @@ void SheetView::MessageReceived(BMessage* message)
 					}
 					std::stable_sort(rows.begin(), rows.end(), [asc](const AfRow& a, const AfRow& b) {
 						int cmp = (a.isNum && b.isNum) ? ((a.num < b.num) ? -1 : (a.num > b.num ? 1 : 0))
-							: (a.isNum != b.isNum ? (a.isNum ? -1 : 1) : strcasecmp(a.key.c_str(), b.key.c_str()));
+							: (a.isNum != b.isNum ? (a.isNum ? -1 : 1) : LocaleCompareUtf8(a.key.c_str(), b.key.c_str()));
 						if (cmp == 0) return a.idx < b.idx;
 						return asc ? (cmp < 0) : (cmp > 0);
 					});

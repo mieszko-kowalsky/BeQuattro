@@ -1,3 +1,4 @@
+#include "SubtotalsWindow.h"
 #include "MultiSortWindow.h"
 #include <MessageFilter.h>
 /*
@@ -124,6 +125,40 @@
 #include "Range.h"
 #include "TableStyles.h"
 
+static int LocaleCompareUtf8(const char* a, const char* b) {
+	// Waga polskiego alfabetu (A, Aogonek, B, C, Cacute, ..., L, Lslash, ..., Z, Zacute, Zdotaccent)
+	auto weight = [](const char*& p) -> uint32 {
+		uint8 c0 = (uint8)*p;
+		if (!c0) return 0;
+		p++;
+		if (c0 < 0x80) {
+			uint8 u = (uint8)toupper(c0);
+			if (u >= 'A' && u <= 'Z') return (uint32)(u - 'A' + 1) * 10;
+			return 1000 + u;
+		}
+		uint8 c1 = (uint8)*p;
+		if (c1) p++;
+		uint16 seq = ((uint16)c0 << 8) | c1;
+		switch (seq) {
+			case 0xC484: case 0xC485: return 15;  // Ą ą
+			case 0xC486: case 0xC487: return 35;  // Ć ć
+			case 0xC498: case 0xC499: return 55;  // Ę ę
+			case 0xC581: case 0xC582: return 125; // Ł ł
+			case 0xC583: case 0xC584: return 145; // Ń ń
+			case 0xC393: case 0xC3B3: return 155; // Ó ó
+			case 0xC59A: case 0xC59B: return 195; // Ś ś
+			case 0xC5B9: case 0xC5BA: return 263; // Ź ź
+			case 0xC5BB: case 0xC5BC: return 267; // Ż ż
+			default: return 2000 + seq;
+		}
+	};
+	while (*a || *b) {
+		uint32 wa = weight(a), wb = weight(b);
+		if (wa != wb) return (wa < wb) ? -1 : 1;
+	}
+	return 0;
+}
+
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "MainWindow"
 
@@ -231,6 +266,7 @@ static const uint32 kMsgFillRight = 'afrt';
 static const uint32 kMsgSortAscending = 'asta';
 static const uint32 kMsgSortDescending = 'astd';
 static const uint32 kMsgShowMultiSort = 'shms';
+static const uint32 kMsgShowSubtotals = 'shsb';
 static const uint32 kMsgInsertRows = 'ainr';
 static const uint32 kMsgInsertColumns = 'ainc';
 static const uint32 kMsgDeleteRows = 'adlr';
@@ -1483,6 +1519,7 @@ MainWindow::MainWindow()
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina crescente"), new BMessage(kMsgSortAscending), kIconSortAscending));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina decrescente"), new BMessage(kMsgSortDescending), kIconSortDescending));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina personalizzato" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMultiSort), kIconSortAscending));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Subtotali" B_UTF8_ELLIPSIS), new BMessage(kMsgShowSubtotals), kIconAutoSum));
 	dataMenu->AddSeparatorItem();
 	// Convalida dati (Fase 13, spostata qui da Formato -- vedi il
 	// commento li'): si applica a tutta la selezione, come il vero
@@ -8982,6 +9019,121 @@ void MainWindow::MessageReceived(BMessage* message)
 			fSheetView->FillRight();
 			break;
 
+		case kMsgShowSubtotals:
+		{
+			if (!fDoc || !fSheetView) break;
+			range sel = fSheetView->SelectionRange(), db; fDoc->GetBounds(db);
+			int activeCol = fSheetView->Selection().h;
+			if (db.right >= 1 && db.bottom >= 1) { if (sel.right > db.right) sel.right = db.right; if (sel.bottom > db.bottom) sel.bottom = db.bottom; }
+			if (sel.left == sel.right) {
+				while (sel.left > 1 && fSheetView->FormattedCellText(cell(sel.left - 1, sel.top)).Length() > 0) sel.left--;
+				while (sel.right < db.right && fSheetView->FormattedCellText(cell(sel.right + 1, sel.top)).Length() > 0) sel.right++;
+				while (sel.top > 1 && fSheetView->FormattedCellText(cell(activeCol, sel.top - 1)).Length() > 0) sel.top--;
+				while (sel.bottom < db.bottom && fSheetView->FormattedCellText(cell(activeCol, sel.bottom + 1)).Length() > 0) sel.bottom++;
+				fSheetView->SetSelection(sel.TopLeft()); fSheetView->ExtendSelection(sel.BotRight());
+			}
+			std::vector<BString> labels;
+			for (int c = sel.left; c <= sel.right; c++) {
+				char cn[8]; ColumnName(c, cn); BString h = fSheetView->FormattedCellText(cell(c, sel.top));
+				BString lbl(cn); if (h.Length() > 0) lbl << " (" << h << ")"; labels.push_back(lbl);
+			}
+			(new SubtotalsWindow(BMessenger(this), sel.left, labels, activeCol - sel.left))->Show();
+			break;
+		}
+		case kMsgSubtotalsRemove:
+		{
+			if (!fDoc || !fSheetView) break;
+			range db; fDoc->GetBounds(db); if (db.bottom < 2) break;
+			fSheetView->SaveUndoState(db);
+			BString grandLbl(B_TRANSLATE("Totale complessivo"));
+			for (int r = db.bottom; r >= 2; r--) {
+				bool isSub = false;
+				for (int c = 1; c <= db.right; c++) {
+					BString t = fSheetView->FormattedCellText(cell(c, r));
+					if (t == grandLbl || t.EndsWith(" — SUM") || t.EndsWith(" — AVERAGE")
+						|| t.EndsWith(" — COUNT") || t.EndsWith(" — MIN") || t.EndsWith(" — MAX")) {
+						isSub = true; break;
+					}
+				}
+				if (isSub) {
+					for (int v = r; v < db.bottom; v++) {
+						for (int c = 1; c <= db.right; c++) {
+							cell src(c, v + 1), dst(c, v);
+							fDoc->DisposeCell(dst);
+							fDoc->CopyCell(fDoc, src, dst);
+						}
+					}
+					for (int c = 1; c <= db.right; c++) fDoc->DisposeCell(cell(c, db.bottom));
+					db.bottom--;
+				}
+			}
+			RecalculateActiveWorkbook(); fSheetView->Invalidate(); DocumentChanged();
+			break;
+		}
+		case kMsgSubtotalsApply:
+		{
+			if (!fDoc || !fSheetView) break;
+			int32 gCol = 1, tCol = 1; BString fn("SUM");
+			message->FindInt32("groupCol", &gCol); message->FindInt32("targetCol", &tCol); message->FindString("func", &fn);
+			range sel = fSheetView->SelectionRange(), db; fDoc->GetBounds(db);
+			if (db.right >= 1 && db.bottom >= 1) { if (sel.right > db.right) sel.right = db.right; if (sel.bottom > db.bottom) sel.bottom = db.bottom; }
+			if (sel.bottom <= sel.top + 1) break;
+			int maxDestRow = std::min((int)kRowCount, sel.bottom + 200);
+			fSheetView->SaveUndoState(range(sel.left, sel.top, sel.right, maxDestRow));
+			font_family ff; font_style fs; be_plain_font->GetFamilyAndStyle(&ff, &fs);
+			int boldFont = (int)gFontSizeTable.GetFontID(ff, "Bold", be_plain_font->Size(), rgb_color{15, 25, 45, 255});
+			char tColName[8]; ColumnName(tCol, tColName);
+			int grpEnd = sel.bottom, curBottom = sel.bottom;
+			std::vector<int> subRows;
+			for (int r = sel.bottom; r >= sel.top + 1; r--) {
+				BString cur = fSheetView->FormattedCellText(cell(gCol, r));
+				BString prev = (r > sel.top + 1) ? fSheetView->FormattedCellText(cell(gCol, r - 1)) : BString("\x01__TOP__");
+				if (cur != prev) {
+					int insR = grpEnd + 1;
+					for (int v = curBottom; v >= insR; v--) {
+						for (int c = sel.left; c <= sel.right; c++) {
+							fDoc->DisposeCell(cell(c, v + 1));
+							fDoc->CopyCell(fDoc, cell(c, v), cell(c, v + 1));
+						}
+					}
+					for (int c = sel.left; c <= sel.right; c++) fDoc->DisposeCell(cell(c, insR));
+					curBottom++;
+					for (size_t s = 0; s < subRows.size(); s++) subRows[s]++;
+					subRows.push_back(insR);
+					BString lbl(cur); lbl << " — " << fn;
+					fDoc->NewCell(cell(gCol, insR), Value(lbl.String()), NULL);
+					char fBuf[128]; snprintf(fBuf, sizeof(fBuf), "=%s(%s%d:%s%d)", fn.String(), tColName, r, tColName, grpEnd);
+					try { TryToParseString(fBuf, cell(tCol, insR), fDoc, true); } catch (...) {}
+					for (int c = sel.left; c <= sel.right; c++) {
+						CellStyle cs; fDoc->GetCellStyle(cell(c, insR), cs);
+						cs.fFont = boldFont; cs.fLowColor = rgb_color{236, 241, 248, 255};
+						cs.fTBorderColor = 1; cs.fBBorderColor = 1; fDoc->SetCellStyle(cell(c, insR), cs);
+					}
+					grpEnd = r - 1;
+				}
+			}
+			if (!subRows.empty()) {
+				int grandR = curBottom + 1;
+				fDoc->NewCell(cell(gCol, grandR), Value(B_TRANSLATE("Totale complessivo")), NULL);
+				BString gf("=");
+				if (fn == "SUM" || fn == "COUNT") {
+					for (int i = (int)subRows.size() - 1; i >= 0; i--) {
+						if (i < (int)subRows.size() - 1) gf << "+";
+						gf << tColName << subRows[i];
+					}
+				} else {
+					gf << fn << "(" << tColName << (sel.top + 1) << ":" << tColName << curBottom << ")";
+				}
+				try { TryToParseString(gf.String(), cell(tCol, grandR), fDoc, true); } catch (...) {}
+				for (int c = sel.left; c <= sel.right; c++) {
+					CellStyle cs; fDoc->GetCellStyle(cell(c, grandR), cs);
+					cs.fFont = boldFont; cs.fLowColor = rgb_color{218, 228, 242, 255};
+					cs.fTBorderColor = 1; cs.fBBorderColor = 2; fDoc->SetCellStyle(cell(c, grandR), cs);
+				}
+			}
+			RecalculateActiveWorkbook(); fSheetView->Invalidate(); DocumentChanged();
+			break;
+		}
 		case kMsgShowMultiSort:
 		{
 			if (!fDoc || !fSheetView) break;
@@ -9045,7 +9197,7 @@ void MainWindow::MessageReceived(BMessage* message)
 				for (int k = 0; k < 3; k++) {
 					if (cols[k] < 0) continue;
 					int cmp = (a.isNum[k] && b.isNum[k]) ? (a.num[k] < b.num[k] ? -1 : (a.num[k] > b.num[k] ? 1 : 0))
-						: (a.isNum[k] != b.isNum[k] ? (a.isNum[k] ? -1 : 1) : strcasecmp(a.txt[k].c_str(), b.txt[k].c_str()));
+						: (a.isNum[k] != b.isNum[k] ? (a.isNum[k] ? -1 : 1) : LocaleCompareUtf8(a.txt[k].c_str(), b.txt[k].c_str()));
 					if (cmp != 0) return ascs[k] ? (cmp < 0) : (cmp > 0);
 				}
 				return a.idx < b.idx;

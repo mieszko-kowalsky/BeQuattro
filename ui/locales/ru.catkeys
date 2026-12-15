@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	2381065671
+1	Russian	x-vnd.BeQuatro-BeQuatro	1774149523
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -94,6 +94,7 @@ Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
+Usa funzione:	SubtotalsWindow		Use function:
 Dalla riga:	CsvImportWindow		From row:
 Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		Печатать заголовки строк/столбцов
@@ -156,8 +157,8 @@ Elimina	NameWindow		Удалить
 Rimuovi commento	CommentWindow		Удалить примечание
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		Нет предпросмотра
-Allinea in basso	SheetView		По нижнему краю
 Ricerca obiettivo	GoalSeekWindow		Подбор параметра
+Allinea in basso	SheetView		По нижнему краю
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		Отследить зависимые ячейки
@@ -213,6 +214,7 @@ Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		Именованные диапазоны…
 Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		Этот файл был защищён паролем на открытие. Сохранение с помощью \"Сохранить\" удаляет защиту: файл становится доступным для чтения без пароля. Используйте \"Сохранить как\", чтобы сохранить исходный зашифрованный файл без изменений.
+Totale complessivo	MainWindow		Grand Total
 Password	MainWindow		Пароль
 Sovrascrivi	PasteSpecialWindow		Заменить
 Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		Необязательный пароль для этого листа (пусто = защитить без пароля):
@@ -259,6 +261,7 @@ Sottile	BorderWindow		Тонкая
 Slicer	MainWindow		Срез
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
+Rimuovi tutto	SubtotalsWindow		Remove All
 Intestazioni	PageSetupWindow		Заголовки
 Virgola (,)	PreferencesWindow		Запятая (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -287,6 +290,7 @@ Misure	PivotWindow		Показатели
 Cosa incollare:	PasteSpecialWindow		Что вставить:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
+Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
 Senza titolo	MainWindow		Без имени
 Continua senza salvare	MainWindow		Продолжить без сохранения
 Intervallo numerico	ValidationWindow		Числовой диапазон
@@ -367,6 +371,7 @@ Nessuno	CsvExportWindow		Нет
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P страница, &N всего страниц, &D дата
 Cambiando la cella:	GoalSeekWindow		Изменяя значение ячейки:
 Contiene errori	ConditionalFormatWindow		Содержит ошибки
@@ -383,6 +388,7 @@ Stampa	PageSetupWindow		Печать
 Nessuna	ChartSeriesOptionsWindow		Нет
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Стили ячеек…
+Annulla	SubtotalsWindow		Отмена
 Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		Отмена
@@ -421,6 +427,7 @@ Grafico non implementato	MainWindow		Диаграмма не реализова�
 Versione %u.%u.%u	AboutWindow		Версия %u.%u.%u
 Ricalcolo in corso...	MainWindow		Пересчёт...
 Nuovo dalla selezione	NamedStyleWindow		Создать из выделения
+Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Combinato (barre+linee)	ChartWindow		Комбинированная (гистограмма+график)
@@ -491,6 +498,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Неверный диапазон изменяемых ячеек.
 Domyślny kolor tekstu	ColorWindow		Default text color
+Subtotali	SubtotalsWindow		Subtotals
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		Нет
 Rileva colonne	PivotWindow		Определить столбцы
@@ -568,6 +576,7 @@ Linee	ChartWindow		Линии
 Superiore	BorderWindow		Верхняя
 Preferenze	PreferencesWindow		Параметры
 Crea	WhatIfWindow		Создать
+Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
 Password errata: impossibile aprire il file.	MainWindow		Неверный пароль: не удалось открыть файл.
 Intervallo:	NameWindow		Диапазон:
@@ -674,8 +683,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		Открывать после
 Annulla	PasswordWindow		Отмена
 Operazione con la cella di destinazione:	PasteSpecialWindow		Операция с целевой ячейкой:
 Corsivo	FormatCellsWindow		Italic
-Opzioni...	ChartWindow		Параметры...
 Seleziona...	ScenarioWindow		Выбрать...
+Opzioni...	ChartWindow		Параметры...
 Apri…	MainWindow		Открыть…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers

@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	2381065671
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	1774149523
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -94,6 +94,7 @@ Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
+Usa funzione:	SubtotalsWindow		Use function:
 Dalla riga:	CsvImportWindow		From row:
 Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		打印行/列标题
@@ -156,8 +157,8 @@ Elimina	NameWindow		删除
 Rimuovi commento	CommentWindow		删除批注
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		无预览
-Allinea in basso	SheetView		底端对齐
 Ricerca obiettivo	GoalSeekWindow		单变量求解
+Allinea in basso	SheetView		底端对齐
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		追踪从属单元格
@@ -213,6 +214,7 @@ Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		命名区域…
 Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		此文件原来受打开密码保护。使用\"保存\"保存会移除该保护：文件将变为无需密码即可读取。使用\"另存为\"可保留原始加密文件不变。
+Totale complessivo	MainWindow		Grand Total
 Password	MainWindow		密码
 Sovrascrivi	PasteSpecialWindow		覆盖
 Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		此工作表的可选密码（留空 = 不设密码保护）：
@@ -259,6 +261,7 @@ Sottile	BorderWindow		细
 Slicer	MainWindow		切片器
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
+Rimuovi tutto	SubtotalsWindow		Remove All
 Intestazioni	PageSetupWindow		标题
 Virgola (,)	PreferencesWindow		逗号 (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -287,6 +290,7 @@ Misure	PivotWindow		度量
 Cosa incollare:	PasteSpecialWindow		粘贴内容：
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
+Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
 Senza titolo	MainWindow		未命名
 Continua senza salvare	MainWindow		继续但不保存
 Intervallo numerico	ValidationWindow		数字范围
@@ -367,6 +371,7 @@ Nessuno	CsvExportWindow		无
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		第 &P 页，共 &N 页，&D 日期
 Cambiando la cella:	GoalSeekWindow		可变单元格：
 Contiene errori	ConditionalFormatWindow		包含错误
@@ -383,6 +388,7 @@ Stampa	PageSetupWindow		打印
 Nessuna	ChartSeriesOptionsWindow		无
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		单元格样式…
+Annulla	SubtotalsWindow		取消
 Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		取消
@@ -421,6 +427,7 @@ Grafico non implementato	MainWindow		未实现的图表
 Versione %u.%u.%u	AboutWindow		版本 %u.%u.%u
 Ricalcolo in corso...	MainWindow		正在重新计算…
 Nuovo dalla selezione	NamedStyleWindow		根据所选内容新建
+Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Combinato (barre+linee)	ChartWindow		组合图（柱形图+折线图）
@@ -491,6 +498,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		可变单元格区域无效。
 Domyślny kolor tekstu	ColorWindow		Default text color
+Subtotali	SubtotalsWindow		Subtotals
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		无
 Rileva colonne	PivotWindow		检测列
@@ -568,6 +576,7 @@ Linee	ChartWindow		折线图
 Superiore	BorderWindow		上
 Preferenze	PreferencesWindow		首选项
 Crea	WhatIfWindow		创建
+Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
 Password errata: impossibile aprire il file.	MainWindow		密码错误：无法打开文件。
 Intervallo:	NameWindow		区域：
@@ -674,8 +683,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		启动时重新打开最近�
 Annulla	PasswordWindow		取消
 Operazione con la cella di destinazione:	PasteSpecialWindow		与目标单元格的运算：
 Corsivo	FormatCellsWindow		Italic
-Opzioni...	ChartWindow		选项...
 Seleziona...	ScenarioWindow		选择...
+Opzioni...	ChartWindow		选项...
 Apri…	MainWindow		打开…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers

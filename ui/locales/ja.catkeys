@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	2381065671
+1	Japanese	x-vnd.BeQuatro-BeQuatro	1774149523
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -94,6 +94,7 @@ Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
+Usa funzione:	SubtotalsWindow		Use function:
 Dalla riga:	CsvImportWindow		From row:
 Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		行列番号を印刷
@@ -156,8 +157,8 @@ Elimina	NameWindow		削除
 Rimuovi commento	CommentWindow		コメントの削除
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		プレビューなし
-Allinea in basso	SheetView		下揃え
 Ricerca obiettivo	GoalSeekWindow		ゴールシーク
+Allinea in basso	SheetView		下揃え
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		参照先のトレース
@@ -213,6 +214,7 @@ Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		名前付き範囲…
 Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		このファイルは開くためのパスワードで保護されていました。\"保存\" で保存すると保護が解除され、パスワードなしで読み取れるファイルになります。暗号化された元のファイルをそのまま残すには \"名前を付けて保存\" を使用してください。
+Totale complessivo	MainWindow		Grand Total
 Password	MainWindow		パスワード
 Sovrascrivi	PasteSpecialWindow		しない
 Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		このシートのパスワード (省略可、空欄 = パスワードなしで保護):
@@ -259,6 +261,7 @@ Sottile	BorderWindow		細線
 Slicer	MainWindow		スライサー
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
+Rimuovi tutto	SubtotalsWindow		Remove All
 Intestazioni	PageSetupWindow		ヘッダー/フッター
 Virgola (,)	PreferencesWindow		カンマ (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -287,6 +290,7 @@ Misure	PivotWindow		メジャー
 Cosa incollare:	PasteSpecialWindow		貼り付ける内容:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
+Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
 Senza titolo	MainWindow		名称未設定
 Continua senza salvare	MainWindow		保存しないで続ける
 Intervallo numerico	ValidationWindow		数値の範囲
@@ -367,6 +371,7 @@ Nessuno	CsvExportWindow		なし
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P ページ番号、&N 総ページ数、&D 日付
 Cambiando la cella:	GoalSeekWindow		変化させるセル:
 Contiene errori	ConditionalFormatWindow		エラーを含む
@@ -383,6 +388,7 @@ Stampa	PageSetupWindow		印刷
 Nessuna	ChartSeriesOptionsWindow		なし
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		セルのスタイル…
+Annulla	SubtotalsWindow		キャンセル
 Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		キャンセル
@@ -421,6 +427,7 @@ Grafico non implementato	MainWindow		未対応のグラフ
 Versione %u.%u.%u	AboutWindow		バージョン %u.%u.%u
 Ricalcolo in corso...	MainWindow		再計算しています...
 Nuovo dalla selezione	NamedStyleWindow		選択範囲から新規作成
+Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Combinato (barre+linee)	ChartWindow		組み合わせ (棒+折れ線)
@@ -491,6 +498,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		変化させるセルの範囲が正しくありません。
 Domyślny kolor tekstu	ColorWindow		Default text color
+Subtotali	SubtotalsWindow		Subtotals
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		なし
 Rileva colonne	PivotWindow		列を検出
@@ -568,6 +576,7 @@ Linee	ChartWindow		折れ線
 Superiore	BorderWindow		上
 Preferenze	PreferencesWindow		環境設定
 Crea	WhatIfWindow		作成
+Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
 Password errata: impossibile aprire il file.	MainWindow		パスワードが正しくありません。ファイルを開けませんでした。
 Intervallo:	NameWindow		範囲:
@@ -674,8 +683,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		起動時に最近使った�
 Annulla	PasswordWindow		キャンセル
 Operazione con la cella di destinazione:	PasteSpecialWindow		貼り付け先のセルとの演算:
 Corsivo	FormatCellsWindow		Italic
-Opzioni...	ChartWindow		オプション...
 Seleziona...	ScenarioWindow		選択...
+Opzioni...	ChartWindow		オプション...
 Apri…	MainWindow		開く…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers

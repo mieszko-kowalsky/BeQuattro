@@ -1056,7 +1056,9 @@ private:
 	// non toccava affatto la formattazione).
 	struct UndoCellSnapshot {
 		cell c;
+		bool hasFormula;
 		std::string text;
+		Value val;
 		CellStyle style;
 	};
 	struct UndoSnapshot {

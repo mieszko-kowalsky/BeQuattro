@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	2381065671
+1	English	x-vnd.BeQuatro-BeQuatro	1774149523
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -94,6 +94,7 @@ Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
+Usa funzione:	SubtotalsWindow		Use function:
 Dalla riga:	CsvImportWindow		From row:
 Cancella filtri	AutoFilterWindow		Clear all filters
 Stampa intestazioni righe/colonne	PageSetupWindow		Print row/column headings
@@ -156,8 +157,8 @@ Elimina	NameWindow		Delete
 Rimuovi commento	CommentWindow		Remove comment
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		No preview
-Allinea in basso	SheetView		Align bottom
 Ricerca obiettivo	GoalSeekWindow		Goal Seek
+Allinea in basso	SheetView		Align bottom
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		Trace dependents
@@ -213,6 +214,7 @@ Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		Named ranges…
 Argomenti:	FunctionWizardWindow		Arguments:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		This file was protected by an open password. Saving it with \"Save\" removes the protection: the file becomes readable without a password. Use \"Save as\" to keep the original encrypted file intact.
+Totale complessivo	MainWindow		Grand Total
 Password	MainWindow		Password
 Sovrascrivi	PasteSpecialWindow		Overwrite
 Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		Optional password for this sheet (empty = protect without a password):
@@ -259,6 +261,7 @@ Sottile	BorderWindow		Thin
 Slicer	MainWindow		Slicer
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
+Rimuovi tutto	SubtotalsWindow		Remove All
 Intestazioni	PageSetupWindow		Headers
 Virgola (,)	PreferencesWindow		Comma (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -287,6 +290,7 @@ Misure	PivotWindow		Measures
 Cosa incollare:	PasteSpecialWindow		What to paste:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
+Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
 Senza titolo	MainWindow		Untitled
 Continua senza salvare	MainWindow		Continue without saving
 Intervallo numerico	ValidationWindow		Number range
@@ -367,6 +371,7 @@ Nessuno	CsvExportWindow		None
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P page, &N total pages, &D date
 Cambiando la cella:	GoalSeekWindow		By changing cell:
 Contiene errori	ConditionalFormatWindow		Contains errors
@@ -383,6 +388,7 @@ Stampa	PageSetupWindow		Print
 Nessuna	ChartSeriesOptionsWindow		None
 Testo in colonne	DataToolsWindows		Text to columns
 Stili cella…	MainWindow		Cell styles…
+Annulla	SubtotalsWindow		Cancel
 Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		Cancel
@@ -421,6 +427,7 @@ Grafico non implementato	MainWindow		Chart not implemented
 Versione %u.%u.%u	AboutWindow		Version %u.%u.%u
 Ricalcolo in corso...	MainWindow		Recalculating...
 Nuovo dalla selezione	NamedStyleWindow		New from selection
+Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Combinato (barre+linee)	ChartWindow		Combo (bars+lines)
@@ -491,6 +498,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Invalid changing-cells range.
 Domyślny kolor tekstu	ColorWindow		Default text color
+Subtotali	SubtotalsWindow		Subtotals
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		None
 Rileva colonne	PivotWindow		Detect columns
@@ -568,6 +576,7 @@ Linee	ChartWindow		Lines
 Superiore	BorderWindow		Top
 Preferenze	PreferencesWindow		Preferences
 Crea	WhatIfWindow		Create
+Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
 Password errata: impossibile aprire il file.	MainWindow		Wrong password: unable to open the file.
 Intervallo:	NameWindow		Range:
@@ -674,8 +683,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		Reopen recent files on launch
 Annulla	PasswordWindow		Cancel
 Operazione con la cella di destinazione:	PasteSpecialWindow		Operation with the destination cell:
 Corsivo	FormatCellsWindow		Italic
-Opzioni...	ChartWindow		Options...
 Seleziona...	ScenarioWindow		Select...
+Opzioni...	ChartWindow		Options...
 Apri…	MainWindow		Open…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers

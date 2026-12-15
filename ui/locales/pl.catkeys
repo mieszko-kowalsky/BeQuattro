@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	2381065671
+1	Polish	x-vnd.BeQuatro-BeQuatro	1774149523
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -94,6 +94,7 @@ Usa separatore migliaia	FormatCellsWindow		Użyj separatora tysięcy (1 000)
 Sinistra	FormatCellsWindow		Do lewej
 Usate di recente	FunctionWizardWindow		Ostatnio używane
 Separatore:	CsvImportWindow		Separator:
+Usa funzione:	SubtotalsWindow		Użyj funkcji:
 Dalla riga:	CsvImportWindow		Od wiersza:
 Cancella filtri	AutoFilterWindow		Wyczyść wszystkie filtry
 Stampa intestazioni righe/colonne	PageSetupWindow		Drukuj nagłówki wierszy i kolumn
@@ -156,8 +157,8 @@ Elimina	NameWindow		Usuń
 Rimuovi commento	CommentWindow		Usuń komentarz
 Esporta PDF…	MainWindow		Eksportuj PDF…
 Nessuna anteprima	PageSetupWindow		Brak podglądu
-Allinea in basso	SheetView		Wyrównaj do dołu
 Ricerca obiettivo	GoalSeekWindow		Szukaj wyniku
+Allinea in basso	SheetView		Wyrównaj do dołu
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Separator:
 Traccia dipendenti	MainWindow		Śledź zależności
@@ -213,6 +214,7 @@ Automatico	CsvImportWindow		Automatyczny
 Intervalli con nome…	MainWindow		Nazwane zakresy…
 Argomenti:	FunctionWizardWindow		Argumenty:
 Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		Ten plik był chroniony hasłem otwarcia. Zapisanie go poleceniem \"Zapisz\" usunie ochronę i plik będzie można otworzyć bez hasła. Użyj \"Zapisz jako\", aby zachować oryginalny zaszyfrowany plik.
+Totale complessivo	MainWindow		Suma końcowa
 Password	MainWindow		Hasło
 Sovrascrivi	PasteSpecialWindow		Zastąp
 Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		Opcjonalne hasło dla tego arkusza (puste = chroń bez hasła):
@@ -259,6 +261,7 @@ Sottile	BorderWindow		Cienka
 Slicer	MainWindow		Fragmentator
 Formato celle	FormatCellsWindow		Formatuj komórki
 Vista	PreferencesWindow		Widok i pasek stanu
+Rimuovi tutto	SubtotalsWindow		Usuń wszystkie
 Intestazioni	PageSetupWindow		Nagłówki
 Virgola (,)	PreferencesWindow		Przecinek (,)
 Area di stampa:	PageSetupWindow		Obszar wydruku:
@@ -287,6 +290,7 @@ Misure	PivotWindow		Miary
 Cosa incollare:	PasteSpecialWindow		Co wkleić:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Paleta:
+Ad ogni cambiamento in:	SubtotalsWindow		Przy każdej zmianie w:
 Senza titolo	MainWindow		Bez tytułu
 Continua senza salvare	MainWindow		Kontynuuj bez zapisywania
 Intervallo numerico	ValidationWindow		Zakres liczbowy
@@ -367,6 +371,7 @@ Nessuno	CsvExportWindow		Brak
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Zmniejsz miejsca dziesiętne
 Cancella area di stampa	PageSetupWindow		Wyczyść obszar wydruku
+Aggiungi subtotale a:	SubtotalsWindow		Dodaj sumę częściową do:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P strona, &N liczba stron, &D data
 Cambiando la cella:	GoalSeekWindow		Zmieniając komórkę:
 Contiene errori	ConditionalFormatWindow		Zawiera błędy
@@ -383,6 +388,7 @@ Stampa	PageSetupWindow		Drukuj
 Nessuna	ChartSeriesOptionsWindow		Brak
 Testo in colonne	DataToolsWindows		Tekst jako kolumny
 Stili cella…	MainWindow		Style komórek…
+Annulla	SubtotalsWindow		Anuluj
 Solo intervallo selezionato	CsvExportWindow		Tylko zaznaczony zakres
 Tabulazione (Tab)	CsvImportWindow		Tabulator (Tab)
 Annulla	AutoFilterWindow		Anuluj
@@ -421,6 +427,7 @@ Grafico non implementato	MainWindow		Nieobsługiwany wykres
 Versione %u.%u.%u	AboutWindow		Wersja %u.%u.%u
 Ricalcolo in corso...	MainWindow		Przeliczanie...
 Nuovo dalla selezione	NamedStyleWindow		Nowy z zaznaczenia
+Subtotali…	MainWindow		Sumy częściowe…
 Verticale:	FormatCellsWindow		W pionie:
 Importazione testo / CSV	CsvImportWindow		Import tekstu / CSV
 Combinato (barre+linee)	ChartWindow		Kombinowany (słupki+linie)
@@ -491,6 +498,7 @@ Destro	FormatCellsWindow		Prawa
 A capo automatico	FormatCellsWindow		Zawijaj tekst
 Intervallo delle celle variabili non valido.	MainWindow		Nieprawidłowy zakres komórek zmienianych.
 Domyślny kolor tekstu	ColorWindow		Domyślny kolor tekstu
+Subtotali	SubtotalsWindow		Sumy częściowe
 Unisci separatori consecutivi	CsvImportWindow		Scal kolejne separatory
 Nessuno	CsvImportWindow		Brak
 Rileva colonne	PivotWindow		Wykryj kolumny
@@ -568,6 +576,7 @@ Linee	ChartWindow		Liniowy
 Superiore	BorderWindow		Górny
 Preferenze	PreferencesWindow		Preferencje
 Crea	WhatIfWindow		Utwórz
+Applica	SubtotalsWindow		Zastosuj
 Nessun bordo	FormatCellsWindow		Brak obramowania
 Password errata: impossibile aprire il file.	MainWindow		Nieprawidłowe hasło: nie można otworzyć pliku.
 Intervallo:	NameWindow		Zakres:
@@ -674,8 +683,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		Ponownie otwórz ostatnie pli
 Annulla	PasswordWindow		Anuluj
 Operazione con la cella di destinazione:	PasteSpecialWindow		Operacja na komórce docelowej:
 Corsivo	FormatCellsWindow		Kursywa
-Opzioni...	ChartWindow		Opcje...
 Seleziona...	ScenarioWindow		Wybierz...
+Opzioni...	ChartWindow		Opcje...
 Apri…	MainWindow		Otwórz…
 Cerca:	FunctionWizardWindow		Szukaj:
 Numeri	FormatCellsWindow		Liczby
