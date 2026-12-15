@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	37683047
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	130059987
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -16,6 +16,7 @@ Conteggio	MainWindow		计数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		查找能使公式单元格达到目标值的变化单元格的值：
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
 Corsivo	SheetView		斜体
+Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		千位分隔符：
@@ -130,6 +131,7 @@ Rimuovi commento	CommentWindow		删除批注
 Nessuna anteprima	PageSetupWindow		无预览
 Allinea in basso	SheetView		底端对齐
 Ricerca obiettivo	GoalSeekWindow		单变量求解
+Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		追踪从属单元格
 Tabulazione	DataToolsWindows		Tab
@@ -164,7 +166,6 @@ Rimuovi tutte le regole	ConditionalFormatWindow		删除所有规则
 Percentuale (%):	ChartSeriesOptionsWindow		百分比 (%)：
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		公式和函数 · XLSX/XLSM/ODS/CSV/XLS 导入/导出 · 图表和数据透视表 · 多工作表
 Serializzazione del documento fallita.	MainWindow		文档序列化失败。
-Colore sfondo	ColorWindow		背景颜色
 Punto e virgola (;)	PreferencesWindow		分号 (;)
 Impossibile creare il file.	MainWindow		无法创建文件。
 Disabilita	MainWindow		禁用
@@ -226,6 +227,7 @@ Cella input riga (opzionale):	WhatIfWindow		行输入单元格（可选）：
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		趋势线：
+Domyślny kolor obramowania	ColorWindow		Default border color
 Inizia con	ConditionalFormatWindow		开头为
 Simbolo valuta:	PreferencesWindow		货币符号：
 di	PageSetupWindow		共
@@ -255,7 +257,6 @@ Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		删除
 Conteggio	PivotWindow		计数
 Incolla	MainWindow		粘贴
-Colore testo	ColorWindow		字体颜色
 Esegui macro	MacroListWindow		运行宏
 Applica	ChartSeriesOptionsWindow		应用
 Traccia precedenti	MainWindow		追踪引用单元格
@@ -413,6 +414,7 @@ Colore testo…	SheetView		字体颜色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		低于平均值（而非高于）
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域或目标单元格无效：区域必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Intervallo delle celle variabili non valido.	MainWindow		可变单元格区域无效。
+Domyślny kolor tekstu	ColorWindow		Default text color
 Rileva colonne	PivotWindow		检测列
 Il file di esempio non e' installato su questo sistema.	MainWindow		此系统未安装示例文件。
 Foglio di calcolo nativo per Haiku.	AboutWindow		适用于 Haiku 的原生电子表格。
@@ -432,7 +434,6 @@ Mostra formule nei fogli nuovi	PreferencesWindow		在新工作表中显示公式
 Incolla speciale	PasteSpecialWindow		选择性粘贴
 La cella da cambiare e' protetta.	MainWindow		要更改的单元格已被保护。
 Commento cella	CommentWindow		单元格批注
-Colore tema	ColorWindow		主题颜色
 OK	SheetView		确定
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		没有已安装的转换器可以导出为此格式。
@@ -487,6 +488,7 @@ Inserisci	MainWindow		插入
 Aggiungi/Aggiorna	ScenarioWindow		添加/更新
 Dati	MainWindow		数据
 Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		无法排序：所选内容包含合并单元格。请先取消合并单元格再排序。
+Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		表格样式
 Elimina colonna	SheetView		删除列
 Somma automatica	MainWindow		自动求和
@@ -523,7 +525,6 @@ Mostra lo splash screen all'avvio	PreferencesWindow		启动时显示启动画面
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
-Colore bordo	ColorWindow		边框颜色
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		要记住的最近文件数：
 Bordo cella	MainWindow		单元格边框
@@ -533,7 +534,7 @@ Riempi in basso	MainWindow		向下填充
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		是否删除工作表 \"%s\"？此操作无法撤销。
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目标值不是数字。
-Colore scheda	ColorWindow		工作表标签颜色
+Brak wypełnienia	ColorWindow		No fill
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		不包含文本
@@ -571,11 +572,9 @@ Tipo:	ConditionalFormatWindow		类型：
 Ordina decrescente	MainWindow		降序排序
 Copia	MainWindow		复制
 Tutto (come Incolla)	PasteSpecialWindow		全部（等同于粘贴）
-Colore	ColorWindow		颜色
 Piè di pagina:	PageSetupWindow		页脚：
 Valori in centimetri	PageSetupWindow		数值以厘米为单位
 Specifica almeno una cella input (riga o colonna).	MainWindow		请至少指定一个输入单元格（行或列）。
 Altezza di una pagina	PageSetupWindow		调整为页高
-Colore serie	ColorWindow		系列颜色
 Filtro automatico	MainWindow		自动筛选
 Aggiungi/Aggiorna	NameWindow		添加/更新

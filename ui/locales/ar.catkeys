@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	37683047
+1	Arabic	x-vnd.BeQuatro-BeQuatro	130059987
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -16,6 +16,7 @@ Conteggio	MainWindow		العدد
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Corsivo	SheetView		مائل
+Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		فاصل الآلاف:
@@ -130,6 +131,7 @@ Rimuovi commento	CommentWindow		إزالة التعليق
 Nessuna anteprima	PageSetupWindow		لا توجد معاينة
 Allinea in basso	SheetView		محاذاة للأسفل
 Ricerca obiettivo	GoalSeekWindow		الوصول إلى الهدف
+Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		تتبع التابعات
 Tabulazione	DataToolsWindows		Tab
@@ -164,7 +166,6 @@ Rimuovi tutte le regole	ConditionalFormatWindow		إزالة كل القواعد
 Percentuale (%):	ChartSeriesOptionsWindow		النسبة المئوية (%):
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		الصيغ والدوال · استيراد/تصدير XLSX/XLSM/ODS/CSV/XLS · المخططات والجداول المحورية · أوراق متعددة
 Serializzazione del documento fallita.	MainWindow		فشل تسلسل المستند.
-Colore sfondo	ColorWindow		لون التعبئة
 Punto e virgola (;)	PreferencesWindow		فاصلة منقوطة (;)
 Impossibile creare il file.	MainWindow		تعذر إنشاء الملف.
 Disabilita	MainWindow		تعطيل
@@ -226,6 +227,7 @@ Cella input riga (opzionale):	WhatIfWindow		خلية إدخال الصف (اخت
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
+Domyślny kolor obramowania	ColorWindow		Default border color
 Inizia con	ConditionalFormatWindow		يبدأ بـ
 Simbolo valuta:	PreferencesWindow		رمز العملة:
 di	PageSetupWindow		من
@@ -255,7 +257,6 @@ Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		حذف
 Conteggio	PivotWindow		العدد
 Incolla	MainWindow		لصق
-Colore testo	ColorWindow		لون الخط
 Esegui macro	MacroListWindow		تشغيل الماكرو
 Applica	ChartSeriesOptionsWindow		تطبيق
 Traccia precedenti	MainWindow		تتبع السوابق
@@ -413,6 +414,7 @@ Colore testo…	SheetView		لون الخط…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		أقل من المتوسط (بدلًا من أعلى منه)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة: يجب أن يحتوي النطاق على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Intervallo delle celle variabili non valido.	MainWindow		نطاق الخلايا المتغيرة غير صالح.
+Domyślny kolor tekstu	ColorWindow		Default text color
 Rileva colonne	PivotWindow		اكتشاف الأعمدة
 Il file di esempio non e' installato su questo sistema.	MainWindow		الملف النموذجي غير مثبت على هذا النظام.
 Foglio di calcolo nativo per Haiku.	AboutWindow		جدول بيانات أصلي لنظام Haiku.
@@ -432,7 +434,6 @@ Mostra formule nei fogli nuovi	PreferencesWindow		إظهار الصيغ في ا�
 Incolla speciale	PasteSpecialWindow		لصق خاص
 La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة محمية.
 Commento cella	CommentWindow		تعليق الخلية
-Colore tema	ColorWindow		لون السمة
 OK	SheetView		موافق
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		لا يوجد محوّل مثبت يمكنه التصدير بهذا التنسيق.
@@ -487,6 +488,7 @@ Inserisci	MainWindow		إدراج
 Aggiungi/Aggiorna	ScenarioWindow		إضافة/تحديث
 Dati	MainWindow		البيانات
 Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		لا يمكن الفرز: يحتوي التحديد على خلية مدمجة. قم بإلغاء دمج الخلايا قبل الفرز.
+Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		نمط الجدول
 Elimina colonna	SheetView		حذف عمود
 Somma automatica	MainWindow		جمع تلقائي
@@ -523,7 +525,6 @@ Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة الب�
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		رأسي
 Generale	PreferencesWindow		General
-Colore bordo	ColorWindow		لون الحدود
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		عدد الملفات الأخيرة المراد تذكرها:
 Bordo cella	MainWindow		حد الخلية
@@ -533,7 +534,7 @@ Riempi in basso	MainWindow		تعبئة لأسفل
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		هل تريد حذف الورقة \"%s\"؟ لا يمكن التراجع عن هذا الإجراء.
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
-Colore scheda	ColorWindow		لون علامة التبويب
+Brak wypełnienia	ColorWindow		No fill
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
@@ -571,11 +572,9 @@ Tipo:	ConditionalFormatWindow		النوع:
 Ordina decrescente	MainWindow		فرز تنازلي
 Copia	MainWindow		نسخ
 Tutto (come Incolla)	PasteSpecialWindow		الكل (مثل اللصق)
-Colore	ColorWindow		اللون
 Piè di pagina:	PageSetupWindow		التذييل:
 Valori in centimetri	PageSetupWindow		القيم بالسنتيمتر
 Specifica almeno una cella input (riga o colonna).	MainWindow		حدد خلية إدخال واحدة على الأقل (صف أو عمود).
 Altezza di una pagina	PageSetupWindow		ارتفاع صفحة واحدة
-Colore serie	ColorWindow		لون السلسلة
 Filtro automatico	MainWindow		تصفية تلقائية
 Aggiungi/Aggiorna	NameWindow		إضافة/تحديث

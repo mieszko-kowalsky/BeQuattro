@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	37683047
+1	Polish	x-vnd.BeQuatro-BeQuatro	130059987
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -16,6 +16,7 @@ Conteggio	MainWindow		Licznik
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Znajdź wartość komórki zmienianej, która doprowadzi komórkę z formułą do żądanej wartości:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
 Corsivo	SheetView		Kursywa
+Więcej kolorów	ColorWindow		Więcej kolorów
 Separatore migliaia	MainWindow		Separator tysięcy
 Rimuovi duplicati	DataToolsWindows		Usuń duplikaty
 Separatore delle migliaia:	PreferencesWindow		Separator tysięcy:
@@ -130,6 +131,7 @@ Rimuovi commento	CommentWindow		Usuń komentarz
 Nessuna anteprima	PageSetupWindow		Brak podglądu
 Allinea in basso	SheetView		Wyrównaj do dołu
 Ricerca obiettivo	GoalSeekWindow		Szukaj wyniku
+Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Separator:
 Traccia dipendenti	MainWindow		Śledź zależności
 Tabulazione	DataToolsWindows		Tabulator
@@ -164,7 +166,6 @@ Rimuovi tutte le regole	ConditionalFormatWindow		Usuń wszystkie reguły
 Percentuale (%):	ChartSeriesOptionsWindow		Procent (%):
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		Formuły i funkcje · import/eksport XLSX/XLSM/ODS/CSV/XLS · wykresy i tabele przestawne · wiele arkuszy
 Serializzazione del documento fallita.	MainWindow		Serializacja dokumentu nie powiodła się.
-Colore sfondo	ColorWindow		Kolor tła
 Punto e virgola (;)	PreferencesWindow		Średnik (;)
 Impossibile creare il file.	MainWindow		Nie można utworzyć pliku.
 Disabilita	MainWindow		Wyłącz
@@ -226,6 +227,7 @@ Cella input riga (opzionale):	WhatIfWindow		Wierszowa komórka wejściowa (opcjo
 Inserisci	FunctionWizardWindow		Wstaw
 Copia formato	MainWindow		Malarz formatów
 Linea di tendenza:	ChartSeriesOptionsWindow		Linia trendu:
+Domyślny kolor obramowania	ColorWindow		Domyślny kolor obramowania
 Inizia con	ConditionalFormatWindow		Zaczyna się od
 Simbolo valuta:	PreferencesWindow		Symbol waluty:
 di	PageSetupWindow		z
@@ -255,7 +257,6 @@ Aumenta decimali	MainWindow		Zwiększ miejsca dziesiętne
 Elimina	NamedStyleWindow		Usuń
 Conteggio	PivotWindow		Licznik
 Incolla	MainWindow		Wklej
-Colore testo	ColorWindow		Kolor tekstu
 Esegui macro	MacroListWindow		Uruchom makro
 Applica	ChartSeriesOptionsWindow		Zastosuj
 Traccia precedenti	MainWindow		Śledź poprzedniki
@@ -413,6 +414,7 @@ Colore testo…	SheetView		Kolor tekstu…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Poniżej średniej (zamiast powyżej)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Nieprawidłowy zakres danych lub komórka docelowa: zakres musi mieć dwie kolumny (etykiety, wartości) z co najmniej jednym wierszem liczbowym, np. A1:B5.
 Intervallo delle celle variabili non valido.	MainWindow		Nieprawidłowy zakres komórek zmienianych.
+Domyślny kolor tekstu	ColorWindow		Domyślny kolor tekstu
 Rileva colonne	PivotWindow		Wykryj kolumny
 Il file di esempio non e' installato su questo sistema.	MainWindow		Plik przykładowy nie jest zainstalowany w tym systemie.
 Foglio di calcolo nativo per Haiku.	AboutWindow		Natywny arkusz kalkulacyjny dla Haiku.
@@ -432,7 +434,6 @@ Mostra formule nei fogli nuovi	PreferencesWindow		Pokazuj formuły w nowych arku
 Incolla speciale	PasteSpecialWindow		Wklej specjalnie
 La cella da cambiare e' protetta.	MainWindow		Komórka zmieniana jest chroniona.
 Commento cella	CommentWindow		Komentarz komórki
-Colore tema	ColorWindow		Kolor motywu
 OK	SheetView		OK
 Rimuovi duplicati	MainWindow		Usuń duplikaty
 Nessun translator installato sa esportare in questo formato.	MainWindow		Żaden zainstalowany translator nie obsługuje eksportu do tego formatu.
@@ -487,6 +488,7 @@ Inserisci	MainWindow		Wstaw
 Aggiungi/Aggiorna	ScenarioWindow		Dodaj/Aktualizuj
 Dati	MainWindow		Dane
 Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		Nie można sortować: zaznaczenie zawiera scaloną komórkę. Podziel komórki przed sortowaniem.
+Więcej kolorów…	ColorWindow		Więcej kolorów…
 Stile tabella	MainWindow		Styl tabeli
 Elimina colonna	SheetView		Usuń kolumnę
 Somma automatica	MainWindow		Autosumowanie
@@ -523,7 +525,6 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Pokaż ekran powitalny przy
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork Atomo123 · autor oryginału: Andrea Bernardi
 Verticale	PageSetupWindow		Pionowo
 Generale	PreferencesWindow		Ogólne
-Colore bordo	ColorWindow		Kolor obramowania
 Spazio ( )	DataToolsWindows		Spacja ( )
 File recenti da ricordare:	PreferencesWindow		Liczba zapamiętywanych ostatnich plików:
 Bordo cella	MainWindow		Obramowanie komórki
@@ -533,7 +534,7 @@ Riempi in basso	MainWindow		Wypełnij w dół
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Usunąć arkusz \"%s\"? Tej operacji nie można cofnąć.
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		Wartość docelowa nie jest liczbą.
-Colore scheda	ColorWindow		Kolor karty
+Brak wypełnienia	ColorWindow		Brak wypełnienia
 Altro:	DataToolsWindows		Inny:
 Inserisci funzione (fx)…	MainWindow		Wstaw funkcję (fx)…
 Non contiene testo	ConditionalFormatWindow		Nie zawiera tekstu
@@ -571,11 +572,9 @@ Tipo:	ConditionalFormatWindow		Typ:
 Ordina decrescente	MainWindow		Sortuj malejąco
 Copia	MainWindow		Kopiuj
 Tutto (come Incolla)	PasteSpecialWindow		Wszystko (jak Wklej)
-Colore	ColorWindow		Kolor
 Piè di pagina:	PageSetupWindow		Stopka:
 Valori in centimetri	PageSetupWindow		Wartości w centymetrach
 Specifica almeno una cella input (riga o colonna).	MainWindow		Określ co najmniej jedną komórkę wejściową (wierszową lub kolumnową).
 Altezza di una pagina	PageSetupWindow		Dopasuj do wysokości jednej strony
-Colore serie	ColorWindow		Kolor serii
 Filtro automatico	MainWindow		Autofiltr
 Aggiungi/Aggiorna	NameWindow		Dodaj/Aktualizuj

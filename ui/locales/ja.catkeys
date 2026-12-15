@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	37683047
+1	Japanese	x-vnd.BeQuatro-BeQuatro	130059987
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -16,6 +16,7 @@ Conteggio	MainWindow		データの個数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		数式セルを目的の値にする、変化させるセルの値を見つけます:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
 Corsivo	SheetView		斜体
+Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		桁区切り記号:
@@ -130,6 +131,7 @@ Rimuovi commento	CommentWindow		コメントの削除
 Nessuna anteprima	PageSetupWindow		プレビューなし
 Allinea in basso	SheetView		下揃え
 Ricerca obiettivo	GoalSeekWindow		ゴールシーク
+Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		参照先のトレース
 Tabulazione	DataToolsWindows		Tab
@@ -164,7 +166,6 @@ Rimuovi tutte le regole	ConditionalFormatWindow		すべてのルールをクリ�
 Percentuale (%):	ChartSeriesOptionsWindow		パーセンテージ (%):
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		数式と関数 · XLSX/XLSM/ODS/CSV/XLS のインポート/エクスポート · グラフとピボットテーブル · 複数シート
 Serializzazione del documento fallita.	MainWindow		ドキュメントのシリアル化に失敗しました。
-Colore sfondo	ColorWindow		塗りつぶしの色
 Punto e virgola (;)	PreferencesWindow		セミコロン (;)
 Impossibile creare il file.	MainWindow		ファイルを作成できませんでした。
 Disabilita	MainWindow		無効にする
@@ -226,6 +227,7 @@ Cella input riga (opzionale):	WhatIfWindow		行の入力セル (省略可):
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		トレンドライン:
+Domyślny kolor obramowania	ColorWindow		Default border color
 Inizia con	ConditionalFormatWindow		次の文字列で始まる
 Simbolo valuta:	PreferencesWindow		通貨記号:
 di	PageSetupWindow		/
@@ -255,7 +257,6 @@ Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		削除
 Conteggio	PivotWindow		個数
 Incolla	MainWindow		貼り付け
-Colore testo	ColorWindow		フォントの色
 Esegui macro	MacroListWindow		マクロの実行
 Applica	ChartSeriesOptionsWindow		適用
 Traccia precedenti	MainWindow		参照元のトレース
@@ -413,6 +414,7 @@ Colore testo…	SheetView		フォントの色…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		平均より下 (平均より上の代わりに)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲または出力先のセルが正しくありません。範囲は 2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
 Intervallo delle celle variabili non valido.	MainWindow		変化させるセルの範囲が正しくありません。
+Domyślny kolor tekstu	ColorWindow		Default text color
 Rileva colonne	PivotWindow		列を検出
 Il file di esempio non e' installato su questo sistema.	MainWindow		このシステムにはサンプルファイルがインストールされていません。
 Foglio di calcolo nativo per Haiku.	AboutWindow		Haiku 用のネイティブ スプレッドシート。
@@ -432,7 +434,6 @@ Mostra formule nei fogli nuovi	PreferencesWindow		新しいシートで数式を
 Incolla speciale	PasteSpecialWindow		形式を選択して貼り付け
 La cella da cambiare e' protetta.	MainWindow		変化させるセルは保護されています。
 Commento cella	CommentWindow		セルのコメント
-Colore tema	ColorWindow		テーマの色
 OK	SheetView		OK
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		この形式にエクスポートできるトランスレーターがインストールされていません。
@@ -487,6 +488,7 @@ Inserisci	MainWindow		挿入
 Aggiungi/Aggiorna	ScenarioWindow		追加/更新
 Dati	MainWindow		データ
 Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		並べ替えできません。選択範囲に結合されたセルが含まれています。並べ替える前にセルの結合を解除してください。
+Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		テーブルスタイル
 Elimina colonna	SheetView		列の削除
 Somma automatica	MainWindow		オート SUM
@@ -523,7 +525,6 @@ Mostra lo splash screen all'avvio	PreferencesWindow		起動時にスプラッシ
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
-Colore bordo	ColorWindow		罫線の色
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		記憶する最近使ったファイルの数:
 Bordo cella	MainWindow		セルの罫線
@@ -533,7 +534,7 @@ Riempi in basso	MainWindow		下方向へコピー
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		シート \"%s\" を削除しますか？この操作は元に戻せません。
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		目標値が数値ではありません。
-Colore scheda	ColorWindow		シート見出しの色
+Brak wypełnienia	ColorWindow		No fill
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		文字列を含まない
@@ -571,11 +572,9 @@ Tipo:	ConditionalFormatWindow		種類:
 Ordina decrescente	MainWindow		降順で並べ替え
 Copia	MainWindow		コピー
 Tutto (come Incolla)	PasteSpecialWindow		すべて (貼り付けと同じ)
-Colore	ColorWindow		色
 Piè di pagina:	PageSetupWindow		フッター:
 Valori in centimetri	PageSetupWindow		単位: センチメートル
 Specifica almeno una cella input (riga o colonna).	MainWindow		行または列の入力セルを少なくとも 1 つ指定してください。
 Altezza di una pagina	PageSetupWindow		ページの高さに合わせる
-Colore serie	ColorWindow		系列の色
 Filtro automatico	MainWindow		オートフィルター
 Aggiungi/Aggiorna	NameWindow		追加/更新

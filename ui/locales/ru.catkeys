@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	37683047
+1	Russian	x-vnd.BeQuatro-BeQuatro	130059987
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -16,6 +16,7 @@ Conteggio	MainWindow		Счёт
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Найдите значение изменяемой ячейки, которое приводит ячейку формулы к нужному значению:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
 Corsivo	SheetView		Курсив
+Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Разделитель разрядов:
@@ -130,6 +131,7 @@ Rimuovi commento	CommentWindow		Удалить примечание
 Nessuna anteprima	PageSetupWindow		Нет предпросмотра
 Allinea in basso	SheetView		По нижнему краю
 Ricerca obiettivo	GoalSeekWindow		Подбор параметра
+Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		Отследить зависимые ячейки
 Tabulazione	DataToolsWindows		Tab
@@ -164,7 +166,6 @@ Rimuovi tutte le regole	ConditionalFormatWindow		Удалить все прав�
 Percentuale (%):	ChartSeriesOptionsWindow		Процент (%):
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		Формулы и функции · импорт/экспорт XLSX/XLSM/ODS/CSV/XLS · диаграммы и сводные таблицы · несколько листов
 Serializzazione del documento fallita.	MainWindow		Не удалось сериализовать документ.
-Colore sfondo	ColorWindow		Цвет фона
 Punto e virgola (;)	PreferencesWindow		Точка с запятой (;)
 Impossibile creare il file.	MainWindow		Не удалось создать файл.
 Disabilita	MainWindow		Отключить
@@ -226,6 +227,7 @@ Cella input riga (opzionale):	WhatIfWindow		Ячейка ввода строки
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		Линия тренда:
+Domyślny kolor obramowania	ColorWindow		Default border color
 Inizia con	ConditionalFormatWindow		Начинается на
 Simbolo valuta:	PreferencesWindow		Символ валюты:
 di	PageSetupWindow		из
@@ -255,7 +257,6 @@ Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		Удалить
 Conteggio	PivotWindow		Счёт
 Incolla	MainWindow		Вставить
-Colore testo	ColorWindow		Цвет текста
 Esegui macro	MacroListWindow		Выполнить макрос
 Applica	ChartSeriesOptionsWindow		Применить
 Traccia precedenti	MainWindow		Отследить влияющие ячейки
@@ -413,6 +414,7 @@ Colore testo…	SheetView		Цвет текста…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Ниже среднего (вместо выше)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Неверный диапазон данных или целевая ячейка: диапазон должен содержать два столбца (подписи, значения) как минимум с одной числовой строкой, например A1:B5.
 Intervallo delle celle variabili non valido.	MainWindow		Неверный диапазон изменяемых ячеек.
+Domyślny kolor tekstu	ColorWindow		Default text color
 Rileva colonne	PivotWindow		Определить столбцы
 Il file di esempio non e' installato su questo sistema.	MainWindow		Образец файла не установлен в этой системе.
 Foglio di calcolo nativo per Haiku.	AboutWindow		Нативная электронная таблица для Haiku.
@@ -432,7 +434,6 @@ Mostra formule nei fogli nuovi	PreferencesWindow		Показывать форм�
 Incolla speciale	PasteSpecialWindow		Специальная вставка
 La cella da cambiare e' protetta.	MainWindow		Изменяемая ячейка защищена.
 Commento cella	CommentWindow		Примечание к ячейке
-Colore tema	ColorWindow		Цвет темы
 OK	SheetView		ОК
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		Ни один установленный транслятор не может экспортировать в этот формат.
@@ -487,6 +488,7 @@ Inserisci	MainWindow		Вставка
 Aggiungi/Aggiorna	ScenarioWindow		Добавить/Обновить
 Dati	MainWindow		Данные
 Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		Невозможно выполнить сортировку: в выделении есть объединённая ячейка. Перед сортировкой разделите ячейки.
+Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Стиль таблицы
 Elimina colonna	SheetView		Удалить столбец
 Somma automatica	MainWindow		Автосумма
@@ -523,7 +525,6 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Показывать зас
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Вертикально
 Generale	PreferencesWindow		General
-Colore bordo	ColorWindow		Цвет границы
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Запоминать последних файлов:
 Bordo cella	MainWindow		Граница ячейки
@@ -533,7 +534,7 @@ Riempi in basso	MainWindow		Заполнить вниз
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Удалить лист «%s»? Это действие нельзя отменить.
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		Целевое значение не является числом.
-Colore scheda	ColorWindow		Цвет ярлычка
+Brak wypełnienia	ColorWindow		No fill
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Не содержит текст
@@ -571,11 +572,9 @@ Tipo:	ConditionalFormatWindow		Тип:
 Ordina decrescente	MainWindow		Сортировка по убыванию
 Copia	MainWindow		Копировать
 Tutto (come Incolla)	PasteSpecialWindow		Всё (как обычная вставка)
-Colore	ColorWindow		Цвет
 Piè di pagina:	PageSetupWindow		Нижний колонтитул:
 Valori in centimetri	PageSetupWindow		Значения в сантиметрах
 Specifica almeno una cella input (riga o colonna).	MainWindow		Укажите хотя бы одну ячейку ввода (строку или столбец).
 Altezza di una pagina	PageSetupWindow		По высоте страницы
-Colore serie	ColorWindow		Цвет ряда
 Filtro automatico	MainWindow		Автофильтр
 Aggiungi/Aggiorna	NameWindow		Добавить/Обновить

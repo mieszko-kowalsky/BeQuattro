@@ -56,6 +56,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Format Painter & quick number-format toolbar buttons:** Added one-click *Format Painter* (copies `CellStyle` across any target selection with Undo/Redo support), *Thousands Separator*, *Increase Decimal*, and *Decrease Decimal* buttons.
 
+* **Quattro Pro 9 / WordPerfect 9 style 72-swatch color picker (`ColorWindow`):** Replaced the cramped horizontal RGB sliders with a 12×6 curated swatch grid (grayscale + 5 luminance tiers across 12 hues), live `#RRGGBB` preview, double-click instant apply, and one-click *Default / None* reset.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

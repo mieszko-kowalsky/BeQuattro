@@ -641,6 +641,9 @@ static const ToolbarButtonDef kProvisionalToolbarButtons[] = {
 	// pittogramma vettoriale (vedi DrawPercentIcon e affini piu' sotto)
 	// -- "text" resta NULL, "customDraw" ha priorita' su di esso.
 	{ "toolPercent", B_TRANSLATE_MARK("Percentuale"), kMsgSetFormat, NULL, "format", ePercent, NULL, DrawPercentIcon },
+	{ "toolThousand", B_TRANSLATE_MARK("Separatore migliaia"), kMsgThousandSep, NULL, NULL, 0, NULL, DrawThousandIcon },
+	{ "toolIncDec", B_TRANSLATE_MARK("Aumenta decimali"), kMsgIncDecimals, NULL, NULL, 0, NULL, DrawIncDecIcon },
+	{ "toolDecDec", B_TRANSLATE_MARK("Diminuisci decimali"), kMsgDecDecimals, NULL, NULL, 0, NULL, DrawDecDecIcon },
 	{ "toolAlignTop", B_TRANSLATE_MARK("Allinea in alto"), kMsgSetVerticalAlignment, NULL, "verticalAlignment", eVAlignTop, NULL, DrawAlignTopIcon },
 	{ "toolAlignMiddle", B_TRANSLATE_MARK("Centra verticalmente"), kMsgSetVerticalAlignment, NULL, "verticalAlignment", eVAlignMiddle, NULL, DrawAlignMiddleIcon },
 	{ "toolAlignBottom", B_TRANSLATE_MARK("Allinea in basso"), kMsgSetVerticalAlignment, NULL, "verticalAlignment", eVAlignBottom, NULL, DrawAlignBottomIcon },
@@ -895,20 +898,26 @@ static void DrawFormatPainterIcon(BView* v) {
 	v->FillRect(BRect(7, 6, 9, 9));
 	v->FillRect(BRect(6, 9, 10, 14));
 }
+static void DrawZeroOval(BView* v, float x, float y) {
+	v->FillRect(BRect(x, y, x + 3, y + 1)); v->FillRect(BRect(x, y + 5, x + 3, y + 6));
+	v->FillRect(BRect(x, y, x + 1, y + 6)); v->FillRect(BRect(x + 2, y, x + 3, y + 6));
+}
 static void DrawThousandIcon(BView* v) {
 	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
-	BFont f(be_bold_font); f.SetSize(8.5f); v->SetFont(&f);
-	v->DrawString("1 000", BPoint(0.5f, 11.5f));
+	v->FillRect(BRect(1, 5, 2, 11));
+	DrawZeroOval(v, 5, 5); DrawZeroOval(v, 9, 5); DrawZeroOval(v, 13, 5);
 }
 static void DrawIncDecIcon(BView* v) {
 	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
-	BFont f(be_bold_font); f.SetSize(8.5f); v->SetFont(&f);
-	v->DrawString(".00+", BPoint(1.0f, 11.5f));
+	v->FillRect(BRect(1, 9, 2, 10));
+	DrawZeroOval(v, 4, 4); DrawZeroOval(v, 9, 4);
+	v->FillRect(BRect(12, 11, 14, 15)); BPoint tri[3] = {BPoint(14, 10), BPoint(16, 13), BPoint(14, 16)}; v->FillPolygon(tri, 3);
 }
 static void DrawDecDecIcon(BView* v) {
 	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
-	BFont f(be_bold_font); f.SetSize(8.5f); v->SetFont(&f);
-	v->DrawString(".0-", BPoint(2.0f, 11.5f));
+	v->FillRect(BRect(1, 9, 2, 10));
+	DrawZeroOval(v, 4, 4);
+	v->FillRect(BRect(11, 11, 14, 15)); BPoint tri[3] = {BPoint(11, 10), BPoint(8, 13), BPoint(11, 16)}; v->FillPolygon(tri, 3);
 }
 
 static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* fontSizeField)
@@ -4576,9 +4585,13 @@ void MainWindow::ShowColorWindow(ColorTarget target)
 	// MainWindow::ShowCommentWindow) -- il fuoco tastiera/attivazione
 	// non si stabilisce davvero finche' la finestra non e' gia' attiva
 	// sul serio.
+	const char* btnName = (target == eBackgroundColor) ? "toolHighlight" : (target == eBorderColor ? "toolBorderColor" : "toolTextColor");
+	if (BView* btn = FindView(btnName)) {
+		BRect bf = btn->ConvertToScreen(btn->Bounds());
+		fColorWindow->MoveTo(bf.left, bf.bottom + 3);
+	}
 	if (fColorWindow->IsHidden())
 		fColorWindow->Show();
-	fColorWindow->Activate();
 
 	// fColorWindow e' una BWindow a se' (thread/BLooper proprio, non
 	// quello di MainWindow): SetMode() tocca fColorControl, una sua

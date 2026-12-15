@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	37683047
+1	English	x-vnd.BeQuatro-BeQuatro	130059987
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -16,6 +16,7 @@ Conteggio	MainWindow		Count
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Find the value for the changing cell that drives the formula cell to the desired value:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Numeric comparison (see Operator)
 Corsivo	SheetView		Italic
+Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Thousands separator:
@@ -130,6 +131,7 @@ Rimuovi commento	CommentWindow		Remove comment
 Nessuna anteprima	PageSetupWindow		No preview
 Allinea in basso	SheetView		Align bottom
 Ricerca obiettivo	GoalSeekWindow		Goal Seek
+Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		Trace dependents
 Tabulazione	DataToolsWindows		Tab
@@ -164,7 +166,6 @@ Rimuovi tutte le regole	ConditionalFormatWindow		Remove all rules
 Percentuale (%):	ChartSeriesOptionsWindow		Percentage (%):
 Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		Formulas and functions · XLSX/XLSM/ODS/CSV/XLS import/export · charts and pivot tables · multiple sheets
 Serializzazione del documento fallita.	MainWindow		Serializing the document failed.
-Colore sfondo	ColorWindow		Background color
 Punto e virgola (;)	PreferencesWindow		Semicolon (;)
 Impossibile creare il file.	MainWindow		Couldn't create the file.
 Disabilita	MainWindow		Disable
@@ -226,6 +227,7 @@ Cella input riga (opzionale):	WhatIfWindow		Row input cell (optional):
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		Trendline:
+Domyślny kolor obramowania	ColorWindow		Default border color
 Inizia con	ConditionalFormatWindow		Starts with
 Simbolo valuta:	PreferencesWindow		Currency symbol:
 di	PageSetupWindow		of
@@ -255,7 +257,6 @@ Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		Delete
 Conteggio	PivotWindow		Count
 Incolla	MainWindow		Paste
-Colore testo	ColorWindow		Text color
 Esegui macro	MacroListWindow		Run Macro
 Applica	ChartSeriesOptionsWindow		Apply
 Traccia precedenti	MainWindow		Trace precedents
@@ -413,6 +414,7 @@ Colore testo…	SheetView		Text color…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		Below average (instead of above)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Invalid data range or destination cell: the range must have two columns (labels, values) with at least one numeric row, e.g. A1:B5.
 Intervallo delle celle variabili non valido.	MainWindow		Invalid changing-cells range.
+Domyślny kolor tekstu	ColorWindow		Default text color
 Rileva colonne	PivotWindow		Detect columns
 Il file di esempio non e' installato su questo sistema.	MainWindow		The sample file is not installed on this system.
 Foglio di calcolo nativo per Haiku.	AboutWindow		Native spreadsheet for Haiku.
@@ -432,7 +434,6 @@ Mostra formule nei fogli nuovi	PreferencesWindow		Show formulas in new sheets
 Incolla speciale	PasteSpecialWindow		Paste special
 La cella da cambiare e' protetta.	MainWindow		The changing cell is protected.
 Commento cella	CommentWindow		Cell comment
-Colore tema	ColorWindow		Theme color
 OK	SheetView		OK
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		No installed translator can export to this format.
@@ -487,6 +488,7 @@ Inserisci	MainWindow		Insert
 Aggiungi/Aggiorna	ScenarioWindow		Add/Update
 Dati	MainWindow		Data
 Non si puo' ordinare: la selezione contiene una cella unita. Dividi le celle prima di ordinare.	SheetView		Can't sort: the selection contains a merged cell. Split the cells before sorting.
+Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Table style
 Elimina colonna	SheetView		Delete column
 Somma automatica	MainWindow		AutoSum
@@ -523,7 +525,6 @@ Mostra lo splash screen all'avvio	PreferencesWindow		Show the splash screen at s
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Vertical
 Generale	PreferencesWindow		General
-Colore bordo	ColorWindow		Border color
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Recent files to remember:
 Bordo cella	MainWindow		Cell border
@@ -533,7 +534,7 @@ Riempi in basso	MainWindow		Fill down
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Delete sheet \"%s\"? This operation cannot be undone.
 CSV (.csv)	MainWindow		CSV (.csv)
 Il valore obiettivo non e' un numero.	MainWindow		The target value is not a number.
-Colore scheda	ColorWindow		Sheet color
+Brak wypełnienia	ColorWindow		No fill
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Does not contain text
@@ -571,11 +572,9 @@ Tipo:	ConditionalFormatWindow		Type:
 Ordina decrescente	MainWindow		Sort descending
 Copia	MainWindow		Copy
 Tutto (come Incolla)	PasteSpecialWindow		All (like Paste)
-Colore	ColorWindow		Color
 Piè di pagina:	PageSetupWindow		Footer:
 Valori in centimetri	PageSetupWindow		Values in centimeters
 Specifica almeno una cella input (riga o colonna).	MainWindow		Specify at least one input cell (row or column).
 Altezza di una pagina	PageSetupWindow		Fit to page height
-Colore serie	ColorWindow		Series color
 Filtro automatico	MainWindow		AutoFilter
 Aggiungi/Aggiorna	NameWindow		Add/Update
