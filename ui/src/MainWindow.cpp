@@ -39,6 +39,7 @@
 #include "FunctionWizardWindow.h"
 #include "CsvImportWindow.h"
 #include "CsvExportWindow.h"
+#include "PdfExport.h"
 #include "VbaMacroRunner.h"
 #include "VbaModuleSource.h"
 #include "NamedStyleWindow.h"
@@ -234,6 +235,8 @@ static const uint32 kMsgDeleteRows = 'adlr';
 static const uint32 kMsgDeleteColumns = 'adlc';
 static const uint32 kMsgPrint = 'aprt';
 static const uint32 kMsgShowCsvExport = 'shcx';
+static const uint32 kMsgExportPdf = 'expf';
+static const uint32 kMsgExportPdfSaveRef = 'exps';
 static const uint32 kMsgCsvExportSaveRef = 'cxsr';
 static int32 sCsvExpEnc = 0; static char sCsvExpSep = ';'; static char sCsvExpQuote = '"'; static bool sCsvExpVis = true; static bool sCsvExpSel = false;
 static const uint32 kMsgPageSetup = 'apgs';
@@ -1272,6 +1275,7 @@ MainWindow::MainWindow()
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Imposta area di stampa"), new BMessage(kMsgSetPrintArea), kIconPrint));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Cancella area di stampa"), new BMessage(kMsgClearPrintArea), kIconDelete));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta CSV" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCsvExport), kIconSave));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta PDF" B_UTF8_ELLIPSIS), new BMessage(kMsgExportPdf), kIconPrint));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPreferences), kIconValidate));
@@ -8980,6 +8984,56 @@ void MainWindow::MessageReceived(BMessage* message)
 			fSheetView->DeleteColumns();
 			break;
 
+		case kMsgExportPdf:
+		{
+			BFilePanel* panel = new BFilePanel(B_SAVE_PANEL, new BMessenger(this), NULL, 0, false, new BMessage(kMsgExportPdfSaveRef));
+			BString defName = BaseNameWithoutExtension(fDocumentName); defName << ".pdf";
+			panel->SetSaveText(defName.String());
+			panel->Show();
+			break;
+		}
+		case kMsgExportPdfSaveRef:
+		{
+			entry_ref dirRef; BString name;
+			if (!fDoc || !fSheetView || message->FindRef("directory", &dirRef) != B_OK || message->FindString("name", &name) != B_OK) break;
+			BPath dirP(&dirRef); if (dirP.InitCheck() != B_OK) break;
+			dirP.Append(name.String());
+			range b; fDoc->GetBounds(b);
+			if (HasPrintArea()) b = fSheets[fActiveSheetIndex].printArea;
+			if (b.right < b.left || b.bottom < b.top) break;
+			AscdPrintSettings settings; GetActivePrintSettings(&settings);
+
+			PdfSheetData pdf; pdf.title = fDocumentName; pdf.showGrid = settings.printGrid;
+			float totW = 0.0f;
+			for (int c = b.left; c <= b.right; c++) { float w = fSheetView->ColumnWidth(c); pdf.colWidths.push_back(w); totW += w; }
+			pdf.landscape = (totW > 540.0f);
+			for (int r = b.top; r <= b.bottom; r++) {
+				if (fSheetView->IsRowHidden(r)) continue;
+				pdf.rowHeights.push_back(22.0f);
+				std::vector<PdfCell> rowCells;
+				for (int c = b.left; c <= b.right; c++) {
+					cell cc(c, r); CellStyle cs; fDoc->GetCellStyle(cc, cs);
+					font_family ff; font_style fs; float fsz; rgb_color fcol;
+					GetCellFontInfo(cs.fFont, &ff, &fs, &fsz, &fcol);
+					PdfCell pc; pc.text = fSheetView->FormattedCellText(cc);
+					pc.bg = cs.fLowColor; pc.fg = cs.fHighColor;
+					pc.bold = (BString(fs).IFindFirst("Bold") >= 0);
+					pc.italic = (BString(fs).IFindFirst("Italic") >= 0);
+					pc.align = cs.fAlignment;
+					pc.tBrd = cs.fTBorderColor; pc.bBrd = cs.fBBorderColor; pc.lBrd = cs.fLBorderColor; pc.rBrd = cs.fRBorderColor;
+					pc.brdCol = cs.fBorderColor;
+					rowCells.push_back(pc);
+				}
+				pdf.rows.push_back(rowCells);
+			}
+			bool ok = ExportSheetToVectorPdf(dirP.Path(), pdf);
+			if (ok) {
+				BNode n(dirP.Path()); BNodeInfo ni(&n); ni.SetType("application/pdf");
+			} else {
+				(new BAlert(B_TRANSLATE("Errore"), B_TRANSLATE("Esportazione PDF fallita."), B_TRANSLATE("OK")))->Go();
+			}
+			break;
+		}
 		case kMsgShowCsvExport:
 		{
 			range sr = fSheetView ? fSheetView->SelectionRange() : range(1,1,1,1);

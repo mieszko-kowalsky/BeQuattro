@@ -70,6 +70,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Filtered CSV Export dialog (`CsvExportWindow`, `File > Export CSV…`):** Added configurable CSV export supporting *Visible rows only* (respecting active AutoFilter exclusions), *Selected range only*, UTF-8 (with/without BOM), Windows-1250, ISO-8859-2, custom delimiters, and proper field quoting.
 
+* **Built-in multi-page PDF Export (`PdfExport`, `File > Export PDF…`):** Exports the active sheet (respecting AutoFilter visibility, cell colors, borders, bold/italic styles, gridlines, and automatic landscape/portrait layout) directly to crisp, selectable vector PDF 1.4 with full Polish diacritics with `application/pdf` MIME type.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

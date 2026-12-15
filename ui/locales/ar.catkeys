@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	3548216345
+1	Arabic	x-vnd.BeQuatro-BeQuatro	796051457
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -16,8 +16,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		تشغيل الماكرو
-Conteggio	MainWindow		العدد
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
+Conteggio	MainWindow		العدد
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Destra	FormatCellsWindow		Right
@@ -154,6 +154,7 @@ Sblocca celle selezionate	MainWindow		إلغاء تأمين الخلايا ال�
 Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		حذف
 Rimuovi commento	CommentWindow		إزالة التعليق
+Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		لا توجد معاينة
 Allinea in basso	SheetView		محاذاة للأسفل
 Ricerca obiettivo	GoalSeekWindow		الوصول إلى الهدف
@@ -354,8 +355,8 @@ Commento cella…	SheetView		تعليق الخلية…
 Minimo	Pivot		الحد الأدنى
 Generale	MainWindow		عام
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		بلا
 ›	PageSetupWindow		›
@@ -503,6 +504,7 @@ Annulla	CsvImportWindow		Cancel
 Riferimento della cella input riga non valido.	MainWindow		مرجع خلية إدخال الصف غير صالح.
 Mostra formule nei fogli nuovi	PreferencesWindow		إظهار الصيغ في الأوراق الجديدة
   ·  per Haiku	AboutWindow		  ·  لنظام Haiku
+Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		لصق خاص
 La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة محمية.
 Commento cella	CommentWindow		تعليق الخلية

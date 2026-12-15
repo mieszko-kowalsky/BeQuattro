@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	3548216345
+1	Polish	x-vnd.BeQuatro-BeQuatro	796051457
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -16,8 +16,8 @@ Pastello	ChartWindow		Pastelowa
 Data odierna	MainWindow		Bieżąca data (Ctrl+;)
 Grassetto	FormatCellsWindow		Pogrubienie
 Esegui macro	MainWindow		Uruchom makro
-Conteggio	MainWindow		Licznik
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Znajdź wartość komórki zmienianej, która doprowadzi komórkę z formułą do żądanej wartości:
+Conteggio	MainWindow		Licznik
 Spesso	FormatCellsWindow		Gruba
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
 Destra	FormatCellsWindow		Do prawej
@@ -154,6 +154,7 @@ Sblocca celle selezionate	MainWindow		Odblokuj zaznaczone komórki
 Seleziona tutto	DataToolsWindows		Zaznacz wszystko
 Elimina	NameWindow		Usuń
 Rimuovi commento	CommentWindow		Usuń komentarz
+Esporta PDF…	MainWindow		Eksportuj PDF…
 Nessuna anteprima	PageSetupWindow		Brak podglądu
 Allinea in basso	SheetView		Wyrównaj do dołu
 Ricerca obiettivo	GoalSeekWindow		Szukaj wyniku
@@ -354,8 +355,8 @@ Commento cella…	SheetView		Komentarz komórki…
 Minimo	Pivot		Minimum
 Generale	MainWindow		Ogólne
 Categoria:	FormatCellsWindow		Kategoria:
-Predefinita	ChartWindow		Domyślna
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Ustaw komórkę (musi zawierać formułę):
+Predefinita	ChartWindow		Domyślna
 Bordi e sfondo	FormatCellsWindow		Obramowanie i tło
 Nessuno	CsvExportWindow		Brak
 ›	PageSetupWindow		›
@@ -503,6 +504,7 @@ Annulla	CsvImportWindow		Anuluj
 Riferimento della cella input riga non valido.	MainWindow		Nieprawidłowe odwołanie do wierszowej komórki wejściowej.
 Mostra formule nei fogli nuovi	PreferencesWindow		Pokazuj formuły w nowych arkuszach
   ·  per Haiku	AboutWindow		  ·  dla Haiku
+Esportazione PDF fallita.	MainWindow		Eksport do pliku PDF nie powiódł się.
 Incolla speciale	PasteSpecialWindow		Wklej specjalnie
 La cella da cambiare e' protetta.	MainWindow		Komórka zmieniana jest chroniona.
 Commento cella	CommentWindow		Komentarz komórki

@@ -47,7 +47,7 @@ INCLUDES := $(addprefix -I, $(ENGINE_SRCDIRS)) -Isrc
 # ogni binario finale che la usa deve aggiungerla anche qui. -lexpat in
 # piu' (Fase "gestione completa delle password", parte 2): OfficeCrypto.cpp
 # analizza l'XML di EncryptionInfo di un workbook cifrato.
-LIBS := -L$(ENGINE_DIR) -lengine -lbe -llocalestub -ltranslation -ltracker -lGL -lGLU -lcrypto -lexpat
+LIBS := -L$(ENGINE_DIR) -lengine -lbe -llocalestub -ltranslation -ltracker -lGL -lGLU -lcrypto -lexpat -lz
 
 APP := BeQuatro
 SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp src/SheetTabView.cpp \
@@ -65,7 +65,7 @@ SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp
 	src/WhatIfWindow.cpp \
 	src/ScenarioWindow.cpp \
 	src/GoalSeekWindow.cpp \
-	src/MacroListWindow.cpp src/MacroEditorWindow.cpp src/FunctionWizardWindow.cpp src/CsvImportWindow.cpp src/CsvExportWindow.cpp src/AutoFilterWindow.cpp \
+	src/MacroListWindow.cpp src/MacroEditorWindow.cpp src/FunctionWizardWindow.cpp src/CsvImportWindow.cpp src/CsvExportWindow.cpp src/PdfExport.cpp src/AutoFilterWindow.cpp \
 	src/NamedStyleWindow.cpp \
 	src/ConditionalFormatWindow.cpp \
 	src/PasswordWindow.cpp \

@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuatro-BeQuatro	3548216345
+1	Portuguese	x-vnd.BeQuatro-BeQuatro	796051457
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -16,8 +16,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Executar macro
-Conteggio	MainWindow		Contagem
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Encontra o valor da célula a alterar que leva a célula de fórmula ao valor pretendido:
+Conteggio	MainWindow		Contagem
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparação numérica (ver Operador)
 Destra	FormatCellsWindow		Right
@@ -154,6 +154,7 @@ Sblocca celle selezionate	MainWindow		Desbloquear células selecionadas
 Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		Eliminar
 Rimuovi commento	CommentWindow		Remover comentário
+Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		Sem pré-visualização
 Allinea in basso	SheetView		Alinhar à base
 Ricerca obiettivo	GoalSeekWindow		Atingir meta
@@ -354,8 +355,8 @@ Commento cella…	SheetView		Comentário da célula…
 Minimo	Pivot		Mínimo
 Generale	MainWindow		Geral
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Definir célula (deve conter uma fórmula):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		Nenhum
 ›	PageSetupWindow		›
@@ -503,6 +504,7 @@ Annulla	CsvImportWindow		Cancel
 Riferimento della cella input riga non valido.	MainWindow		Referência da célula de entrada de linha inválida.
 Mostra formule nei fogli nuovi	PreferencesWindow		Mostrar fórmulas em folhas novas
   ·  per Haiku	AboutWindow		  ·  para o Haiku
+Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		Colar especial
 La cella da cambiare e' protetta.	MainWindow		A célula a alterar está protegida.
 Commento cella	CommentWindow		Comentário da célula

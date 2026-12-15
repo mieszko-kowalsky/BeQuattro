@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	3548216345
+1	Korean	x-vnd.BeQuatro-BeQuatro	796051457
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -16,8 +16,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		매크로 실행
-Conteggio	MainWindow		개수
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
+Conteggio	MainWindow		개수
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		숫자 비교(연산자 참조)
 Destra	FormatCellsWindow		Right
@@ -154,6 +154,7 @@ Sblocca celle selezionate	MainWindow		선택한 셀 잠금 해제
 Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		삭제
 Rimuovi commento	CommentWindow		메모 삭제
+Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		미리 보기 없음
 Allinea in basso	SheetView		아래쪽 맞춤
 Ricerca obiettivo	GoalSeekWindow		목표값 찾기
@@ -354,8 +355,8 @@ Commento cella…	SheetView		셀 메모…
 Minimo	Pivot		최소
 Generale	MainWindow		일반
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		없음
 ›	PageSetupWindow		›
@@ -503,6 +504,7 @@ Annulla	CsvImportWindow		Cancel
 Riferimento della cella input riga non valido.	MainWindow		행 입력 셀 참조가 올바르지 않습니다.
 Mostra formule nei fogli nuovi	PreferencesWindow		새 시트에서 수식 표시
   ·  per Haiku	AboutWindow		  ·  Haiku용
+Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		선택하여 붙여넣기
 La cella da cambiare e' protetta.	MainWindow		변경할 셀이 보호되어 있습니다.
 Commento cella	CommentWindow		셀 메모

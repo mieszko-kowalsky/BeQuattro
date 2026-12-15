@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	3548216345
+1	Japanese	x-vnd.BeQuatro-BeQuatro	796051457
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -16,8 +16,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		マクロの実行
-Conteggio	MainWindow		データの個数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		数式セルを目的の値にする、変化させるセルの値を見つけます:
+Conteggio	MainWindow		データの個数
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
 Destra	FormatCellsWindow		Right
@@ -154,6 +154,7 @@ Sblocca celle selezionate	MainWindow		選択したセルのロックを解除
 Seleziona tutto	DataToolsWindows		Select all
 Elimina	NameWindow		削除
 Rimuovi commento	CommentWindow		コメントの削除
+Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		プレビューなし
 Allinea in basso	SheetView		下揃え
 Ricerca obiettivo	GoalSeekWindow		ゴールシーク
@@ -354,8 +355,8 @@ Commento cella…	SheetView		セルのコメント…
 Minimo	Pivot		最小
 Generale	MainWindow		標準
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		目標値を設定するセル (数式を含む必要があります):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		なし
 ›	PageSetupWindow		›
@@ -503,6 +504,7 @@ Annulla	CsvImportWindow		Cancel
 Riferimento della cella input riga non valido.	MainWindow		行の入力セルの参照が正しくありません。
 Mostra formule nei fogli nuovi	PreferencesWindow		新しいシートで数式を表示
   ·  per Haiku	AboutWindow		  ·  Haiku 版
+Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		形式を選択して貼り付け
 La cella da cambiare e' protetta.	MainWindow		変化させるセルは保護されています。
 Commento cella	CommentWindow		セルのコメント
