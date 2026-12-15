@@ -1,8 +1,9 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	796051457
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3419409276
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
 (nessuno)	MainWindow		(无)
+Anteprima di stampa…	MainWindow		Print Preview…
 Salva	HyperlinkWindow		保存
 Tutti i bordi	FormatCellsWindow		All borders
 Esegui macro…	MainWindow		运行宏…
@@ -16,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		运行宏
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		查找能使公式单元格达到目标值的变化单元格的值：
 Conteggio	MainWindow		计数
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		查找能使公式单元格达到目标值的变化单元格的值：
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
 Destra	FormatCellsWindow		Right
@@ -47,7 +48,6 @@ Colori tema	NamedStyleWindow		主题颜色
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		此文件包含 VBA 宏。宏可以运行对文档具有完全访问权限的代码——只有在您信任此文件来源时才启用它们。\n\n是否为本次会话启用宏？
 Stampa griglia	PageSetupWindow		打印网格线
 Collegamento ipertestuale	MainWindow		超链接
-Imposta area di stampa	MainWindow		设置打印区域
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		选择性粘贴…
@@ -61,6 +61,7 @@ Quanti valori:	ConditionalFormatWindow		数量：
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		转置行和列
+Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		空格 ( )
 Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		顶端对齐
@@ -90,7 +91,6 @@ Riempi a destra	MainWindow		向右填充
 Elimina foglio	SheetTabView		删除工作表
 Stampa…	PageSetupWindow		打印…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
-Cancella area di stampa	MainWindow		清除打印区域
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
@@ -260,6 +260,7 @@ Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		标题
 Virgola (,)	PreferencesWindow		逗号 (,)
+Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		监视窗口
 Percentuale	ChartSeriesOptionsWindow		百分比
 Cella input riga (opzionale):	WhatIfWindow		行输入单元格（可选）：
@@ -273,6 +274,7 @@ di	PageSetupWindow		共
 Applica alla selezione	ConditionalFormatWindow		应用于所选内容
 Barre orizzontali	ChartWindow		条形图
 Nuovo foglio	MainWindow		新工作表
+Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		数据区域（一列或多列类别，后跟数值）：
@@ -330,7 +332,6 @@ Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		定位…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
-Titoli da ripetere	PageSetupWindow		打印标题
 Cerca:	FindWindow		查找内容：
 Taglia	SheetView		剪切
 Nome:	NameWindow		名称：
@@ -355,12 +356,13 @@ Commento cella…	SheetView		单元格批注…
 Minimo	Pivot		最小值
 Generale	MainWindow		常规
 Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		目标单元格（必须包含公式）：
 Predefinita	ChartWindow		Default
+Imposta cella (deve contenere una formula):	GoalSeekWindow		目标单元格（必须包含公式）：
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		无
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
+Cancella area di stampa	PageSetupWindow		Clear print area
 &P pagina, &N totale pagine, &D data	PageSetupWindow		第 &P 页，共 &N 页，&D 日期
 Cambiando la cella:	GoalSeekWindow		可变单元格：
 Contiene errori	ConditionalFormatWindow		包含错误
@@ -429,7 +431,6 @@ Alte:	PageSetupWindow		高：
 Lineare	ChartSeriesOptionsWindow		线性
 Conteggio	PreferencesWindow		计数
 Applica	ColorWindow		应用
-Imposta pagina…	MainWindow		页面设置…
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		数据条（最小值 -> 最大值）
 Nessuno	MainWindow		无
 Cella di destinazione nel foglio:	ChartWindow		工作表中的目标单元格：
@@ -438,7 +439,6 @@ Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in
 Esci	MainWindow		退出
 Foglio protetto	SheetView		受保护的工作表
 Conferma password:	PasswordWindow		确认密码：
-Imposta pagina	PageSetupWindow		页面设置
 Applica	PreferencesWindow		应用
 Prima giù, poi a destra	PageSetupWindow		先行后列
 Informazioni su BeQuatro	AboutWindow		About BeQuatro
@@ -454,6 +454,7 @@ Destro:	PageSetupWindow		右：
 Mostra formule	MainWindow		显示公式
 Inserisci riga	MainWindow		插入行
 Somma	PreferencesWindow		求和
+Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		计数
 Modifica commento…	SheetView		编辑批注…
 Minore di	ConditionalFormatWindow		小于
@@ -601,6 +602,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		替代值（每行一个，顺序与区域一致）：
+Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		小数点符号：
 Salva	CommentWindow		保存
@@ -624,6 +626,7 @@ Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		目标值不是数字。
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
+Esporta PDF…	PageSetupWindow		Export PDF…
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		不包含文本

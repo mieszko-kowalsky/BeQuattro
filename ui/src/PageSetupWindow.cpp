@@ -1,3 +1,4 @@
+#include "Preferences.h"
 /*
 	PageSetupWindow.cpp
 
@@ -17,6 +18,7 @@
 #include <Catalog.h>
 #include <CheckBox.h>
 #include <GroupView.h>
+#include <GridView.h>
 #include <LayoutBuilder.h>
 #include <RadioButton.h>
 #include <StringView.h>
@@ -64,12 +66,19 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	// ridimensionabilita' restano il punto per gli schermi bassi, la
 	// larghezza qui e' solo comodita' su schermi normali): mai piu'
 	// piccola del minimo vero (vedi sopra), sempre restringibile a mano.
-	BWindow(BRect(140, 130, 960, 580), B_TRANSLATE("Imposta pagina"),
-		B_FLOATING_WINDOW_LOOK, B_FLOATING_APP_WINDOW_FEEL,
-		B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS
-			| B_ASYNCHRONOUS_CONTROLS),
+	BWindow(BRect(80, 50, 1220, 750), B_TRANSLATE("Anteprima di stampa"),
+		B_TITLED_WINDOW, B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS),
 	fTarget(target)
 {
+	fPortraitRadio = new BRadioButton("portraitRadio", B_TRANSLATE("Verticale"), new BMessage(kMsgScaleModeChanged));
+	fLandscapeRadio = new BRadioButton("landscapeRadio", B_TRANSLATE("Orizzontale"), new BMessage(kMsgScaleModeChanged));
+	fPortraitRadio->SetValue(B_CONTROL_ON);
+	BBox* orientBox = new BBox("orientBox");
+	orientBox->SetLabel(B_TRANSLATE("Orientamento"));
+	BLayoutBuilder::Group<>(orientBox, B_HORIZONTAL, 14)
+		.SetInsets(8, orientBox->TopBorderOffset() + 6, 8, 6)
+		.Add(fPortraitRadio).Add(fLandscapeRadio).AddGlue();
+
 	fMarginTopField = new BTextControl("marginTop", B_TRANSLATE("Superiore:"), "2.0",
 		new BMessage(kMsgFieldChanged));
 	fMarginBottomField = new BTextControl("marginBottom", B_TRANSLATE("Inferiore:"), "2.0",
@@ -87,19 +96,17 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	// invece di quattro righe da uno: stesso spazio informativo in meta'
 	// altezza, contributo diretto allo spazio verticale risparmiato per
 	// stare su schermi bassi (vedi il commento sul costruttore sopra).
+	BGridView* mGrid = new BGridView(8, 4);
+	BLayoutBuilder::Grid<>(mGrid)
+		.Add(fMarginTopField->CreateLabelLayoutItem(), 0, 0).Add(fMarginTopField->CreateTextViewLayoutItem(), 1, 0)
+		.Add(fMarginBottomField->CreateLabelLayoutItem(), 2, 0).Add(fMarginBottomField->CreateTextViewLayoutItem(), 3, 0)
+		.Add(fMarginLeftField->CreateLabelLayoutItem(), 0, 1).Add(fMarginLeftField->CreateTextViewLayoutItem(), 1, 1)
+		.Add(fMarginRightField->CreateLabelLayoutItem(), 2, 1).Add(fMarginRightField->CreateTextViewLayoutItem(), 3, 1);
 	BBox* marginsBox = new BBox("marginsBox");
 	marginsBox->SetLabel(B_TRANSLATE("Margini"));
-	BLayoutBuilder::Group<>(marginsBox, B_VERTICAL, 5)
-		.SetInsets(6, marginsBox->TopBorderOffset() + 6, 6, 6)
-		.AddGroup(B_HORIZONTAL, 8)
-			.Add(fMarginTopField)
-			.Add(fMarginBottomField)
-		.End()
-		.AddGroup(B_HORIZONTAL, 8)
-			.Add(fMarginLeftField)
-			.Add(fMarginRightField)
-		.End()
-		.Add(marginUnitHint);
+	BLayoutBuilder::Group<>(marginsBox, B_VERTICAL, 4)
+		.SetInsets(8, marginsBox->TopBorderOffset() + 6, 8, 6)
+		.Add(mGrid).Add(marginUnitHint);
 
 	fScalePercentField = new BTextControl("scalePercent", B_TRANSLATE("Percentuale:"), "100",
 		new BMessage(kMsgFieldChanged));
@@ -223,21 +230,35 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 		.Add(fCenterHBox)
 		.Add(fCenterVBox);
 
+	BGridView* hfGrid = new BGridView(8, 5);
+	BLayoutBuilder::Grid<>(hfGrid)
+		.Add(fHeaderTextField->CreateLabelLayoutItem(), 0, 0).Add(fHeaderTextField->CreateTextViewLayoutItem(), 1, 0)
+		.Add(fFooterTextField->CreateLabelLayoutItem(), 0, 1).Add(fFooterTextField->CreateTextViewLayoutItem(), 1, 1);
 	BBox* headerFooterBox = new BBox("headerFooterBox");
 	headerFooterBox->SetLabel(B_TRANSLATE("Intestazione/piè di pagina"));
 	BLayoutBuilder::Group<>(headerFooterBox, B_VERTICAL, 5)
-		.SetInsets(6, headerFooterBox->TopBorderOffset() + 6, 6, 6)
-		.Add(fHeaderTextField)
-		.Add(fFooterTextField)
-		.Add(codesHint);
+		.SetInsets(8, headerFooterBox->TopBorderOffset() + 6, 8, 6)
+		.Add(hfGrid).Add(codesHint);
 
+	fPrintAreaField = new BTextControl("printArea", B_TRANSLATE("Area di stampa:"), "", new BMessage(kMsgFieldChanged));
+	fPickAreaBtn = new BButton("pickArea", "...", new BMessage('pspk'));
+	fPickAreaBtn->SetExplicitMinSize(BSize(32, B_SIZE_UNSET)); fPickAreaBtn->SetExplicitMaxSize(BSize(32, B_SIZE_UNSET));
+	fPickAreaBtn->SetToolTip(B_TRANSLATE("Seleziona area di stampa sul foglio"));
+	fClearAreaBtn = new BButton("clrArea", "×", new BMessage('pscl'));
+	fClearAreaBtn->SetExplicitMinSize(BSize(32, B_SIZE_UNSET)); fClearAreaBtn->SetExplicitMaxSize(BSize(32, B_SIZE_UNSET));
+	fClearAreaBtn->SetToolTip(B_TRANSLATE("Cancella area di stampa"));
+
+	BGridView* ttGrid = new BGridView(8, 5);
+	BLayoutBuilder::Grid<>(ttGrid)
+		.Add(fPrintAreaField->CreateLabelLayoutItem(), 0, 0)
+		.AddGroup(B_HORIZONTAL, 4, 1, 0, 1, 1).Add(fPrintAreaField->CreateTextViewLayoutItem()).Add(fPickAreaBtn).Add(fClearAreaBtn).End()
+		.Add(fTitleRowsField->CreateLabelLayoutItem(), 0, 1).Add(fTitleRowsField->CreateTextViewLayoutItem(), 1, 1)
+		.Add(fTitleColsField->CreateLabelLayoutItem(), 0, 2).Add(fTitleColsField->CreateTextViewLayoutItem(), 1, 2);
 	BBox* titlesBox = new BBox("titlesBox");
-	titlesBox->SetLabel(B_TRANSLATE("Titoli da ripetere"));
+	titlesBox->SetLabel(B_TRANSLATE("Area e titoli di stampa"));
 	BLayoutBuilder::Group<>(titlesBox, B_VERTICAL, 5)
-		.SetInsets(6, titlesBox->TopBorderOffset() + 6, 6, 6)
-		.Add(fTitleRowsField)
-		.Add(fTitleColsField)
-		.Add(titlesHint);
+		.SetInsets(8, titlesBox->TopBorderOffset() + 6, 8, 6)
+		.Add(ttGrid).Add(titlesHint);
 
 	// Sulla stessa riga (come i margini sopra): due opzioni mutuamente
 	// esclusive, ci stanno comode fianco a fianco invece di impilate,
@@ -273,6 +294,7 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	// dialogo Haiku senza scroll interno.
 	BGroupView* pageCol = new BGroupView();
 	BLayoutBuilder::Group<>(pageCol, B_VERTICAL, 5)
+		.Add(orientBox)
 		.Add(marginsBox)
 		.Add(scaleBox)
 		.Add(orderBox)
@@ -315,6 +337,7 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	optionsTabs->SetExplicitMinSize(BSize(440, B_SIZE_UNSET));
 
 	fPreviewView = new PrintPreviewView();
+	fPreviewView->SetExplicitMinSize(BSize(560, 560));
 
 	fPageLabel = new BStringView("pageLabel", B_TRANSLATE("Nessuna anteprima"));
 	fPrevPageButton = new BButton("prevPage", B_TRANSLATE("‹"), new BMessage(kMsgPrevPage));
@@ -322,8 +345,8 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	fPrevPageButton->SetEnabled(false);
 	fNextPageButton->SetEnabled(false);
 
-	BButton* printButton = new BButton("print", B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS),
-		new BMessage(kMsgPrintLocal));
+	BButton* pdfButton = new BButton("expPdf", B_TRANSLATE("Esporta PDF" B_UTF8_ELLIPSIS), new BMessage('pspf'));
+	BButton* printButton = new BButton("print", B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrintLocal));
 	BButton* applyButton = new BButton("apply", B_TRANSLATE("Applica"), new BMessage(kMsgApplyLocal));
 	applyButton->MakeDefault(true);
 
@@ -342,8 +365,9 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 			.End()
 			.Add(optionsTabs)
 		.End()
-		.AddGroup(B_HORIZONTAL)
+		.AddGroup(B_HORIZONTAL, 8)
 			.AddGlue()
+			.Add(pdfButton)
 			.Add(printButton)
 			.Add(applyButton)
 		.End();
@@ -368,6 +392,11 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	fFooterTextField->SetTarget(this);
 	fTitleRowsField->SetTarget(this);
 	fTitleColsField->SetTarget(this);
+	fPortraitRadio->SetTarget(this);
+	fLandscapeRadio->SetTarget(this);
+	fPrintAreaField->SetTarget(this);
+	fPickAreaBtn->SetTarget(this);
+	fClearAreaBtn->SetTarget(this);
 	fOrderDownRadio->SetTarget(this);
 	fOrderAcrossRadio->SetTarget(this);
 	fPrevPageButton->SetTarget(this);
@@ -376,7 +405,7 @@ PageSetupWindow::PageSetupWindow(BMessenger target)
 	applyButton->SetTarget(this);
 }
 
-void PageSetupWindow::SetValues(const AscdPrintSettings& settings)
+void PageSetupWindow::SetValues(const AscdPrintSettings& settings, const char* printAreaText)
 {
 	BString s;
 	s << settings.marginTopCm;
@@ -439,8 +468,12 @@ void PageSetupWindow::SetValues(const AscdPrintSettings& settings)
 			titles << ":" << lastName;
 	}
 	fTitleColsField->SetText(titles.String());
+	bool isLand = gPrefs ? (gPrefs->GetPrefInt("printLandscape", 0) != 0) : false;
+	fPortraitRadio->SetValue(!isLand ? B_CONTROL_ON : B_CONTROL_OFF);
+	fLandscapeRadio->SetValue(isLand ? B_CONTROL_ON : B_CONTROL_OFF);
 	fOrderDownRadio->SetValue(!settings.pageOrderAcrossFirst ? B_CONTROL_ON : B_CONTROL_OFF);
 	fOrderAcrossRadio->SetValue(settings.pageOrderAcrossFirst ? B_CONTROL_ON : B_CONTROL_OFF);
+	fPrintAreaField->SetText(printAreaText ? printAreaText : "");
 }
 
 void PageSetupWindow::SetPreviewPages(std::vector<BBitmap*> pages)
@@ -532,6 +565,8 @@ BMessage PageSetupWindow::_BuildSettingsMessage(uint32 what) const
 	request.AddString("footerText", fFooterTextField->Text());
 	request.AddBool("pageOrderAcrossFirst",
 		fOrderAcrossRadio->Value() == B_CONTROL_ON);
+	request.AddBool("landscape", fLandscapeRadio->Value() == B_CONTROL_ON);
+	request.AddString("printArea", fPrintAreaField->Text());
 
 	// Titoli di stampa: testo non valido = nessun titolo (0,0), mai valori
 	// a meta' -- gli stessi parser puri dell'impaginazione (vedi sopra).
@@ -588,6 +623,36 @@ void PageSetupWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case 'pspf': {
+			BMessage req = _BuildSettingsMessage(kMsgPageSetupRequest);
+			fTarget.SendMessage(&req);
+			fTarget.SendMessage('expf');
+			break;
+		}
+		case 'pspk': {
+			BMessage req('psrp');
+			req.AddBool("start", true);
+			req.AddMessenger("replyTo", BMessenger(this));
+			fTarget.SendMessage(&req);
+			Hide();
+			break;
+		}
+		case 'psrd': {
+			BString r;
+			if (message->FindString("range", &r) == B_OK)
+				fPrintAreaField->SetText(r.String());
+			if (IsHidden()) Show();
+			Activate();
+			BMessage preview = _BuildSettingsMessage(kMsgPageSetupPreviewRequest);
+			fTarget.SendMessage(&preview);
+			break;
+		}
+		case 'pscl': {
+			fPrintAreaField->SetText("");
+			BMessage preview = _BuildSettingsMessage(kMsgPageSetupPreviewRequest);
+			fTarget.SendMessage(&preview);
+			break;
+		}
 		case kMsgPrintLocal:
 		{
 			BMessage request = _BuildSettingsMessage(kMsgPageSetupPrintRequest);

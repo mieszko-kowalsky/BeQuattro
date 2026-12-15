@@ -71,7 +71,7 @@ public:
 	// prima di mostrare la finestra) -- stesso motivo di
 	// PreferencesWindow::SetValues. Viaggia come struct intera per
 	// restare estendibile a ogni nuova opzione senza cambiare firma.
-	void SetValues(const AscdPrintSettings& settings);
+	void SetValues(const AscdPrintSettings& settings, const char* printAreaText = "");
 
 	// Prende possesso delle bitmap passate (vedi PrintPreviewView::
 	// SetPages) e torna a mostrare la prima pagina -- chiamata da
@@ -106,6 +106,11 @@ private:
 	BTextControl* fTitleColsField;
 	BRadioButton* fOrderDownRadio;
 	BRadioButton* fOrderAcrossRadio;
+	BRadioButton* fPortraitRadio;
+	BRadioButton* fLandscapeRadio;
+	BTextControl* fPrintAreaField;
+	BButton* fPickAreaBtn;
+	BButton* fClearAreaBtn;
 	PrintPreviewView* fPreviewView;
 	BStringView* fPageLabel;
 	BButton* fPrevPageButton;

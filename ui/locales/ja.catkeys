@@ -1,8 +1,9 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	796051457
+1	Japanese	x-vnd.BeQuatro-BeQuatro	3419409276
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
 (nessuno)	MainWindow		(なし)
+Anteprima di stampa…	MainWindow		Print Preview…
 Salva	HyperlinkWindow		保存
 Tutti i bordi	FormatCellsWindow		All borders
 Esegui macro…	MainWindow		マクロの実行…
@@ -16,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		マクロの実行
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		数式セルを目的の値にする、変化させるセルの値を見つけます:
 Conteggio	MainWindow		データの個数
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		数式セルを目的の値にする、変化させるセルの値を見つけます:
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
 Destra	FormatCellsWindow		Right
@@ -47,7 +48,6 @@ Colori tema	NamedStyleWindow		テーマの色
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		このファイルにはVBAマクロが含まれています。マクロはドキュメントへの完全なアクセス権を持つコードを実行できます。ファイルの入手元を信頼できる場合のみ有効にしてください。\n\nこのセッションでマクロを有効にしますか?
 Stampa griglia	PageSetupWindow		枠線を印刷
 Collegamento ipertestuale	MainWindow		ハイパーリンク
-Imposta area di stampa	MainWindow		印刷範囲の設定
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		形式を選択して貼り付け…
@@ -61,6 +61,7 @@ Quanti valori:	ConditionalFormatWindow		値の数:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		行/列の入れ替え
+Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		スペース ( )
 Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		上揃え
@@ -90,7 +91,6 @@ Riempi a destra	MainWindow		右方向へコピー
 Elimina foglio	SheetTabView		シートの削除
 Stampa…	PageSetupWindow		印刷…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
-Cancella area di stampa	MainWindow		印刷範囲のクリア
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
@@ -260,6 +260,7 @@ Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		ヘッダー/フッター
 Virgola (,)	PreferencesWindow		カンマ (,)
+Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		ウォッチ ウィンドウ
 Percentuale	ChartSeriesOptionsWindow		パーセンテージ
 Cella input riga (opzionale):	WhatIfWindow		行の入力セル (省略可):
@@ -273,6 +274,7 @@ di	PageSetupWindow		/
 Applica alla selezione	ConditionalFormatWindow		選択範囲に適用
 Barre orizzontali	ChartWindow		横棒
 Nuovo foglio	MainWindow		新しいシート
+Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		データ範囲 (1 つ以上の分類列、その後に値の列):
@@ -330,7 +332,6 @@ Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		ジャンプ…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
-Titoli da ripetere	PageSetupWindow		印刷タイトル
 Cerca:	FindWindow		検索する文字列:
 Taglia	SheetView		切り取り
 Nome:	NameWindow		名前:
@@ -355,12 +356,13 @@ Commento cella…	SheetView		セルのコメント…
 Minimo	Pivot		最小
 Generale	MainWindow		標準
 Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		目標値を設定するセル (数式を含む必要があります):
 Predefinita	ChartWindow		Default
+Imposta cella (deve contenere una formula):	GoalSeekWindow		目標値を設定するセル (数式を含む必要があります):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		なし
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
+Cancella area di stampa	PageSetupWindow		Clear print area
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P ページ番号、&N 総ページ数、&D 日付
 Cambiando la cella:	GoalSeekWindow		変化させるセル:
 Contiene errori	ConditionalFormatWindow		エラーを含む
@@ -429,7 +431,6 @@ Alte:	PageSetupWindow		縦:
 Lineare	ChartSeriesOptionsWindow		線形
 Conteggio	PreferencesWindow		データの個数
 Applica	ColorWindow		適用
-Imposta pagina…	MainWindow		ページ設定…
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		データバー (最小値 -> 最大値)
 Nessuno	MainWindow		なし
 Cella di destinazione nel foglio:	ChartWindow		挿入先のセル:
@@ -438,7 +439,6 @@ Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in
 Esci	MainWindow		終了
 Foglio protetto	SheetView		保護されたシート
 Conferma password:	PasswordWindow		パスワードの確認:
-Imposta pagina	PageSetupWindow		ページ設定
 Applica	PreferencesWindow		適用
 Prima giù, poi a destra	PageSetupWindow		上から下
 Informazioni su BeQuatro	AboutWindow		About BeQuatro
@@ -454,6 +454,7 @@ Destro:	PageSetupWindow		右:
 Mostra formule	MainWindow		数式の表示
 Inserisci riga	MainWindow		行の挿入
 Somma	PreferencesWindow		合計
+Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		個数
 Modifica commento…	SheetView		コメントの編集…
 Minore di	ConditionalFormatWindow		次の値より小さい
@@ -601,6 +602,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		置換する値 (1 行に 1 つ、範囲と同じ順序):
+Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		小数点の記号:
 Salva	CommentWindow		保存
@@ -624,6 +626,7 @@ Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		目標値が数値ではありません。
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
+Esporta PDF…	PageSetupWindow		Export PDF…
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		文字列を含まない

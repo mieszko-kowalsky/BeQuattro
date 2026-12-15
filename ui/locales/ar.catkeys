@@ -1,8 +1,9 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	796051457
+1	Arabic	x-vnd.BeQuatro-BeQuatro	3419409276
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
 (nessuno)	MainWindow		(بلا)
+Anteprima di stampa…	MainWindow		Print Preview…
 Salva	HyperlinkWindow		حفظ
 Tutti i bordi	FormatCellsWindow		All borders
 Esegui macro…	MainWindow		تشغيل الماكرو…
@@ -16,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		تشغيل الماكرو
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
 Conteggio	MainWindow		العدد
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Destra	FormatCellsWindow		Right
@@ -47,7 +48,6 @@ Colori tema	NamedStyleWindow		ألوان السمة
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		يحتوي هذا الملف على ماكرو VBA. يمكن للماكرو تشغيل تعليمات برمجية بوصول كامل إلى المستند — فعّلها فقط إذا كنت تثق في مصدر هذا الملف.\n\nهل تريد تفعيلها لهذه الجلسة؟
 Stampa griglia	PageSetupWindow		طباعة خطوط الشبكة
 Collegamento ipertestuale	MainWindow		ارتباط تشعبي
-Imposta area di stampa	MainWindow		تعيين منطقة الطباعة
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		لصق خاص…
@@ -61,6 +61,7 @@ Quanti valori:	ConditionalFormatWindow		عدد القيم:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		نقل الصفوف والأعمدة
+Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		مسافة ( )
 Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		محاذاة للأعلى
@@ -90,7 +91,6 @@ Riempi a destra	MainWindow		تعبئة لليمين
 Elimina foglio	SheetTabView		حذف الورقة
 Stampa…	PageSetupWindow		طباعة…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
-Cancella area di stampa	MainWindow		مسح منطقة الطباعة
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
@@ -260,6 +260,7 @@ Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		العناوين
 Virgola (,)	PreferencesWindow		فاصلة (,)
+Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		نافذة المراقبة
 Percentuale	ChartSeriesOptionsWindow		نسبة مئوية
 Cella input riga (opzionale):	WhatIfWindow		خلية إدخال الصف (اختياري):
@@ -273,6 +274,7 @@ di	PageSetupWindow		من
 Applica alla selezione	ConditionalFormatWindow		تطبيق على التحديد
 Barre orizzontali	ChartWindow		أعمدة أفقية
 Nuovo foglio	MainWindow		ورقة جديدة
+Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		نطاق البيانات (عمود فئة واحد أو أكثر، ثم القيمة):
@@ -330,7 +332,6 @@ Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		الانتقال إلى…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
-Titoli da ripetere	PageSetupWindow		العناوين المتكررة
 Cerca:	FindWindow		بحث عن:
 Taglia	SheetView		قص
 Nome:	NameWindow		الاسم:
@@ -355,12 +356,13 @@ Commento cella…	SheetView		تعليق الخلية…
 Minimo	Pivot		الحد الأدنى
 Generale	MainWindow		عام
 Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
 Predefinita	ChartWindow		Default
+Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		بلا
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
+Cancella area di stampa	PageSetupWindow		Clear print area
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
 Cambiando la cella:	GoalSeekWindow		بتغيير الخلية:
 Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
@@ -429,7 +431,6 @@ Alte:	PageSetupWindow		ارتفاعًا:
 Lineare	ChartSeriesOptionsWindow		خطي
 Conteggio	PreferencesWindow		العدد
 Applica	ColorWindow		تطبيق
-Imposta pagina…	MainWindow		إعداد الصفحة…
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		شريط البيانات (الحد الأدنى -> الحد الأقصى)
 Nessuno	MainWindow		بلا
 Cella di destinazione nel foglio:	ChartWindow		خلية الوجهة في الورقة:
@@ -438,7 +439,6 @@ Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in
 Esci	MainWindow		إنهاء
 Foglio protetto	SheetView		ورقة محمية
 Conferma password:	PasswordWindow		تأكيد كلمة المرور:
-Imposta pagina	PageSetupWindow		إعداد الصفحة
 Applica	PreferencesWindow		تطبيق
 Prima giù, poi a destra	PageSetupWindow		لأسفل ثم لليمين
 Informazioni su BeQuatro	AboutWindow		About BeQuatro
@@ -454,6 +454,7 @@ Destro:	PageSetupWindow		يمين:
 Mostra formule	MainWindow		إظهار الصيغ
 Inserisci riga	MainWindow		إدراج صف
 Somma	PreferencesWindow		المجموع
+Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		العدد
 Modifica commento…	SheetView		تحرير التعليق…
 Minore di	ConditionalFormatWindow		أصغر من
@@ -601,6 +602,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		القيم البديلة (قيمة واحدة لكل صف، بنفس ترتيب النطاق):
+Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		الفاصلة العشرية:
 Salva	CommentWindow		حفظ
@@ -624,6 +626,7 @@ Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
+Esporta PDF…	PageSetupWindow		Export PDF…
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص

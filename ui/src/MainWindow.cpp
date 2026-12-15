@@ -1271,11 +1271,10 @@ MainWindow::MainWindow()
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("OpenDocument (.ods)"), new BMessage(kMsgSaveAsOds), kIconSave));
 	fileMenu->AddItem(new SubIconMenuItem(saveAsMenu, IconCatalog::Render(kIconSave)));
 	fileMenu->AddSeparatorItem();
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Imposta pagina" B_UTF8_ELLIPSIS), new BMessage(kMsgPageSetup), kIconPrint));
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Imposta area di stampa"), new BMessage(kMsgSetPrintArea), kIconPrint));
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Cancella area di stampa"), new BMessage(kMsgClearPrintArea), kIconDelete));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta CSV" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCsvExport), kIconSave));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta PDF" B_UTF8_ELLIPSIS), new BMessage(kMsgExportPdf), kIconPrint));
+	fileMenu->AddSeparatorItem();
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Anteprima di stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPageSetup), kIconPrint));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPreferences), kIconValidate));
@@ -4814,7 +4813,8 @@ void MainWindow::ShowPageSetupWindow()
 	// BView interne di PageSetupWindow, che vive sul proprio thread.
 	if (fPageSetupWindow->Lock())
 	{
-		fPageSetupWindow->SetValues(settings);
+		char paBuf[64] = ""; PrintAreaText(paBuf, sizeof(paBuf));
+		fPageSetupWindow->SetValues(settings, paBuf);
 		fPageSetupWindow->SetPreviewPages(pages);
 		fPageSetupWindow->Unlock();
 	}
@@ -7888,25 +7888,9 @@ std::vector<BBitmap*> MainWindow::GeneratePrintPreviewPages(const AscdPrintSetti
 	// (sincrono) col print_server. L'anteprima riflette percio' la
 	// stampante predefinita vera, senza mai disturbare l'utente con un
 	// dialogo solo per aggiornarla mentre modifica margini/scala.
-	BPrintJob previewJob("BeQuatro (anteprima)");
-	BRect printableRect = previewJob.PrintableRect();
+	bool isLand = gPrefs ? (gPrefs->GetPrefInt("printLandscape", 0) != 0) : false;
+	BRect printableRect = isLand ? BRect(0, 0, 842, 595) : BRect(0, 0, 595, 842);
 	int32 xDPI = 72, yDPI = 72;
-	previewJob.GetResolution(&xDPI, &yDPI);
-	if (printableRect.Width() <= 0 || printableRect.Height() <= 0
-		|| xDPI <= 0 || yDPI <= 0)
-	{
-		// Nessuna stampante predefinita (print_server senza default:
-		// PrintableRect non valido e risoluzione spazzatura, verificato
-		// dal vivo su una macchina senza stampanti) -- invece di restare
-		// su "Nessuna anteprima", si ripiega su un A4 a 72dpi, come
-		// Excel/LibreOffice che l'anteprima la mostrano sempre anche
-		// senza stampanti. Vale SOLO per l'anteprima: la stampa vera passa
-		// comunque dal dialogo di sistema (BPrintJob::ConfigJob in
-		// PrintDocument) e usa la stampante scelta li'.
-		printableRect.Set(0, 0, 595, 842); // A4 a 72dpi (210x297mm)
-		xDPI = 72;
-		yDPI = 72;
-	}
 
 	float headerW, headerH, footerH;
 	PrintBandHeights(settings, fSheetView, &headerW, &headerH, &footerH);
@@ -7934,7 +7918,7 @@ std::vector<BBitmap*> MainWindow::GeneratePrintPreviewPages(const AscdPrintSetti
 	// di pixel per lo schermo -- indipendente dalla risoluzione di
 	// stampa, la proporzione (larghezza/altezza) resta comunque quella
 	// vera.
-	const float kPreviewWidth = 500.0f;
+	const float kPreviewWidth = 920.0f;
 	float previewDeviceScale = kPreviewWidth / printableRect.Width();
 	float previewHeight = printableRect.Height() * previewDeviceScale;
 
@@ -9006,7 +8990,7 @@ void MainWindow::MessageReceived(BMessage* message)
 			PdfSheetData pdf; pdf.title = fDocumentName; pdf.showGrid = settings.printGrid;
 			float totW = 0.0f;
 			for (int c = b.left; c <= b.right; c++) { float w = fSheetView->ColumnWidth(c); pdf.colWidths.push_back(w); totW += w; }
-			pdf.landscape = (totW > 540.0f);
+			pdf.landscape = gPrefs ? (gPrefs->GetPrefInt("printLandscape", 0) != 0) : (totW > 540.0f);
 			for (int r = b.top; r <= b.bottom; r++) {
 				if (fSheetView->IsRowHidden(r)) continue;
 				pdf.rowHeights.push_back(22.0f);
@@ -9111,6 +9095,13 @@ void MainWindow::MessageReceived(BMessage* message)
 			PrintDocument();
 			break;
 
+		case 'psrp': {
+			bool start = true; message->FindBool("start", &start);
+			BMessenger replyTo; message->FindMessenger("replyTo", &replyTo);
+			if (start && replyTo.IsValid()) fSheetView->StartRangePicker(replyTo, 'psrd');
+			else fSheetView->CancelRangePicker();
+			break;
+		}
 		case kMsgPageSetup:
 			ShowPageSetupWindow();
 			break;
@@ -10429,8 +10420,19 @@ void MainWindow::MessageReceived(BMessage* message)
 			message->FindString("footerText", &footerText);
 			settings.printHeaderText = headerText ? headerText : "";
 			settings.printFooterText = footerText ? footerText : "";
-			bool acrossFirst = false;
+			bool acrossFirst = false, isLand = false;
 			message->FindBool("pageOrderAcrossFirst", &acrossFirst);
+			message->FindBool("landscape", &isLand);
+			if (gPrefs) gPrefs->SetPrefInt("printLandscape", isLand ? 1 : 0);
+			BString paStr;
+			if (message->FindString("printArea", &paStr) == B_OK && fActiveSheetIndex >= 0 && fActiveSheetIndex < (int)fSheets.size()) {
+				range paRng;
+				if (paStr.Length() > 0 && ParseRangeRef(paStr.String(), paRng)) {
+					fSheets[fActiveSheetIndex].hasPrintArea = true; fSheets[fActiveSheetIndex].printArea = paRng;
+				} else {
+					fSheets[fActiveSheetIndex].hasPrintArea = false;
+				}
+			}
 			settings.pageOrderAcrossFirst = acrossFirst;
 			// Titoli validati come in lettura: intervallo non valido =
 			// nessun titolo (i campi del dialogo passano gia' per i
@@ -10490,8 +10492,19 @@ void MainWindow::MessageReceived(BMessage* message)
 			message->FindString("footerText", &footerText);
 			settings.printHeaderText = headerText ? headerText : "";
 			settings.printFooterText = footerText ? footerText : "";
-			bool acrossFirst = false;
+			bool acrossFirst = false, isLand = false;
 			message->FindBool("pageOrderAcrossFirst", &acrossFirst);
+			message->FindBool("landscape", &isLand);
+			if (gPrefs) gPrefs->SetPrefInt("printLandscape", isLand ? 1 : 0);
+			BString paStr;
+			if (message->FindString("printArea", &paStr) == B_OK && fActiveSheetIndex >= 0 && fActiveSheetIndex < (int)fSheets.size()) {
+				range paRng;
+				if (paStr.Length() > 0 && ParseRangeRef(paStr.String(), paRng)) {
+					fSheets[fActiveSheetIndex].hasPrintArea = true; fSheets[fActiveSheetIndex].printArea = paRng;
+				} else {
+					fSheets[fActiveSheetIndex].hasPrintArea = false;
+				}
+			}
 			settings.pageOrderAcrossFirst = acrossFirst;
 			// Titoli validati come in lettura: intervallo non valido =
 			// nessun titolo (i campi del dialogo passano gia' per i
@@ -10551,8 +10564,19 @@ void MainWindow::MessageReceived(BMessage* message)
 			message->FindString("footerText", &footerText);
 			settings.printHeaderText = headerText ? headerText : "";
 			settings.printFooterText = footerText ? footerText : "";
-			bool acrossFirst = false;
+			bool acrossFirst = false, isLand = false;
 			message->FindBool("pageOrderAcrossFirst", &acrossFirst);
+			message->FindBool("landscape", &isLand);
+			if (gPrefs) gPrefs->SetPrefInt("printLandscape", isLand ? 1 : 0);
+			BString paStr;
+			if (message->FindString("printArea", &paStr) == B_OK && fActiveSheetIndex >= 0 && fActiveSheetIndex < (int)fSheets.size()) {
+				range paRng;
+				if (paStr.Length() > 0 && ParseRangeRef(paStr.String(), paRng)) {
+					fSheets[fActiveSheetIndex].hasPrintArea = true; fSheets[fActiveSheetIndex].printArea = paRng;
+				} else {
+					fSheets[fActiveSheetIndex].hasPrintArea = false;
+				}
+			}
 			settings.pageOrderAcrossFirst = acrossFirst;
 			// Titoli validati come in lettura: intervallo non valido =
 			// nessun titolo (i campi del dialogo passano gia' per i

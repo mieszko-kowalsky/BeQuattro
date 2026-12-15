@@ -1,8 +1,9 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	796051457
+1	Russian	x-vnd.BeQuatro-BeQuatro	3419409276
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
 (nessuno)	MainWindow		(нет)
+Anteprima di stampa…	MainWindow		Print Preview…
 Salva	HyperlinkWindow		Сохранить
 Tutti i bordi	FormatCellsWindow		All borders
 Esegui macro…	MainWindow		Выполнить макрос…
@@ -16,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Выполнить макрос
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Найдите значение изменяемой ячейки, которое приводит ячейку формулы к нужному значению:
 Conteggio	MainWindow		Счёт
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Найдите значение изменяемой ячейки, которое приводит ячейку формулы к нужному значению:
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
 Destra	FormatCellsWindow		Right
@@ -47,7 +48,6 @@ Colori tema	NamedStyleWindow		Цвета темы
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		Этот файл содержит VBA-макросы. Макросы могут выполнять код с полным доступом к документу — включайте их только если вы доверяете источнику этого файла.\n\nВключить макросы для этого сеанса?
 Stampa griglia	PageSetupWindow		Печатать сетку
 Collegamento ipertestuale	MainWindow		Гиперссылка
-Imposta area di stampa	MainWindow		Задать область печати
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		Специальная вставка…
@@ -61,6 +61,7 @@ Quanti valori:	ConditionalFormatWindow		Сколько значений:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		Транспонировать строки и столбцы
+Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		Пробел ( )
 Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		По верхнему краю
@@ -90,7 +91,6 @@ Riempi a destra	MainWindow		Заполнить вправо
 Elimina foglio	SheetTabView		Удалить лист
 Stampa…	PageSetupWindow		Печать…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
-Cancella area di stampa	MainWindow		Очистить область печати
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
@@ -260,6 +260,7 @@ Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		Заголовки
 Virgola (,)	PreferencesWindow		Запятая (,)
+Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		Окно контрольных значений
 Percentuale	ChartSeriesOptionsWindow		Процент
 Cella input riga (opzionale):	WhatIfWindow		Ячейка ввода строки (необязательно):
@@ -273,6 +274,7 @@ di	PageSetupWindow		из
 Applica alla selezione	ConditionalFormatWindow		Применить к выделению
 Barre orizzontali	ChartWindow		Линейчатая
 Nuovo foglio	MainWindow		Новый лист
+Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		Диапазон данных (один или более столбцов категории, затем значение):
@@ -330,7 +332,6 @@ Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		Перейти…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
-Titoli da ripetere	PageSetupWindow		Сквозные строки/столбцы
 Cerca:	FindWindow		Поиск:
 Taglia	SheetView		Вырезать
 Nome:	NameWindow		Имя:
@@ -355,12 +356,13 @@ Commento cella…	SheetView		Примечание к ячейке…
 Minimo	Pivot		Минимум
 Generale	MainWindow		Общий
 Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		Установить в ячейке (должна содержать формулу):
 Predefinita	ChartWindow		Default
+Imposta cella (deve contenere una formula):	GoalSeekWindow		Установить в ячейке (должна содержать формулу):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		Нет
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
+Cancella area di stampa	PageSetupWindow		Clear print area
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P страница, &N всего страниц, &D дата
 Cambiando la cella:	GoalSeekWindow		Изменяя значение ячейки:
 Contiene errori	ConditionalFormatWindow		Содержит ошибки
@@ -429,7 +431,6 @@ Alte:	PageSetupWindow		По высоте:
 Lineare	ChartSeriesOptionsWindow		Линейная
 Conteggio	PreferencesWindow		Счёт
 Applica	ColorWindow		Применить
-Imposta pagina…	MainWindow		Параметры страницы…
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		Гистограмма данных (минимум -> максимум)
 Nessuno	MainWindow		Нет
 Cella di destinazione nel foglio:	ChartWindow		Целевая ячейка на листе:
@@ -438,7 +439,6 @@ Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in
 Esci	MainWindow		Выход
 Foglio protetto	SheetView		Защищённый лист
 Conferma password:	PasswordWindow		Подтверждение пароля:
-Imposta pagina	PageSetupWindow		Параметры страницы
 Applica	PreferencesWindow		Применить
 Prima giù, poi a destra	PageSetupWindow		Сверху вниз, затем поперёк
 Informazioni su BeQuatro	AboutWindow		About BeQuatro
@@ -454,6 +454,7 @@ Destro:	PageSetupWindow		Правое:
 Mostra formule	MainWindow		Показать формулы
 Inserisci riga	MainWindow		Вставить строку
 Somma	PreferencesWindow		Сумма
+Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		Счёт
 Modifica commento…	SheetView		Изменить примечание…
 Minore di	ConditionalFormatWindow		Меньше чем
@@ -601,6 +602,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Заменяющие значения (по одному на строку, в том же порядке, что и диапазон):
+Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		Разделитель дробной части:
 Salva	CommentWindow		Сохранить
@@ -624,6 +626,7 @@ Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		Целевое значение не является числом.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
+Esporta PDF…	PageSetupWindow		Export PDF…
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Не содержит текст

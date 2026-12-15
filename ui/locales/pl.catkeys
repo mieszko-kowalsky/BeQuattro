@@ -1,8 +1,9 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	796051457
+1	Polish	x-vnd.BeQuatro-BeQuatro	3419409276
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
 (nessuno)	MainWindow		(brak)
+Anteprima di stampa…	MainWindow		Podgląd wydruku…
 Salva	HyperlinkWindow		Zapisz
 Tutti i bordi	FormatCellsWindow		Wszystkie krawędzie
 Esegui macro…	MainWindow		Uruchom makro…
@@ -16,8 +17,8 @@ Pastello	ChartWindow		Pastelowa
 Data odierna	MainWindow		Bieżąca data (Ctrl+;)
 Grassetto	FormatCellsWindow		Pogrubienie
 Esegui macro	MainWindow		Uruchom makro
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Znajdź wartość komórki zmienianej, która doprowadzi komórkę z formułą do żądanej wartości:
 Conteggio	MainWindow		Licznik
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Znajdź wartość komórki zmienianej, która doprowadzi komórkę z formułą do żądanej wartości:
 Spesso	FormatCellsWindow		Gruba
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
 Destra	FormatCellsWindow		Do prawej
@@ -47,7 +48,6 @@ Colori tema	NamedStyleWindow		Kolory motywu
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		Ten plik zawiera makra VBA. Makra mogą wykonywać kod z pełnym dostępem do dokumentu: włącz je tylko wtedy, gdy ufasz źródłu pliku.\n\nCzy chcesz włączyć je w tej sesji?
 Stampa griglia	PageSetupWindow		Drukuj linie siatki
 Collegamento ipertestuale	MainWindow		Hiperłącze
-Imposta area di stampa	MainWindow		Ustaw obszar wydruku
 Virgola (,)	CsvExportWindow		Przecinek (,)
 Gli appunti non contengono testo.	MainWindow		Schowek nie zawiera tekstu.
 Incolla speciale…	MainWindow		Wklej specjalnie…
@@ -61,6 +61,7 @@ Quanti valori:	ConditionalFormatWindow		Ile wartości:
 Scientifico	FormatCellsWindow		Naukowy
 Inserisci esempio	MacroEditorWindow		Wstaw przykład
 Trasponi righe e colonne	PasteSpecialWindow		Transponuj wiersze i kolumny
+Anteprima di stampa	PageSetupWindow		Podgląd wydruku
 Spazio ( )	PreferencesWindow		Spacja ( )
 Spazio	CsvImportWindow		Spacja
 Allinea in alto	SheetView		Wyrównaj do góry
@@ -90,7 +91,6 @@ Riempi a destra	MainWindow		Wypełnij w prawo
 Elimina foglio	SheetTabView		Usuń arkusz
 Stampa…	PageSetupWindow		Drukuj…
 Usa separatore migliaia	FormatCellsWindow		Użyj separatora tysięcy (1 000)
-Cancella area di stampa	MainWindow		Wyczyść obszar wydruku
 Sinistra	FormatCellsWindow		Do lewej
 Usate di recente	FunctionWizardWindow		Ostatnio używane
 Separatore:	CsvImportWindow		Separator:
@@ -260,6 +260,7 @@ Formato celle	FormatCellsWindow		Formatuj komórki
 Vista	PreferencesWindow		Widok i pasek stanu
 Intestazioni	PageSetupWindow		Nagłówki
 Virgola (,)	PreferencesWindow		Przecinek (,)
+Area di stampa:	PageSetupWindow		Obszar wydruku:
 Finestra di controllo	WatchWindow		Okno czujki
 Percentuale	ChartSeriesOptionsWindow		Procentowy
 Cella input riga (opzionale):	WhatIfWindow		Wierszowa komórka wejściowa (opcjonalnie):
@@ -273,6 +274,7 @@ di	PageSetupWindow		z
 Applica alla selezione	ConditionalFormatWindow		Zastosuj do zaznaczenia
 Barre orizzontali	ChartWindow		Słupkowy poziomy
 Nuovo foglio	MainWindow		Nowy arkusz
+Area e titoli di stampa	PageSetupWindow		Obszar i tytuły wydruku
 (Seleziona tutto)	AutoFilterWindow		(Zaznacz wszystko)
 In basso	FormatCellsWindow		Do dołu
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		Zakres danych (jedna lub więcej kolumn kategorii, a następnie wartość):
@@ -330,7 +332,6 @@ Logica	FunctionWizardWindow		Logiczne
 Vai a…	MainWindow		Przejdź do…
 Editor macro VBA	MainWindow		Edytor makr VBA
 Considera separatori consecutivi come uno solo	DataToolsWindows		Traktuj kolejne separatory jako jeden
-Titoli da ripetere	PageSetupWindow		Powtarzane tytuły
 Cerca:	FindWindow		Szukaj:
 Taglia	SheetView		Wytnij
 Nome:	NameWindow		Nazwa:
@@ -355,12 +356,13 @@ Commento cella…	SheetView		Komentarz komórki…
 Minimo	Pivot		Minimum
 Generale	MainWindow		Ogólne
 Categoria:	FormatCellsWindow		Kategoria:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		Ustaw komórkę (musi zawierać formułę):
 Predefinita	ChartWindow		Domyślna
+Imposta cella (deve contenere una formula):	GoalSeekWindow		Ustaw komórkę (musi zawierać formułę):
 Bordi e sfondo	FormatCellsWindow		Obramowanie i tło
 Nessuno	CsvExportWindow		Brak
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Zmniejsz miejsca dziesiętne
+Cancella area di stampa	PageSetupWindow		Wyczyść obszar wydruku
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P strona, &N liczba stron, &D data
 Cambiando la cella:	GoalSeekWindow		Zmieniając komórkę:
 Contiene errori	ConditionalFormatWindow		Zawiera błędy
@@ -429,7 +431,6 @@ Alte:	PageSetupWindow		Na wysokość:
 Lineare	ChartSeriesOptionsWindow		Liniowa
 Conteggio	PreferencesWindow		Licznik
 Applica	ColorWindow		Zastosuj
-Imposta pagina…	MainWindow		Ustawienia strony…
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		Pasek danych (minimum -> maksimum)
 Nessuno	MainWindow		Brak
 Cella di destinazione nel foglio:	ChartWindow		Komórka docelowa w arkuszu:
@@ -438,7 +439,6 @@ Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in
 Esci	MainWindow		Zakończ
 Foglio protetto	SheetView		Arkusz chroniony
 Conferma password:	PasswordWindow		Potwierdź hasło:
-Imposta pagina	PageSetupWindow		Ustawienia strony
 Applica	PreferencesWindow		Zastosuj
 Prima giù, poi a destra	PageSetupWindow		Najpierw w dół, potem w prawo
 Informazioni su BeQuatro	AboutWindow		O programie BeQuatro
@@ -454,6 +454,7 @@ Destro:	PageSetupWindow		Prawy:
 Mostra formule	MainWindow		Pokaż formuły
 Inserisci riga	MainWindow		Wstaw wiersz
 Somma	PreferencesWindow		Suma
+Seleziona area di stampa sul foglio	PageSetupWindow		Wybierz obszar wydruku myszką na arkuszu
 Conteggio	Pivot		Licznik
 Modifica commento…	SheetView		Edytuj komentarz…
 Minore di	ConditionalFormatWindow		Mniejsze niż
@@ -601,6 +602,7 @@ Sottolineato	FormatCellsWindow		Podkreślenie
 Valuta	FormatCellsWindow		Waluta
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		Kod VBA (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Wartości zastępcze (po jednej w wierszu, w kolejności zakresu):
+Orientamento	PageSetupWindow		Orientacja strony
 Rileva numeri e date	CsvImportWindow		Rozpoznawaj liczby i daty
 Separatore decimale:	PreferencesWindow		Separator dziesiętny:
 Salva	CommentWindow		Zapisz
@@ -624,6 +626,7 @@ Applica	AutoFilterWindow		Zastosuj
 Il valore obiettivo non e' un numero.	MainWindow		Wartość docelowa nie jest liczbą.
 Brak wypełnienia	ColorWindow		Brak wypełnienia
 Codifica:	CsvImportWindow		Kodowanie:
+Esporta PDF…	PageSetupWindow		Eksportuj PDF…
 Altro:	DataToolsWindows		Inny:
 Inserisci funzione (fx)…	MainWindow		Wstaw funkcję (fx)…
 Non contiene testo	ConditionalFormatWindow		Nie zawiera tekstu

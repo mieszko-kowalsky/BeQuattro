@@ -1,8 +1,9 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	796051457
+1	Korean	x-vnd.BeQuatro-BeQuatro	3419409276
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
 (nessuno)	MainWindow		(없음)
+Anteprima di stampa…	MainWindow		Print Preview…
 Salva	HyperlinkWindow		저장
 Tutti i bordi	FormatCellsWindow		All borders
 Esegui macro…	MainWindow		매크로 실행…
@@ -16,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		매크로 실행
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
 Conteggio	MainWindow		개수
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		숫자 비교(연산자 참조)
 Destra	FormatCellsWindow		Right
@@ -47,7 +48,6 @@ Colori tema	NamedStyleWindow		테마 색
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		이 파일에는 VBA 매크로가 포함되어 있습니다. 매크로는 문서에 대한 전체 액세스 권한으로 코드를 실행할 수 있습니다. 파일의 출처를 신뢰하는 경우에만 활성화하세요.\n\n이번 세션에서 매크로를 활성화하시겠습니까?
 Stampa griglia	PageSetupWindow		눈금선 인쇄
 Collegamento ipertestuale	MainWindow		하이퍼링크
-Imposta area di stampa	MainWindow		인쇄 영역 설정
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		선택하여 붙여넣기…
@@ -61,6 +61,7 @@ Quanti valori:	ConditionalFormatWindow		값 개수:
 Scientifico	FormatCellsWindow		Scientific
 Inserisci esempio	MacroEditorWindow		Insert example
 Trasponi righe e colonne	PasteSpecialWindow		행/열 바꿈
+Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		공백 ( )
 Spazio	CsvImportWindow		Space
 Allinea in alto	SheetView		위쪽 맞춤
@@ -90,7 +91,6 @@ Riempi a destra	MainWindow		오른쪽으로 채우기
 Elimina foglio	SheetTabView		시트 삭제
 Stampa…	PageSetupWindow		인쇄…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
-Cancella area di stampa	MainWindow		인쇄 영역 해제
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
@@ -260,6 +260,7 @@ Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		머리글/바닥글
 Virgola (,)	PreferencesWindow		쉼표 (,)
+Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		조사식 창
 Percentuale	ChartSeriesOptionsWindow		백분율
 Cella input riga (opzionale):	WhatIfWindow		행 입력 셀(선택 사항):
@@ -273,6 +274,7 @@ di	PageSetupWindow		/
 Applica alla selezione	ConditionalFormatWindow		선택 영역에 적용
 Barre orizzontali	ChartWindow		가로 막대형
 Nuovo foglio	MainWindow		새 시트
+Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		데이터 범위(범주 열 하나 이상, 그다음 값 열):
@@ -330,7 +332,6 @@ Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		이동…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
-Titoli da ripetere	PageSetupWindow		인쇄 제목
 Cerca:	FindWindow		찾을 내용:
 Taglia	SheetView		잘라내기
 Nome:	NameWindow		이름:
@@ -355,12 +356,13 @@ Commento cella…	SheetView		셀 메모…
 Minimo	Pivot		최소
 Generale	MainWindow		일반
 Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
 Predefinita	ChartWindow		Default
+Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		없음
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
+Cancella area di stampa	PageSetupWindow		Clear print area
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P 페이지 번호, &N 전체 페이지 수, &D 날짜
 Cambiando la cella:	GoalSeekWindow		값을 바꿀 셀:
 Contiene errori	ConditionalFormatWindow		오류 포함
@@ -429,7 +431,6 @@ Alte:	PageSetupWindow		용지 높이:
 Lineare	ChartSeriesOptionsWindow		선형
 Conteggio	PreferencesWindow		개수
 Applica	ColorWindow		적용
-Imposta pagina…	MainWindow		페이지 설정…
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		데이터 막대(최소값 -> 최대값)
 Nessuno	MainWindow		없음
 Cella di destinazione nel foglio:	ChartWindow		시트에 삽입할 셀:
@@ -438,7 +439,6 @@ Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in
 Esci	MainWindow		종료
 Foglio protetto	SheetView		보호된 시트
 Conferma password:	PasswordWindow		비밀번호 확인:
-Imposta pagina	PageSetupWindow		페이지 설정
 Applica	PreferencesWindow		적용
 Prima giù, poi a destra	PageSetupWindow		열 우선
 Informazioni su BeQuatro	AboutWindow		About BeQuatro
@@ -454,6 +454,7 @@ Destro:	PageSetupWindow		오른쪽:
 Mostra formule	MainWindow		수식 표시
 Inserisci riga	MainWindow		행 삽입
 Somma	PreferencesWindow		합계
+Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		개수
 Modifica commento…	SheetView		메모 편집…
 Minore di	ConditionalFormatWindow		다음 값보다 작음
@@ -601,6 +602,7 @@ Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
 Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		대체 값(한 줄에 하나, 범위와 같은 순서):
+Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		소수점 기호:
 Salva	CommentWindow		저장
@@ -624,6 +626,7 @@ Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		목표값이 숫자가 아닙니다.
 Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
+Esporta PDF…	PageSetupWindow		Export PDF…
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		텍스트 포함 안 함

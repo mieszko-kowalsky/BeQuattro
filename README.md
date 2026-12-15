@@ -52,7 +52,7 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Tabbed Preferences dialog (`BTabView`):** Reorganized `PreferencesWindow` into three clean tabs (*General*, *Format & Numbers*, and *View & Status Bar* with a two-column status-bar statistics grid).
 
-* **Refined Page Setup dialog layout (`PageSetupWindow`):** Widened the options tab pane to `440 px` and stacked page-order radio buttons vertically so multi-word translations (`Na wysokość`, `Najpierw w prawo, potem w dół`) never clip.
+* **Refined Page Setup dialog layout (`PageSetupWindow`):** Redesigned into a full-size **Print Preview & Page Setup** window (`1140×700`) with high-resolution (`920 px`) live page preview, *Portrait / Landscape* page orientation selector, direct *Export PDF…* button, and stacked page-order options.
 
 * **Format Painter & quick number-format toolbar buttons:** Added one-click *Format Painter* (copies `CellStyle` across any target selection with Undo/Redo support), *Thousands Separator*, *Increase Decimal*, and *Decrease Decimal* buttons.
 
