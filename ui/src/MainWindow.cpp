@@ -586,9 +586,6 @@ static const ToolbarButtonDef kRulesToolbarButtons[] = {
 static const ToolbarButtonDef kNumberToolbarButtons[] = {
 	{ "toolAutoSum", B_TRANSLATE_MARK("Somma automatica"), kMsgAutoSum, &kIconAutoSum },
 	{ "toolCurrency", B_TRANSLATE_MARK("Valuta"), kMsgSetFormat, &kIconCurrency, "format", eCurrency },
-	{ "toolThousand", B_TRANSLATE_MARK("Separatore migliaia"), kMsgThousandSep, NULL, NULL, 0, NULL, DrawThousandIcon },
-	{ "toolIncDec", B_TRANSLATE_MARK("Aumenta decimali"), kMsgIncDecimals, NULL, NULL, 0, NULL, DrawIncDecIcon },
-	{ "toolDecDec", B_TRANSLATE_MARK("Diminuisci decimali"), kMsgDecDecimals, NULL, NULL, 0, NULL, DrawDecDecIcon },
 };
 
 // Stessi comandi dei BMenuItem del menu Formato piu' sotto in questo
@@ -8535,6 +8532,7 @@ void MainWindow::CommitFormulaBar()
 	}
 	RecalculateActiveWorkbook(&sel);
 	fSheetView->Invalidate();
+	MarkModified();
 	SetCellMode(false);
 	fSheetView->MakeFocus(true);
 }
@@ -9089,7 +9087,7 @@ void MainWindow::MessageReceived(BMessage* message)
 				for (int c = sel.left; c <= sel.right; c++) {
 					cell cc(c, r); CellStyle cs; fDoc->GetCellStyle(cc, cs);
 					CFormatter cf(cs.fFormat);
-					int kind = cf.FormatID(); int digs = cf.Digits(); bool com = cf.Commas();
+					int kind = cs.fFormat & 0x000F; int digs = cf.Digits(); bool com = cf.Commas();
 					if (message->what == kMsgThousandSep) {
 						if (kind == eGeneral) kind = eFixed;
 						com = !com;
@@ -9100,7 +9098,7 @@ void MainWindow::MessageReceived(BMessage* message)
 						if (kind == eGeneral) { kind = eFixed; digs = 1; }
 						else digs = std::max(0, digs - 1);
 					}
-					cs.fFormat = CFormatter(kind, digs, com).OldFormatID();
+					cs.fFormat = CFormatter(kind, digs, com).FormatID();
 					fDoc->SetCellStyle(cc, cs);
 				}
 			}

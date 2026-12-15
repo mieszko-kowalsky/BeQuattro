@@ -219,6 +219,7 @@ void BorderWindow::MessageReceived(BMessage* message)
 			rgb_color color = fColorControl->ValueAsColor();
 			request.AddData("color", B_RGB_COLOR_TYPE, &color, sizeof(rgb_color));
 			fTarget.SendMessage(&request);
+			Hide();
 			return;
 		}
 	}

@@ -3289,15 +3289,28 @@ BString SheetView::FormattedCellText(cell c)
 		// locale default instead of being forced to zero decimals.
 		BNumberFormat numberFormat;
 		CFormatter cf(cs.fFormat);
-		if (cf.Digits() > 0)
-			numberFormat.SetPrecision(cf.Digits());
-		if (formatKind == eCurrency)
+		int digs = cf.Digits();
+		bool commas = cf.Commas();
+		if (formatKind == eCurrency) {
+			numberFormat.SetPrecision(digs > 0 ? digs : 2);
 			fmtErr = numberFormat.FormatMonetary(formatted, (double)val);
-		else if (formatKind == ePercent)
+		} else if (formatKind == ePercent) {
+			numberFormat.SetPrecision(digs);
 			fmtErr = numberFormat.FormatPercent(formatted, (double)val);
-		else
+		} else if (formatKind == eFixed) {
+			if (commas) {
+				numberFormat.SetPrecision(digs);
+				fmtErr = numberFormat.Format(formatted, (double)val);
+			} else {
+				char numBuf[128];
+				snprintf(numBuf, sizeof(numBuf), "%.*f", digs, (double)val);
+				formatted = numBuf;
+				if (gDecimalPoint != '.') formatted.ReplaceAll('.', gDecimalPoint);
+				fmtErr = B_OK;
+			}
+		} else {
 			fmtErr = numberFormat.Format(formatted, (double)val);
-
+		}
 		if (fmtErr == B_OK && formatted.Length() > 0)
 			return formatted;
 	}
