@@ -1,4 +1,4 @@
-1	German	x-vnd.BeQuatro-BeQuatro	3419409276
+1	German	x-vnd.BeQuatro-BeQuatro	2381065671
 Password	PasswordWindow		Passwort
 Intestazione/piè di pagina	PageSetupWindow		Kopf-/Fußzeile
 Modifica	MainWindow		Bearbeiten
@@ -17,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Makro ausführen
-Conteggio	MainWindow		Anzahl
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Findet den Wert der veränderbaren Zelle, der die Formelzelle auf den gewünschten Wert bringt:
+Conteggio	MainWindow		Anzahl
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Numerischer Vergleich (siehe Operator)
 Destra	FormatCellsWindow		Right
@@ -201,6 +201,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		Serialisierung des Dokuments fehlgeschlagen.
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		Semikolon (;)
+Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		Die Datei konnte nicht erstellt werden.
 Disabilita	MainWindow		Deaktivieren
 Percentuale:	PageSetupWindow		Prozent:
@@ -264,10 +265,12 @@ Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		Überwachungsfenster
 Percentuale	ChartSeriesOptionsWindow		Prozent
 Cella input riga (opzionale):	WhatIfWindow		Zeilen-Eingabezelle (optional):
+Ordina	MultiSortWindow		Sort
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		Trendlinie:
 Domyślny kolor obramowania	ColorWindow		Default border color
+Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		Beginnt mit
 Simbolo valuta:	PreferencesWindow		Währungssymbol:
 di	PageSetupWindow		von
@@ -328,6 +331,7 @@ Salva	MacroEditorWindow		Save
 Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
+La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		Gehe zu…
 Editor macro VBA	MainWindow		VBA macro editor
@@ -356,8 +360,8 @@ Commento cella…	SheetView		Zellkommentar…
 Minimo	Pivot		Minimum
 Generale	MainWindow		Allgemein
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Zielzelle (muss eine Formel enthalten):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		Keine
 ›	PageSetupWindow		›
@@ -392,6 +396,7 @@ Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		Maximum
 Apertura del file in corso...	MainWindow		Datei wird geöffnet...
 Formato	MainWindow		Format
+Annulla	MultiSortWindow		Abbrechen
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		Wert:
 Margini	PageSetupWindow		Seitenränder
@@ -449,6 +454,7 @@ Minimo	MainWindow		Minimum
 Famiglia carattere	MainWindow		Schriftart
 Applica	BorderWindow		Übernehmen
 Riprova	MainWindow		Erneut versuchen
+Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
 Nessun documento aperto.	MainWindow		Kein Dokument geöffnet.
 Destro:	PageSetupWindow		Rechts:
 Mostra formule	MainWindow		Formeln anzeigen
@@ -464,6 +470,7 @@ Larghezza di una pagina	PageSetupWindow		Auf Seitenbreite anpassen
 Cella di destinazione:	PivotWindow		Zielzelle:
 Righe:	PageSetupWindow		Zeilen:
 Ricerca obiettivo	MainWindow		Zielwertsuche
+Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		Punkt (XY)
 Sviluppato da StudioBernardi.eu	AtomGLView		Entwickelt von StudioBernardi.eu
 Vai a	GoToWindow		Gehe zu
@@ -509,12 +516,14 @@ Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		Inhalte einfügen
 La cella da cambiare e' protetta.	MainWindow		Die veränderbare Zelle ist geschützt.
 Commento cella	CommentWindow		Zellkommentar
+Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		OK
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		Kein installierter Translator kann in dieses Format exportieren.
 Valore:	ChartSeriesOptionsWindow		Wert:
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
+Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Superiore:	PageSetupWindow		Oben:
 Tabella dati…	MainWindow		Datentabelle…
 Una sola pagina	PageSetupWindow		Auf eine Seite anpassen
@@ -529,6 +538,7 @@ Esegui	GoalSeekWindow		Ausführen
 Ordina decrescente	SheetView		Absteigend sortieren
 Mostra	ScenarioWindow		Anzeigen
 Nessun bordo	MainWindow		Kein Rahmen
+Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		Zentrieren
@@ -587,6 +597,7 @@ Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		Hintergrundfarbe…
 Spesso	BorderWindow		Dick
 Opzioni	CsvImportWindow		Import Options
+Infine per:	MultiSortWindow		Finally by:
 Ordina	SheetView		Sortieren
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Wählen Sie eine Zelle innerhalb einer strukturierten Tabelle aus.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Ein Wert für %s wurde gefunden, der %s auf %.6g bringt (erreicht: %.6g).
@@ -673,6 +684,7 @@ Lettura del file...	MainWindow		Datei wird gelesen...
 Tipo:	ConditionalFormatWindow		Typ:
 Ordina decrescente	MainWindow		Absteigend sortieren
 Esporta CSV	CsvExportWindow		Export CSV
+(Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		Kopieren
 Tutto (come Incolla)	PasteSpecialWindow		Alles (wie Einfügen)
 Piè di pagina:	PageSetupWindow		Fußzeile:

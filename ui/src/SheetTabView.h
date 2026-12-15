@@ -28,6 +28,7 @@
 // dentro MainWindow.cpp) cosi' questa vista resta ignara di
 // AscdSheet/MainWindow pur avendo un "what" stabile da inviare.
 const uint32 kMsgRenameSheetRequest = 'rnsr';
+const uint32 kMsgDuplicateSheetRequest = 'dpsh';
 const uint32 kMsgDeleteSheetRequest = 'dlsr';
 const uint32 kMsgTabColorRequest = 'tcsr';
 

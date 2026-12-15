@@ -597,6 +597,7 @@ public:
 	// che condivide le stesse colonne).
 	void SetAutoFilter(range headerRange);
 	void ClearAutoFilter();
+	void RecomputeAutoFilterVisibility();
 	bool HasAutoFilter() const { return fHasAutoFilter; }
 	range AutoFilterRange() const { return fAutoFilterRange; }
 
@@ -1299,7 +1300,7 @@ private:
 	bool fHasAutoFilter;
 	range fAutoFilterRange;
 	std::map<int, std::vector<BString> > fFilterHiddenValues;
-	void RecomputeAutoFilterVisibility();
+	
 	// Ultima riga con contenuto in una qualunque colonna dell'intervallo
 	// di colonne di fAutoFilterRange, cercata a partire da GetBounds()
 	// del documento -- il limite inferiore dei "dati filtrati" per

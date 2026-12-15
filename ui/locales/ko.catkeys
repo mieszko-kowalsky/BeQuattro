@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	3419409276
+1	Korean	x-vnd.BeQuatro-BeQuatro	2381065671
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -17,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		매크로 실행
-Conteggio	MainWindow		개수
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
+Conteggio	MainWindow		개수
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		숫자 비교(연산자 참조)
 Destra	FormatCellsWindow		Right
@@ -201,6 +201,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		문서를 직렬화하지 못했습니다.
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		세미콜론 (;)
+Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		파일을 만들 수 없습니다.
 Disabilita	MainWindow		비활성화
 Percentuale:	PageSetupWindow		배율(%):
@@ -264,10 +265,12 @@ Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		조사식 창
 Percentuale	ChartSeriesOptionsWindow		백분율
 Cella input riga (opzionale):	WhatIfWindow		행 입력 셀(선택 사항):
+Ordina	MultiSortWindow		Sort
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		추세선:
 Domyślny kolor obramowania	ColorWindow		Default border color
+Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		다음 문자로 시작함
 Simbolo valuta:	PreferencesWindow		통화 기호:
 di	PageSetupWindow		/
@@ -328,6 +331,7 @@ Salva	MacroEditorWindow		Save
 Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
+La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		이동…
 Editor macro VBA	MainWindow		VBA macro editor
@@ -356,8 +360,8 @@ Commento cella…	SheetView		셀 메모…
 Minimo	Pivot		최소
 Generale	MainWindow		일반
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		없음
 ›	PageSetupWindow		›
@@ -392,6 +396,7 @@ Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		최대
 Apertura del file in corso...	MainWindow		파일을 여는 중...
 Formato	MainWindow		서식
+Annulla	MultiSortWindow		취소
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		값:
 Margini	PageSetupWindow		여백
@@ -449,6 +454,7 @@ Minimo	MainWindow		최소값
 Famiglia carattere	MainWindow		글꼴
 Applica	BorderWindow		적용
 Riprova	MainWindow		다시 시도
+Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
 Nessun documento aperto.	MainWindow		열려 있는 문서가 없습니다.
 Destro:	PageSetupWindow		오른쪽:
 Mostra formule	MainWindow		수식 표시
@@ -464,6 +470,7 @@ Larghezza di una pagina	PageSetupWindow		페이지 너비에 맞추기
 Cella di destinazione:	PivotWindow		대상 셀:
 Righe:	PageSetupWindow		반복할 행:
 Ricerca obiettivo	MainWindow		목표값 찾기
+Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		분산형(XY)
 Sviluppato da StudioBernardi.eu	AtomGLView		개발: StudioBernardi.eu
 Vai a	GoToWindow		이동
@@ -509,12 +516,14 @@ Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		선택하여 붙여넣기
 La cella da cambiare e' protetta.	MainWindow		변경할 셀이 보호되어 있습니다.
 Commento cella	CommentWindow		셀 메모
+Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		확인
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		이 형식으로 내보낼 수 있는 변환기가 설치되어 있지 않습니다.
 Valore:	ChartSeriesOptionsWindow		값:
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
+Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Superiore:	PageSetupWindow		위쪽:
 Tabella dati…	MainWindow		데이터 표…
 Una sola pagina	PageSetupWindow		한 페이지에 맞추기
@@ -529,6 +538,7 @@ Esegui	GoalSeekWindow		실행
 Ordina decrescente	SheetView		내림차순 정렬
 Mostra	ScenarioWindow		표시
 Nessun bordo	MainWindow		테두리 없음
+Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		가운데 맞춤
@@ -587,6 +597,7 @@ Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		채우기 색…
 Spesso	BorderWindow		굵은 선
 Opzioni	CsvImportWindow		Import Options
+Infine per:	MultiSortWindow		Finally by:
 Ordina	SheetView		정렬
 Seleziona una cella dentro una tabella strutturata.	MainWindow		표 안의 셀을 선택하세요.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s을(를) %.6g(결과: %.6g)로 만드는 %s의 값을 찾았습니다.
@@ -673,6 +684,7 @@ Lettura del file...	MainWindow		파일을 읽는 중...
 Tipo:	ConditionalFormatWindow		유형:
 Ordina decrescente	MainWindow		내림차순 정렬
 Esporta CSV	CsvExportWindow		Export CSV
+(Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		복사
 Tutto (come Incolla)	PasteSpecialWindow		모두(붙여넣기와 동일)
 Piè di pagina:	PageSetupWindow		바닥글:

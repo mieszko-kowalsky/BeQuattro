@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	3419409276
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	2381065671
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -17,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		运行宏
-Conteggio	MainWindow		计数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		查找能使公式单元格达到目标值的变化单元格的值：
+Conteggio	MainWindow		计数
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
 Destra	FormatCellsWindow		Right
@@ -201,6 +201,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		文档序列化失败。
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		分号 (;)
+Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		无法创建文件。
 Disabilita	MainWindow		禁用
 Percentuale:	PageSetupWindow		百分比：
@@ -264,10 +265,12 @@ Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		监视窗口
 Percentuale	ChartSeriesOptionsWindow		百分比
 Cella input riga (opzionale):	WhatIfWindow		行输入单元格（可选）：
+Ordina	MultiSortWindow		Sort
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		趋势线：
 Domyślny kolor obramowania	ColorWindow		Default border color
+Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		开头为
 Simbolo valuta:	PreferencesWindow		货币符号：
 di	PageSetupWindow		共
@@ -328,6 +331,7 @@ Salva	MacroEditorWindow		Save
 Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
+La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		定位…
 Editor macro VBA	MainWindow		VBA macro editor
@@ -356,8 +360,8 @@ Commento cella…	SheetView		单元格批注…
 Minimo	Pivot		最小值
 Generale	MainWindow		常规
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		目标单元格（必须包含公式）：
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		无
 ›	PageSetupWindow		›
@@ -392,6 +396,7 @@ Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		最大值
 Apertura del file in corso...	MainWindow		正在打开文件…
 Formato	MainWindow		格式
+Annulla	MultiSortWindow		取消
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		值：
 Margini	PageSetupWindow		页边距
@@ -449,6 +454,7 @@ Minimo	MainWindow		最小值
 Famiglia carattere	MainWindow		字体
 Applica	BorderWindow		应用
 Riprova	MainWindow		重试
+Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
 Nessun documento aperto.	MainWindow		没有打开的文档。
 Destro:	PageSetupWindow		右：
 Mostra formule	MainWindow		显示公式
@@ -464,6 +470,7 @@ Larghezza di una pagina	PageSetupWindow		调整为页宽
 Cella di destinazione:	PivotWindow		目标单元格：
 Righe:	PageSetupWindow		行：
 Ricerca obiettivo	MainWindow		单变量求解
+Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		散点图 (XY)
 Sviluppato da StudioBernardi.eu	AtomGLView		由 StudioBernardi.eu 开发
 Vai a	GoToWindow		定位
@@ -509,12 +516,14 @@ Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		选择性粘贴
 La cella da cambiare e' protetta.	MainWindow		要更改的单元格已被保护。
 Commento cella	CommentWindow		单元格批注
+Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		确定
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		没有已安装的转换器可以导出为此格式。
 Valore:	ChartSeriesOptionsWindow		值：
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
+Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Superiore:	PageSetupWindow		上：
 Tabella dati…	MainWindow		模拟运算表…
 Una sola pagina	PageSetupWindow		缩至一页
@@ -529,6 +538,7 @@ Esegui	GoalSeekWindow		求解
 Ordina decrescente	SheetView		降序排序
 Mostra	ScenarioWindow		显示
 Nessun bordo	MainWindow		无边框
+Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		居中对齐
@@ -587,6 +597,7 @@ Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		背景颜色…
 Spesso	BorderWindow		粗
 Opzioni	CsvImportWindow		Import Options
+Infine per:	MultiSortWindow		Finally by:
 Ordina	SheetView		排序
 Seleziona una cella dentro una tabella strutturata.	MainWindow		请选择结构化表格内的一个单元格。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		已找到 %s 的值，使 %s 达到 %.6g（实际得到：%.6g）。
@@ -673,6 +684,7 @@ Lettura del file...	MainWindow		正在读取文件…
 Tipo:	ConditionalFormatWindow		类型：
 Ordina decrescente	MainWindow		降序排序
 Esporta CSV	CsvExportWindow		Export CSV
+(Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		复制
 Tutto (come Incolla)	PasteSpecialWindow		全部（等同于粘贴）
 Piè di pagina:	PageSetupWindow		页脚：

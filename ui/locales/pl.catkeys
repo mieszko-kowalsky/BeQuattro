@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	3419409276
+1	Polish	x-vnd.BeQuatro-BeQuatro	2381065671
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -17,8 +17,8 @@ Pastello	ChartWindow		Pastelowa
 Data odierna	MainWindow		Bieżąca data (Ctrl+;)
 Grassetto	FormatCellsWindow		Pogrubienie
 Esegui macro	MainWindow		Uruchom makro
-Conteggio	MainWindow		Licznik
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Znajdź wartość komórki zmienianej, która doprowadzi komórkę z formułą do żądanej wartości:
+Conteggio	MainWindow		Licznik
 Spesso	FormatCellsWindow		Gruba
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
 Destra	FormatCellsWindow		Do prawej
@@ -201,6 +201,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		Serializacja dokumentu nie powiodła się.
 Sottile	FormatCellsWindow		Cienka
 Punto e virgola (;)	PreferencesWindow		Średnik (;)
+Ordina per:	MultiSortWindow		Sortuj według:
 Impossibile creare il file.	MainWindow		Nie można utworzyć pliku.
 Disabilita	MainWindow		Wyłącz
 Percentuale:	PageSetupWindow		Procent:
@@ -264,10 +265,12 @@ Area di stampa:	PageSetupWindow		Obszar wydruku:
 Finestra di controllo	WatchWindow		Okno czujki
 Percentuale	ChartSeriesOptionsWindow		Procentowy
 Cella input riga (opzionale):	WhatIfWindow		Wierszowa komórka wejściowa (opcjonalnie):
+Ordina	MultiSortWindow		Sortuj
 Inserisci	FunctionWizardWindow		Wstaw
 Copia formato	MainWindow		Malarz formatów
 Linea di tendenza:	ChartSeriesOptionsWindow		Linia trendu:
 Domyślny kolor obramowania	ColorWindow		Domyślny kolor obramowania
+Ordina personalizzato…	MainWindow		Sortuj niestandardowo…
 Inizia con	ConditionalFormatWindow		Zaczyna się od
 Simbolo valuta:	PreferencesWindow		Symbol waluty:
 di	PageSetupWindow		z
@@ -328,6 +331,7 @@ Salva	MacroEditorWindow		Zapisz
 Incolla CSV da appunti…	SheetView		Wklej CSV…
 Anteprima:	DataToolsWindows		Podgląd:
 Formato	PreferencesWindow		Format i liczby
+La prima riga contiene intestazioni	MultiSortWindow		Pierwszy wiersz zawiera nagłówki
 Logica	FunctionWizardWindow		Logiczne
 Vai a…	MainWindow		Przejdź do…
 Editor macro VBA	MainWindow		Edytor makr VBA
@@ -356,8 +360,8 @@ Commento cella…	SheetView		Komentarz komórki…
 Minimo	Pivot		Minimum
 Generale	MainWindow		Ogólne
 Categoria:	FormatCellsWindow		Kategoria:
-Predefinita	ChartWindow		Domyślna
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Ustaw komórkę (musi zawierać formułę):
+Predefinita	ChartWindow		Domyślna
 Bordi e sfondo	FormatCellsWindow		Obramowanie i tło
 Nessuno	CsvExportWindow		Brak
 ›	PageSetupWindow		›
@@ -392,6 +396,7 @@ Personalizzato	CsvExportWindow		Własny znak
 Massimo	Pivot		Maksimum
 Apertura del file in corso...	MainWindow		Otwieranie pliku...
 Formato	MainWindow		Format
+Annulla	MultiSortWindow		Anuluj
 In alto	FormatCellsWindow		Do góry
 Valore:	ConditionalFormatWindow		Wartość:
 Margini	PageSetupWindow		Marginesy
@@ -449,6 +454,7 @@ Minimo	MainWindow		Minimum
 Famiglia carattere	MainWindow		Rodzina czcionek
 Applica	BorderWindow		Zastosuj
 Riprova	MainWindow		Ponów próbę
+Decrescente (Z → A)	MultiSortWindow		Malejąco (Z → A)
 Nessun documento aperto.	MainWindow		Brak otwartego dokumentu.
 Destro:	PageSetupWindow		Prawy:
 Mostra formule	MainWindow		Pokaż formuły
@@ -464,6 +470,7 @@ Larghezza di una pagina	PageSetupWindow		Dopasuj do szerokości jednej strony
 Cella di destinazione:	PivotWindow		Komórka docelowa:
 Righe:	PageSetupWindow		Wiersze:
 Ricerca obiettivo	MainWindow		Szukaj wyniku
+Duplica foglio	SheetTabView		Duplikuj arkusz
 Dispersione (XY)	ChartWindow		Punktowy (XY)
 Sviluppato da StudioBernardi.eu	AtomGLView		Opracowane przez StudioBernardi.eu
 Vai a	GoToWindow		Przejdź do
@@ -509,12 +516,14 @@ Esportazione PDF fallita.	MainWindow		Eksport do pliku PDF nie powiódł się.
 Incolla speciale	PasteSpecialWindow		Wklej specjalnie
 La cella da cambiare e' protetta.	MainWindow		Komórka zmieniana jest chroniona.
 Commento cella	CommentWindow		Komentarz komórki
+Ordina personalizzato	MultiSortWindow		Sortowanie wielopoziomowe
 OK	SheetView		OK
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Tylko widoczne wiersze (pomiń ukryte przez filtr)
 Rimuovi duplicati	MainWindow		Usuń duplikaty
 Nessun translator installato sa esportare in questo formato.	MainWindow		Żaden zainstalowany translator nie obsługuje eksportu do tego formatu.
 Valore:	ChartSeriesOptionsWindow		Wartość:
 Statistiche barra di stato:	PreferencesWindow		Statystyki na pasku stanu:
+Crescente (A → Z)	MultiSortWindow		Rosnąco (A → Z)
 Superiore:	PageSetupWindow		Górny:
 Tabella dati…	MainWindow		Tabela danych…
 Una sola pagina	PageSetupWindow		Dopasuj do jednej strony
@@ -529,6 +538,7 @@ Esegui	GoalSeekWindow		Uruchom
 Ordina decrescente	SheetView		Sortuj malejąco
 Mostra	ScenarioWindow		Pokaż
 Nessun bordo	MainWindow		Brak obramowania
+Poi per:	MultiSortWindow		Następnie według:
 Delimitatore testo:	CsvExportWindow		Ogranicznik tekstu:
 Editor macro VBA	MacroEditorWindow		Edytor makr VBA
 Allinea al centro	MainWindow		Wyśrodkuj
@@ -587,6 +597,7 @@ Formato celle…	MainWindow		Formatuj komórki…
 Colore sfondo…	MainWindow		Kolor tła…
 Spesso	BorderWindow		Gruba
 Opzioni	CsvImportWindow		Opcje importu
+Infine per:	MultiSortWindow		Na końcu według:
 Ordina	SheetView		Sortuj
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Zaznacz komórkę wewnątrz tabeli strukturalnej.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Znaleziono wartość dla %s, która doprowadza %s do %.6g (uzyskano: %.6g).
@@ -673,6 +684,7 @@ Lettura del file...	MainWindow		Wczytywanie pliku...
 Tipo:	ConditionalFormatWindow		Typ:
 Ordina decrescente	MainWindow		Sortuj malejąco
 Esporta CSV	CsvExportWindow		Eksportuj CSV
+(Nessuna)	MultiSortWindow		(Brak)
 Copia	MainWindow		Kopiuj
 Tutto (come Incolla)	PasteSpecialWindow		Wszystko (jak Wklej)
 Piè di pagina:	PageSetupWindow		Stopka:

@@ -346,6 +346,8 @@ void SheetTabView::MouseDown(BPoint where)
 				BPopUpMenu menu("sheetTabContext");
 				BMenuItem* renameItem = new BMenuItem(B_TRANSLATE("Rinomina foglio" B_UTF8_ELLIPSIS), NULL);
 				menu.AddItem(renameItem);
+				BMenuItem* dupItem = new BMenuItem(B_TRANSLATE("Duplica foglio"), NULL);
+				menu.AddItem(dupItem);
 				BMenuItem* colorItem = new BMenuItem(B_TRANSLATE("Colore scheda" B_UTF8_ELLIPSIS), NULL);
 				menu.AddItem(colorItem);
 				menu.AddSeparatorItem();
@@ -361,6 +363,8 @@ void SheetTabView::MouseDown(BPoint where)
 					uint32 what = kMsgDeleteSheetRequest;
 					if (chosen == renameItem)
 						what = kMsgRenameSheetRequest;
+					else if (chosen == dupItem)
+						what = kMsgDuplicateSheetRequest;
 					else if (chosen == colorItem)
 						what = kMsgTabColorRequest;
 					BMessage request(what);

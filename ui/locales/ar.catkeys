@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	3419409276
+1	Arabic	x-vnd.BeQuatro-BeQuatro	2381065671
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -17,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		تشغيل الماكرو
-Conteggio	MainWindow		العدد
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
+Conteggio	MainWindow		العدد
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Destra	FormatCellsWindow		Right
@@ -201,6 +201,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		فشل تسلسل المستند.
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		فاصلة منقوطة (;)
+Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		تعذر إنشاء الملف.
 Disabilita	MainWindow		تعطيل
 Percentuale:	PageSetupWindow		النسبة المئوية:
@@ -264,10 +265,12 @@ Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		نافذة المراقبة
 Percentuale	ChartSeriesOptionsWindow		نسبة مئوية
 Cella input riga (opzionale):	WhatIfWindow		خلية إدخال الصف (اختياري):
+Ordina	MultiSortWindow		Sort
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
 Domyślny kolor obramowania	ColorWindow		Default border color
+Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		يبدأ بـ
 Simbolo valuta:	PreferencesWindow		رمز العملة:
 di	PageSetupWindow		من
@@ -328,6 +331,7 @@ Salva	MacroEditorWindow		Save
 Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
+La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		الانتقال إلى…
 Editor macro VBA	MainWindow		VBA macro editor
@@ -356,8 +360,8 @@ Commento cella…	SheetView		تعليق الخلية…
 Minimo	Pivot		الحد الأدنى
 Generale	MainWindow		عام
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		بلا
 ›	PageSetupWindow		›
@@ -392,6 +396,7 @@ Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		الحد الأقصى
 Apertura del file in corso...	MainWindow		جارٍ فتح الملف...
 Formato	MainWindow		تنسيق
+Annulla	MultiSortWindow		إلغاء
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		القيمة:
 Margini	PageSetupWindow		الهوامش
@@ -449,6 +454,7 @@ Minimo	MainWindow		الحد الأدنى
 Famiglia carattere	MainWindow		نوع الخط
 Applica	BorderWindow		تطبيق
 Riprova	MainWindow		إعادة المحاولة
+Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
 Nessun documento aperto.	MainWindow		لا يوجد مستند مفتوح.
 Destro:	PageSetupWindow		يمين:
 Mostra formule	MainWindow		إظهار الصيغ
@@ -464,6 +470,7 @@ Larghezza di una pagina	PageSetupWindow		عرض صفحة واحدة
 Cella di destinazione:	PivotWindow		خلية الوجهة:
 Righe:	PageSetupWindow		الصفوف:
 Ricerca obiettivo	MainWindow		الوصول إلى الهدف
+Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		تبعثر (XY)
 Sviluppato da StudioBernardi.eu	AtomGLView		تم التطوير بواسطة StudioBernardi.eu
 Vai a	GoToWindow		الانتقال إلى
@@ -509,12 +516,14 @@ Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		لصق خاص
 La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة محمية.
 Commento cella	CommentWindow		تعليق الخلية
+Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		موافق
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		لا يوجد محوّل مثبت يمكنه التصدير بهذا التنسيق.
 Valore:	ChartSeriesOptionsWindow		القيمة:
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
+Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Superiore:	PageSetupWindow		علوي:
 Tabella dati…	MainWindow		جدول البيانات…
 Una sola pagina	PageSetupWindow		ملاءمة في صفحة واحدة
@@ -529,6 +538,7 @@ Esegui	GoalSeekWindow		تشغيل
 Ordina decrescente	SheetView		فرز تنازلي
 Mostra	ScenarioWindow		إظهار
 Nessun bordo	MainWindow		بلا حدود
+Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		محاذاة للوسط
@@ -587,6 +597,7 @@ Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		لون التعبئة…
 Spesso	BorderWindow		سميك
 Opzioni	CsvImportWindow		Import Options
+Infine per:	MultiSortWindow		Finally by:
 Ordina	SheetView		فرز
 Seleziona una cella dentro una tabella strutturata.	MainWindow		حدد خلية داخل جدول منظم.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		تم العثور على قيمة لـ %s تؤدي بـ %s إلى %.6g (تم الحصول على: %.6g).
@@ -673,6 +684,7 @@ Lettura del file...	MainWindow		جارٍ قراءة الملف...
 Tipo:	ConditionalFormatWindow		النوع:
 Ordina decrescente	MainWindow		فرز تنازلي
 Esporta CSV	CsvExportWindow		Export CSV
+(Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		نسخ
 Tutto (come Incolla)	PasteSpecialWindow		الكل (مثل اللصق)
 Piè di pagina:	PageSetupWindow		التذييل:

@@ -74,6 +74,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Semantic spreadsheet vector icons (`IconCatalog::Render`):** Replaced misleading placeholder glyphs in the toolbar and main menu with crisp 4× supersampled spreadsheet icons (Σ AutoSum, Pivot grid, Insert Row/Column, Merge cells, Comment bubble, Conditional Formatting bars, and Currency coin).
 
+* **Gnumeric-style ergonomics (`Duplicate Sheet`, `F4` `$A$1` cycling & `Multi-Column Sort`):** Added *Duplicate Sheet* in the sheet tab context menu, `F4` absolute/relative reference cycling during formula editing (`A1` → `$A$1` → `A$1` → `$A1`), and a 3-level *Custom Sort…* dialog with header-row awareness.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

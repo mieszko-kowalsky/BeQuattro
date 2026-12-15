@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	3419409276
+1	Russian	x-vnd.BeQuatro-BeQuatro	2381065671
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -17,8 +17,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Выполнить макрос
-Conteggio	MainWindow		Счёт
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Найдите значение изменяемой ячейки, которое приводит ячейку формулы к нужному значению:
+Conteggio	MainWindow		Счёт
 Spesso	FormatCellsWindow		Thick
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
 Destra	FormatCellsWindow		Right
@@ -201,6 +201,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		Не удалось сериализовать документ.
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		Точка с запятой (;)
+Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		Не удалось создать файл.
 Disabilita	MainWindow		Отключить
 Percentuale:	PageSetupWindow		Процент:
@@ -264,10 +265,12 @@ Area di stampa:	PageSetupWindow		Print area:
 Finestra di controllo	WatchWindow		Окно контрольных значений
 Percentuale	ChartSeriesOptionsWindow		Процент
 Cella input riga (opzionale):	WhatIfWindow		Ячейка ввода строки (необязательно):
+Ordina	MultiSortWindow		Sort
 Inserisci	FunctionWizardWindow		Insert
 Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		Линия тренда:
 Domyślny kolor obramowania	ColorWindow		Default border color
+Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		Начинается на
 Simbolo valuta:	PreferencesWindow		Символ валюты:
 di	PageSetupWindow		из
@@ -328,6 +331,7 @@ Salva	MacroEditorWindow		Save
 Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
+La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		Перейти…
 Editor macro VBA	MainWindow		VBA macro editor
@@ -356,8 +360,8 @@ Commento cella…	SheetView		Примечание к ячейке…
 Minimo	Pivot		Минимум
 Generale	MainWindow		Общий
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Установить в ячейке (должна содержать формулу):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Nessuno	CsvExportWindow		Нет
 ›	PageSetupWindow		›
@@ -392,6 +396,7 @@ Personalizzato	CsvExportWindow		Custom
 Massimo	Pivot		Максимум
 Apertura del file in corso...	MainWindow		Открытие файла...
 Formato	MainWindow		Формат
+Annulla	MultiSortWindow		Отмена
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		Значение:
 Margini	PageSetupWindow		Поля
@@ -449,6 +454,7 @@ Minimo	MainWindow		Минимум
 Famiglia carattere	MainWindow		Семейство шрифта
 Applica	BorderWindow		Применить
 Riprova	MainWindow		Повторить попытку
+Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
 Nessun documento aperto.	MainWindow		Нет открытого документа.
 Destro:	PageSetupWindow		Правое:
 Mostra formule	MainWindow		Показать формулы
@@ -464,6 +470,7 @@ Larghezza di una pagina	PageSetupWindow		По ширине страницы
 Cella di destinazione:	PivotWindow		Целевая ячейка:
 Righe:	PageSetupWindow		Строки:
 Ricerca obiettivo	MainWindow		Подбор параметра
+Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		Точечная (XY)
 Sviluppato da StudioBernardi.eu	AtomGLView		Разработано StudioBernardi.eu
 Vai a	GoToWindow		Перейти
@@ -509,12 +516,14 @@ Esportazione PDF fallita.	MainWindow		PDF export failed.
 Incolla speciale	PasteSpecialWindow		Специальная вставка
 La cella da cambiare e' protetta.	MainWindow		Изменяемая ячейка защищена.
 Commento cella	CommentWindow		Примечание к ячейке
+Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		ОК
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		Ни один установленный транслятор не может экспортировать в этот формат.
 Valore:	ChartSeriesOptionsWindow		Значение:
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
+Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Superiore:	PageSetupWindow		Верхнее:
 Tabella dati…	MainWindow		Таблица данных…
 Una sola pagina	PageSetupWindow		На одну страницу
@@ -529,6 +538,7 @@ Esegui	GoalSeekWindow		Выполнить
 Ordina decrescente	SheetView		Сортировка по убыванию
 Mostra	ScenarioWindow		Показать
 Nessun bordo	MainWindow		Без границы
+Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
 Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		По центру
@@ -587,6 +597,7 @@ Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		Цвет фона…
 Spesso	BorderWindow		Толстая
 Opzioni	CsvImportWindow		Import Options
+Infine per:	MultiSortWindow		Finally by:
 Ordina	SheetView		Сортировка
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Выберите ячейку внутри структурированной таблицы.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Найдено значение для %s, которое приводит %s к %.6g (получено: %.6g).
@@ -673,6 +684,7 @@ Lettura del file...	MainWindow		Чтение файла...
 Tipo:	ConditionalFormatWindow		Тип:
 Ordina decrescente	MainWindow		Сортировка по убыванию
 Esporta CSV	CsvExportWindow		Export CSV
+(Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		Копировать
 Tutto (come Incolla)	PasteSpecialWindow		Всё (как обычная вставка)
 Piè di pagina:	PageSetupWindow		Нижний колонтитул:

@@ -177,6 +177,35 @@ public:
 // di Escape: invece di dipendere dal comportamento predefinito del
 // Interface Kit, si intercetta la pressione e si manda il messaggio
 // di commit esplicitamente.
+static BString CycleAbsoluteRefToken(const BString& tok) {
+	int colon = tok.FindFirst(':');
+	if (colon >= 0) {
+		BString a, b; tok.CopyInto(a, 0, colon); tok.CopyInto(b, colon + 1, tok.Length() - colon - 1);
+		BString res = CycleAbsoluteRefToken(a); res << ":" << CycleAbsoluteRefToken(b);
+		return res;
+	}
+	int i = 0; bool colAbs = false, rowAbs = false;
+	if (i < tok.Length() && tok[i] == '$') { colAbs = true; i++; }
+	BString colPart;
+	while (i < tok.Length() && isalpha((unsigned char)tok[i])) { colPart << tok[i]; i++; }
+	if (colPart.Length() == 0 || colPart.Length() > 3) return tok;
+	if (i < tok.Length() && tok[i] == '$') { rowAbs = true; i++; }
+	BString rowPart;
+	while (i < tok.Length() && isdigit((unsigned char)tok[i])) { rowPart << tok[i]; i++; }
+	if (rowPart.Length() == 0 || i != tok.Length()) return tok;
+	// Cykl: A1 -> $A$1 -> A$1 -> $A1 -> A1
+	bool nextColAbs = (!colAbs && !rowAbs) ? true : ((colAbs && rowAbs) ? false : (!colAbs && rowAbs ? true : false));
+	bool nextRowAbs = (!colAbs && !rowAbs) ? true : ((colAbs && rowAbs) ? true : false);
+	BString out;
+	if (nextColAbs)
+		out << "$";
+	out << colPart;
+	if (nextRowAbs)
+		out << "$";
+	out << rowPart;
+	return out;
+}
+
 class CellEditKeyFilter : public BMessageFilter {
 public:
 	CellEditKeyFilter(SheetView* target)
@@ -219,6 +248,28 @@ public:
 				return B_SKIP_MESSAGE;
 		}
 
+		if (rawChar == B_FUNCTION_KEY) {
+			int32 key = 0;
+			if (message->FindInt32("key", &key) == B_OK && key == B_F4_KEY) {
+				if (BTextView* tv = dynamic_cast<BTextView*>(*target)) {
+					const char* t = tv->Text(); int32 s = 0, e = 0; tv->GetSelection(&s, &e);
+					if (t && t[0] == '=') {
+						int32 a = s, b = s;
+						while (a > 1 && (isalnum((unsigned char)t[a-1]) || t[a-1] == '$' || t[a-1] == ':')) a--;
+						while (t[b] && (isalnum((unsigned char)t[b]) || t[b] == '$' || t[b] == ':')) b++;
+						if (b > a) {
+							BString tok; tok.SetTo(t + a, b - a);
+							BString rep = CycleAbsoluteRefToken(tok);
+							if (rep != tok) {
+								tv->Delete(a, b); tv->Insert(a, rep.String(), rep.Length());
+								tv->Select(a + rep.Length(), a + rep.Length());
+								return B_SKIP_MESSAGE;
+							}
+						}
+					}
+				}
+			}
+		}
 		if (rawChar == B_ESCAPE)
 		{
 			BMessenger(fTarget).SendMessage(kMsgCellEditCancel);
@@ -6168,6 +6219,15 @@ void SheetView::MessageReceived(BMessage* message)
 			break;
 		case kMsgCellEditTextChanged:
 			UpdateAutocomplete();
+	if (fEditor && fEditor->TextView()) {
+		BRect cr = CellRect(fEditingCell);
+		const char* et = fEditor->Text();
+		float minW = (et && et[0] == '=') ? 180.0f : cr.Width();
+		float needW = std::max({cr.Width(), minW, be_plain_font->StringWidth(et ? et : "") + 24.0f});
+		float maxW = Bounds().right - cr.left - 4.0f;
+		if (needW > maxW) needW = maxW;
+		fEditor->ResizeTo(needW, cr.Height());
+	}
 			if (MainWindow* mw = dynamic_cast<MainWindow*>(Window()))
 				mw->SyncFormulaBarFromEditor(fEditor ? fEditor->Text() : "");
 			break;
@@ -6373,6 +6433,15 @@ void SheetView::StartEditing(cell c, const char* initialText)
 	// selezione residua.
 	fEditor->MakeFocus(true);
 
+	if (fEditor && fEditor->TextView()) {
+		BRect cr = CellRect(fEditingCell);
+		const char* et = fEditor->Text();
+		float minW = (et && et[0] == '=') ? 180.0f : cr.Width();
+		float needW = std::max({cr.Width(), minW, be_plain_font->StringWidth(et ? et : "") + 24.0f});
+		float maxW = Bounds().right - cr.left - 4.0f;
+		if (needW > maxW) needW = maxW;
+		fEditor->ResizeTo(needW, cr.Height());
+	}
 	if (fEditor->TextView())
 	{
 		int32 len = (int32)strlen(fEditor->Text());

@@ -1,3 +1,4 @@
+#include "MultiSortWindow.h"
 #include <MessageFilter.h>
 /*
 	MainWindow.cpp
@@ -229,6 +230,7 @@ static const uint32 kMsgFillDown = 'afdn';
 static const uint32 kMsgFillRight = 'afrt';
 static const uint32 kMsgSortAscending = 'asta';
 static const uint32 kMsgSortDescending = 'astd';
+static const uint32 kMsgShowMultiSort = 'shms';
 static const uint32 kMsgInsertRows = 'ainr';
 static const uint32 kMsgInsertColumns = 'ainc';
 static const uint32 kMsgDeleteRows = 'adlr';
@@ -1480,6 +1482,7 @@ MainWindow::MainWindow()
 	// dell'intervallo selezionato (vedi SheetView::SortSelection).
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina crescente"), new BMessage(kMsgSortAscending), kIconSortAscending));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina decrescente"), new BMessage(kMsgSortDescending), kIconSortDescending));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina personalizzato" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMultiSort), kIconSortAscending));
 	dataMenu->AddSeparatorItem();
 	// Convalida dati (Fase 13, spostata qui da Formato -- vedi il
 	// commento li'): si applica a tutta la selezione, come il vero
@@ -8678,6 +8681,41 @@ void MainWindow::MessageReceived(BMessage* message)
 			NewSheet();
 			break;
 
+		case kMsgDuplicateSheetRequest:
+		{
+			int32 index = fActiveSheetIndex;
+			message->FindInt32("index", &index);
+			if (index < 0 || index >= (int)fSheets.size()) break;
+			if (index == fActiveSheetIndex) {
+				fSheets[index].colWidths = fSheetView->CustomColumnWidths();
+				fSheets[index].rowHeights = fSheetView->CustomRowHeights();
+				fSheets[index].charts = fCharts;
+			}
+			AscdSheet copy;
+			BString base(fSheets[index].name); base << " (";
+			copy.name = UniqueSheetName(base.String()); copy.name << ")";
+			copy.doc = new CContainer(NULL, NULL);
+			copy.colWidths = fSheets[index].colWidths; copy.rowHeights = fSheets[index].rowHeights;
+			copy.charts = fSheets[index].charts; copy.showGrid = fSheets[index].showGrid;
+			copy.hasTabColor = fSheets[index].hasTabColor; copy.tabColor = fSheets[index].tabColor;
+			range b; fSheets[index].doc->GetBounds(b);
+			CCellIterator it(fSheets[index].doc, &b); cell c;
+			while (it.NextExisting(c)) {
+				if (fSheets[index].doc->GetCellFormula(c) != NULL) {
+					char fb[4096]; fSheets[index].doc->GetCellFormula(c, fb, sizeof(fb), false);
+					BString eq("="); eq << fb;
+					try { TryToParseString(eq.String(), c, copy.doc, false); } catch (...) {}
+				} else {
+					Value v; fSheets[index].doc->GetValue(c, v);
+					copy.doc->NewCell(c, v, NULL);
+				}
+				CellStyle cs; fSheets[index].doc->GetCellStyle(c, cs); copy.doc->SetCellStyle(c, cs);
+			}
+			fSheets.push_back(copy);
+			SwitchToSheet((int)fSheets.size() - 1);
+			AttachSheetResolver(); RecalculateActiveWorkbook(); MarkModified();
+			break;
+		}
 		case kMsgDeleteSheetRequest:
 		{
 			int32 index;
@@ -8944,6 +8982,86 @@ void MainWindow::MessageReceived(BMessage* message)
 			fSheetView->FillRight();
 			break;
 
+		case kMsgShowMultiSort:
+		{
+			if (!fDoc || !fSheetView) break;
+			range sel = fSheetView->SelectionRange();
+			range db; fDoc->GetBounds(db);
+			if (db.right >= 1 && db.bottom >= 1) {
+				if (sel.right > db.right) sel.right = db.right;
+				if (sel.bottom > db.bottom) sel.bottom = db.bottom;
+			}
+			if (sel.left == sel.right && sel.top == sel.bottom) {
+				while (sel.left > 1 && fSheetView->FormattedCellText(cell(sel.left - 1, sel.top)).Length() > 0) sel.left--;
+				while (sel.right < kColCount && fSheetView->FormattedCellText(cell(sel.right + 1, sel.top)).Length() > 0) sel.right++;
+				while (sel.top > 1 && fSheetView->FormattedCellText(cell(sel.left, sel.top - 1)).Length() > 0) sel.top--;
+				while (sel.bottom < kRowCount && fSheetView->FormattedCellText(cell(sel.left, sel.bottom + 1)).Length() > 0) sel.bottom++;
+				fSheetView->SetSelection(sel.TopLeft()); fSheetView->ExtendSelection(sel.BotRight());
+			}
+			std::vector<BString> labels;
+			for (int c = sel.left; c <= sel.right; c++) {
+				char cn[8]; ColumnName(c, cn);
+				BString h = fSheetView->FormattedCellText(cell(c, sel.top));
+				BString lbl(cn); if (h.Length() > 0) lbl << " (" << h << ")";
+				labels.push_back(lbl);
+			}
+			(new MultiSortWindow(BMessenger(this), sel.left, labels))->Show();
+			break;
+		}
+		case kMsgMultiSortApply:
+		{
+			if (!fDoc || !fSheetView) break;
+			bool hasHdr = true; message->FindBool("hasHeaders", &hasHdr);
+			int32 cols[3] = {-1,-1,-1}; bool ascs[3] = {true,true,true};
+			for (int i = 0; i < 3; i++) { message->FindInt32("col", i, &cols[i]); message->FindBool("asc", i, &ascs[i]); }
+			range sel = fSheetView->SelectionRange();
+			range db; fDoc->GetBounds(db);
+			if (db.right >= 1 && db.bottom >= 1) {
+				if (sel.right > db.right) sel.right = db.right;
+				if (sel.bottom > db.bottom) sel.bottom = db.bottom;
+			}
+			int startR = sel.top + (hasHdr ? 1 : 0);
+			if (startR >= sel.bottom || !fSheetView->GuardProtectedEdit(range(sel.left, startR, sel.right, sel.bottom))) break;
+			fSheetView->SaveUndoState(range(sel.left, startR, sel.right, sel.bottom));
+			int nRows = sel.bottom - startR + 1, nCols = sel.right - sel.left + 1;
+			struct MRow { std::vector<std::string> cells; std::vector<CellStyle> styles; bool isNum[3]; double num[3]; std::string txt[3]; int idx; };
+			std::vector<MRow> rows(nRows);
+			for (int r = 0; r < nRows; r++) {
+				int row = startR + r; rows[r].idx = r;
+				for (int c = 0; c < nCols; c++) {
+					char fb[4096]; fDoc->GetCellFormula(cell(sel.left + c, row), fb, sizeof(fb), false); rows[r].cells.push_back(fb);
+					CellStyle cs; fDoc->GetCellStyle(cell(sel.left + c, row), cs); rows[r].styles.push_back(cs);
+				}
+				for (int k = 0; k < 3; k++) {
+					rows[r].isNum[k] = false; rows[r].num[k] = 0;
+					if (cols[k] >= sel.left && cols[k] <= sel.right) {
+						Value kv; fDoc->GetValue(cell(cols[k], row), kv);
+						if (kv.fType == eNumData && !kv.IsNan()) { rows[r].isNum[k] = true; rows[r].num[k] = (double)kv; }
+						else { char kb[1024]; fDoc->GetCellResult(cell(cols[k], row), kb, sizeof(kb), true); rows[r].txt[k] = kb; }
+					}
+				}
+			}
+			std::stable_sort(rows.begin(), rows.end(), [&](const MRow& a, const MRow& b) {
+				for (int k = 0; k < 3; k++) {
+					if (cols[k] < 0) continue;
+					int cmp = (a.isNum[k] && b.isNum[k]) ? (a.num[k] < b.num[k] ? -1 : (a.num[k] > b.num[k] ? 1 : 0))
+						: (a.isNum[k] != b.isNum[k] ? (a.isNum[k] ? -1 : 1) : strcasecmp(a.txt[k].c_str(), b.txt[k].c_str()));
+					if (cmp != 0) return ascs[k] ? (cmp < 0) : (cmp > 0);
+				}
+				return a.idx < b.idx;
+			});
+			for (int r = 0; r < nRows; r++) {
+				int row = startR + r;
+				for (int c = 0; c < nCols; c++) {
+					cell cc(sel.left + c, row); const std::string& tx = rows[r].cells[c];
+					if (tx.empty()) fDoc->DisposeCell(cc); else { try { TryToParseString(tx.c_str(), cc, fDoc, true); } catch (...) {} }
+					fDoc->SetCellStyle(cc, rows[r].styles[c]);
+				}
+			}
+			RecalculateActiveWorkbook(range(sel.left, startR, sel.right, sel.bottom));
+			fSheetView->RecomputeAutoFilterVisibility(); fSheetView->Invalidate(); DocumentChanged();
+			break;
+		}
 		case kMsgSortAscending:
 			fSheetView->SortSelection(true);
 			break;
