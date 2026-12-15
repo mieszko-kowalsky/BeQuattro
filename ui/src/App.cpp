@@ -31,7 +31,7 @@
 #include "Preferences.h"
 #include "ResourceManager.h"
 
-static const char* kAppSignature = "application/x-vnd.Atomo-Atomo123";
+static const char* kAppSignature = "application/x-vnd.BeQuatro-BeQuatro";
 
 static const uint32 kMsgShowMainWindow = 'shmw';
 // Quanto restare sullo splash prima che compaia la MainWindow (chiesto
@@ -41,7 +41,7 @@ static const uint32 kMsgShowMainWindow = 'shmw';
 // MainWindow compare sotto di lui a meta' di quella durata.
 static const bigtime_t kSplashDelay = 3000000; // 3s
 
-// Stessi tipi elencati nella risorsa file_types di Atomo123.rdef (che
+// Stessi tipi elencati nella risorsa file_types di BeQuatro.rdef (che
 // serve solo a farli comparire nella lista "Apri con..." di Tracker):
 // qui si decide invece se diventare l'applicazione preferita, cioe'
 // quella scelta automaticamente al doppio clic.
@@ -60,7 +60,7 @@ static const char* kSupportedTypes[] = {
 // vedi FileTypeIcons.h), stesso ordine/stessa lunghezza di
 // kSupportedTypes sopra -- un array parallelo invece di una struct
 // combinata per non dover toccare kSupportedTypes, gia' usato altrove
-// (Atomo123.rdef elenca la stessa lista separatamente). .xlsx e .xlsm
+// (BeQuatro.rdef elenca la stessa lista separatamente). .xlsx e .xlsm
 // condividono l'icona generica con .xls: il catalogo HVIF scaricato
 // (il set ufficiale Haiku, vedi FileTypeIcons.h) non ha un'icona
 // "Excel" dedicata, essendo un formato proprietario Microsoft --
@@ -87,7 +87,7 @@ App::App()
 	// (prima esecuzione, mai salvata nessuna preferenza): non e' un
 	// errore, si parte semplicemente dai valori predefiniti di
 	// ciascuna GetPref*() (gia' gestito da CPreferences stessa).
-	gPrefs = new CPreferences("Atomo123_prefs");
+	gPrefs = new CPreferences("BeQuatro_prefs");
 	try
 	{
 		gPrefs->ReadPrefFile();
@@ -183,7 +183,7 @@ void App::ReadyToRun()
 				InitFunctions();
 			} catch (CErr& e) {
 				fprintf(stderr,
-					"Atomo123: impossibile caricare la tabella delle "
+					"BeQuatro: impossibile caricare la tabella delle "
 					"funzioni con nome: %s\n", (char*)e);
 			}
 		}
@@ -321,7 +321,7 @@ void App::RegisterFileTypes()
 		char preferred[B_MIME_TYPE_LENGTH];
 		// GetPreferredApp fallisce (o restituisce una stringa vuota)
 		// se il tipo non ha ancora nessuna applicazione preferita:
-		// solo in quel caso si imposta Atomo123, senza mai scavalcare
+		// solo in quel caso si imposta BeQuatro, senza mai scavalcare
 		// una scelta gia' fatta dall'utente o da un'altra
 		// applicazione installata.
 		if (type.GetPreferredApp(preferred) != B_OK || preferred[0] == 0)
@@ -440,7 +440,7 @@ int main()
 	// due .report identici) capitava proprio disegnando quell'animazione
 	// -- un bug della cache di Mesa stessa (voci corrotte o una corsa fra
 	// piu' processi che scrivono nella stessa cartella cache), non del
-	// codice di Atomo123. Va impostata PRIMA che qualunque contesto GL
+	// codice di BeQuatro. Va impostata PRIMA che qualunque contesto GL
 	// venga creato (quindi qui, in cima a main(), prima ancora di
 	// costruire "app"): sia il nome storico (MESA_GLSL_CACHE_DISABLE)
 	// sia quello attuale (MESA_SHADER_CACHE_DISABLE) per coprire
@@ -452,7 +452,7 @@ int main()
 	app.Run();
 
 	// _exit(), non "return 0": un bug pre-esistente del Locale Kit di
-	// Haiku (non del codice di Atomo123, confermato riproducendolo
+	// Haiku (non del codice di BeQuatro, confermato riproducendolo
 	// anche con una build di settimane fa) manda in crash
 	// BPrivate::DefaultCatalog::~DefaultCatalog() -- chiamato dai
 	// distruttori statici C++ che "return 0" innescherebbe tramite

@@ -1,4 +1,4 @@
-1	Japanese	application/x-vnd.Atomo-Atomo123	387584499
+1	Japanese	x-vnd.BeQuatro-BeQuatro	2826751246
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -30,7 +30,6 @@ Elimina riga	MainWindow		行の削除
 Incolla	PasteSpecialWindow		貼り付け
 Cartella backup (vuota = accanto al file):	PreferencesWindow		バックアップフォルダー (空欄 = ファイルと同じ場所):
 Rimuovi	WatchWindow		削除
-Informazioni su Atomo123	AboutWindow		Atomo123 について
 Ultimi (invece di primi)	ConditionalFormatWindow		下位 (上位の代わりに)
 Proteggi foglio	MainWindow		シートの保護
 Allinea a destra	SheetView		右揃え
@@ -46,6 +45,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		選択範囲内の重�
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		値の数が範囲内のセルの数と一致しません。
 URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
+Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		値の数:
 Trasponi righe e colonne	PasteSpecialWindow		行/列の入れ替え
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -92,7 +92,6 @@ Primi/ultimi N valori	ConditionalFormatWindow		上位/下位の N 個の値
 Allinea a sinistra	SheetView		左揃え
 Centra verticalmente	SheetView		上下中央揃え
 Percentuale	MainWindow		パーセンテージ
-di Andrea Bernardi	AboutWindow		作者: Andrea Bernardi
 Conteggio numerico	MainWindow		数値の個数
 Cancella	MainWindow		クリア
 Copia	SheetView		コピー
@@ -355,7 +354,6 @@ Nuovo dalla selezione	NamedStyleWindow		選択範囲から新規作成
 Combinato (barre+linee)	ChartWindow		組み合わせ (棒+折れ線)
 Elimina	ScenarioWindow		削除
 Impossibile aprire il file selezionato.	MainWindow		選択したファイルを開けませんでした。
-Informazioni su Atomo123…	MainWindow		Atomo123 について…
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		ゴールシークは %s の解を見つけられなかった可能性があります。得られた最も近い値: %.6g (目標値: %.6g)。%s は変更されていません。
 Colore testo…	MainWindow		フォントの色…
 Impossibile avviare il caricamento del file.	MainWindow		ファイルの読み込みを開始できませんでした。
@@ -377,6 +375,7 @@ Conferma password:	PasswordWindow		パスワードの確認:
 Imposta pagina	PageSetupWindow		ページ設定
 Applica	PreferencesWindow		適用
 Prima giù, poi a destra	PageSetupWindow		上から下
+Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		列の入力セル (省略可):
 Colore personalizzato	NamedStyleWindow		色をカスタマイズ
 Rimuovi convalida	ValidationWindow		入力規則の削除
@@ -519,6 +518,7 @@ OK	MainWindow		OK
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		マクロ \"%s\" の実行エラー:\n%s
 Apri	MainWindow		開く
 Mostra lo splash screen all'avvio	PreferencesWindow		起動時にスプラッシュ画面を表示
+Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		一般
 Colore bordo	ColorWindow		罫線の色

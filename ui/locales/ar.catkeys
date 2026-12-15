@@ -1,4 +1,4 @@
-1	Arabic	application/x-vnd.Atomo-Atomo123	387584499
+1	Arabic	x-vnd.BeQuatro-BeQuatro	2826751246
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -30,7 +30,6 @@ Elimina riga	MainWindow		حذف صف
 Incolla	PasteSpecialWindow		لصق
 Cartella backup (vuota = accanto al file):	PreferencesWindow		مجلد النسخ الاحتياطي (فارغ = بجانب الملف):
 Rimuovi	WatchWindow		إزالة
-Informazioni su Atomo123	AboutWindow		حول Atomo123
 Ultimi (invece di primi)	ConditionalFormatWindow		الأخيرة (بدلًا من الأولى)
 Proteggi foglio	MainWindow		حماية الورقة
 Allinea a destra	SheetView		محاذاة لليمين
@@ -46,6 +45,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		القيم المكر�
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		عدد القيم لا يتطابق مع عدد الخلايا في النطاق.
 URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
+Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		عدد القيم:
 Trasponi righe e colonne	PasteSpecialWindow		نقل الصفوف والأعمدة
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -92,7 +92,6 @@ Primi/ultimi N valori	ConditionalFormatWindow		أول/آخر N من القيم
 Allinea a sinistra	SheetView		محاذاة لليسار
 Centra verticalmente	SheetView		محاذاة للوسط رأسيًا
 Percentuale	MainWindow		نسبة مئوية
-di Andrea Bernardi	AboutWindow		بواسطة Andrea Bernardi
 Conteggio numerico	MainWindow		العدد الرقمي
 Cancella	MainWindow		مسح
 Copia	SheetView		نسخ
@@ -355,7 +354,6 @@ Nuovo dalla selezione	NamedStyleWindow		جديد من التحديد
 Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Elimina	ScenarioWindow		حذف
 Impossibile aprire il file selezionato.	MainWindow		تعذر فتح الملف المحدد.
-Informazioni su Atomo123…	MainWindow		حول Atomo123…
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		قد لا تكون عملية الوصول إلى الهدف قد وجدت حلًا لـ %s. أقرب قيمة تم الحصول عليها: %.6g (الهدف: %.6g). لم يتم تعديل %s.
 Colore testo…	MainWindow		لون الخط…
 Impossibile avviare il caricamento del file.	MainWindow		تعذر بدء تحميل الملف.
@@ -377,6 +375,7 @@ Conferma password:	PasswordWindow		تأكيد كلمة المرور:
 Imposta pagina	PageSetupWindow		إعداد الصفحة
 Applica	PreferencesWindow		تطبيق
 Prima giù, poi a destra	PageSetupWindow		لأسفل ثم لليمين
+Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		خلية إدخال العمود (اختياري):
 Colore personalizzato	NamedStyleWindow		لون مخصص
 Rimuovi convalida	ValidationWindow		إزالة التحقق من الصحة
@@ -519,6 +518,7 @@ OK	MainWindow		موافق
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		خطأ في تشغيل الماكرو \"%s\":\n%s
 Apri	MainWindow		فتح
 Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة البدء عند التشغيل
+Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		رأسي
 Generale	PreferencesWindow		عام
 Colore bordo	ColorWindow		لون الحدود

@@ -1,4 +1,4 @@
-1	Russian	application/x-vnd.Atomo-Atomo123	387584499
+1	Russian	x-vnd.BeQuatro-BeQuatro	2826751246
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -30,7 +30,6 @@ Elimina riga	MainWindow		Удалить строку
 Incolla	PasteSpecialWindow		Вставить
 Cartella backup (vuota = accanto al file):	PreferencesWindow		Папка для резервных копий (пусто = рядом с файлом):
 Rimuovi	WatchWindow		Удалить
-Informazioni su Atomo123	AboutWindow		Об Atomo123
 Ultimi (invece di primi)	ConditionalFormatWindow		Последние (вместо первых)
 Proteggi foglio	MainWindow		Защитить лист
 Allinea a destra	SheetView		По правому краю
@@ -46,6 +45,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		Повторяющие
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		Количество значений не совпадает с количеством ячеек в диапазоне.
 URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
+Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		Сколько значений:
 Trasponi righe e colonne	PasteSpecialWindow		Транспонировать строки и столбцы
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -92,7 +92,6 @@ Primi/ultimi N valori	ConditionalFormatWindow		Первые/последние N
 Allinea a sinistra	SheetView		По левому краю
 Centra verticalmente	SheetView		По центру
 Percentuale	MainWindow		Процент
-di Andrea Bernardi	AboutWindow		Автор: Andrea Bernardi
 Conteggio numerico	MainWindow		Количество чисел
 Cancella	MainWindow		Очистить
 Copia	SheetView		Копировать
@@ -355,7 +354,6 @@ Nuovo dalla selezione	NamedStyleWindow		Создать из выделения
 Combinato (barre+linee)	ChartWindow		Комбинированная (гистограмма+график)
 Elimina	ScenarioWindow		Удалить
 Impossibile aprire il file selezionato.	MainWindow		Не удалось открыть выбранный файл.
-Informazioni su Atomo123…	MainWindow		Об Atomo123…
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Подбор параметра не смог найти точное решение для %s. Получено наиболее близкое значение: %.6g (цель: %.6g). %s не была изменена.
 Colore testo…	MainWindow		Цвет текста…
 Impossibile avviare il caricamento del file.	MainWindow		Не удалось начать загрузку файла.
@@ -377,6 +375,7 @@ Conferma password:	PasswordWindow		Подтверждение пароля:
 Imposta pagina	PageSetupWindow		Параметры страницы
 Applica	PreferencesWindow		Применить
 Prima giù, poi a destra	PageSetupWindow		Сверху вниз, затем поперёк
+Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		Ячейка ввода столбца (необязательно):
 Colore personalizzato	NamedStyleWindow		Настраиваемый цвет
 Rimuovi convalida	ValidationWindow		Удалить проверку данных
@@ -519,6 +518,7 @@ OK	MainWindow		ОК
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Ошибка при выполнении макроса \"%s\":\n%s
 Apri	MainWindow		Открыть
 Mostra lo splash screen all'avvio	PreferencesWindow		Показывать заставку при запуске
+Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Вертикально
 Generale	PreferencesWindow		Общие
 Colore bordo	ColorWindow		Цвет границы

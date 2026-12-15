@@ -21,7 +21,7 @@ static const uint32 kMsgRehighlight = 'rhvb';
 
 static const char* kDefaultMacroTemplate =
 	"Sub Przyklad()\n"
-	"    ' Przykladowe makro VBA dla BeQuatro / Atomo123\n"
+	"    ' Przykladowe makro VBA dla BeQuatro / BeQuatro\n"
 	"    Dim i As Integer\n"
 	"    For i = 1 To 5\n"
 	"        Cells(i, 1).Value = i * 10\n"

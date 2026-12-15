@@ -3,7 +3,7 @@
 // Il contenuto vero e proprio dello splash: un atomo 3D (nucleo + 3
 // orbite elettroniche inclinate) disegnato con OpenGL (BGLView/Mesa),
 // che ruota lentamente mentre gli elettroni gli orbitano intorno, con
-// la scritta "Atomo123" e il credito StudioBernardi.eu che appaiono in
+// la scritta "BeQuatro" e il credito StudioBernardi.eu che appaiono in
 // dissolvenza sopra. I colori vengono dall'unica tavolozza in
 // AtomTheme.h (kTheme).
 //

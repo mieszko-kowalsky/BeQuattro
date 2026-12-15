@@ -1,13 +1,13 @@
 /*
 	FileTypeIcons.h
 
-	Icone HVIF per i tipi di file gestiti da Atomo123 in Tracker (Fase
+	Icone HVIF per i tipi di file gestiti da BeQuatro in Tracker (Fase
 	29, ultima voce del backlog v3.0 "Consolidation"): oggi ogni foglio
 	.xlsx/.csv/.ods/.xls appare con l'icona generica del sistema, non
 	distinguibile a colpo d'occhio come fanno Excel/LibreOffice Calc.
 	Registrate su BMimeType (vedi App::RegisterFileTypes in App.cpp),
 	non incorporate come risorsa dell'applicazione: un'icona per TIPO
-	MIME, non per l'app stessa (quella resta l'unica in Atomo123.rdef).
+	MIME, non per l'app stessa (quella resta l'unica in BeQuatro.rdef).
 
 	Byte grezzi presi dal catalogo scaricato da www.hvif-store.art (sito
 	autorizzato per questo progetto -- vedi docs/ICON_LICENSES.md),
@@ -36,7 +36,7 @@ extern const IconData kFileTypeIconOds;
 extern const IconData kFileTypeIconCsv;
 extern const IconData kFileTypeIconGeneric;
 // L'icona dell'app stessa (ui/icons/atomo123.hvif, gia' incorporata
-// come risorsa BEOS:ICON in Atomo123.rdef): riusata qui anche per il
+// come risorsa BEOS:ICON in BeQuatro.rdef): riusata qui anche per il
 // tipo MIME nativo .ascd, dato che nessun'altra applicazione lo
 // gestisce -- non c'e' un'icona "presa in prestito" da nessun'altra
 // parte da confondere con la nostra.

@@ -49,7 +49,7 @@ INCLUDES := $(addprefix -I, $(ENGINE_SRCDIRS)) -Isrc
 # analizza l'XML di EncryptionInfo di un workbook cifrato.
 LIBS := -L$(ENGINE_DIR) -lengine -lbe -llocalestub -ltranslation -ltracker -lGL -lGLU -lcrypto -lexpat
 
-APP := Atomo123
+APP := BeQuatro
 SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp src/SheetTabView.cpp \
 	src/ToolbarView.cpp \
 	src/AscdIO.cpp src/FindWindow.cpp src/ChartWindow.cpp src/ChartView.cpp src/Chart.cpp \
@@ -105,7 +105,7 @@ FUNC_RESOURCES := ../engine/resources
 # stringhe, rigenerare il fingerprint corretto con "make catkeys" e
 # copiare il 4o campo dell'intestazione di locales/it.catkeys (mai il
 # contenuto delle traduzioni, solo quel numero) in locales/en.catkeys.
-APP_MIME_SIG := application/x-vnd.Atomo-Atomo123
+APP_MIME_SIG := application/x-vnd.BeQuatro-BeQuatro
 CATKEYS_DIR := locales
 EN_CATKEYS := $(CATKEYS_DIR)/en.catkeys
 PL_CATKEYS := $(CATKEYS_DIR)/pl.catkeys
@@ -178,7 +178,7 @@ $(RSRC): $(RDEF) $(REZ) $(BSL) $(FUNC_RESOURCES)/funcs_by_nr.r \
 # convertita in HVIF con Icon-O-Matic, incorporata in Atomo123.rdef)
 # va allegata al binario con xres DOPO il link, non prima: xres opera
 # sul file eseguibile finito.
-CATALOG_OUT_DIR := locale/catalogs/x-vnd.Atomo-Atomo123
+CATALOG_OUT_DIR := locale/catalogs/x-vnd.BeQuatro-BeQuatro
 ALL_LANGS := en pl it ko ja es fr de pt zh ru ar
 
 $(APP): $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC) $(wildcard $(CATKEYS_DIR)/*.catkeys)

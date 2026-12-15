@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	application/x-vnd.Atomo-Atomo123	387584499
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	2826751246
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -30,7 +30,6 @@ Elimina riga	MainWindow		删除行
 Incolla	PasteSpecialWindow		粘贴
 Cartella backup (vuota = accanto al file):	PreferencesWindow		备份文件夹（留空表示与文件相同位置）：
 Rimuovi	WatchWindow		删除
-Informazioni su Atomo123	AboutWindow		关于 Atomo123
 Ultimi (invece di primi)	ConditionalFormatWindow		最后几项（而非前几项）
 Proteggi foglio	MainWindow		保护工作表
 Allinea a destra	SheetView		右对齐
@@ -46,6 +45,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		所选内容中的重�
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		值的数量与区域中的单元格数量不匹配。
 URL:	HyperlinkWindow		URL：
 Esegui	MacroEditorWindow		Run
+Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		数量：
 Trasponi righe e colonne	PasteSpecialWindow		转置行和列
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -92,7 +92,6 @@ Primi/ultimi N valori	ConditionalFormatWindow		前/后 N 个值
 Allinea a sinistra	SheetView		左对齐
 Centra verticalmente	SheetView		垂直居中
 Percentuale	MainWindow		百分比
-di Andrea Bernardi	AboutWindow		作者：Andrea Bernardi
 Conteggio numerico	MainWindow		数值计数
 Cancella	MainWindow		清除
 Copia	SheetView		复制
@@ -355,7 +354,6 @@ Nuovo dalla selezione	NamedStyleWindow		根据所选内容新建
 Combinato (barre+linee)	ChartWindow		组合图（柱形图+折线图）
 Elimina	ScenarioWindow		删除
 Impossibile aprire il file selezionato.	MainWindow		无法打开所选文件。
-Informazioni su Atomo123…	MainWindow		关于 Atomo123…
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		单变量求解可能未能找到 %s 的解。得到的最接近值为：%.6g（目标：%.6g）。%s 未被修改。
 Colore testo…	MainWindow		字体颜色…
 Impossibile avviare il caricamento del file.	MainWindow		无法开始加载文件。
@@ -377,6 +375,7 @@ Conferma password:	PasswordWindow		确认密码：
 Imposta pagina	PageSetupWindow		页面设置
 Applica	PreferencesWindow		应用
 Prima giù, poi a destra	PageSetupWindow		先行后列
+Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		列输入单元格（可选）：
 Colore personalizzato	NamedStyleWindow		自定义颜色
 Rimuovi convalida	ValidationWindow		删除验证
@@ -519,6 +518,7 @@ OK	MainWindow		确定
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		运行宏 \"%s\" 时出错：\n%s
 Apri	MainWindow		打开
 Mostra lo splash screen all'avvio	PreferencesWindow		启动时显示启动画面
+Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		常规
 Colore bordo	ColorWindow		边框颜色

@@ -1,4 +1,4 @@
-1	Korean	application/x-vnd.Atomo-Atomo123	387584499
+1	Korean	x-vnd.BeQuatro-BeQuatro	2826751246
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -30,7 +30,6 @@ Elimina riga	MainWindow		행 삭제
 Incolla	PasteSpecialWindow		붙여넣기
 Cartella backup (vuota = accanto al file):	PreferencesWindow		백업 폴더(비워 두면 파일과 같은 위치):
 Rimuovi	WatchWindow		제거
-Informazioni su Atomo123	AboutWindow		Atomo123 정보
 Ultimi (invece di primi)	ConditionalFormatWindow		하위(상위 대신)
 Proteggi foglio	MainWindow		시트 보호
 Allinea a destra	SheetView		오른쪽 맞춤
@@ -46,6 +45,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		선택 영역의 중�
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		값의 개수가 범위의 셀 개수와 일치하지 않습니다.
 URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
+Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		값 개수:
 Trasponi righe e colonne	PasteSpecialWindow		행/열 바꿈
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -92,7 +92,6 @@ Primi/ultimi N valori	ConditionalFormatWindow		상위/하위 N개 값
 Allinea a sinistra	SheetView		왼쪽 맞춤
 Centra verticalmente	SheetView		세로 가운데 맞춤
 Percentuale	MainWindow		백분율
-di Andrea Bernardi	AboutWindow		개발: Andrea Bernardi
 Conteggio numerico	MainWindow		숫자 셀 수
 Cancella	MainWindow		지우기
 Copia	SheetView		복사
@@ -355,7 +354,6 @@ Nuovo dalla selezione	NamedStyleWindow		선택 영역에서 새로 만들기
 Combinato (barre+linee)	ChartWindow		콤보(막대형+꺾은선형)
 Elimina	ScenarioWindow		삭제
 Impossibile aprire il file selezionato.	MainWindow		선택한 파일을 열 수 없습니다.
-Informazioni su Atomo123…	MainWindow		Atomo123 정보…
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		목표값 찾기가 %s에 대한 해를 찾지 못했을 수 있습니다. 가장 근접한 값: %.6g(목표값: %.6g). %s은(는) 변경되지 않았습니다.
 Colore testo…	MainWindow		글꼴 색…
 Impossibile avviare il caricamento del file.	MainWindow		파일 불러오기를 시작할 수 없습니다.
@@ -377,6 +375,7 @@ Conferma password:	PasswordWindow		비밀번호 확인:
 Imposta pagina	PageSetupWindow		페이지 설정
 Applica	PreferencesWindow		적용
 Prima giù, poi a destra	PageSetupWindow		열 우선
+Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		열 입력 셀(선택 사항):
 Colore personalizzato	NamedStyleWindow		사용자 지정 색
 Rimuovi convalida	ValidationWindow		유효성 검사 제거
@@ -519,6 +518,7 @@ OK	MainWindow		확인
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		매크로 \"%s\" 실행 오류:\n%s
 Apri	MainWindow		열기
 Mostra lo splash screen all'avvio	PreferencesWindow		시작 시 스플래시 화면 표시
+Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		세로
 Generale	PreferencesWindow		일반
 Colore bordo	ColorWindow		테두리 색

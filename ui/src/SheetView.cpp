@@ -6122,7 +6122,7 @@ void SheetView::MessageReceived(BMessage* message)
 		case B_SIMPLE_DATA:
 			// Il trascinamento d'esportazione avviato da
 			// StartImageExportDrag e' tornato sulla STESSA finestra
-			// (l'utente ha rilasciato dentro Atomo123 invece che su
+			// (l'utente ha rilasciato dentro BeQuatro invece che su
 			// Tracker/un'altra applicazione -- capita facilmente anche
 			// solo con un piccolo movimento della mano durante un clic
 			// destro, vedi la soglia in MouseMoved sopra). Nessun

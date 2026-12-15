@@ -1,3 +1,5 @@
+# BeQuatro (v0.9 — Haiku Native Spreadsheet, Fork of Atomo123)
+
 # Atomo123
 
 Native spreadsheet application (Excel-style) for Haiku OS, built with

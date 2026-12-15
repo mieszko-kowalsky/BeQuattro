@@ -1,25 +1,4 @@
-/*
-	Atomo123.rdef
-
-	Risorse dell'applicazione: firma, versione, icona, tipi di file
-	supportati. L'icona (formato HVIF/VICN, disegnata in
-	ui/icons/atomo123.svg e convertita con Icon-O-Matic) e'
-	incorporata come risorsa "BEOS:ICON", lo stesso meccanismo usato
-	da qualunque app nativa Haiku moderna -- non un file .hvif
-	separato da distribuire a parte.
-
-	"BEOS:FILE_TYPES" elenca i tipi MIME che Tracker offre di aprire
-	con questa applicazione (doppio clic, "Apri con...") -- devono
-	corrispondere ai formati che il Translation Kit sa davvero
-	importare, vedi docs/TRANSLATORS.md: nativo (.ascd), XLSX/XLSM,
-	XLS legacy, ODS, CSV. Elencarli qui non basta perche' Tracker apra
-	un file con Atomo123 SENZA chiedere quale applicazione usare:
-	serve anche che il tipo non abbia gia' un'altra applicazione
-	preferita nel database MIME di sistema (vedi il commento in
-	App.cpp su RegisterFileTypes).
-*/
-
-resource app_signature "application/x-vnd.Atomo-Atomo123";
+resource app_signature "application/x-vnd.BeQuatro-BeQuatro";
 
 resource app_flags B_SINGLE_LAUNCH;
 
@@ -35,28 +14,20 @@ resource file_types message {
 resource app_version {
 	major  = 0,
 	middle = 9,
-	minor  = 1,
+	minor  = 0,
 
-	variety = B_APPV_DEVELOPMENT,
+	variety = B_APPV_FINAL,
 	internal = 0,
 
-	short_info = "Atomo123",
-	long_info = "Foglio di calcolo nativo per Haiku OS"
+	short_info = "BeQuatro",
+	long_info = "BeQuatro - Natywny arkusz kalkulacyjny dla Haiku OS (fork Atomo123)"
 };
 
 resource(101, "BEOS:ICON") #'VICN' array {
-	$"6E63696604032F6FED05FF03FF8A3D05000B020A32243224BDE3244E24C19C24"
-	$"C868245C325CB7175CBDE35C4E5CC19C5CC8684E5CC8685CC19C5C325CBDE35C"
-	$"B7175C244E24C86824C19C243224BDE324B7173224B717243224322432243224"
-	$"020A302C302CBD7D2C4F2CC19C2CC69B2C533053B87E53BD7D534F53C19C53C6"
-	$"9B4F53C69B53C19C533053BD7D53B87E532C4F2CC69B2CC19C2C302CBD7D2CB8"
-	$"7E302CB87E2C302C302C302C302C020A2F2E2F2EB9E82E362EBAD52EBBFC2E37"
-	$"2F37B8C137B9E8373637BAD537BBFC3637BBFC37BAD5372F37B9E837B8C1372E"
-	$"362EBBFC2EBAD52E2F2EB9E82EB8C12F2EB8C12E2F2E2F2E2F2E2F2E0002392C"
-	$"392C39393953394639530002392C392C39393953394639530002462C462C4639"
-	$"4653464646530002462C462C463946534646465300022C392C39393953394639"
-	$"533900022C392C39393953394639533900022C462C4639465346464653460002"
-	$"2C462C4639465346464653460B0A000100000A010101000A020102000A030103"
-	$"000A0001041001178200040A030105000A0001061001178200040A030107000A"
-	$"0001081001178200040A030109000A00010A100117820004"
+	$"6E6369660601182230FF01F0F6FCFF0120A872FF012E86DAFF01ECA820FF01DA"
+	$"4A4AFF0A0A0423235D235D5D235D0A0425255B255B5B255B0A0428283E283E3E"
+	$"283E0A0442285828583E423E0A0428423E423E5828580A044242584258584258"
+	$"0A0432283428345832580A044C284E284E584C580A0428325832583428340A04"
+	$"284C584C584E284E070A000100000A010101000A020102000A030103000A0401"
+	$"04000A050105000A01040607080900"
 };

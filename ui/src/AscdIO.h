@@ -346,7 +346,7 @@ struct AscdSheet {
 	// un foglio con "showGridLines=0" nell'originale (un look pulito da
 	// documento ufficiale, scelto apposta dall'autore) veniva comunque
 	// aperto con la griglia visibile, perche' l'unica preferenza era
-	// quella dell'utente di Atomo123, non quella salvata nel file.
+	// quella dell'utente di BeQuatro, non quella salvata nel file.
 	// true di default: qualunque documento scritto prima di questo
 	// campo (o creato da capo) mantiene il comportamento di sempre.
 	bool showGrid = true;

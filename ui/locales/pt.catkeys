@@ -1,4 +1,4 @@
-1	Portuguese	application/x-vnd.Atomo-Atomo123	387584499
+1	Portuguese	x-vnd.BeQuatro-BeQuatro	2826751246
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -30,7 +30,6 @@ Elimina riga	MainWindow		Eliminar linha
 Incolla	PasteSpecialWindow		Colar
 Cartella backup (vuota = accanto al file):	PreferencesWindow		Pasta de cópia de segurança (vazia = junto ao ficheiro):
 Rimuovi	WatchWindow		Remover
-Informazioni su Atomo123	AboutWindow		Sobre o Atomo123
 Ultimi (invece di primi)	ConditionalFormatWindow		Últimos (em vez de primeiros)
 Proteggi foglio	MainWindow		Proteger folha
 Allinea a destra	SheetView		Alinhar à direita
@@ -46,6 +45,7 @@ Valori duplicati nella selezione	ConditionalFormatWindow		Valores duplicados na 
 Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		O número de valores não corresponde ao número de células no intervalo.
 URL:	HyperlinkWindow		URL:
 Esegui	MacroEditorWindow		Run
+Informazioni su BeQuatro…	MainWindow		About BeQuatro…
 Quanti valori:	ConditionalFormatWindow		Quantos valores:
 Trasponi righe e colonne	PasteSpecialWindow		Transpor linhas e colunas
 Inserisci esempio	MacroEditorWindow		Insert example
@@ -92,7 +92,6 @@ Primi/ultimi N valori	ConditionalFormatWindow		Primeiros/últimos N valores
 Allinea a sinistra	SheetView		Alinhar à esquerda
 Centra verticalmente	SheetView		Centrar verticalmente
 Percentuale	MainWindow		Percentagem
-di Andrea Bernardi	AboutWindow		por Andrea Bernardi
 Conteggio numerico	MainWindow		Contagem numérica
 Cancella	MainWindow		Limpar
 Copia	SheetView		Copiar
@@ -355,7 +354,6 @@ Nuovo dalla selezione	NamedStyleWindow		Novo a partir da seleção
 Combinato (barre+linee)	ChartWindow		Combinado (barras+linhas)
 Elimina	ScenarioWindow		Eliminar
 Impossibile aprire il file selezionato.	MainWindow		Não foi possível abrir o ficheiro selecionado.
-Informazioni su Atomo123…	MainWindow		Sobre o Atomo123…
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		A funcionalidade Atingir meta pode não ter encontrado uma solução para %s. Valor mais próximo obtido: %.6g (meta: %.6g). %s não foi alterada.
 Colore testo…	MainWindow		Cor do texto…
 Impossibile avviare il caricamento del file.	MainWindow		Não foi possível iniciar o carregamento do ficheiro.
@@ -377,6 +375,7 @@ Conferma password:	PasswordWindow		Confirmar palavra-passe:
 Imposta pagina	PageSetupWindow		Configurar página
 Applica	PreferencesWindow		Aplicar
 Prima giù, poi a destra	PageSetupWindow		Primeiro para baixo, depois para a direita
+Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		Célula de entrada de coluna (opcional):
 Colore personalizzato	NamedStyleWindow		Cor personalizada
 Rimuovi convalida	ValidationWindow		Remover validação
@@ -519,6 +518,7 @@ OK	MainWindow		OK
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Erro ao executar a macro \"%s\":\n%s
 Apri	MainWindow		Abrir
 Mostra lo splash screen all'avvio	PreferencesWindow		Mostrar o ecrã inicial ao arrancar
+Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Vertical
 Generale	PreferencesWindow		Geral
 Colore bordo	ColorWindow		Cor do contorno
