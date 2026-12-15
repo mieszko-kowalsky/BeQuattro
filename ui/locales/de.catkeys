@@ -1,4 +1,4 @@
-1	German	x-vnd.BeQuatro-BeQuatro	764857426
+1	German	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		Passwort
 Intestazione/piè di pagina	PageSetupWindow		Kopf-/Fußzeile
 Modifica	MainWindow		Bearbeiten
@@ -216,8 +216,7 @@ Massimo	MainWindow		Maximum
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		Die Datei wurde konvertiert, aber die resultierenden Daten sind ungültig.
 Sottile	BorderWindow		Dünn
 Slicer	MainWindow		Slicer
-Vista	PreferencesWindow		Ansicht
-Salvataggio automatico	PreferencesWindow		Automatisches Speichern
+Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		Überschriften
 Virgola (,)	PreferencesWindow		Komma (,)
 Finestra di controllo	WatchWindow		Überwachungsfenster
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate r
 Icon set (3 livelli)	ConditionalFormatWindow		Symbolsatz (3 Stufen)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
+Formato	PreferencesWindow		Format & Numbers
 Vai a…	MainWindow		Gehe zu…
 Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
@@ -401,7 +401,7 @@ Sviluppato da StudioBernardi.eu	AtomGLView		Entwickelt von StudioBernardi.eu
 Vai a	GoToWindow		Gehe zu
 Convalida dati	ValidationWindow		Datenüberprüfung
 Trova successivo	FindWindow		Weitersuchen
-Avvio	PreferencesWindow		Start
+Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		Kopfzeile:
 %d cella/e sostituita/e.	MainWindow		%d Zelle(n) ersetzt.
 Formattazione condizionale	MainWindow		Bedingte Formatierung
@@ -434,6 +434,7 @@ OK	SheetView		OK
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		Kein installierter Translator kann in dieses Format exportieren.
 Valore:	ChartSeriesOptionsWindow		Wert:
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
 Superiore:	PageSetupWindow		Oben:
 Tabella dati…	MainWindow		Datentabelle…
 Una sola pagina	PageSetupWindow		Auf eine Seite anpassen
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Über/unter dem Durchschnitt
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		Blatt umbenennen…
-File	PreferencesWindow		Datei
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Blatt umbenennen
 Opzioni serie	ChartSeriesOptionsWindow		Reihenoptionen
@@ -519,7 +519,7 @@ Apri	MainWindow		Öffnen
 Mostra lo splash screen all'avvio	PreferencesWindow		Startbildschirm beim Start anzeigen
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		Vertikal
-Generale	PreferencesWindow		Allgemein
+Generale	PreferencesWindow		General
 Colore bordo	ColorWindow		Rahmenfarbe
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Zu merkende zuletzt verwendete Dateien:

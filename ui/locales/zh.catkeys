@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	764857426
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -216,8 +216,7 @@ Massimo	MainWindow		最大值
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		文件已转换，但生成的数据无效。
 Sottile	BorderWindow		细
 Slicer	MainWindow		切片器
-Vista	PreferencesWindow		视图
-Salvataggio automatico	PreferencesWindow		自动保存
+Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		标题
 Virgola (,)	PreferencesWindow		逗号 (,)
 Finestra di controllo	WatchWindow		监视窗口
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate r
 Icon set (3 livelli)	ConditionalFormatWindow		图标集（3 个等级）
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
+Formato	PreferencesWindow		Format & Numbers
 Vai a…	MainWindow		定位…
 Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
@@ -401,7 +401,7 @@ Sviluppato da StudioBernardi.eu	AtomGLView		由 StudioBernardi.eu 开发
 Vai a	GoToWindow		定位
 Convalida dati	ValidationWindow		数据验证
 Trova successivo	FindWindow		查找下一个
-Avvio	PreferencesWindow		启动
+Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		页眉：
 %d cella/e sostituita/e.	MainWindow		已替换 %d 个单元格。
 Formattazione condizionale	MainWindow		条件格式
@@ -434,6 +434,7 @@ OK	SheetView		确定
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		没有已安装的转换器可以导出为此格式。
 Valore:	ChartSeriesOptionsWindow		值：
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
 Superiore:	PageSetupWindow		上：
 Tabella dati…	MainWindow		模拟运算表…
 Una sola pagina	PageSetupWindow		缩至一页
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		运算符：
 Sopra/sotto la media	ConditionalFormatWindow		高于/低于平均值
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		重命名工作表…
-File	PreferencesWindow		文件
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		重命名工作表
 Opzioni serie	ChartSeriesOptionsWindow		系列选项
@@ -519,7 +519,7 @@ Apri	MainWindow		打开
 Mostra lo splash screen all'avvio	PreferencesWindow		启动时显示启动画面
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
-Generale	PreferencesWindow		常规
+Generale	PreferencesWindow		General
 Colore bordo	ColorWindow		边框颜色
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		要记住的最近文件数：

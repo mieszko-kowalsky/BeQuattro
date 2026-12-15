@@ -50,6 +50,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Live font family preview in toolbar dropdown (`FontPreviewMenuItem`):** Renders each installed font family name in its own typeface inside the toolbar font selector (with safe plain-font fallback for symbolic/emoji fonts).
 
+* **Tabbed Preferences dialog (`BTabView`):** Reorganized `PreferencesWindow` into three clean tabs (*General*, *Format & Numbers*, and *View & Status Bar* with a two-column status-bar statistics grid).
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

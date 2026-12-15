@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	764857426
+1	Japanese	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -216,8 +216,7 @@ Massimo	MainWindow		最大値
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		ファイルは変換されましたが、変換後のデータが正しくありません。
 Sottile	BorderWindow		細線
 Slicer	MainWindow		スライサー
-Vista	PreferencesWindow		表示
-Salvataggio automatico	PreferencesWindow		自動保存
+Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		ヘッダー/フッター
 Virgola (,)	PreferencesWindow		カンマ (,)
 Finestra di controllo	WatchWindow		ウォッチ ウィンドウ
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate r
 Icon set (3 livelli)	ConditionalFormatWindow		アイコンセット (3 段階)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
+Formato	PreferencesWindow		Format & Numbers
 Vai a…	MainWindow		ジャンプ…
 Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
@@ -401,7 +401,7 @@ Sviluppato da StudioBernardi.eu	AtomGLView		開発: StudioBernardi.eu
 Vai a	GoToWindow		ジャンプ
 Convalida dati	ValidationWindow		データの入力規則
 Trova successivo	FindWindow		次を検索
-Avvio	PreferencesWindow		起動
+Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		ヘッダー:
 %d cella/e sostituita/e.	MainWindow		%d 個のセルを置換しました。
 Formattazione condizionale	MainWindow		条件付き書式
@@ -434,6 +434,7 @@ OK	SheetView		OK
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		この形式にエクスポートできるトランスレーターがインストールされていません。
 Valore:	ChartSeriesOptionsWindow		値:
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
 Superiore:	PageSetupWindow		上:
 Tabella dati…	MainWindow		データ テーブル…
 Una sola pagina	PageSetupWindow		1 ページに収める
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		演算子:
 Sopra/sotto la media	ConditionalFormatWindow		平均より上/下
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		シート名の変更…
-File	PreferencesWindow		ファイル
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		シート名の変更
 Opzioni serie	ChartSeriesOptionsWindow		系列のオプション
@@ -519,7 +519,7 @@ Apri	MainWindow		開く
 Mostra lo splash screen all'avvio	PreferencesWindow		起動時にスプラッシュ画面を表示
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		垂直
-Generale	PreferencesWindow		一般
+Generale	PreferencesWindow		General
 Colore bordo	ColorWindow		罫線の色
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		記憶する最近使ったファイルの数:

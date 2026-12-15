@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuatro-BeQuatro	764857426
+1	English	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -216,8 +216,7 @@ Massimo	MainWindow		Maximum
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		The file was translated but the resulting data is not valid.
 Sottile	BorderWindow		Thin
 Slicer	MainWindow		Slicer
-Vista	PreferencesWindow		View
-Salvataggio automatico	PreferencesWindow		Automatic saving
+Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		Headers
 Virgola (,)	PreferencesWindow		Comma (,)
 Finestra di controllo	WatchWindow		Watch window
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate r
 Icon set (3 livelli)	ConditionalFormatWindow		Icon set (3 levels)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
+Formato	PreferencesWindow		Format & Numbers
 Vai a…	MainWindow		Go to…
 Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
@@ -434,6 +434,7 @@ OK	SheetView		OK
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		No installed translator can export to this format.
 Valore:	ChartSeriesOptionsWindow		Value:
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
 Superiore:	PageSetupWindow		Top:
 Tabella dati…	MainWindow		Data table…
 Una sola pagina	PageSetupWindow		Fit to one page
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Above/below average
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		Rename sheet…
-File	PreferencesWindow		File
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Rename sheet
 Opzioni serie	ChartSeriesOptionsWindow		Series options

@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	764857426
+1	Korean	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -216,8 +216,7 @@ Massimo	MainWindow		최대값
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		파일을 변환했지만 결과 데이터가 올바르지 않습니다.
 Sottile	BorderWindow		가는 선
 Slicer	MainWindow		슬라이서
-Vista	PreferencesWindow		보기
-Salvataggio automatico	PreferencesWindow		자동 저장
+Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		머리글/바닥글
 Virgola (,)	PreferencesWindow		쉼표 (,)
 Finestra di controllo	WatchWindow		조사식 창
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate r
 Icon set (3 livelli)	ConditionalFormatWindow		아이콘 집합(3단계)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
+Formato	PreferencesWindow		Format & Numbers
 Vai a…	MainWindow		이동…
 Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
@@ -401,7 +401,7 @@ Sviluppato da StudioBernardi.eu	AtomGLView		개발: StudioBernardi.eu
 Vai a	GoToWindow		이동
 Convalida dati	ValidationWindow		데이터 유효성 검사
 Trova successivo	FindWindow		다음 찾기
-Avvio	PreferencesWindow		시작
+Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		머리글:
 %d cella/e sostituita/e.	MainWindow		셀 %d개를 바꿨습니다.
 Formattazione condizionale	MainWindow		조건부 서식
@@ -434,6 +434,7 @@ OK	SheetView		확인
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		이 형식으로 내보낼 수 있는 변환기가 설치되어 있지 않습니다.
 Valore:	ChartSeriesOptionsWindow		값:
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
 Superiore:	PageSetupWindow		위쪽:
 Tabella dati…	MainWindow		데이터 표…
 Una sola pagina	PageSetupWindow		한 페이지에 맞추기
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		연산자:
 Sopra/sotto la media	ConditionalFormatWindow		평균 초과/미만
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		시트 이름 바꾸기…
-File	PreferencesWindow		파일
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		시트 이름 바꾸기
 Opzioni serie	ChartSeriesOptionsWindow		계열 옵션
@@ -519,7 +519,7 @@ Apri	MainWindow		열기
 Mostra lo splash screen all'avvio	PreferencesWindow		시작 시 스플래시 화면 표시
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		세로
-Generale	PreferencesWindow		일반
+Generale	PreferencesWindow		General
 Colore bordo	ColorWindow		테두리 색
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		기억할 최근 파일 수:

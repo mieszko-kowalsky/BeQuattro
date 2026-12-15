@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuatro-BeQuatro	764857426
+1	Polish	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -216,8 +216,7 @@ Massimo	MainWindow		Maksimum
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		Plik został przekonwertowany, ale wynikowe dane są nieprawidłowe.
 Sottile	BorderWindow		Cienka
 Slicer	MainWindow		Fragmentator
-Vista	PreferencesWindow		Widok
-Salvataggio automatico	PreferencesWindow		Automatyczny zapis
+Vista	PreferencesWindow		Widok i pasek stanu
 Intestazioni	PageSetupWindow		Nagłówki
 Virgola (,)	PreferencesWindow		Przecinek (,)
 Finestra di controllo	WatchWindow		Okno czujki
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Usunięto z
 Icon set (3 livelli)	ConditionalFormatWindow		Zestaw ikon (3 poziomy)
 Salva	MacroEditorWindow		Zapisz
 Anteprima:	DataToolsWindows		Podgląd:
+Formato	PreferencesWindow		Format i liczby
 Vai a…	MainWindow		Przejdź do…
 Logica	FunctionWizardWindow		Logiczne
 Editor macro VBA	MainWindow		Edytor makr VBA
@@ -434,6 +434,7 @@ OK	SheetView		OK
 Rimuovi duplicati	MainWindow		Usuń duplikaty
 Nessun translator installato sa esportare in questo formato.	MainWindow		Żaden zainstalowany translator nie obsługuje eksportu do tego formatu.
 Valore:	ChartSeriesOptionsWindow		Wartość:
+Statistiche barra di stato:	PreferencesWindow		Statystyki na pasku stanu:
 Superiore:	PageSetupWindow		Górny:
 Tabella dati…	MainWindow		Tabela danych…
 Una sola pagina	PageSetupWindow		Dopasuj do jednej strony
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Powyżej/poniżej średniej
 Colonne da confrontare:	DataToolsWindows		Kolumny do porównania:
 Rinomina foglio…	SheetTabView		Zmień nazwę arkusza…
-File	PreferencesWindow		Plik
 Nessuna procedura Sub trovata nel codice.	MainWindow		Nie znaleziono żadnej procedury Sub w kodzie.
 Rinomina foglio	RenameSheetWindow		Zmień nazwę arkusza
 Opzioni serie	ChartSeriesOptionsWindow		Opcje serii

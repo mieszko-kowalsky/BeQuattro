@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	764857426
+1	Arabic	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -216,8 +216,7 @@ Massimo	MainWindow		الحد الأقصى
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		تمت ترجمة الملف، لكن البيانات الناتجة غير صالحة.
 Sottile	BorderWindow		رفيع
 Slicer	MainWindow		شريحة التصفية
-Vista	PreferencesWindow		عرض
-Salvataggio automatico	PreferencesWindow		الحفظ التلقائي
+Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		العناوين
 Virgola (,)	PreferencesWindow		فاصلة (,)
 Finestra di controllo	WatchWindow		نافذة المراقبة
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate r
 Icon set (3 livelli)	ConditionalFormatWindow		مجموعة الأيقونات (3 مستويات)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
+Formato	PreferencesWindow		Format & Numbers
 Vai a…	MainWindow		الانتقال إلى…
 Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
@@ -401,7 +401,7 @@ Sviluppato da StudioBernardi.eu	AtomGLView		تم التطوير بواسطة Stu
 Vai a	GoToWindow		الانتقال إلى
 Convalida dati	ValidationWindow		التحقق من صحة البيانات
 Trova successivo	FindWindow		بحث عن التالي
-Avvio	PreferencesWindow		بدء التشغيل
+Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		الرأس:
 %d cella/e sostituita/e.	MainWindow		تم استبدال %d خلية.
 Formattazione condizionale	MainWindow		التنسيق الشرطي
@@ -434,6 +434,7 @@ OK	SheetView		موافق
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		لا يوجد محوّل مثبت يمكنه التصدير بهذا التنسيق.
 Valore:	ChartSeriesOptionsWindow		القيمة:
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
 Superiore:	PageSetupWindow		علوي:
 Tabella dati…	MainWindow		جدول البيانات…
 Una sola pagina	PageSetupWindow		ملاءمة في صفحة واحدة
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		المعامل:
 Sopra/sotto la media	ConditionalFormatWindow		أعلى/أقل من المتوسط
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		إعادة تسمية الورقة…
-File	PreferencesWindow		ملف
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
 Opzioni serie	ChartSeriesOptionsWindow		خيارات السلسلة
@@ -519,7 +519,7 @@ Apri	MainWindow		فتح
 Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة البدء عند التشغيل
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
 Verticale	PageSetupWindow		رأسي
-Generale	PreferencesWindow		عام
+Generale	PreferencesWindow		General
 Colore bordo	ColorWindow		لون الحدود
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		عدد الملفات الأخيرة المراد تذكرها:

@@ -15,11 +15,13 @@
 #include <Button.h>
 #include <Catalog.h>
 #include <CheckBox.h>
+#include <GridView.h>
 #include <LayoutBuilder.h>
 #include <MenuField.h>
 #include <MenuItem.h>
 #include <PopUpMenu.h>
 #include <StringView.h>
+#include <TabView.h>
 #include <TextControl.h>
 
 #undef B_TRANSLATION_CONTEXT
@@ -74,113 +76,93 @@ PreferencesWindow::PreferencesWindow(BMessenger target)
 	// Generale: vista del foglio e interpretazione dei numeri digitati
 	// nelle formule -- le tre preferenze originali di Fase 7, piu' le
 	// due di esportazione/valuta aggiunte dopo.
-	BBox* generalBox = new BBox("generalBox");
-	generalBox->SetLabel(B_TRANSLATE("Generale"));
-	BLayoutBuilder::Group<>(generalBox, B_VERTICAL, 6)
-		.SetInsets(8, generalBox->TopBorderOffset() + 8, 8, 8)
-		.Add(fShowGridBox)
-		.Add(fDecimalField)
-		.Add(fListField)
-		.Add(fThousandField)
-		.Add(fCurrencyField);
+	BTabView* tabView = new BTabView("prefsTabs", B_WIDTH_FROM_LABEL);
+	tabView->SetExplicitMinSize(BSize(460, 275));
+	tabView->SetExplicitMaxSize(BSize(460, 275));
 
 	BPopUpMenu* recentMenu = new BPopUpMenu("recent");
-	for (size_t i = 0; i < sizeof(kRecentChoices) / sizeof(kRecentChoices[0]); i++)
-	{
-		BString label;
-		label << kRecentChoices[i];
+	for (size_t i = 0; i < sizeof(kRecentChoices) / sizeof(kRecentChoices[0]); i++) {
+		BString label; label << kRecentChoices[i];
 		recentMenu->AddItem(new BMenuItem(label.String(), NULL));
 	}
-	recentMenu->ItemAt(1)->SetMarked(true); // 5, il valore predefinito
+	recentMenu->ItemAt(1)->SetMarked(true);
 	fRecentField = new BMenuField("recentField", B_TRANSLATE("File recenti da ricordare:"), recentMenu);
 
-	// File: comportamento del menu File > "Apri recenti" -- prima un
-	// numero fisso nel codice (MainWindow::kMaxRecentFiles = 5), ora
-	// scelto qui (vedi MainWindow::fMaxRecentFiles).
-	BBox* fileBox = new BBox("fileBox");
-	fileBox->SetLabel(B_TRANSLATE("File"));
-	BLayoutBuilder::Group<>(fileBox, B_VERTICAL, 6)
-		.SetInsets(8, fileBox->TopBorderOffset() + 8, 8, 8)
-		.Add(fRecentField);
-
-	// Avvio: splash screen (letta da App::ReadyToRun), lingua (applicata
-	// al prossimo avvio, vedi App::App) e ripristino sessione (riapre i
-	// file recenti all'avvio pulito, vedi App::ShowMainWindowIfNeeded):
-	// nessuna riguarda un documento gia' aperto, quindi niente
-	// MainWindow::fXxx a specchio, solo gPrefs.
 	fShowSplashBox = new BCheckBox("showSplash", B_TRANSLATE("Mostra lo splash screen all'avvio"), NULL);
 	BPopUpMenu* langMenu = new BPopUpMenu("language");
 	langMenu->AddItem(new BMenuItem(B_TRANSLATE("Sistema"), NULL));
 	static const char* kLangNames[] = {"English","Polski","Italiano","Deutsch","Español","Français","Português","Русский","日本語","한국어","中文","العربية"};
 	for (size_t i = 0; i < 12; i++) langMenu->AddItem(new BMenuItem(kLangNames[i], NULL));
 	langMenu->ItemAt(0)->SetMarked(true);
-	fLanguageField = new BMenuField("languageField", B_TRANSLATE("Lingua (al prossimo avvio):"),
-		langMenu);
-	fRestoreSessionBox = new BCheckBox("restoreSession",
-		B_TRANSLATE("Riapri i file recenti all'avvio"), NULL);
-	BBox* startupBox = new BBox("startupBox");
-	startupBox->SetLabel(B_TRANSLATE("Avvio"));
-	BLayoutBuilder::Group<>(startupBox, B_VERTICAL, 6)
-		.SetInsets(8, startupBox->TopBorderOffset() + 8, 8, 8)
-		.Add(fShowSplashBox)
-		.Add(fLanguageField)
-		.Add(fRestoreSessionBox);
+	fLanguageField = new BMenuField("languageField", B_TRANSLATE("Lingua (al prossimo avvio):"), langMenu);
+	fRestoreSessionBox = new BCheckBox("restoreSession", B_TRANSLATE("Riapri i file recenti all'avvio"), NULL);
 
-	// Salvataggio automatico (Fase 23, richiesta esplicita dell'utente):
-	// scrive un BACKUP a intervalli regolari, mai il file originale
-	// (vedi MainWindow::AutoSaveBackup) -- parte solo dopo il primo
-	// salvataggio manuale (nessun file dove scrivere il backup prima di
-	// quello). Abilitato di default ogni 5 minuti, come richiesto.
-	// Cartella vuota = accanto al file originale.
-	fAutoSaveBox = new BCheckBox("autoSave",
-		B_TRANSLATE("Abilita il salvataggio automatico (backup)"), NULL);
-	fAutoSaveIntervalField = new BTextControl("autoSaveInterval",
-		B_TRANSLATE("Ogni quanti minuti:"), "5", NULL);
-	fAutoSaveDirField = new BTextControl("autoSaveDir",
-		B_TRANSLATE("Cartella backup (vuota = accanto al file):"), "", NULL);
-	BBox* autoSaveBox = new BBox("autoSaveBox");
-	autoSaveBox->SetLabel(B_TRANSLATE("Salvataggio automatico"));
-	BLayoutBuilder::Group<>(autoSaveBox, B_VERTICAL, 6)
-		.SetInsets(8, autoSaveBox->TopBorderOffset() + 8, 8, 8)
-		.Add(fAutoSaveBox)
-		.Add(fAutoSaveIntervalField)
-		.Add(fAutoSaveDirField);
+	fAutoSaveBox = new BCheckBox("autoSave", B_TRANSLATE("Abilita il salvataggio automatico (backup)"), NULL);
+	fAutoSaveIntervalField = new BTextControl("autoSaveInterval", B_TRANSLATE("Ogni quanti minuti:"), "5", NULL);
+	fAutoSaveDirField = new BTextControl("autoSaveDir", B_TRANSLATE("Cartella backup (vuota = accanto al file):"), "", NULL);
 
-	// Vista: default per i fogli NUOVI (i file aperti mantengono il
-	// proprio valore salvato) + statistiche del footer, le stesse del
-	// menu tasto destro sulla barra di stato -- qui come caselle per
-	// chi preferisce un dialogo unico.
-	fShowFormulasBox = new BCheckBox("showFormulas",
-		B_TRANSLATE("Mostra formule nei fogli nuovi"), NULL);
+	BGridView* tabGeneral = new BGridView(8, 5);
+	tabGeneral->SetName(B_TRANSLATE("Generale"));
+	BLayoutBuilder::Grid<>(tabGeneral, 8, 5)
+		.SetInsets(12)
+		.Add(fLanguageField->CreateLabelLayoutItem(), 0, 0)
+		.Add(fLanguageField->CreateMenuBarLayoutItem(), 1, 0)
+		.Add(fRecentField->CreateLabelLayoutItem(), 0, 1)
+		.Add(fRecentField->CreateMenuBarLayoutItem(), 1, 1)
+		.Add(fShowSplashBox, 0, 2, 2, 1)
+		.Add(fRestoreSessionBox, 0, 3, 2, 1)
+		.Add(fAutoSaveBox, 0, 4, 2, 1)
+		.Add(fAutoSaveIntervalField->CreateLabelLayoutItem(), 0, 5)
+		.Add(fAutoSaveIntervalField->CreateTextViewLayoutItem(), 1, 5)
+		.Add(fAutoSaveDirField->CreateLabelLayoutItem(), 0, 6)
+		.Add(fAutoSaveDirField->CreateTextViewLayoutItem(), 1, 6);
+	tabView->AddTab(tabGeneral);
+
+	BGridView* tabFormat = new BGridView(8, 6);
+	tabFormat->SetName(B_TRANSLATE("Formato"));
+	BLayoutBuilder::Grid<>(tabFormat, 8, 6)
+		.SetInsets(12)
+		.Add(fDecimalField->CreateLabelLayoutItem(), 0, 0)
+		.Add(fDecimalField->CreateMenuBarLayoutItem(), 1, 0)
+		.Add(fListField->CreateLabelLayoutItem(), 0, 1)
+		.Add(fListField->CreateMenuBarLayoutItem(), 1, 1)
+		.Add(fThousandField->CreateLabelLayoutItem(), 0, 2)
+		.Add(fThousandField->CreateMenuBarLayoutItem(), 1, 2)
+		.Add(fCurrencyField->CreateLabelLayoutItem(), 0, 3)
+		.Add(fCurrencyField->CreateTextViewLayoutItem(), 1, 3)
+		.AddGlue(0, 4);
+	tabView->AddTab(tabFormat);
+
+	fShowFormulasBox = new BCheckBox("showFormulas", B_TRANSLATE("Mostra formule nei fogli nuovi"), NULL);
 	fStatAverageBox = new BCheckBox("statAverage", B_TRANSLATE("Media"), NULL);
 	fStatCountBox = new BCheckBox("statCount", B_TRANSLATE("Conteggio"), NULL);
 	fStatNumCountBox = new BCheckBox("statNumCount", B_TRANSLATE("Conteggio numerico"), NULL);
 	fStatMinBox = new BCheckBox("statMin", B_TRANSLATE("Minimo"), NULL);
 	fStatMaxBox = new BCheckBox("statMax", B_TRANSLATE("Massimo"), NULL);
 	fStatSumBox = new BCheckBox("statSum", B_TRANSLATE("Somma"), NULL);
-	BBox* viewBox = new BBox("viewBox");
-	viewBox->SetLabel(B_TRANSLATE("Vista"));
-	BLayoutBuilder::Group<>(viewBox, B_VERTICAL, 6)
-		.SetInsets(8, viewBox->TopBorderOffset() + 8, 8, 8)
+
+	BGroupView* tabViewPane = new BGroupView(B_VERTICAL, 8);
+	tabViewPane->SetName(B_TRANSLATE("Vista"));
+	BLayoutBuilder::Group<>(tabViewPane)
+		.SetInsets(12)
+		.Add(fShowGridBox)
 		.Add(fShowFormulasBox)
-		.Add(fStatAverageBox)
-		.Add(fStatCountBox)
-		.Add(fStatNumCountBox)
-		.Add(fStatMinBox)
-		.Add(fStatMaxBox)
-		.Add(fStatSumBox);
+		.AddStrut(6)
+		.Add(new BStringView("statsHdr", B_TRANSLATE("Statistiche barra di stato:")))
+		.AddGroup(B_HORIZONTAL, 24)
+			.AddGroup(B_VERTICAL, 4).Add(fStatAverageBox).Add(fStatCountBox).Add(fStatNumCountBox).End()
+			.AddGroup(B_VERTICAL, 4).Add(fStatMinBox).Add(fStatMaxBox).Add(fStatSumBox).End()
+		.End()
+		.AddGlue();
+	tabView->AddTab(tabViewPane);
 
 	BButton* applyButton = new BButton("apply", B_TRANSLATE("Applica"), new BMessage(kMsgApplyLocal));
 	applyButton->SetTarget(this);
 	applyButton->MakeDefault(true);
 
 	BLayoutBuilder::Group<>(this, B_VERTICAL, 8)
-		.SetInsets(8, 8, 8, 8)
-		.Add(generalBox)
-		.Add(fileBox)
-		.Add(startupBox)
-		.Add(viewBox)
-		.Add(autoSaveBox)
+		.SetInsets(10)
+		.Add(tabView)
 		.AddGroup(B_HORIZONTAL)
 			.AddGlue()
 			.Add(applyButton)

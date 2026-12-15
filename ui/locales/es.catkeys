@@ -1,4 +1,4 @@
-1	Spanish	x-vnd.BeQuatro-BeQuatro	764857426
+1	Spanish	x-vnd.BeQuatro-BeQuatro	1038975149
 Password	PasswordWindow		Contraseña
 Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
 Modifica	MainWindow		Editar
@@ -216,8 +216,7 @@ Massimo	MainWindow		Máximo
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		El archivo se convirtió, pero los datos resultantes no son válidos.
 Sottile	BorderWindow		Fino
 Slicer	MainWindow		Segmentador de datos
-Vista	PreferencesWindow		Vista
-Salvataggio automatico	PreferencesWindow		Guardado automático
+Vista	PreferencesWindow		View & Status Bar
 Intestazioni	PageSetupWindow		Encabezados
 Virgola (,)	PreferencesWindow		Coma (,)
 Finestra di controllo	WatchWindow		Ventana de inspección
@@ -276,6 +275,7 @@ Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate r
 Icon set (3 livelli)	ConditionalFormatWindow		Conjunto de iconos (3 niveles)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
+Formato	PreferencesWindow		Format & Numbers
 Vai a…	MainWindow		Ir a…
 Logica	FunctionWizardWindow		Logical
 Editor macro VBA	MainWindow		VBA macro editor
@@ -401,7 +401,7 @@ Sviluppato da StudioBernardi.eu	AtomGLView		Desarrollado por StudioBernardi.eu
 Vai a	GoToWindow		Ir a
 Convalida dati	ValidationWindow		Validación de datos
 Trova successivo	FindWindow		Buscar siguiente
-Avvio	PreferencesWindow		Inicio
+Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		Encabezado:
 %d cella/e sostituita/e.	MainWindow		%d celda(s) reemplazada(s).
 Formattazione condizionale	MainWindow		Formato condicional
@@ -434,6 +434,7 @@ OK	SheetView		Aceptar
 Rimuovi duplicati	MainWindow		Remove duplicates
 Nessun translator installato sa esportare in questo formato.	MainWindow		Ningún traductor instalado puede exportar a este formato.
 Valore:	ChartSeriesOptionsWindow		Valor:
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
 Superiore:	PageSetupWindow		Superior:
 Tabella dati…	MainWindow		Tabla de datos…
 Una sola pagina	PageSetupWindow		Ajustar a una página
@@ -454,7 +455,6 @@ Operatore:	ConditionalFormatWindow		Operador:
 Sopra/sotto la media	ConditionalFormatWindow		Por encima/debajo del promedio
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Rinomina foglio…	SheetTabView		Cambiar nombre de la hoja…
-File	PreferencesWindow		Archivo
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Cambiar nombre de la hoja
 Opzioni serie	ChartSeriesOptionsWindow		Opciones de serie
