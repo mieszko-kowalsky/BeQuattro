@@ -9,8 +9,10 @@
 
 #include "ToolbarView.h"
 
+#include <MessageFilter.h>
 #include <SeparatorView.h>
 #include <Window.h>
+#include <private/interface/ToolTipManager.h>
 
 static void GetItemSize(BView* v, float* w, float* h)
 {
@@ -37,9 +39,25 @@ ToolbarView::~ToolbarView()
 {
 }
 
+void ToolbarView::MouseMoved(BPoint where, uint32 transit, const BMessage*)
+{
+	if (transit == B_EXITED_VIEW) return;
+	for (size_t g = 0; g < fGroups.size(); g++) {
+		for (size_t i = 0; i < fGroups[g].buttons.size(); i++) {
+			BView* btn = fGroups[g].buttons[i].view;
+			if (btn && btn->Frame().Contains(where)) {
+				btn->ShowToolTip();
+				return;
+			}
+		}
+	}
+}
+
 void ToolbarView::AttachedToWindow()
 {
 	BView::AttachedToWindow();
+	if (BToolTipManager* mgr = BToolTipManager::Manager())
+		mgr->SetShowDelay(50000);
 	Layout();
 }
 
@@ -98,9 +116,24 @@ void ToolbarView::GetHeightForWidth(float width, float* min, float* max, float* 
 		*preferred = height;
 }
 
+class InstantTipFilter : public BMessageFilter {
+public:
+	InstantTipFilter(BView* btn) : BMessageFilter(B_MOUSE_MOVED), fBtn(btn), fShown(false) {}
+	virtual filter_result Filter(BMessage* msg, BHandler**) {
+		int32 transit = 0;
+		if (msg->FindInt32("be:transit", &transit) == B_OK) {
+			if (transit == B_EXITED_VIEW) fShown = false;
+			else if (!fShown) { fShown = true; fBtn->ShowToolTip(); }
+		}
+		return B_DISPATCH_MESSAGE;
+	}
+private: BView* fBtn; bool fShown;
+};
+
 void ToolbarView::AddButton(BView* button, const char* label)
 {
 	AddChild(button);
+	button->AddFilter(new InstantTipFilter(button));
 
 	if (fGroups.empty())
 	{

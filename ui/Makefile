@@ -50,7 +50,7 @@ INCLUDES := $(addprefix -I, $(ENGINE_SRCDIRS)) -Isrc
 LIBS := -L$(ENGINE_DIR) -lengine -lbe -llocalestub -ltranslation -ltracker -lGL -lGLU -lcrypto -lexpat
 
 APP := Atomo123
-SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetTabView.cpp \
+SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp src/SheetTabView.cpp \
 	src/ToolbarView.cpp \
 	src/AscdIO.cpp src/FindWindow.cpp src/ChartWindow.cpp src/ChartView.cpp src/Chart.cpp \
 	src/PivotWindow.cpp src/Pivot.cpp src/RangeRef.cpp src/PrintLayout.cpp src/IconCatalog.cpp src/IconData.cpp \

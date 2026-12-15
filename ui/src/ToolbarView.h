@@ -38,6 +38,7 @@ public:
 
 	virtual void AttachedToWindow();
 	virtual void FrameResized(float width, float height);
+	virtual void MouseMoved(BPoint where, uint32 transit, const BMessage* dragMsg);
 
 	virtual BSize MinSize();
 	virtual BSize MaxSize();

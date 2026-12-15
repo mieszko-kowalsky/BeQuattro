@@ -32,6 +32,12 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Multi-column & multi-row header drag selection:** Click and drag across column letters or row numbers to select multiple full columns or rows at once (with Shift-click range extension preserved).
 
+* **Flicker-free header scrolling & instant toolbar tooltips:** Batched header invalidations inside `DisableUpdates()`/`EnableUpdates()` during `ScrollTo()` to eliminate column/row header flicker while drag-selecting off-screen, and reduced `BToolTipManager` show delay to 50 ms for instant toolbar icon tooltips.
+
+### Stage 3: Flicker-Free External Headers, Smooth Auto-Scroll & Sheet Zoom (50%–200%)
+* **Separate non-scrolling column & row headers (`SheetHeaders.h/.cpp`):** Moved column headers (`A, B, C...`), row headers (`1, 2, 3...`), and the top-left Select-All corner outside `BScrollView` so `ScrollTo()` never blits headers across the sheet, eliminating header flicker while preserving multi-header drag-selection, AutoFit double-click, and context menus.
+* **Interactive Sheet Zoom (50%–200%):** Added a graduated status-bar zoom slider (`50%`–`200%`) with magnetic snapping to `100%`, a one-click `100%` reset button, and `Ctrl + Mouse Wheel` zooming synchronized across the grid and both headers.
+* **Navigation & selection refinements:** Mapped `Home` directly to cell `A1`, updated Select-All (and the top-left corner button) to select the entire sheet (`A1:ZZ16384`), widened row headers to `48 px` for 5-digit row numbers, and added a `35 ms` off-screen drag auto-scroll timer.
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

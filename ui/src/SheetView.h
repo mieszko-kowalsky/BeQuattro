@@ -54,6 +54,17 @@ public:
 	void			StartEditing(cell c, const char* initialText = NULL);
 	void			CommitEditing(bool cancel, int moveH = 0, int moveV = 1);
 	bool			HandlePointModeMouse(cell c, bool dragging);
+	void			SetHeaderViews(BView* colHdr, BView* rowHdr) { fColHeaderView = colHdr; fRowHeaderView = rowHdr; }
+	void			SetZoom(float zoom);
+	float			Zoom() const { return fZoom; }
+	void			DrawExternalColumnHeader(BView* v, BRect updateRect);
+	void			DrawExternalRowHeader(BView* v, BRect updateRect);
+	void			HandleExternalColumnHeaderMouseDown(BView* v, BPoint w);
+	void			HandleExternalColumnHeaderMouseMoved(BView* v, BPoint w, uint32 tr, const BMessage* m);
+	void			HandleExternalColumnHeaderMouseUp(BPoint w);
+	void			HandleExternalRowHeaderMouseDown(BView* v, BPoint w);
+	void			HandleExternalRowHeaderMouseMoved(BView* v, BPoint w, uint32 tr, const BMessage* m);
+	void			HandleExternalRowHeaderMouseUp(BPoint w);
 	SheetView(CContainer* doc);
 	virtual ~SheetView();
 
@@ -1001,6 +1012,11 @@ private:
 	bool fDragging;
 	bool fDraggingColHeader;
 	bool fDraggingRowHeader;
+	BPoint fLastDragPoint;
+	class BMessageRunner* fAutoScrollRunner;
+	BView* fColHeaderView;
+	BView* fRowHeaderView;
+	float fZoom;
 
 	// Riempimento automatico (Fase 29, maniglia in basso a destra della
 	// selezione, vedi FillHandleRect pubblico sopra): stesso schema
@@ -1344,7 +1360,7 @@ private:
 
 	static const int kColWidth = 80;
 	static const int kRowHeight = 20;
-	static const int kHeaderWidth = 30;
+	static const int kHeaderWidth = 48;
 	static const int kHeaderHeight = 20;
 	// Non si puo' stringere una colonna/riga oltre questo, per non
 	// farla sparire (e con lei la maniglia per riallargarla).

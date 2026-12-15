@@ -15,6 +15,7 @@
 #include <InterfaceDefs.h>
 
 #include "SheetView.h"
+#include "SheetHeaders.h"
 #include "SheetTabView.h"
 #include "ToolbarView.h"
 #include "AscdIO.h"
@@ -93,7 +94,10 @@
 #include <PropertyInfo.h>
 #include <Region.h>
 #include <Screen.h>
+#include <private/interface/ToolTip.h>
+#include <private/interface/ToolTipManager.h>
 #include <ScrollView.h>
+#include <Slider.h>
 #include <SeparatorView.h>
 #include <SpaceLayoutItem.h>
 #include <String.h>
@@ -843,6 +847,31 @@ static void DrawReplaceIcon(BView* view)
 // anche se l'ordine di kToolbarGroups cambia), allineati sulla stessa
 // riga di Grassetto/Corsivo/... invece che in una riga a parte --
 // richiesta esplicita dell'utente, come la barra Home di Excel.
+class FastBtnTipFilter : public BMessageFilter {
+public:
+	FastBtnTipFilter(BButton* b) : BMessageFilter(B_MOUSE_MOVED), fB(b), fIn(false) {}
+	virtual filter_result Filter(BMessage* m, BHandler**) {
+		int32 tr = 0;
+		if (m->FindInt32("be:transit", &tr) == B_OK) {
+			if (tr == B_EXITED_VIEW) {
+				fIn = false;
+				if (BToolTipManager* mgr = BToolTipManager::Manager()) mgr->HideTip();
+			} else if (!fIn) {
+				fIn = true;
+				if (BToolTipManager* mgr = BToolTipManager::Manager()) {
+					mgr->HideTip();
+					if (BToolTip* t = fB->ToolTip()) {
+						BRect f = fB->ConvertToScreen(fB->Bounds());
+						mgr->ShowTip(t, BPoint(f.left, f.bottom + 4), fB);
+					}
+				}
+			}
+		}
+		return B_DISPATCH_MESSAGE;
+	}
+private: BButton* fB; bool fIn;
+};
+
 static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* fontSizeField)
 {
 	ToolbarView* topBar = new ToolbarView("toolbarTop");
@@ -1672,8 +1701,18 @@ MainWindow::MainWindow()
 		.End()
 		.AddGroup(B_HORIZONTAL, 0)
 			.AddGroup(B_VERTICAL, 0)
-				.Add(scroll)
-				.Add(fHScrollBar)
+				.AddGroup(B_HORIZONTAL, 0)
+					.Add(new CornerHeaderView(fSheetView))
+					.Add([&]() { auto* ch = new ColumnHeaderView(fSheetView); fSheetView->SetHeaderViews(ch, NULL); return ch; }())
+				.End()
+				.AddGroup(B_HORIZONTAL, 0)
+					.Add([&]() { auto* rh = new RowHeaderView(fSheetView); fSheetView->SetHeaderViews(this->FindView("colHeader"), rh); return rh; }())
+					.Add(scroll)
+				.End()
+				.AddGroup(B_HORIZONTAL, 0)
+					.Add(BSpaceLayoutItem::CreateHorizontalStrut(48))
+					.Add(fHScrollBar)
+				.End()
 			.End()
 			.Add(fVScrollBar)
 		.End()
@@ -1691,9 +1730,24 @@ MainWindow::MainWindow()
 			.Add(fFooterProgressBar, 20.0f)
 			.AddGlue()
 			.Add(fSelectionStats)
+			.Add(new BSeparatorView(B_VERTICAL))
+			.Add([&]() {
+				BSlider* z = new BSlider("zoomSlider", NULL, new BMessage('zoom'), 50, 200, B_HORIZONTAL);
+				z->SetValue(100); z->SetHashMarks(B_HASH_MARKS_BOTTOM); z->SetHashMarkCount(7);
+				z->SetExplicitMinSize(BSize(124, B_SIZE_UNSET)); z->SetExplicitMaxSize(BSize(124, B_SIZE_UNSET));
+				z->SetModificationMessage(new BMessage('zoom')); z->SetToolTip(B_TRANSLATE("Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)"));
+				return z;
+			}())
+			.Add([&]() {
+				BButton* zl = new BButton("zoomLabel", "100%", new BMessage('z100'));
+				zl->SetFlat(true); zl->SetExplicitMinSize(BSize(46, B_SIZE_UNSET)); zl->SetExplicitMaxSize(BSize(46, B_SIZE_UNSET));
+				zl->SetToolTip(B_TRANSLATE("Przywróć 100%"));
+				return zl;
+			}())
 		.End();
 
 	RebuildSheetTabs();
+	
 
 	fOpenPanel = new BFilePanel(B_OPEN_PANEL, new BMessenger(this));
 	fSavePanel = new BFilePanel(B_SAVE_PANEL, new BMessenger(this));
@@ -9822,6 +9876,38 @@ void MainWindow::MessageReceived(BMessage* message)
 		case kMsgAutoSaveTick:
 			AutoSaveBackup();
 			break;
+		case 'z100':
+		{
+			if (BSlider* s = dynamic_cast<BSlider*>(FindView("zoomSlider"))) s->SetValue(100);
+			PostMessage('zoom');
+			break;
+		}
+		case 'zoom':
+		{
+			if (BSlider* s = dynamic_cast<BSlider*>(FindView("zoomSlider"))) {
+				int32 pct = s->Value();
+				if (pct >= 96 && pct <= 104 && pct != 100) { pct = 100; s->SetValue(100); }
+				fSheetView->SetZoom(pct / 100.0f);
+				if (BButton* lbl = dynamic_cast<BButton*>(FindView("zoomLabel"))) {
+					char zb[16]; snprintf(zb, sizeof(zb), "%d%%", (int)pct); lbl->SetLabel(zb);
+				}
+			}
+			break;
+		}
+		case B_MOUSE_WHEEL_CHANGED:
+		{
+			int32 mods = 0; message->FindInt32("modifiers", &mods);
+			float dy = 0; message->FindFloat("be:wheel_delta_y", &dy);
+			if ((mods & B_CONTROL_KEY) && dy != 0) {
+				if (BSlider* s = dynamic_cast<BSlider*>(FindView("zoomSlider"))) {
+					int32 nv = std::max((int32)50, std::min((int32)200, s->Value() + (dy < 0 ? 10 : -10)));
+					s->SetValue(nv); PostMessage('zoom');
+				}
+				break;
+			}
+			BWindow::MessageReceived(message);
+			break;
+		}
 
 		case kMsgFileLoadResult:
 			HandleFileLoadResult(message);
