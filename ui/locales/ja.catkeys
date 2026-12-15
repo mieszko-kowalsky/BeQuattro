@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuatro-BeQuatro	1038975149
+1	Japanese	x-vnd.BeQuatro-BeQuatro	37683047
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -16,6 +16,7 @@ Conteggio	MainWindow		データの個数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		数式セルを目的の値にする、変化させるセルの値を見つけます:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
 Corsivo	SheetView		斜体
+Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		桁区切り記号:
 Crea	PivotWindow		作成
@@ -223,6 +224,7 @@ Finestra di controllo	WatchWindow		ウォッチ ウィンドウ
 Percentuale	ChartSeriesOptionsWindow		パーセンテージ
 Cella input riga (opzionale):	WhatIfWindow		行の入力セル (省略可):
 Inserisci	FunctionWizardWindow		Insert
+Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		トレンドライン:
 Inizia con	ConditionalFormatWindow		次の文字列で始まる
 Simbolo valuta:	PreferencesWindow		通貨記号:
@@ -249,6 +251,7 @@ Convalida dati	MainWindow		入力規則
 File	MainWindow		ファイル
 Vai a	MainWindow		ジャンプ
 Allinea a destra	MainWindow		右揃え
+Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		削除
 Conteggio	PivotWindow		個数
 Incolla	MainWindow		貼り付け
@@ -276,8 +279,8 @@ Icon set (3 livelli)	ConditionalFormatWindow		アイコンセット (3 段階)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
-Vai a…	MainWindow		ジャンプ…
 Logica	FunctionWizardWindow		Logical
+Vai a…	MainWindow		ジャンプ…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		印刷タイトル
@@ -306,6 +309,7 @@ Minimo	Pivot		最小
 Generale	MainWindow		標準
 Imposta cella (deve contenere una formula):	GoalSeekWindow		目標値を設定するセル (数式を含む必要があります):
 ›	PageSetupWindow		›
+Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P ページ番号、&N 総ページ数、&D 日付
 Cambiando la cella:	GoalSeekWindow		変化させるセル:
 Contiene errori	ConditionalFormatWindow		エラーを含む
@@ -378,8 +382,8 @@ Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		列の入力セル (省略可):
 Colore personalizzato	NamedStyleWindow		色をカスタマイズ
 Rimuovi convalida	ValidationWindow		入力規則の削除
-Famiglia carattere	MainWindow		フォント
 Minimo	MainWindow		最小値
+Famiglia carattere	MainWindow		フォント
 Applica	BorderWindow		適用
 Riprova	MainWindow		再試行
 Nessun documento aperto.	MainWindow		開いているドキュメントがありません。
@@ -401,7 +405,6 @@ Sviluppato da StudioBernardi.eu	AtomGLView		開発: StudioBernardi.eu
 Vai a	GoToWindow		ジャンプ
 Convalida dati	ValidationWindow		データの入力規則
 Trova successivo	FindWindow		次を検索
-Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		ヘッダー:
 %d cella/e sostituita/e.	MainWindow		%d 個のセルを置換しました。
 Formattazione condizionale	MainWindow		条件付き書式
@@ -534,8 +537,8 @@ Colore scheda	ColorWindow		シート見出しの色
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		文字列を含まない
-Centra verticalmente	MainWindow		上下中央揃え
 Allinea a sinistra	MainWindow		左揃え
+Centra verticalmente	MainWindow		上下中央揃え
 Rinomina	RenameSheetWindow		名前の変更
 Massimo	PreferencesWindow		最大値
 Somma	Pivot		合計

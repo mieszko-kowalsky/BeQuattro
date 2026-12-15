@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuatro-BeQuatro	1038975149
+1	Russian	x-vnd.BeQuatro-BeQuatro	37683047
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -16,6 +16,7 @@ Conteggio	MainWindow		Счёт
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Найдите значение изменяемой ячейки, которое приводит ячейку формулы к нужному значению:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
 Corsivo	SheetView		Курсив
+Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Разделитель разрядов:
 Crea	PivotWindow		Создать
@@ -223,6 +224,7 @@ Finestra di controllo	WatchWindow		Окно контрольных значен�
 Percentuale	ChartSeriesOptionsWindow		Процент
 Cella input riga (opzionale):	WhatIfWindow		Ячейка ввода строки (необязательно):
 Inserisci	FunctionWizardWindow		Insert
+Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		Линия тренда:
 Inizia con	ConditionalFormatWindow		Начинается на
 Simbolo valuta:	PreferencesWindow		Символ валюты:
@@ -249,6 +251,7 @@ Convalida dati	MainWindow		Проверить
 File	MainWindow		Файл
 Vai a	MainWindow		Перейти
 Allinea a destra	MainWindow		По правому краю
+Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		Удалить
 Conteggio	PivotWindow		Счёт
 Incolla	MainWindow		Вставить
@@ -276,8 +279,8 @@ Icon set (3 livelli)	ConditionalFormatWindow		Набор значков (3 ур�
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
-Vai a…	MainWindow		Перейти…
 Logica	FunctionWizardWindow		Logical
+Vai a…	MainWindow		Перейти…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		Сквозные строки/столбцы
@@ -306,6 +309,7 @@ Minimo	Pivot		Минимум
 Generale	MainWindow		Общий
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Установить в ячейке (должна содержать формулу):
 ›	PageSetupWindow		›
+Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P страница, &N всего страниц, &D дата
 Cambiando la cella:	GoalSeekWindow		Изменяя значение ячейки:
 Contiene errori	ConditionalFormatWindow		Содержит ошибки
@@ -378,8 +382,8 @@ Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		Ячейка ввода столбца (необязательно):
 Colore personalizzato	NamedStyleWindow		Настраиваемый цвет
 Rimuovi convalida	ValidationWindow		Удалить проверку данных
-Famiglia carattere	MainWindow		Семейство шрифта
 Minimo	MainWindow		Минимум
+Famiglia carattere	MainWindow		Семейство шрифта
 Applica	BorderWindow		Применить
 Riprova	MainWindow		Повторить попытку
 Nessun documento aperto.	MainWindow		Нет открытого документа.
@@ -401,7 +405,6 @@ Sviluppato da StudioBernardi.eu	AtomGLView		Разработано StudioBernard
 Vai a	GoToWindow		Перейти
 Convalida dati	ValidationWindow		Проверка данных
 Trova successivo	FindWindow		Найти далее
-Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		Верхний колонтитул:
 %d cella/e sostituita/e.	MainWindow		Заменено ячеек: %d.
 Formattazione condizionale	MainWindow		Условное форматирование
@@ -534,8 +537,8 @@ Colore scheda	ColorWindow		Цвет ярлычка
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Не содержит текст
-Centra verticalmente	MainWindow		По центру
 Allinea a sinistra	MainWindow		По левому краю
+Centra verticalmente	MainWindow		По центру
 Rinomina	RenameSheetWindow		Переименовать
 Massimo	PreferencesWindow		Максимум
 Somma	Pivot		Сумма

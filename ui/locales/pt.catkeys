@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuatro-BeQuatro	1038975149
+1	Portuguese	x-vnd.BeQuatro-BeQuatro	37683047
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -16,6 +16,7 @@ Conteggio	MainWindow		Contagem
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Encontra o valor da célula a alterar que leva a célula de fórmula ao valor pretendido:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparação numérica (ver Operador)
 Corsivo	SheetView		Itálico
+Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Separador de milhares:
 Crea	PivotWindow		Criar
@@ -223,6 +224,7 @@ Finestra di controllo	WatchWindow		Janela de observação
 Percentuale	ChartSeriesOptionsWindow		Percentagem
 Cella input riga (opzionale):	WhatIfWindow		Célula de entrada de linha (opcional):
 Inserisci	FunctionWizardWindow		Insert
+Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		Linha de tendência:
 Inizia con	ConditionalFormatWindow		Começa com
 Simbolo valuta:	PreferencesWindow		Símbolo da moeda:
@@ -249,6 +251,7 @@ Convalida dati	MainWindow		Validar
 File	MainWindow		Ficheiro
 Vai a	MainWindow		Ir para
 Allinea a destra	MainWindow		Alinhar à direita
+Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		Eliminar
 Conteggio	PivotWindow		Contagem
 Incolla	MainWindow		Colar
@@ -276,8 +279,8 @@ Icon set (3 livelli)	ConditionalFormatWindow		Conjunto de ícones (3 níveis)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
-Vai a…	MainWindow		Ir para…
 Logica	FunctionWizardWindow		Logical
+Vai a…	MainWindow		Ir para…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		Títulos a repetir
@@ -306,6 +309,7 @@ Minimo	Pivot		Mínimo
 Generale	MainWindow		Geral
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Definir célula (deve conter uma fórmula):
 ›	PageSetupWindow		›
+Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P página, &N total de páginas, &D data
 Cambiando la cella:	GoalSeekWindow		Alterando a célula:
 Contiene errori	ConditionalFormatWindow		Contém erros
@@ -378,8 +382,8 @@ Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		Célula de entrada de coluna (opcional):
 Colore personalizzato	NamedStyleWindow		Cor personalizada
 Rimuovi convalida	ValidationWindow		Remover validação
-Famiglia carattere	MainWindow		Família do tipo de letra
 Minimo	MainWindow		Mínimo
+Famiglia carattere	MainWindow		Família do tipo de letra
 Applica	BorderWindow		Aplicar
 Riprova	MainWindow		Tentar novamente
 Nessun documento aperto.	MainWindow		Nenhum documento aberto.
@@ -401,7 +405,6 @@ Sviluppato da StudioBernardi.eu	AtomGLView		Desenvolvido por StudioBernardi.eu
 Vai a	GoToWindow		Ir para
 Convalida dati	ValidationWindow		Validação de dados
 Trova successivo	FindWindow		Localizar seguinte
-Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		Cabeçalho:
 %d cella/e sostituita/e.	MainWindow		%d célula(s) substituída(s).
 Formattazione condizionale	MainWindow		Formatação condicional
@@ -534,8 +537,8 @@ Colore scheda	ColorWindow		Cor do separador
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Não contém texto
-Centra verticalmente	MainWindow		Centrar verticalmente
 Allinea a sinistra	MainWindow		Alinhar à esquerda
+Centra verticalmente	MainWindow		Centrar verticalmente
 Rinomina	RenameSheetWindow		Mudar o nome
 Massimo	PreferencesWindow		Máximo
 Somma	Pivot		Soma

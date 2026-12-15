@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	1038975149
+1	Chinese (Simplified)	x-vnd.BeQuatro-BeQuatro	37683047
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -16,6 +16,7 @@ Conteggio	MainWindow		计数
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		查找能使公式单元格达到目标值的变化单元格的值：
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
 Corsivo	SheetView		斜体
+Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		千位分隔符：
 Crea	PivotWindow		创建
@@ -223,6 +224,7 @@ Finestra di controllo	WatchWindow		监视窗口
 Percentuale	ChartSeriesOptionsWindow		百分比
 Cella input riga (opzionale):	WhatIfWindow		行输入单元格（可选）：
 Inserisci	FunctionWizardWindow		Insert
+Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		趋势线：
 Inizia con	ConditionalFormatWindow		开头为
 Simbolo valuta:	PreferencesWindow		货币符号：
@@ -249,6 +251,7 @@ Convalida dati	MainWindow		验证
 File	MainWindow		文件
 Vai a	MainWindow		定位
 Allinea a destra	MainWindow		右对齐
+Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		删除
 Conteggio	PivotWindow		计数
 Incolla	MainWindow		粘贴
@@ -276,8 +279,8 @@ Icon set (3 livelli)	ConditionalFormatWindow		图标集（3 个等级）
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
-Vai a…	MainWindow		定位…
 Logica	FunctionWizardWindow		Logical
+Vai a…	MainWindow		定位…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		打印标题
@@ -306,6 +309,7 @@ Minimo	Pivot		最小值
 Generale	MainWindow		常规
 Imposta cella (deve contenere una formula):	GoalSeekWindow		目标单元格（必须包含公式）：
 ›	PageSetupWindow		›
+Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		第 &P 页，共 &N 页，&D 日期
 Cambiando la cella:	GoalSeekWindow		可变单元格：
 Contiene errori	ConditionalFormatWindow		包含错误
@@ -378,8 +382,8 @@ Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		列输入单元格（可选）：
 Colore personalizzato	NamedStyleWindow		自定义颜色
 Rimuovi convalida	ValidationWindow		删除验证
-Famiglia carattere	MainWindow		字体
 Minimo	MainWindow		最小值
+Famiglia carattere	MainWindow		字体
 Applica	BorderWindow		应用
 Riprova	MainWindow		重试
 Nessun documento aperto.	MainWindow		没有打开的文档。
@@ -401,7 +405,6 @@ Sviluppato da StudioBernardi.eu	AtomGLView		由 StudioBernardi.eu 开发
 Vai a	GoToWindow		定位
 Convalida dati	ValidationWindow		数据验证
 Trova successivo	FindWindow		查找下一个
-Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		页眉：
 %d cella/e sostituita/e.	MainWindow		已替换 %d 个单元格。
 Formattazione condizionale	MainWindow		条件格式
@@ -534,8 +537,8 @@ Colore scheda	ColorWindow		工作表标签颜色
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		不包含文本
-Centra verticalmente	MainWindow		垂直居中
 Allinea a sinistra	MainWindow		左对齐
+Centra verticalmente	MainWindow		垂直居中
 Rinomina	RenameSheetWindow		重命名
 Massimo	PreferencesWindow		最大值
 Somma	Pivot		求和

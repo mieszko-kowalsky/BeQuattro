@@ -54,6 +54,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Refined Page Setup dialog layout (`PageSetupWindow`):** Widened the options tab pane to `440 px` and stacked page-order radio buttons vertically so multi-word translations (`Na wysokość`, `Najpierw w prawo, potem w dół`) never clip.
 
+* **Format Painter & quick number-format toolbar buttons:** Added one-click *Format Painter* (copies `CellStyle` across any target selection with Undo/Redo support), *Thousands Separator*, *Increase Decimal*, and *Decrease Decimal* buttons.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

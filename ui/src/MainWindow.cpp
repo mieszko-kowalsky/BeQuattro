@@ -238,6 +238,10 @@ static const uint32 kMsgSwitchSheet = 'swsh';
 static const uint32 kMsgFixupScrollBars = 'fscb';
 static const uint32 kMsgNewSheet = 'nwsh';
 static const uint32 kMsgSetFormat = 'stfm';
+static const uint32 kMsgFormatPainter = 'fmtp';
+static const uint32 kMsgThousandSep = 'thsp';
+static const uint32 kMsgIncDecimals = 'incd';
+static const uint32 kMsgDecDecimals = 'decd';
 static const uint32 kMsgShowChart = 'shch';
 static const uint32 kMsgShowPivot = 'shpv';
 static const uint32 kMsgRefreshPivotTables = 'rfpv';
@@ -496,6 +500,10 @@ static void DrawAlignTopIcon(BView* view);
 static void DrawAlignMiddleIcon(BView* view);
 static void DrawAlignBottomIcon(BView* view);
 static void DrawReplaceIcon(BView* view);
+static void DrawFormatPainterIcon(BView* view);
+static void DrawThousandIcon(BView* view);
+static void DrawIncDecIcon(BView* view);
+static void DrawDecDecIcon(BView* view);
 
 // Le etichette qui sotto sono marcate con B_TRANSLATE_MARK (identita' a
 // tempo di compilazione, vedi Catalog.h) invece che tradotte sul posto
@@ -519,6 +527,7 @@ static const ToolbarButtonDef kEditToolbarButtons[] = {
 	{ "toolCopy", B_TRANSLATE_MARK("Copia"), kMsgCopy, &kIconCopy },
 	{ "toolPaste", B_TRANSLATE_MARK("Incolla"), kMsgPaste, &kIconPaste },
 	{ "toolDelete", B_TRANSLATE_MARK("Elimina"), kMsgClear, &kIconDelete },
+	{ "toolFmtPainter", B_TRANSLATE_MARK("Copia formato"), kMsgFormatPainter, NULL, NULL, 0, NULL, DrawFormatPainterIcon },
 	{ "toolFind", B_TRANSLATE_MARK("Trova"), kMsgFind, &kIconFind },
 };
 
@@ -577,6 +586,9 @@ static const ToolbarButtonDef kRulesToolbarButtons[] = {
 static const ToolbarButtonDef kNumberToolbarButtons[] = {
 	{ "toolAutoSum", B_TRANSLATE_MARK("Somma automatica"), kMsgAutoSum, &kIconAutoSum },
 	{ "toolCurrency", B_TRANSLATE_MARK("Valuta"), kMsgSetFormat, &kIconCurrency, "format", eCurrency },
+	{ "toolThousand", B_TRANSLATE_MARK("Separatore migliaia"), kMsgThousandSep, NULL, NULL, 0, NULL, DrawThousandIcon },
+	{ "toolIncDec", B_TRANSLATE_MARK("Aumenta decimali"), kMsgIncDecimals, NULL, NULL, 0, NULL, DrawIncDecIcon },
+	{ "toolDecDec", B_TRANSLATE_MARK("Diminuisci decimali"), kMsgDecDecimals, NULL, NULL, 0, NULL, DrawDecDecIcon },
 };
 
 // Stessi comandi dei BMenuItem del menu Formato piu' sotto in questo
@@ -876,6 +888,28 @@ public:
 	}
 private: BButton* fB; bool fIn;
 };
+
+static void DrawFormatPainterIcon(BView* v) {
+	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
+	v->FillRect(BRect(3, 2, 13, 6));
+	v->FillRect(BRect(7, 6, 9, 9));
+	v->FillRect(BRect(6, 9, 10, 14));
+}
+static void DrawThousandIcon(BView* v) {
+	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
+	BFont f(be_bold_font); f.SetSize(8.5f); v->SetFont(&f);
+	v->DrawString("1 000", BPoint(0.5f, 11.5f));
+}
+static void DrawIncDecIcon(BView* v) {
+	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
+	BFont f(be_bold_font); f.SetSize(8.5f); v->SetFont(&f);
+	v->DrawString(".00+", BPoint(1.0f, 11.5f));
+}
+static void DrawDecDecIcon(BView* v) {
+	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
+	BFont f(be_bold_font); f.SetSize(8.5f); v->SetFont(&f);
+	v->DrawString(".0-", BPoint(2.0f, 11.5f));
+}
 
 static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* fontSizeField)
 {
@@ -9027,6 +9061,39 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case kMsgFormatPainter:
+			if (fSheetView) fSheetView->StartFormatPainter();
+			break;
+		case kMsgThousandSep:
+		case kMsgIncDecimals:
+		case kMsgDecDecimals:
+		{
+			if (!fDoc || !fSheetView) break;
+			range sel = fSheetView->SelectionRange();
+			if (!fSheetView->GuardProtectedEdit(sel)) break;
+			fSheetView->SaveUndoState(sel);
+			for (int r = sel.top; r <= sel.bottom; r++) {
+				for (int c = sel.left; c <= sel.right; c++) {
+					cell cc(c, r); CellStyle cs; fDoc->GetCellStyle(cc, cs);
+					CFormatter cf(cs.fFormat);
+					int kind = cf.FormatID(); int digs = cf.Digits(); bool com = cf.Commas();
+					if (message->what == kMsgThousandSep) {
+						if (kind == eGeneral) kind = eFixed;
+						com = !com;
+					} else if (message->what == kMsgIncDecimals) {
+						if (kind == eGeneral) { kind = eFixed; digs = 2; }
+						else digs = std::min(10, digs + 1);
+					} else {
+						if (kind == eGeneral) { kind = eFixed; digs = 1; }
+						else digs = std::max(0, digs - 1);
+					}
+					cs.fFormat = CFormatter(kind, digs, com).OldFormatID();
+					fDoc->SetCellStyle(cc, cs);
+				}
+			}
+			fSheetView->Invalidate(); MarkModified();
+			break;
+		}
 		case kMsgSetFormat:
 		{
 			int32 format;

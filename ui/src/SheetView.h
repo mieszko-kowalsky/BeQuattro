@@ -816,6 +816,8 @@ public:
 	// selezione (es. la finestra Grafico) viene chiusa o annullata prima
 	// che l'utente completi un clic/trascinamento.
 	void CancelRangePicker();
+	void StartFormatPainter();
+	bool IsFormatPainterActive() const { return fFormatPainterActive; }
 	bool IsRangePickerActive() const { return fRangePickerActive; }
 
 private:
@@ -1203,6 +1205,8 @@ private:
 	// fRangePickerMessage sono validi solo quando fRangePickerActive e'
 	// true.
 	bool fRangePickerActive;
+	bool fFormatPainterActive;
+	CellStyle fFormatPainterStyle;
 	BMessenger fRangePickerMessenger;
 	uint32 fRangePickerMessage;
 	std::vector<SlicerObject>* fSlicers;

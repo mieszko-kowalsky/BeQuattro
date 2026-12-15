@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuatro-BeQuatro	1038975149
+1	Arabic	x-vnd.BeQuatro-BeQuatro	37683047
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -16,6 +16,7 @@ Conteggio	MainWindow		العدد
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Corsivo	SheetView		مائل
+Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		فاصل الآلاف:
 Crea	PivotWindow		إنشاء
@@ -223,6 +224,7 @@ Finestra di controllo	WatchWindow		نافذة المراقبة
 Percentuale	ChartSeriesOptionsWindow		نسبة مئوية
 Cella input riga (opzionale):	WhatIfWindow		خلية إدخال الصف (اختياري):
 Inserisci	FunctionWizardWindow		Insert
+Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
 Inizia con	ConditionalFormatWindow		يبدأ بـ
 Simbolo valuta:	PreferencesWindow		رمز العملة:
@@ -249,6 +251,7 @@ Convalida dati	MainWindow		تحقق
 File	MainWindow		ملف
 Vai a	MainWindow		الانتقال إلى
 Allinea a destra	MainWindow		محاذاة لليمين
+Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		حذف
 Conteggio	PivotWindow		العدد
 Incolla	MainWindow		لصق
@@ -276,8 +279,8 @@ Icon set (3 livelli)	ConditionalFormatWindow		مجموعة الأيقونات (3
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
-Vai a…	MainWindow		الانتقال إلى…
 Logica	FunctionWizardWindow		Logical
+Vai a…	MainWindow		الانتقال إلى…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		العناوين المتكررة
@@ -306,6 +309,7 @@ Minimo	Pivot		الحد الأدنى
 Generale	MainWindow		عام
 Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
 ›	PageSetupWindow		›
+Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
 Cambiando la cella:	GoalSeekWindow		بتغيير الخلية:
 Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
@@ -378,8 +382,8 @@ Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		خلية إدخال العمود (اختياري):
 Colore personalizzato	NamedStyleWindow		لون مخصص
 Rimuovi convalida	ValidationWindow		إزالة التحقق من الصحة
-Famiglia carattere	MainWindow		نوع الخط
 Minimo	MainWindow		الحد الأدنى
+Famiglia carattere	MainWindow		نوع الخط
 Applica	BorderWindow		تطبيق
 Riprova	MainWindow		إعادة المحاولة
 Nessun documento aperto.	MainWindow		لا يوجد مستند مفتوح.
@@ -401,7 +405,6 @@ Sviluppato da StudioBernardi.eu	AtomGLView		تم التطوير بواسطة Stu
 Vai a	GoToWindow		الانتقال إلى
 Convalida dati	ValidationWindow		التحقق من صحة البيانات
 Trova successivo	FindWindow		بحث عن التالي
-Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		الرأس:
 %d cella/e sostituita/e.	MainWindow		تم استبدال %d خلية.
 Formattazione condizionale	MainWindow		التنسيق الشرطي
@@ -534,8 +537,8 @@ Colore scheda	ColorWindow		لون علامة التبويب
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
-Centra verticalmente	MainWindow		محاذاة للوسط رأسيًا
 Allinea a sinistra	MainWindow		محاذاة لليسار
+Centra verticalmente	MainWindow		محاذاة للوسط رأسيًا
 Rinomina	RenameSheetWindow		إعادة تسمية
 Massimo	PreferencesWindow		الحد الأقصى
 Somma	Pivot		المجموع

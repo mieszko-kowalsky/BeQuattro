@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuatro-BeQuatro	1038975149
+1	Korean	x-vnd.BeQuatro-BeQuatro	37683047
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -16,6 +16,7 @@ Conteggio	MainWindow		개수
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		숫자 비교(연산자 참조)
 Corsivo	SheetView		기울임꼴
+Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		천 단위 구분 기호:
 Crea	PivotWindow		만들기
@@ -223,6 +224,7 @@ Finestra di controllo	WatchWindow		조사식 창
 Percentuale	ChartSeriesOptionsWindow		백분율
 Cella input riga (opzionale):	WhatIfWindow		행 입력 셀(선택 사항):
 Inserisci	FunctionWizardWindow		Insert
+Copia formato	MainWindow		Format Painter
 Linea di tendenza:	ChartSeriesOptionsWindow		추세선:
 Inizia con	ConditionalFormatWindow		다음 문자로 시작함
 Simbolo valuta:	PreferencesWindow		통화 기호:
@@ -249,6 +251,7 @@ Convalida dati	MainWindow		유효성 검사
 File	MainWindow		파일
 Vai a	MainWindow		이동
 Allinea a destra	MainWindow		오른쪽 맞춤
+Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		삭제
 Conteggio	PivotWindow		개수
 Incolla	MainWindow		붙여넣기
@@ -276,8 +279,8 @@ Icon set (3 livelli)	ConditionalFormatWindow		아이콘 집합(3단계)
 Salva	MacroEditorWindow		Save
 Anteprima:	DataToolsWindows		Preview:
 Formato	PreferencesWindow		Format & Numbers
-Vai a…	MainWindow		이동…
 Logica	FunctionWizardWindow		Logical
+Vai a…	MainWindow		이동…
 Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
 Titoli da ripetere	PageSetupWindow		인쇄 제목
@@ -306,6 +309,7 @@ Minimo	Pivot		최소
 Generale	MainWindow		일반
 Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
 ›	PageSetupWindow		›
+Diminuisci decimali	MainWindow		Decrease Decimal
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P 페이지 번호, &N 전체 페이지 수, &D 날짜
 Cambiando la cella:	GoalSeekWindow		값을 바꿀 셀:
 Contiene errori	ConditionalFormatWindow		오류 포함
@@ -378,8 +382,8 @@ Informazioni su BeQuatro	AboutWindow		About BeQuatro
 Cella input colonna (opzionale):	WhatIfWindow		열 입력 셀(선택 사항):
 Colore personalizzato	NamedStyleWindow		사용자 지정 색
 Rimuovi convalida	ValidationWindow		유효성 검사 제거
-Famiglia carattere	MainWindow		글꼴
 Minimo	MainWindow		최소값
+Famiglia carattere	MainWindow		글꼴
 Applica	BorderWindow		적용
 Riprova	MainWindow		다시 시도
 Nessun documento aperto.	MainWindow		열려 있는 문서가 없습니다.
@@ -401,7 +405,6 @@ Sviluppato da StudioBernardi.eu	AtomGLView		개발: StudioBernardi.eu
 Vai a	GoToWindow		이동
 Convalida dati	ValidationWindow		데이터 유효성 검사
 Trova successivo	FindWindow		다음 찾기
-Avvio	PreferencesWindow		Startup
 Intestazione:	PageSetupWindow		머리글:
 %d cella/e sostituita/e.	MainWindow		셀 %d개를 바꿨습니다.
 Formattazione condizionale	MainWindow		조건부 서식
@@ -534,8 +537,8 @@ Colore scheda	ColorWindow		시트 탭 색
 Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		텍스트 포함 안 함
-Centra verticalmente	MainWindow		세로 가운데 맞춤
 Allinea a sinistra	MainWindow		왼쪽 맞춤
+Centra verticalmente	MainWindow		세로 가운데 맞춤
 Rinomina	RenameSheetWindow		이름 바꾸기
 Massimo	PreferencesWindow		최대값
 Somma	Pivot		합계

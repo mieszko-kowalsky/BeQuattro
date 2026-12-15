@@ -335,6 +335,7 @@ SheetView::SheetView(CContainer* doc)
 	fResizingChartIndex(-1),
 	fSelectedChartIndex(-1),
 	fRangePickerActive(false),
+	fFormatPainterActive(false),
 	fRangePickerMessage(0),
 	fSlicers(NULL),
 	fDraggingSlicerIndex(-1),
@@ -5538,6 +5539,23 @@ void SheetView::MouseUp(BPoint where)
 	// funzionano entrambi qui senza distinzione. Si disarma SEMPRE dopo
 	// aver inviato, anche se il messaggero non e' piu' valido (finestra
 	// gia' chiusa) -- non deve restare armato all'infinito.
+	if (fFormatPainterActive)
+	{
+		fFormatPainterActive = false;
+		BCursor cur(B_CURSOR_ID_SYSTEM_DEFAULT);
+		SetViewCursor(&cur);
+		range dst = SelectionRange();
+		if (fDoc && GuardProtectedEdit(dst)) {
+			SaveUndoState(dst);
+			for (int r = dst.top; r <= dst.bottom; r++)
+				for (int c = dst.left; c <= dst.right; c++)
+					fDoc->SetCellStyle(cell(c, r), fFormatPainterStyle);
+			RecalculateWrappedRowHeights();
+			Invalidate(CellRect(dst.TopLeft()) | CellRect(dst.BotRight()));
+			NotifyDocumentChanged();
+		}
+	}
+
 	if (fRangePickerActive)
 	{
 		fRangePickerActive = false;
@@ -6893,6 +6911,15 @@ void SheetView::CommitEditing(bool cancel, int moveH, int moveV)
 		Invalidate(CellRect(editedCell));
 		NotifySelectionChanged();
 	}
+}
+
+void SheetView::StartFormatPainter()
+{
+	if (!fDoc) return;
+	fDoc->GetCellStyle(fSelection, fFormatPainterStyle);
+	fFormatPainterActive = true;
+	BCursor cur(B_CURSOR_ID_CROSS_HAIR);
+	SetViewCursor(&cur);
 }
 
 void SheetView::StartRangePicker(BMessenger target, uint32 message)
