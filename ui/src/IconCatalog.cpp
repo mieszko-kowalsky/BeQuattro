@@ -28,9 +28,10 @@ namespace {
 		rgb_color fg = ui_color(B_PANEL_TEXT_COLOR);
 		uint8* bits = (uint8*)bitmap->Bits();
 		int32 stride = bitmap->BytesPerRow();
-		for (int y = 0; y < kIconSize; y++) {
+		int w = bitmap->Bounds().IntegerWidth() + 1, h = bitmap->Bounds().IntegerHeight() + 1;
+		for (int y = 0; y < h; y++) {
 			uint8* row = bits + y * stride;
-			for (int x = 0; x < kIconSize; x++) {
+			for (int x = 0; x < w; x++) {
 				uint8* p = row + x * 4;
 				if (p[3] == 0) continue;
 				uint8 mx = p[0] > p[1] ? (p[0] > p[2] ? p[0] : p[2]) : (p[1] > p[2] ? p[1] : p[2]);
@@ -45,9 +46,10 @@ namespace {
 	}
 }
 
-BBitmap* IconCatalog::Render(const IconData& icon)
+BBitmap* IconCatalog::Render(const IconData& icon, int size)
 {
-	BBitmap* bitmap = new BBitmap(BRect(0, 0, kIconSize - 1, kIconSize - 1), B_RGBA32);
+	if (size < 8) size = kIconSize;
+	BBitmap* bitmap = new BBitmap(BRect(0, 0, size - 1, size - 1), B_RGBA32);
 	if (BIconUtils::GetVectorIcon(icon.bytes, icon.length, bitmap) != B_OK)
 	{
 		delete bitmap;
@@ -61,9 +63,9 @@ BBitmap* IconCatalog::Render(const IconData& icon)
 // solo dai pittogrammi della toolbar): stessa identica implementazione,
 // ora riusabile anche da ChartWindow per le icone del tipo di grafico
 // (vedi il commento in IconCatalog.h sul perche').
-BBitmap* IconCatalog::RenderCustom(void (*draw)(BView*))
+BBitmap* IconCatalog::RenderCustom(void (*draw)(BView*), int size)
 {
-	const int kSize = 16;
+	const int kSize = (size >= 8) ? size : 16;
 	const int kSuper = 4;
 	const int kBigSize = kSize * kSuper;
 
@@ -88,7 +90,7 @@ BBitmap* IconCatalog::RenderCustom(void (*draw)(BView*))
 	}
 	big->AddChild(painter);
 	if (big->Lock()) {
-		painter->SetScale(kSuper);
+		painter->SetScale(kSuper * (kSize / 16.0f));
 		draw(painter);
 		painter->Sync();
 		big->Unlock();

@@ -936,7 +936,7 @@ static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* font
 
 			if (def.icon != NULL)
 			{
-				BBitmap* icon = IconCatalog::Render(*def.icon);
+				BBitmap* icon = IconCatalog::Render(*def.icon, 24);
 				if (icon)
 				{
 					button->SetIcon(icon);
@@ -945,7 +945,7 @@ static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* font
 			}
 			else if (def.customDraw != NULL)
 			{
-				BBitmap* glyph = IconCatalog::RenderCustom(def.customDraw);
+				BBitmap* glyph = IconCatalog::RenderCustom(def.customDraw, 24);
 				if (glyph)
 				{
 					button->SetIcon(glyph);

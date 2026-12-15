@@ -80,7 +80,7 @@ namespace IconCatalog {
 	// Ritorna NULL se il rendering vettoriale fallisce (dati HVIF
 	// corrotti/incompatibili) -- il chiamante deve gestire questo caso
 	// senza chiamare SetIcon su NULL.
-	BBitmap* Render(const IconData& icon);
+	BBitmap* Render(const IconData& icon, int size = 16);
 
 	// Disegna un pittogramma 16x16 a codice invece che da un vero file
 	// HVIF -- per le lacune del catalogo (vedi docs/ICONS.md "icone da
@@ -96,7 +96,7 @@ namespace IconCatalog {
 	// std::function) perche' i disegni sono sempre funzioni libere senza
 	// stato catturato, stesso principio dei pittogrammi della toolbar
 	// gia' esistenti prima di questa estrazione.
-	BBitmap* RenderCustom(void (*draw)(BView*));
+	BBitmap* RenderCustom(void (*draw)(BView*), int size = 16);
 }
 
 #endif
