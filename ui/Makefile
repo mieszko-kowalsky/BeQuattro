@@ -57,7 +57,8 @@ SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp
 	src/AutoFill.cpp \
 	src/FileTypeIcons.cpp \
 	src/FooterProgressBar.cpp \
-	src/NameWindow.cpp src/WatchWindow.cpp src/PasteSpecialWindow.cpp src/GoToWindow.cpp src/RenameSheetWindow.cpp \
+	src/NameWindow.cpp src/WatchWindow.cpp src/PasteSpecialWindow.cpp \
+	src/FillSeriesWindow.cpp src/GoToWindow.cpp src/RenameSheetWindow.cpp \
 	src/CommentWindow.cpp \
 	src/HyperlinkWindow.cpp \
 	src/ValidationWindow.cpp \

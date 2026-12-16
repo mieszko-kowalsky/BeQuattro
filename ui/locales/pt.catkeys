@@ -1,14 +1,14 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuattro	1596085008
+1	Portuguese	x-vnd.BeQuattro-BeQuatro	2240214036
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
+Salva	HyperlinkWindow		Guardar
 (nessuno)	MainWindow		(nenhum)
 Anteprima di stampa…	MainWindow		Print Preview…
-Salva	HyperlinkWindow		Guardar
 Tutti i bordi	FormatCellsWindow		All borders
-Esegui macro…	MainWindow		Executar macro…
 Deseleziona tutto	DataToolsWindows		Clear all
+Esegui macro…	MainWindow		Executar macro…
 Conteggio numerico	PreferencesWindow		Contagem numérica
 Rimuovi collegamento	HyperlinkWindow		Remover ligação
 Grassetto	NamedStyleWindow		Negrito
@@ -17,6 +17,7 @@ Neutro	NamedStyleWindow		Neutral
 Testo:	NamedStyleWindow		Texto:
 Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
+OK	FillSeriesWindow		OK
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Executar macro
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Encontra o valor da célula a alterar que leva a célula de fórmula ao valor pretendido:
@@ -27,8 +28,8 @@ Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparação numér
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
 Intestazione 4	NamedStyleWindow		Heading 4
-Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
+Separatore migliaia	MainWindow		Thousands Separator
 Separatore delle migliaia:	PreferencesWindow		Separador de milhares:
 Crea	PivotWindow		Criar
 Separa colonne	MainWindow		Ungroup Columns
@@ -51,6 +52,7 @@ Colori tema	NamedStyleWindow		Cores do tema
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		Este arquivo contém macros VBA. As macros podem executar código com acesso total ao documento: ative-as somente se confiar na origem deste arquivo.\n\nDeseja ativá-las para esta sessão?
 Stampa griglia	PageSetupWindow		Imprimir grelha
 Collegamento ipertestuale	MainWindow		Hiperligação
+Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		Colar especial…
@@ -68,8 +70,8 @@ Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		Espaço ( )
 Spazio	CsvImportWindow		Space
 Commenti e collegamenti	MainWindow		Comments & Hyperlinks
-Le modifiche non salvate andranno perse. Continuare?	MainWindow		As alterações não guardadas serão perdidas. Continuar?
 Minimo:	ValidationWindow		Mínimo:
+Le modifiche non salvate andranno perse. Continuare?	MainWindow		As alterações não guardadas serão perdidas. Continuar?
 E:	ConditionalFormatWindow		E:
 Separatore di elenco:	PreferencesWindow		Separador de lista:
 Tabella pivot	PivotWindow		Tabela dinâmica
@@ -90,10 +92,12 @@ Intestazione 1	NamedStyleWindow		Heading 1
 Elimina foglio	MainWindow		Eliminar folha
 Importazione testo / CSV	MainWindow		Text / CSV Import
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		Não há dados válidos no intervalo (são necessárias pelo menos duas colunas: uma ou mais de categoria de texto e depois o valor numérico).
+Data - Giorni	FillSeriesWindow		Date - Days
 Colore sfondo	MainWindow		Cor de fundo
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		Preencher à direita
 Esporta PDF	MainWindow		Export PDF
+Annulla	FillSeriesWindow		Cancelar
 Elimina foglio	SheetTabView		Eliminar folha
 Stampa…	PageSetupWindow		Imprimir…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -114,8 +118,8 @@ Modifiche non salvate	MainWindow		Alterações não guardadas
 Titolo (facoltativo):	ChartWindow		Título (opcional):
 (Puste)	AutoFilterWindow		(Blanks)
 Categoria	Pivot		Categoria
-Ordina Z-A	MainWindow		Ordenar Z-A
 Salva	ValidationWindow		Guardar
+Ordina Z-A	MainWindow		Ordenar Z-A
 Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		Escolha uma macro para executar:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Nome (para \"Novo a partir da seleção\"):
@@ -155,14 +159,14 @@ Rimuovi frecce	MainWindow		Remover setas
 Gestione scenari…	MainWindow		Gestão de cenários…
 Apri	HyperlinkWindow		Abrir
 Accent4	NamedStyleWindow		Accent 4
+Massimo:	ValidationWindow		Máximo:
 Rinomina foglio	MainWindow		Mudar o nome da folha
 Media	Pivot		Média
-Massimo:	ValidationWindow		Máximo:
 Questo foglio e' protetto da password:	PasswordWindow		Esta folha está protegida por palavra-passe:
 Bordo	MainWindow		Contorno
 Non contiene errori	ConditionalFormatWindow		Não contém erros
-Sblocca celle selezionate	MainWindow		Desbloquear células selecionadas
 Seleziona tutto	DataToolsWindows		Select all
+Sblocca celle selezionate	MainWindow		Desbloquear células selecionadas
 Elimina	NameWindow		Eliminar
 Rimuovi commento	CommentWindow		Remover comentário
 Esporta PDF…	MainWindow		Export PDF…
@@ -175,6 +179,8 @@ Traccia dipendenti	MainWindow		Rastrear dependentes
 Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		Referência da célula de entrada de coluna inválida.
 Statistica	FunctionWizardWindow		Statistical
+Riempi serie	FillSeriesWindow		Fill Series
+Righe (verso destra)	FillSeriesWindow		Rows (Right)
 Inserisci nel foglio	ChartWindow		Inserir na folha
 Elenco di valori	ValidationWindow		Lista de valores
 Contenuto	SheetView		Contents
@@ -185,8 +191,8 @@ Le due password non corrispondono.	PasswordWindow		As duas palavras-passe não c
 Convalida dati…	MainWindow		Validação de dados…
 Immagine PNG	SheetView		Imagem PNG
 \"%s\" non è un numero compreso fra %g e %g.	MainWindow		\"%s\" não é um número entre %g e %g.
+Tipo:	ValidationWindow		Type:
 Foglio	MainWindow		Foglio
-Tipo:	ValidationWindow		Tipo:
 Numero	FormatCellsWindow		Number
 Ripeti	MainWindow		Refazer
 Apri recenti	MainWindow		Abrir recentes
@@ -202,6 +208,7 @@ Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		Ordenar de forma crescente
 Appunti	MainWindow		Clipboard
 Centratura	PageSetupWindow		Centragem
+Data - Mesi	FillSeriesWindow		Date - Months
 Scala	PageSetupWindow		Escala
 Centro	FormatCellsWindow		Center
 Tabella pivot…	MainWindow		Tabela dinâmica…
@@ -228,6 +235,7 @@ Totale complessivo	MainWindow		Grand Total
 Password	MainWindow		Palavra-passe
 Sovrascrivi	PasteSpecialWindow		Substituir
 Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		Palavra-passe opcional para esta folha (vazia = proteger sem palavra-passe):
+Crescita (geometrica)	FillSeriesWindow		Growth (Geometric)
 Valore fisso	ChartSeriesOptionsWindow		Valor fixo
 Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Célula de fórmula no canto superior esquerdo, valores à direita/abaixo:
 Elimina colonna	MainWindow		Eliminar coluna
@@ -243,9 +251,9 @@ Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		
 Sostituisci	FindWindow		Substituir
 Intervallo non valido: serve almeno una riga numerica in ogni colonna serie.	MainWindow		Intervalo inválido: é necessária pelo menos uma linha numérica em cada coluna de série.
 Dividi celle	MainWindow		Dividir células
+Nessuna	ValidationWindow		Nenhuma
 Macro VBA	MainWindow		Macros VBA
 Inserisci riga	SheetView		Inserir linha
-Nessuna	ValidationWindow		Nenhuma
 Non contiene celle vuote	ConditionalFormatWindow		Não contém células vazias
 Inserisci colonne dopo	SheetView		Inserisci colonne dopo
 Intervalli con nome	MainWindow		Intervalos com nome
@@ -254,6 +262,7 @@ Corsivo	MainWindow		Itálico
 Numero	MainWindow		Número
 Sistema	PreferencesWindow		Sistema
 Finisce con	ConditionalFormatWindow		Termina com
+Valore iniziale:	FillSeriesWindow		Start value:
 Tutto	SheetView		All
 Torta	ChartWindow		Circular
 Asse 2	ChartWindow		Eixo 2
@@ -296,6 +305,7 @@ di	PageSetupWindow		de
 Applica alla selezione	ConditionalFormatWindow		Aplicar à seleção
 Barre orizzontali	ChartWindow		Barras horizontais
 Nuovo foglio	MainWindow		Nova folha
+Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
@@ -308,9 +318,9 @@ Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
 Nome:	ScenarioWindow		Nome:
+Intervallo numerico	ValidationWindow		Intervalo numérico
 Senza titolo	MainWindow		Sem título
 Continua senza salvare	MainWindow		Continuar sem guardar
-Intervallo numerico	ValidationWindow		Intervalo numérico
 Medio	MainWindow		Médio
 Abilita	MainWindow		Ativar
 Collegamento ipertestuale	HyperlinkWindow		Hiperligação
@@ -469,6 +479,7 @@ Dimensione carattere	MainWindow		Tamanho do tipo de letra
 Esporta CSV…	MainWindow		Export CSV…
 Alte:	PageSetupWindow		Altura:
 Lineare	ChartSeriesOptionsWindow		Linear
+Intervallo:	FillSeriesWindow		Range:
 Conteggio	PreferencesWindow		Contagem
 Applica	ColorWindow		Aplicar
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		Barra de dados (mínimo -> máximo)
@@ -481,6 +492,7 @@ Foglio protetto	SheetView		Folha protegida
 Nascondi righe	SheetView		Nascondi righe
 Conferma password:	PasswordWindow		Confirmar palavra-passe:
 Applica	PreferencesWindow		Aplicar
+Tipo:	FillSeriesWindow		Type:
 Prima giù, poi a destra	PageSetupWindow		Primeiro para baixo, depois para a direita
 Cella input colonna (opzionale):	WhatIfWindow		Célula de entrada de coluna (opcional):
 Colore personalizzato	NamedStyleWindow		Cor personalizada
@@ -508,8 +520,8 @@ Ricerca obiettivo	MainWindow		Atingir meta
 Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		Dispersão (XY)
 Sviluppato da StudioBernardi.eu	AtomGLView		Desenvolvido por StudioBernardi.eu
-Vai a	GoToWindow		Ir para
 Convalida dati	ValidationWindow		Validação de dados
+Vai a	GoToWindow		Ir para
 Trova successivo	FindWindow		Localizar seguinte
 Intestazione:	PageSetupWindow		Cabeçalho:
 %d cella/e sostituita/e.	MainWindow		%d célula(s) substituída(s).
@@ -522,6 +534,7 @@ Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due 
 Titolo	NamedStyleWindow		Title
 Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
+Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Intervalo das células variáveis inválido.
@@ -537,7 +550,7 @@ Il file di esempio non e' installato su questo sistema.	MainWindow		O ficheiro d
 Foglio di calcolo nativo per Haiku.	AboutWindow		Folha de cálculo nativa para o Haiku.
 A capo automatico	MainWindow		Ajustar texto
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		O ficheiro já não está disponível na localização registada.
-Tipo:	ChartWindow		Tipo:
+Tipo:	ChartWindow		Type:
 Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		Diferente de
 Bordo inferiore	MainWindow		Contorno inferior
@@ -549,6 +562,7 @@ Intestazione 3	NamedStyleWindow		Heading 3
 Blocca riquadri	MainWindow		Congelar painéis
 Inserisci colonna	MainWindow		Inserir coluna
 Annulla	CsvImportWindow		Cancel
+Lineare	FillSeriesWindow		Linear
 Riferimento della cella input riga non valido.	MainWindow		Referência da célula de entrada de linha inválida.
 Blocca prima colonna	SheetView		Freeze First Column
 Mostra formule nei fogli nuovi	PreferencesWindow		Mostrar fórmulas em folhas novas
@@ -610,7 +624,10 @@ Preferenze	PreferencesWindow		Preferências
 Mostra righe nascoste	SheetView		Mostra righe nascoste
 Crea	WhatIfWindow		Criar
 Applica	SubtotalsWindow		Apply
+Riempi serie…	MainWindow		Fill Series…
 Nessun bordo	FormatCellsWindow		No border
+Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
+Data - Anni	FillSeriesWindow		Date - Years
 Blocca prima colonna	MainWindow		Freeze First Column
 Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		Palavra-passe incorreta: não foi possível abrir o ficheiro.
@@ -656,6 +673,7 @@ Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
 Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Valores substitutos (um por linha, pela mesma ordem do intervalo):
 Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
+Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		Separador decimal:
 Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		Guardar
@@ -699,8 +717,8 @@ Inferiore	FormatCellsWindow		Bottom
 Inserisci colonna	SheetView		Inserir coluna
 Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		Barras de erro:
-La cella \"Imposta\" deve contenere una formula.	MainWindow		A célula \"Definir\" deve conter uma fórmula.
 Salva con nome…	MainWindow		Guardar como…
+La cella \"Imposta\" deve contenere una formula.	MainWindow		A célula \"Definir\" deve conter uma fórmula.
 Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		Referência da célula a alterar inválida.
 Grafico	ChartWindow		Gráfico
@@ -728,7 +746,7 @@ Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Ativar a gravação automática (cópia de segurança)
 Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		A ler o ficheiro...
-Tipo:	ConditionalFormatWindow		Tipo:
+Tipo:	ConditionalFormatWindow		Type:
 Ordina decrescente	MainWindow		Ordenar de forma decrescente
 Esporta CSV	CsvExportWindow		Export CSV
 (Nessuna)	MultiSortWindow		(None)

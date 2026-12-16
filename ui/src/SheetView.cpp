@@ -1630,6 +1630,8 @@ void SheetView::SetDocument(CContainer* doc)
 	// Le istantanee di Annulla/Ripeti si riferiscono al documento
 	// precedente: applicarle a questo (nuovo/appena aperto) scambierebbe
 	// il contenuto di celle senza relazione.
+	fDraggingRange = false;
+	fDragTargetRange = range(0, 0, -1, -1);
 	fUndoStack.clear();
 	fRedoStack.clear();
 	Invalidate();
@@ -4565,21 +4567,7 @@ void SheetView::Draw(BRect updateRect)
 		StrokeLine(BPoint(Bounds().left, gy), BPoint(Bounds().right, gy));
 		SetPenSize(1.0f);
 	}
-	if (fDraggingRange)
-	{
-		BRect dstRect = PinnedCellRect(fDragTargetRange.TopLeft())
-			| PinnedCellRect(fDragTargetRange.BotRight());
-		SetDrawingMode(B_OP_ALPHA);
-		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
-		SetHighColor(40, 165, 95, 45);
-		FillRect(dstRect);
-		SetDrawingMode(B_OP_COPY);
-		SetHighColor(30, 145, 75);
-		SetPenSize(2.0f);
-		StrokeRect(dstRect);
-		SetPenSize(1.0f);
-	}
-	if (fDraggingRange)
+	if (fDraggingRange && fDragTargetRange.IsValid())
 	{
 		BRect dstRect = PinnedCellRect(fDragTargetRange.TopLeft())
 			| PinnedCellRect(fDragTargetRange.BotRight());

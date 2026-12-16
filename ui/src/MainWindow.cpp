@@ -27,6 +27,7 @@
 #include "NameWindow.h"
 #include "WatchWindow.h"
 #include "PasteSpecialWindow.h"
+#include "FillSeriesWindow.h"
 #include "GoToWindow.h"
 #include "RenameSheetWindow.h"
 #include "CommentWindow.h"
@@ -267,6 +268,7 @@ static const uint32 kMsgClearAll = 'clra';
 static const uint32 kMsgSelectAll = 'asla';
 static const uint32 kMsgFillDown = 'afdn';
 static const uint32 kMsgFillRight = 'afrt';
+static const uint32 kMsgShowFillSeries = 'shfs';
 static const uint32 kMsgSortAscending = 'asta';
 static const uint32 kMsgSortDescending = 'astd';
 static const uint32 kMsgShowMultiSort = 'shms';
@@ -1531,6 +1533,7 @@ MainWindow::MainWindow()
 	BMenu* dataMenu = new BMenu(B_TRANSLATE("Dati"));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi in basso"), new BMessage(kMsgFillDown), kIconInsertRow, 'D'));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi a destra"), new BMessage(kMsgFillRight), kIconInsertCol, 'R'));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi serie" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFillSeries), kIconAutoSum));
 	dataMenu->AddSeparatorItem();
 	// Ordina per righe intere, confrontando la colonna piu' a sinistra
 	// dell'intervallo selezionato (vedi SheetView::SortSelection).
@@ -1998,6 +2001,8 @@ void MainWindow::ResetWorkbook(const char* name)
 	fDoc = fSheets[0].doc;
 	fCharts.clear();
 	fImages.clear();
+	fSlicers.clear();
+	fScenarios.clear();
 
 	if (fSheetView)
 	{
@@ -9180,6 +9185,82 @@ void MainWindow::MessageReceived(BMessage* message)
 			fSheetView->FillDown();
 			break;
 
+		case kMsgFillSeriesPickReq:
+		{
+			BMessenger replyTo;
+			if (message->FindMessenger("replyTo", &replyTo) == B_OK && replyTo.IsValid() && fSheetView)
+				fSheetView->StartRangePicker(replyTo, kMsgFillSeriesPicked);
+			break;
+		}
+		case kMsgShowFillSeries:
+		{
+			if (!fSheetView) break;
+			range sel = fSheetView->SelectionRange();
+			BString rngStr;
+			if (message->FindString("range", &rngStr) == B_OK && rngStr.Length() > 0)
+				ParseRangeRef(rngStr.String(), sel);
+			char rngBuf[64]; FormatRangeRef(sel, rngBuf, sizeof(rngBuf));
+			BString initVal = fSheetView->FormattedCellText(cell(sel.left, sel.top));
+			if (initVal.Length() == 0) initVal = "1";
+			bool defRows = (sel.bottom - sel.top >= sel.right - sel.left);
+			FillSeriesWindow* fw = new FillSeriesWindow(BMessenger(this), rngBuf, initVal.String(), defRows);
+			fw->Show();
+			break;
+		}
+		case kMsgFillSeriesApply:
+		{
+			if (!fDoc || !fSheetView) break;
+			int32 dir = 0, stype = 0; BString startStr, stepStr, stopStr;
+			message->FindInt32("dir", &dir); message->FindInt32("type", &stype);
+			message->FindString("start", &startStr); message->FindString("step", &stepStr); message->FindString("stop", &stopStr);
+			range sel = fSheetView->SelectionRange();
+			double stepVal = atof(stepStr.String());
+			bool hasStop = (stopStr.Trim().Length() > 0);
+			double stopVal = hasStop ? atof(stopStr.String()) : 0.0;
+			bool isDate = (stype >= 2);
+			int count = (dir == 0) ? (sel.bottom - sel.top + 1) : (sel.right - sel.left + 1);
+			if (count <= 1 && hasStop) {
+				int est = isDate ? 500 : (stepVal != 0 ? (int)floor((stopVal - atof(startStr.String())) / stepVal) + 1 : 1);
+				if (est > 1) {
+					count = std::min(est, dir == 0 ? (int)kRowCount - sel.top + 1 : (int)kColCount - sel.left + 1);
+					if (dir == 0) sel.bottom = sel.top + count - 1; else sel.right = sel.left + count - 1;
+				}
+			}
+			if (!fSheetView->GuardProtectedEdit(sel)) break;
+			fSheetView->SaveUndoState(sel);
+			double cur = atof(startStr.String());
+			struct tm tmCur = {};
+			if (isDate) {
+				int y = 2026, m = 1, d = 1;
+				if (sscanf(startStr.String(), "%d-%d-%d", &y, &m, &d) != 3) {
+					if (sscanf(startStr.String(), "%d.%d.%d", &d, &m, &y) != 3) { time_t now = time(NULL); tmCur = *localtime(&now); y = tmCur.tm_year + 1900; m = tmCur.tm_mon + 1; d = tmCur.tm_mday; }
+				}
+				tmCur.tm_year = y - 1900; tmCur.tm_mon = m - 1; tmCur.tm_mday = d; mktime(&tmCur);
+			}
+			int stepInt = (int)round(stepVal);
+			for (int idx = 0; idx < count; idx++) {
+				cell c = (dir == 0) ? cell(sel.left, sel.top + idx) : cell(sel.left + idx, sel.top);
+				if (!isDate) {
+					if (hasStop && ((stepVal >= 0 && cur > stopVal + 1e-9) || (stepVal < 0 && cur < stopVal - 1e-9))) break;
+					char buf[64]; snprintf(buf, sizeof(buf), "%.12g", cur);
+					try { TryToParseString(buf, c, fDoc, true); } catch (...) {}
+					cur = (stype == 1) ? (cur * stepVal) : (cur + stepVal);
+				} else {
+					char dbuf[32]; strftime(dbuf, sizeof(dbuf), "%Y-%m-%d", &tmCur);
+					if (hasStop && strcmp(dbuf, stopStr.String()) > 0) break;
+					fDoc->NewCell(c, Value(dbuf), NULL);
+					if (stype == 2) tmCur.tm_mday += stepInt;
+					else if (stype == 3) {
+						int rem = abs(stepInt), dirS = stepInt >= 0 ? 1 : -1;
+						while (rem > 0) { tmCur.tm_mday += dirS; mktime(&tmCur); if (tmCur.tm_wday != 0 && tmCur.tm_wday != 6) rem--; }
+					} else if (stype == 4) tmCur.tm_mon += stepInt;
+					else if (stype == 5) tmCur.tm_year += stepInt;
+					mktime(&tmCur);
+				}
+			}
+			RecalculateActiveWorkbook(sel); fSheetView->Invalidate(); SelectionChanged(fSheetView->Selection()); DocumentChanged();
+			break;
+		}
 		case kMsgFillRight:
 			fSheetView->FillRight();
 			break;
