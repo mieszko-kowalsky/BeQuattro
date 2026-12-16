@@ -3118,7 +3118,7 @@ status_t LoadASCD(BPositionIO* source, CContainer* doc,
 				|| source->Read(&marginRight, sizeof(marginRight)) != (ssize_t)sizeof(marginRight)
 				|| source->Read(&scaleMode, sizeof(scaleMode)) != (ssize_t)sizeof(scaleMode)
 				|| source->Read(&scalePercent, sizeof(scalePercent)) != (ssize_t)sizeof(scalePercent))
-				return B_BAD_DATA;
+				return skipVbaAndProtectionSections ? B_OK : B_BAD_DATA;
 
 			bool printHeaders = true;
 			bool printGrid = true;
@@ -4982,10 +4982,29 @@ status_t LoadASCDBook(BPositionIO* source, std::vector<AscdSheet>* outSheets,
 		status_t err;
 		if (legacy)
 		{
-			// Nessun confine di lunghezza: si legge direttamente dallo
-			// stream condiviso, saltando le tre sezioni che un file
-			// "ASCB" non ha mai avuto per nessun foglio (vedi sopra).
-			err = LoadASCD(source, sheet.doc, &sheet.charts, &sheet.colWidths,
+			off_t sheetStart = source->Position();
+			off_t endPos = source->Seek(0, SEEK_END);
+			source->Seek(sheetStart, SEEK_SET);
+			off_t sheetEnd = endPos;
+			if (i + 1 < sheetCount && endPos > sheetStart + 16) {
+				std::vector<uint8> tail((size_t)(endPos - sheetStart));
+				source->Read(tail.data(), tail.size());
+				for (size_t p = 16; p + 8 < tail.size(); p++) {
+					if (tail[p] == 'A' && tail[p+1] == 'S' && tail[p+2] == 'C' && tail[p+3] == 'D') {
+						for (int32 cand = 1; cand <= 255 && p >= (size_t)(4 + cand); cand++) {
+							int32 nl = 0; memcpy(&nl, &tail[p - 4 - cand], 4);
+							if (nl == cand) { sheetEnd = sheetStart + (off_t)(p - 4 - cand); break; }
+						}
+						if (sheetEnd != endPos) break;
+					}
+				}
+				source->Seek(sheetStart, SEEK_SET);
+			}
+			size_t bLen = (size_t)(sheetEnd - sheetStart);
+			std::vector<char> bBuf(bLen);
+			if (bLen > 0) source->Read(bBuf.data(), bLen);
+			BMemoryIO bMem(bBuf.data(), bLen);
+			err = LoadASCD(&bMem, sheet.doc, &sheet.charts, &sheet.colWidths,
 				&sheet.rowHeights, &sheet.frozenRows, &sheet.frozenCols, &sheet.images,
 				&sheet.showGrid, &sheet.hasTabColor, &sheet.tabColor,
 				&sheet.hiddenRows, &sheet.hasAutoFilter, &sheet.autoFilterRange,
