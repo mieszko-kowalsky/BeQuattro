@@ -1311,7 +1311,6 @@ MainWindow::MainWindow()
 	// "Salva con nome" mostra sempre il pannello per scelta, non ha
 	// bisogno di una scorciatoia da tastiera dedicata.
 	BMenu* saveAsMenu = new BMenu(B_TRANSLATE("Salva con nome" B_UTF8_ELLIPSIS));
-	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("OpenDocument (.ods)"), new BMessage(kMsgSaveAsOds), kIconSave));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Excel (.xlsx)"), new BMessage(kMsgSaveAsXlsx), kIconSave));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato Atomo (.ascd)"), new BMessage(kMsgSaveAsAscd), kIconSave));
 	fileMenu->AddItem(new SubIconMenuItem(saveAsMenu, IconCatalog::Render(kIconSave)));
