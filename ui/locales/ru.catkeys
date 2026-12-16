@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	2997791166
+1	Russian	x-vnd.BeQuattro-BeQuatro	386162159
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -25,6 +25,7 @@ Conteggio	MainWindow		Счёт
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
+Mostra interruzioni di pagina	MainWindow		Show Page Breaks
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
 Intestazione 4	NamedStyleWindow		Heading 4
@@ -167,8 +168,8 @@ Bordo	MainWindow		Граница
 Non contiene errori	ConditionalFormatWindow		Не содержит ошибок
 Seleziona tutto	DataToolsWindows		Select all
 Sblocca celle selezionate	MainWindow		Снять защиту с выделенных ячеек
-Elimina	NameWindow		Удалить
 Rimuovi commento	CommentWindow		Удалить примечание
+Elimina	NameWindow		Удалить
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		Нет предпросмотра
 Ricerca obiettivo	GoalSeekWindow		Подбор параметра

@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2997791166
+1	Japanese	x-vnd.BeQuattro-BeQuatro	386162159
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -25,6 +25,7 @@ Conteggio	MainWindow		データの個数
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
+Mostra interruzioni di pagina	MainWindow		Show Page Breaks
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
 Intestazione 4	NamedStyleWindow		Heading 4
@@ -167,8 +168,8 @@ Bordo	MainWindow		罫線
 Non contiene errori	ConditionalFormatWindow		エラーを含まない
 Seleziona tutto	DataToolsWindows		Select all
 Sblocca celle selezionate	MainWindow		選択したセルのロックを解除
-Elimina	NameWindow		削除
 Rimuovi commento	CommentWindow		コメントの削除
+Elimina	NameWindow		削除
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		プレビューなし
 Ricerca obiettivo	GoalSeekWindow		ゴールシーク

@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuatro	2997791166
+1	Portuguese	x-vnd.BeQuattro-BeQuatro	386162159
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
@@ -25,6 +25,7 @@ Conteggio	MainWindow		Contagem
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparação numérica (ver Operador)
+Mostra interruzioni di pagina	MainWindow		Show Page Breaks
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
 Intestazione 4	NamedStyleWindow		Heading 4
@@ -167,8 +168,8 @@ Bordo	MainWindow		Contorno
 Non contiene errori	ConditionalFormatWindow		Não contém erros
 Seleziona tutto	DataToolsWindows		Select all
 Sblocca celle selezionate	MainWindow		Desbloquear células selecionadas
-Elimina	NameWindow		Eliminar
 Rimuovi commento	CommentWindow		Remover comentário
+Elimina	NameWindow		Eliminar
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		Sem pré-visualização
 Ricerca obiettivo	GoalSeekWindow		Atingir meta

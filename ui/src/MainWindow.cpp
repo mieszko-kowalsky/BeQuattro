@@ -291,6 +291,7 @@ static const uint32 kMsgExportHtmlSaveRef = 'exhs';
 static const uint32 kMsgCsvExportSaveRef = 'cxsr';
 static int32 sCsvExpEnc = 0; static char sCsvExpSep = ';'; static char sCsvExpQuote = '"'; static bool sCsvExpVis = true; static bool sCsvExpSel = false;
 static const uint32 kMsgPageSetup = 'apgs';
+static const uint32 kMsgTogglePageBreaks = 'tgpb';
 static const uint32 kMsgSetPrintArea = 'sppa';
 static const uint32 kMsgClearPrintArea = 'clpa';
 static const uint32 kMsgFind = 'afnd';
@@ -1332,6 +1333,7 @@ MainWindow::MainWindow()
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta HTML" B_UTF8_ELLIPSIS), new BMessage(kMsgExportHtml), kIconSave));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Anteprima di stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPageSetup), kIconPrint));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Mostra interruzioni di pagina"), new BMessage(kMsgTogglePageBreaks), kIconTable));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPreferences), kIconValidate));
@@ -9695,6 +9697,20 @@ void MainWindow::MessageReceived(BMessage* message)
 			BMessenger replyTo; message->FindMessenger("replyTo", &replyTo);
 			if (start && replyTo.IsValid()) fSheetView->StartRangePicker(replyTo, 'psrd');
 			else fSheetView->CancelRangePicker();
+			break;
+		}
+		case kMsgTogglePageBreaks:
+		{
+			if (!fSheetView) break;
+			bool next = !fSheetView->ShowPageBreaks();
+			if (next) {
+				PrintJobLayout lay = ComputePrintJobLayoutForActiveSheet(595.0f, 842.0f, 72, 72);
+				fSheetView->SetPageBreaks(true, lay.pageWidth > 20 ? lay.pageWidth : 520.0f, lay.pageHeight > 20 ? lay.pageHeight : 760.0f);
+			} else {
+				fSheetView->SetPageBreaks(false);
+			}
+			if (BMenuBar* mb = KeyMenuBar())
+				if (BMenuItem* mi = mb->FindItem(kMsgTogglePageBreaks)) mi->SetMarked(next);
 			break;
 		}
 		case kMsgPageSetup:

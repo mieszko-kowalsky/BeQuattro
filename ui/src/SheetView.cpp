@@ -442,6 +442,9 @@ SheetView::SheetView(CContainer* doc)
 	fFrozenRows(0),
 	fFrozenCols(0),
 	fShowFormulas(false),
+	fShowPageBreaks(false),
+	fPageBreakW(0),
+	fPageBreakH(0),
 	fShowPrecedents(false),
 	fShowDependents(false),
 	fDoc(doc),
@@ -539,9 +542,29 @@ SheetView::~SheetView()
 
 static void ColumnName(int col, char* out);
 
+class SheetNavKeyFilter : public BMessageFilter {
+public:
+	SheetNavKeyFilter(SheetView* v) : BMessageFilter(B_KEY_DOWN), fView(v) {}
+	virtual filter_result Filter(BMessage* msg, BHandler**) {
+		if (!fView || !fView->IsFocus()) return B_DISPATCH_MESSAGE;
+		int32 ch = 0, mods = 0;
+		if (msg->FindInt32("raw_char", &ch) == B_OK && msg->FindInt32("modifiers", &mods) == B_OK) {
+			if ((mods & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0
+				&& (ch == B_UP_ARROW || ch == B_DOWN_ARROW || ch == B_LEFT_ARROW || ch == B_RIGHT_ARROW)) {
+				if (fView->HandleKey((char)ch, true, (mods & B_SHIFT_KEY) != 0))
+					return B_SKIP_MESSAGE;
+			}
+		}
+		return B_DISPATCH_MESSAGE;
+	}
+private:
+	SheetView* fView;
+};
+
 void SheetView::AttachedToWindow()
 {
 	BView::AttachedToWindow();
+	if (Window()) Window()->AddCommonFilter(new SheetNavKeyFilter(this));
 	MakeFocus(true);
 	FixupScrollBars();
 }
@@ -4544,6 +4567,18 @@ void SheetView::Draw(BRect updateRect)
 	// visivamente alla SELEZIONE, non a un oggetto incorporato. Sempre
 	// visibile (non solo al passaggio del mouse), stesso motivo gia'
 	// scritto per le altre maniglie di questo file.
+	if (fShowPageBreaks && fPageBreakW > 20.0f && fPageBreakH > 20.0f)
+	{
+		float x0 = (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
+		float y0 = (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
+		SetHighColor(35, 115, 215);
+		SetPenSize(1.5f);
+		for (float px = x0 + fPageBreakW; px < Bounds().right; px += fPageBreakW)
+			StrokeLine(BPoint(px, Bounds().top), BPoint(px, Bounds().bottom), B_MIXED_COLORS);
+		for (float py = y0 + fPageBreakH; py < Bounds().bottom; py += fPageBreakH)
+			StrokeLine(BPoint(Bounds().left, py), BPoint(Bounds().right, py), B_MIXED_COLORS);
+		SetPenSize(1.0f);
+	}
 	FillRect(FillHandleRect());
 
 	// Anteprima del riempimento in corso (armata da MouseDown, vedi
@@ -6349,7 +6384,7 @@ void SheetView::KeyDown(const char* bytes, int32 numBytes)
 	if (msg)
 		msg->FindInt32("modifiers", &mods);
 
-	if (!HandleKey(bytes[0], (mods & B_CONTROL_KEY) != 0, (mods & B_SHIFT_KEY) != 0))
+	if (!HandleKey(bytes[0], (mods & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0, (mods & B_SHIFT_KEY) != 0))
 		BView::KeyDown(bytes, numBytes);
 }
 
@@ -6359,31 +6394,40 @@ bool SheetView::HandleKey(char key, bool ctrl, bool shift)
 	switch (key)
 	{
 		case B_UP_ARROW:
-			c.v--;
-			if (shift) ExtendSelection(c); else SetSelection(c);
-			return true;
 		case B_DOWN_ARROW:
-			c.v++;
-			if (shift) ExtendSelection(c); else SetSelection(c);
-			return true;
-		case B_RETURN:
-			// Come Excel/LibreOffice Calc: Invio da soli (fuori
-			// dall'editing in-cella, gia' gestito a parte da
-			// CommitEditing) sposta comunque la selezione in basso;
-			// Maiusc+Invio la sposta in alto.
-			if (shift)
-				c.v--;
-			else
-				c.v++;
-			SetSelection(c);
-			return true;
 		case B_LEFT_ARROW:
-			c.h--;
+		case B_RIGHT_ARROW:
+		{
+			int dh = (key == B_RIGHT_ARROW) ? 1 : (key == B_LEFT_ARROW ? -1 : 0);
+			int dv = (key == B_DOWN_ARROW) ? 1 : (key == B_UP_ARROW ? -1 : 0);
+			if (ctrl && fDoc) {
+				auto nonEmpty = [&](int col, int row) -> bool {
+					if (col < 1 || col > kColCount || row < 1 || row > kRowCount) return false;
+					return FormattedCellText(cell(col, row)).Length() > 0;
+				};
+				int nc = c.h + dh, nr = c.v + dv;
+				if (nc >= 1 && nc <= kColCount && nr >= 1 && nr <= kRowCount) {
+					if (nonEmpty(c.h, c.v) && nonEmpty(nc, nr)) {
+						while (nc + dh >= 1 && nc + dh <= kColCount && nr + dv >= 1 && nr + dv <= kRowCount && nonEmpty(nc + dh, nr + dv)) {
+							nc += dh; nr += dv;
+						}
+					} else {
+						while (nc >= 1 && nc <= kColCount && nr >= 1 && nr <= kRowCount && !nonEmpty(nc, nr)) {
+							if (nc + dh < 1 || nc + dh > kColCount || nr + dv < 1 || nr + dv > kRowCount) break;
+							nc += dh; nr += dv;
+						}
+					}
+					c.Set(nc, nr);
+				}
+			} else {
+				c.h += dh; c.v += dv;
+			}
 			if (shift) ExtendSelection(c); else SetSelection(c);
 			return true;
-		case B_RIGHT_ARROW:
-			c.h++;
-			if (shift) ExtendSelection(c); else SetSelection(c);
+		}
+		case B_RETURN:
+			if (shift) c.v--; else c.v++;
+			SetSelection(c);
 			return true;
 		case B_TAB:
 			// Maiusc+Tab sposta a sinistra invece che a destra, come

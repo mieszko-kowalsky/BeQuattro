@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2997791166
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	386162159
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -25,6 +25,7 @@ Conteggio	MainWindow		计数
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
+Mostra interruzioni di pagina	MainWindow		Show Page Breaks
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
 Intestazione 4	NamedStyleWindow		Heading 4
@@ -167,8 +168,8 @@ Bordo	MainWindow		边框
 Non contiene errori	ConditionalFormatWindow		不包含错误
 Seleziona tutto	DataToolsWindows		Select all
 Sblocca celle selezionate	MainWindow		解除锁定选定单元格
-Elimina	NameWindow		删除
 Rimuovi commento	CommentWindow		删除批注
+Elimina	NameWindow		删除
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		无预览
 Ricerca obiettivo	GoalSeekWindow		单变量求解

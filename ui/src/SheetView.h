@@ -973,6 +973,13 @@ private:
 
 	// "Mostra formule": vedi ToggleShowFormulas/ShowFormulas sopra.
 	bool fShowFormulas;
+	bool fShowPageBreaks;
+	float fPageBreakW;
+	float fPageBreakH;
+public:
+	void SetPageBreaks(bool show, float pageW = 0, float pageH = 0) { fShowPageBreaks = show; fPageBreakW = pageW; fPageBreakH = pageH; Invalidate(); }
+	bool ShowPageBreaks() const { return fShowPageBreaks; }
+private:
 
 	// Traccia precedenti/dipendenti: vedi i metodi pubblici sopra.
 	// Due elenchi separati (non uno solo) perche' entrambi gli

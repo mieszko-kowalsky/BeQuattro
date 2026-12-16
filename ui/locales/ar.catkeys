@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	2997791166
+1	Arabic	x-vnd.BeQuattro-BeQuatro	386162159
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -25,6 +25,7 @@ Conteggio	MainWindow		العدد
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
+Mostra interruzioni di pagina	MainWindow		Show Page Breaks
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
 Intestazione 4	NamedStyleWindow		Heading 4
@@ -167,8 +168,8 @@ Bordo	MainWindow		الحد
 Non contiene errori	ConditionalFormatWindow		لا يحتوي على أخطاء
 Seleziona tutto	DataToolsWindows		Select all
 Sblocca celle selezionate	MainWindow		إلغاء تأمين الخلايا المحددة
-Elimina	NameWindow		حذف
 Rimuovi commento	CommentWindow		إزالة التعليق
+Elimina	NameWindow		حذف
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		لا توجد معاينة
 Ricerca obiettivo	GoalSeekWindow		الوصول إلى الهدف

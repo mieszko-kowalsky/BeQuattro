@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2997791166
+1	Polish	x-vnd.BeQuattro-BeQuatro	386162159
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -25,6 +25,7 @@ Conteggio	MainWindow		Licznik
 Spesso	FormatCellsWindow		Gruba
 Informazioni su BeQuattro…	MainWindow		O programie BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
+Mostra interruzioni di pagina	MainWindow		Podgląd podziału stron
 Destra	FormatCellsWindow		Do prawej
 Więcej kolorów	ColorWindow		Więcej kolorów
 Intestazione 4	NamedStyleWindow		Nagłówek 4
@@ -167,8 +168,8 @@ Bordo	MainWindow		Obramowanie
 Non contiene errori	ConditionalFormatWindow		Nie zawiera błędów
 Seleziona tutto	DataToolsWindows		Zaznacz wszystko
 Sblocca celle selezionate	MainWindow		Odblokuj zaznaczone komórki
-Elimina	NameWindow		Usuń
 Rimuovi commento	CommentWindow		Usuń komentarz
+Elimina	NameWindow		Usuń
 Esporta PDF…	MainWindow		Eksportuj PDF…
 Nessuna anteprima	PageSetupWindow		Brak podglądu
 Ricerca obiettivo	GoalSeekWindow		Szukaj wyniku
