@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuattro	3604608604
+1	Korean	x-vnd.BeQuattro-BeQuattro	3910121194
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -12,18 +12,18 @@ Conteggio numerico	PreferencesWindow		숫자 셀 수
 Rimuovi collegamento	HyperlinkWindow		링크 제거
 Grassetto	NamedStyleWindow		굵게
 Collegamento ipertestuale…	MainWindow		하이퍼링크…
+Neutro	NamedStyleWindow		Neutral
 Testo:	NamedStyleWindow		텍스트:
 Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		매크로 실행
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
 Conteggio	MainWindow		개수
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		수식 셀을 원하는 값으로 만드는 변경할 셀의 값을 찾습니다:
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		숫자 비교(연산자 참조)
 Destra	FormatCellsWindow		Right
-Corsivo	SheetView		기울임꼴
 Więcej kolorów	ColorWindow		More colors
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
@@ -42,7 +42,6 @@ Cartella backup (vuota = accanto al file):	PreferencesWindow		백업 폴더(비�
 Rimuovi	WatchWindow		제거
 Ultimi (invece di primi)	ConditionalFormatWindow		하위(상위 대신)
 Proteggi foglio	MainWindow		시트 보호
-Allinea a destra	SheetView		오른쪽 맞춤
 Aggiorna	ChartWindow		새로 고침
 Sottrai	PasteSpecialWindow		빼기
 Colori tema	NamedStyleWindow		테마 색
@@ -65,7 +64,6 @@ Trasponi righe e colonne	PasteSpecialWindow		행/열 바꿈
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		공백 ( )
 Spazio	CsvImportWindow		Space
-Allinea in alto	SheetView		위쪽 맞춤
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		저장하지 않은 변경 사항은 사라집니다. 계속하시겠습니까?
 Minimo:	ValidationWindow		최소값:
 E:	ConditionalFormatWindow		끝:
@@ -83,6 +81,7 @@ Sinistro	BorderWindow		왼쪽
 Larghe:	PageSetupWindow		용지 너비:
 Lingua (al prossimo avvio):	PreferencesWindow		언어(다음 실행 시 적용):
 Ogni quanti minuti:	PreferencesWindow		저장 간격(분):
+Intestazione 1	NamedStyleWindow		Heading 1
 Elimina foglio	MainWindow		시트 삭제
 Importazione testo / CSV	MainWindow		Text / CSV Import
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		범위에 유효한 데이터가 없습니다(텍스트 범주 열이 하나 이상, 그다음에 숫자 값 열이 있어야 하므로 최소 두 열이 필요합니다).
@@ -118,8 +117,6 @@ Spessore:	BorderWindow		두께:
 Mostra valori per serie	ChartWindow		계열별 값 표시
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		상위/하위 N개 값
-Allinea a sinistra	SheetView		왼쪽 맞춤
-Centra verticalmente	SheetView		세로 가운데 맞춤
 Percentuale	MainWindow		백분율
 Conteggio numerico	MainWindow		숫자 셀 수
 Cancella	MainWindow		지우기
@@ -160,7 +157,6 @@ Rimuovi commento	CommentWindow		메모 삭제
 Esporta PDF…	MainWindow		Export PDF…
 Nessuna anteprima	PageSetupWindow		미리 보기 없음
 Ricerca obiettivo	GoalSeekWindow		목표값 찾기
-Allinea in basso	SheetView		아래쪽 맞춤
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
 Traccia dipendenti	MainWindow		참조하는 셀 추적
@@ -170,7 +166,6 @@ Riferimento della cella input colonna non valido.	MainWindow		열 입력 셀 참
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		시트에 삽입
 Elenco di valori	ValidationWindow		목록
-Bordo cella…	SheetView		셀 테두리…
 Trova e sostituisci…	MainWindow		찾기 및 바꾸기…
 Nessun dato da mostrare.	Chart		표시할 데이터가 없습니다.
 Importa	CsvImportWindow		Import
@@ -211,7 +206,6 @@ Percentuale:	PageSetupWindow		배율(%):
 Stampa	MainWindow		인쇄
 Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		차트…
-Bordo cella…	MainWindow		셀 테두리…
 Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		명명된 범위…
 Argomenti:	FunctionWizardWindow		Arguments:
@@ -298,8 +292,8 @@ Senza titolo	MainWindow		제목 없음
 Continua senza salvare	MainWindow		저장하지 않고 계속
 Intervallo numerico	ValidationWindow		숫자 범위
 Nome:	ScenarioWindow		이름:
-Medio	MainWindow		보통 선
 Abilita	MainWindow		활성화
+Medio	MainWindow		보통 선
 Collegamento ipertestuale	HyperlinkWindow		하이퍼링크
 Aggiorna	NamedStyleWindow		업데이트
 Valori (separati da virgola):	ValidationWindow		원본(쉼표로 구분):
@@ -311,6 +305,7 @@ Aumenta decimali	MainWindow		Increase Decimal
 Elimina	NamedStyleWindow		삭제
 Conteggio	PivotWindow		개수
 Incolla	MainWindow		붙여넣기
+Intestazione 2	NamedStyleWindow		Heading 2
 Esegui macro	MacroListWindow		매크로 실행
 Applica	ChartSeriesOptionsWindow		적용
 Traccia precedenti	MainWindow		참조되는 셀 추적
@@ -366,9 +361,10 @@ Commento cella…	SheetView		셀 메모…
 Minimo	Pivot		최소
 Generale	MainWindow		일반
 Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
 Predefinita	ChartWindow		Default
+Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을 포함해야 함):
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
+Buono	NamedStyleWindow		Good
 Nessuno	CsvExportWindow		없음
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
@@ -379,10 +375,12 @@ Cambiando la cella:	GoalSeekWindow		값을 바꿀 셀:
 Contiene errori	ConditionalFormatWindow		오류 포함
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\"은(는) 허용된 값이 아닙니다. 허용된 값:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		계열을 선택 해제하면 차트에서 해당 계열의 값 레이블만 숨겨지며, 계열 자체는 계속 표시됩니다.
+Normale	NamedStyleWindow		Normal
 Annulla	CsvExportWindow		취소
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
 Al valore:	GoalSeekWindow		목표값:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		색조(최소값 -> 최대값)
+Nota	NamedStyleWindow		Note
 Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
 Formule	MainWindow		수식
 Spessore bordo	MainWindow		테두리 두께
@@ -433,8 +431,8 @@ Nuovo dalla selezione	NamedStyleWindow		선택 영역에서 새로 만들기
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Elimina	ScenarioWindow		삭제
 Combinato (barre+linee)	ChartWindow		콤보(막대형+꺾은선형)
+Elimina	ScenarioWindow		삭제
 Impossibile aprire il file selezionato.	MainWindow		선택한 파일을 열 수 없습니다.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		목표값 찾기가 %s에 대한 해를 찾지 못했을 수 있습니다. 가장 근접한 값: %.6g(목표값: %.6g). %s은(는) 변경되지 않았습니다.
 Colore testo…	MainWindow		글꼴 색…
@@ -491,9 +489,9 @@ Formattazione condizionale	MainWindow		조건부 서식
 Esporta…	CsvExportWindow		Export…
 Errore	MainWindow		오류
 Codifica:	CsvExportWindow		Encoding:
-Colore testo…	SheetView		글꼴 색…
 Sotto la media (invece di sopra)	ConditionalFormatWindow		평균 미만(초과 대신)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		데이터 범위 또는 대상 셀이 올바르지 않습니다. 범위는 두 열(레이블, 값)이어야 하며 숫자 행이 하나 이상 있어야 합니다(예: A1:B5).
+Titolo	NamedStyleWindow		Title
 Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
@@ -516,7 +514,7 @@ Bordo inferiore	MainWindow		아래쪽 테두리
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	취소
 Inferiore	BorderWindow		아래쪽
 Applica	FormatCellsWindow		Apply
-Allinea al centro	SheetView		가운데 맞춤
+Intestazione 3	NamedStyleWindow		Heading 3
 Blocca riquadri	MainWindow		틀 고정
 Inserisci colonna	MainWindow		열 삽입
 Annulla	CsvImportWindow		Cancel
@@ -531,6 +529,7 @@ Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		확인
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
+Cattivo	NamedStyleWindow		Bad
 Nessun translator installato sa esportare in questo formato.	MainWindow		이 형식으로 내보낼 수 있는 변환기가 설치되어 있지 않습니다.
 Valore:	ChartSeriesOptionsWindow		값:
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
@@ -546,14 +545,14 @@ Orizzontale	PageSetupWindow		가로
 Formattazione condizionale…	MainWindow		조건부 서식…
 Medio	BorderWindow		보통 선
 Esegui	GoalSeekWindow		실행
-Mostra	ScenarioWindow		표시
 Ordina decrescente	SheetView		내림차순 정렬
+Mostra	ScenarioWindow		표시
 Nessun bordo	MainWindow		테두리 없음
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		가운데 맞춤
 Colore scheda…	SheetTabView		시트 탭 색…
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		연산자:
 Sopra/sotto la media	ConditionalFormatWindow		평균 초과/미만
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -569,7 +568,6 @@ La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca p
 Somma	MainWindow		합계
 Sinistro	FormatCellsWindow		Left
 OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
-Formato celle	SheetView		셀 서식
 Campo Colonne:	PivotWindow		열 필드:
 Minimo	PreferencesWindow		최소값
 Percentuale	FormatCellsWindow		Percent
@@ -586,10 +584,9 @@ Password errata: impossibile aprire il file.	MainWindow		비밀번호가 올바�
 Intervallo:	NameWindow		범위:
 OK	AboutWindow		확인
 Disegna	ChartWindow		그리기
-Grassetto	SheetView		굵게
 Ordina crescente	SheetView		오름차순 정렬
-Aggiungi/Aggiorna	ScenarioWindow		추가/업데이트
 Inserisci	MainWindow		삽입
+Aggiungi/Aggiorna	ScenarioWindow		추가/업데이트
 Dati	MainWindow		데이터
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		표 스타일
@@ -644,7 +641,6 @@ Grafico	MainWindow		차트
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		삽입할 수 없습니다. 시트 아래쪽의 일부 셀이 한계를 벗어납니다.
 Riempi in basso	MainWindow		아래로 채우기
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		\"%s\" 시트를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
-CSV (.csv)	MainWindow		CSV (.csv)
 Applica	AutoFilterWindow		Apply
 Il valore obiettivo non e' un numero.	MainWindow		목표값이 숫자가 아닙니다.
 Brak wypełnienia	ColorWindow		No fill
@@ -676,8 +672,6 @@ Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		셀 메모
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
-Sottolineato	SheetView		밑줄
-Colore sfondo…	SheetView		채우기 색…
 Massimo	PivotWindow		최대
 Nome del foglio:	RenameSheetWindow		시트 이름:
 Dividi	DataToolsWindows		Split
@@ -686,8 +680,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		시작 시 최근 파일 다�
 Annulla	PasswordWindow		취소
 Operazione con la cella di destinazione:	PasteSpecialWindow		대상 셀과의 연산:
 Corsivo	FormatCellsWindow		Italic
-Seleziona...	ScenarioWindow		선택...
 Opzioni...	ChartWindow		옵션...
+Seleziona...	ScenarioWindow		선택...
 Apri…	MainWindow		열기…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers

@@ -249,6 +249,20 @@ NamedStyleWindow::NamedStyleWindow(BMessenger target)
 	RefreshPreview();
 }
 
+static const char* TranslateBuiltInStyleName(const std::string& raw)
+{
+	if (raw == "Normale") return B_TRANSLATE("Normale");
+	if (raw == "Buono") return B_TRANSLATE("Buono");
+	if (raw == "Cattivo") return B_TRANSLATE("Cattivo");
+	if (raw == "Neutro") return B_TRANSLATE("Neutro");
+	if (raw == "Nota") return B_TRANSLATE("Nota");
+	if (raw == "Titolo") return B_TRANSLATE("Titolo");
+	if (raw == "Intestazione 1") return B_TRANSLATE("Intestazione 1");
+	if (raw == "Intestazione 2") return B_TRANSLATE("Intestazione 2");
+	if (raw == "Intestazione 3") return B_TRANSLATE("Intestazione 3");
+	return raw.c_str();
+}
+
 void NamedStyleWindow::RebuildStyleList()
 {
 	fStyleList->MakeEmpty();
@@ -260,7 +274,7 @@ void NamedStyleWindow::RebuildStyleList()
 		if (!def)
 			continue;
 		fListIDs.push_back(styleID);
-		fStyleList->AddItem(new BStringItem(def->name.c_str()));
+		fStyleList->AddItem(new BStringItem(TranslateBuiltInStyleName(def->name)));
 	}
 }
 
@@ -284,7 +298,7 @@ void NamedStyleWindow::LoadStyleIntoControls(int styleID)
 	if (!def)
 		return;
 
-	fNameField->SetText(def->name.c_str());
+	fNameField->SetText(TranslateBuiltInStyleName(def->name));
 	SetCurrentRole(fBackgroundRoleField, def->useThemeBackground ? (int32)def->backgroundRole : kRoleLiteral);
 	fBackgroundLiteral = def->backgroundColor;
 	SetCurrentRole(fTextRoleField, def->useThemeText ? (int32)def->textRole : kRoleLiteral);
