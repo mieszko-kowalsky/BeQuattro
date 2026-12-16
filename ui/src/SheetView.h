@@ -1047,8 +1047,10 @@ private:
 	bool fAutoFilling;
 	bool fDraggingRange;
 	int fReorderingCol;
+	int fReorderColEnd;
 	int fReorderTargetCol;
 	int fReorderingRow;
+	int fReorderRowEnd;
 	int fReorderTargetRow;
 	range fDragSourceRange;
 	range fDragTargetRange;

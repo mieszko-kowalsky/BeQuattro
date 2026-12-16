@@ -458,8 +458,10 @@ SheetView::SheetView(CContainer* doc)
 	fAutoFilling(false),
 	fDraggingRange(false),
 	fReorderingCol(0),
+	fReorderColEnd(0),
 	fReorderTargetCol(0),
 	fReorderingRow(0),
+	fReorderRowEnd(0),
 	fReorderTargetRow(0),
 	fDragGrabOffset(0, 0),
 	fCharts(NULL),
@@ -5674,95 +5676,111 @@ void SheetView::MouseUp(BPoint where)
 	delete fAutoScrollRunner;
 	fAutoScrollRunner = NULL;
 	if (fReorderingCol > 0 && fDoc) {
-		int srcC = fReorderingCol, dstC = fReorderTargetCol;
+		int srcA = fReorderingCol, srcB = std::max(srcA, fReorderColEnd), dstC = fReorderTargetCol;
+		int cnt = srcB - srcA + 1;
 		bool copyCol = (modifiers() & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0;
-		fReorderingCol = 0; fReorderTargetCol = 0;
-		if (copyCol || (dstC != srcC && dstC != srcC + 1)) {
+		fReorderingCol = 0; fReorderColEnd = 0; fReorderTargetCol = 0;
+		if (copyCol || dstC < srcA || dstC > srcB + 1) {
 			range db(0,0,-1,-1); fDoc->GetBounds(db);
-			int maxR = std::max(1, (int)db.bottom), maxC = std::min((int)kColCount, std::max((int)db.right + 1, std::max(srcC, dstC)));
+			int maxR = std::max(1, (int)db.bottom), maxC = std::min((int)kColCount, std::max((int)db.right, std::max(srcB, dstC)) + cnt);
 			SaveUndoState(range(1, 1, maxC, maxR));
-			std::vector<bool> hf(maxR); std::vector<std::string> fm(maxR); std::vector<Value> vl(maxR); std::vector<CellStyle> st(maxR);
-			float wSrc = fColWidths[srcC - 1];
-			for (int r = 1; r <= maxR; r++) {
-				cell sc(srcC, r); hf[r-1] = (fDoc->GetCellFormula(sc) != NULL);
-				if (hf[r-1]) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); fm[r-1] = std::string("=") + fb; }
-				else fDoc->GetValue(sc, vl[r-1]);
-				fDoc->GetCellStyle(sc, st[r-1]);
-				if (!copyCol) fDoc->DisposeCell(sc);
+			struct SavedCol { float w; std::vector<bool> hf; std::vector<std::string> fm; std::vector<Value> vl; std::vector<CellStyle> st; };
+			std::vector<SavedCol> buf(cnt);
+			for (int k = 0; k < cnt; k++) {
+				int scCol = srcA + k; buf[k].w = fColWidths[scCol - 1];
+				buf[k].hf.resize(maxR); buf[k].fm.resize(maxR); buf[k].vl.resize(maxR); buf[k].st.resize(maxR);
+				for (int r = 1; r <= maxR; r++) {
+					cell sc(scCol, r); buf[k].hf[r-1] = (fDoc->GetCellFormula(sc) != NULL);
+					if (buf[k].hf[r-1]) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); buf[k].fm[r-1] = std::string("=") + fb; }
+					else fDoc->GetValue(sc, buf[k].vl[r-1]);
+					fDoc->GetCellStyle(sc, buf[k].st[r-1]);
+					if (!copyCol) fDoc->DisposeCell(sc);
+				}
 			}
+			int insAt = dstC;
 			if (copyCol) {
-				for (int c = maxC; c > dstC; c--) {
-					fColWidths[c - 1] = fColWidths[c - 2];
-					for (int r = 1; r <= maxR; r++) { fDoc->DisposeCell(cell(c, r)); fDoc->CopyCell(fDoc, cell(c - 1, r), cell(c, r)); }
+				for (int c = maxC; c >= dstC + cnt; c--) {
+					fColWidths[c - 1] = fColWidths[c - 1 - cnt];
+					for (int r = 1; r <= maxR; r++) { fDoc->DisposeCell(cell(c, r)); fDoc->CopyCell(fDoc, cell(c - cnt, r), cell(c, r)); }
 				}
-			} else if (dstC > srcC) {
-				for (int c = srcC; c < dstC - 1; c++) {
-					fColWidths[c - 1] = fColWidths[c];
-					for (int r = 1; r <= maxR; r++) { fDoc->CopyCell(fDoc, cell(c + 1, r), cell(c, r)); fDoc->DisposeCell(cell(c + 1, r)); }
+			} else if (dstC > srcB) {
+				for (int c = srcA; c < dstC - cnt; c++) {
+					fColWidths[c - 1] = fColWidths[c - 1 + cnt];
+					for (int r = 1; r <= maxR; r++) { fDoc->CopyCell(fDoc, cell(c + cnt, r), cell(c, r)); fDoc->DisposeCell(cell(c + cnt, r)); }
 				}
-				dstC--;
+				insAt = dstC - cnt;
 			} else {
-				for (int c = srcC; c > dstC; c--) {
-					fColWidths[c - 1] = fColWidths[c - 2];
-					for (int r = 1; r <= maxR; r++) { fDoc->CopyCell(fDoc, cell(c - 1, r), cell(c, r)); fDoc->DisposeCell(cell(c - 1, r)); }
+				for (int c = srcB; c >= dstC + cnt; c--) {
+					fColWidths[c - 1] = fColWidths[c - 1 - cnt];
+					for (int r = 1; r <= maxR; r++) { fDoc->CopyCell(fDoc, cell(c - cnt, r), cell(c, r)); fDoc->DisposeCell(cell(c - cnt, r)); }
 				}
 			}
-			fColWidths[dstC - 1] = wSrc;
-			for (int r = 1; r <= maxR; r++) {
-				cell dc(dstC, r); fDoc->DisposeCell(dc);
-				if (hf[r-1]) { try { TryToParseString(fm[r-1].c_str(), dc, fDoc, true); } catch (...) {} }
-				else if (vl[r-1].fType != eNoData) fDoc->NewCell(dc, vl[r-1], NULL);
-				fDoc->SetCellStyle(dc, st[r-1]);
+			for (int k = 0; k < cnt && insAt + k <= kColCount; k++) {
+				int dcCol = insAt + k; fColWidths[dcCol - 1] = buf[k].w;
+				for (int r = 1; r <= maxR; r++) {
+					cell dc(dcCol, r); fDoc->DisposeCell(dc);
+					if (buf[k].hf[r-1]) { try { TryToParseString(buf[k].fm[r-1].c_str(), dc, fDoc, true); } catch (...) {} }
+					else if (buf[k].vl[r-1].fType != eNoData) fDoc->NewCell(dc, buf[k].vl[r-1], NULL);
+					fDoc->SetCellStyle(dc, buf[k].st[r-1]);
+				}
 			}
 			RebuildColumnOffsets(); UpdateCanvasSize(); RecalculateOwningWorkbook();
-			SetSelection(cell(dstC, kRowCount)); ExtendSelection(cell(dstC, 1));
+			SetSelection(cell(insAt, kRowCount)); ExtendSelection(cell(std::min((int)kColCount, insAt + cnt - 1), 1));
 			NotifySelectionChanged(); NotifyDocumentChanged();
 		}
 		Invalidate(); if (fColHeaderView) fColHeaderView->Invalidate();
 	}
 	if (fReorderingRow > 0 && fDoc) {
-		int srcR = fReorderingRow, dstR = fReorderTargetRow;
+		int srcA = fReorderingRow, srcB = std::max(srcA, fReorderRowEnd), dstR = fReorderTargetRow;
+		int cnt = srcB - srcA + 1;
 		bool copyRow = (modifiers() & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0;
-		fReorderingRow = 0; fReorderTargetRow = 0;
-		if (copyRow || (dstR != srcR && dstR != srcR + 1)) {
+		fReorderingRow = 0; fReorderRowEnd = 0; fReorderTargetRow = 0;
+		if (copyRow || dstR < srcA || dstR > srcB + 1) {
 			range db(0,0,-1,-1); fDoc->GetBounds(db);
-			int maxC = std::max(1, (int)db.right), maxR = std::min((int)kRowCount, std::max((int)db.bottom + 1, std::max(srcR, dstR)));
+			int maxC = std::max(1, (int)db.right), maxR = std::min((int)kRowCount, std::max((int)db.bottom, std::max(srcB, dstR)) + cnt);
 			SaveUndoState(range(1, 1, maxC, maxR));
-			std::vector<bool> hf(maxC); std::vector<std::string> fm(maxC); std::vector<Value> vl(maxC); std::vector<CellStyle> st(maxC);
-			float hSrc = fRowHeights[srcR - 1];
-			for (int c = 1; c <= maxC; c++) {
-				cell sc(c, srcR); hf[c-1] = (fDoc->GetCellFormula(sc) != NULL);
-				if (hf[c-1]) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); fm[c-1] = std::string("=") + fb; }
-				else fDoc->GetValue(sc, vl[c-1]);
-				fDoc->GetCellStyle(sc, st[c-1]);
-				if (!copyRow) fDoc->DisposeCell(sc);
+			struct SavedRow { float h; std::vector<bool> hf; std::vector<std::string> fm; std::vector<Value> vl; std::vector<CellStyle> st; };
+			std::vector<SavedRow> buf(cnt);
+			for (int k = 0; k < cnt; k++) {
+				int srRow = srcA + k; buf[k].h = fRowHeights[srRow - 1];
+				buf[k].hf.resize(maxC); buf[k].fm.resize(maxC); buf[k].vl.resize(maxC); buf[k].st.resize(maxC);
+				for (int c = 1; c <= maxC; c++) {
+					cell sc(c, srRow); buf[k].hf[c-1] = (fDoc->GetCellFormula(sc) != NULL);
+					if (buf[k].hf[c-1]) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); buf[k].fm[c-1] = std::string("=") + fb; }
+					else fDoc->GetValue(sc, buf[k].vl[c-1]);
+					fDoc->GetCellStyle(sc, buf[k].st[c-1]);
+					if (!copyRow) fDoc->DisposeCell(sc);
+				}
 			}
+			int insAt = dstR;
 			if (copyRow) {
-				for (int r = maxR; r > dstR; r--) {
-					fRowHeights[r - 1] = fRowHeights[r - 2];
-					for (int c = 1; c <= maxC; c++) { fDoc->DisposeCell(cell(c, r)); fDoc->CopyCell(fDoc, cell(c, r - 1), cell(c, r)); }
+				for (int r = maxR; r >= dstR + cnt; r--) {
+					fRowHeights[r - 1] = fRowHeights[r - 1 - cnt];
+					for (int c = 1; c <= maxC; c++) { fDoc->DisposeCell(cell(c, r)); fDoc->CopyCell(fDoc, cell(c, r - cnt), cell(c, r)); }
 				}
-			} else if (dstR > srcR) {
-				for (int r = srcR; r < dstR - 1; r++) {
-					fRowHeights[r - 1] = fRowHeights[r];
-					for (int c = 1; c <= maxC; c++) { fDoc->CopyCell(fDoc, cell(c, r + 1), cell(c, r)); fDoc->DisposeCell(cell(c, r + 1)); }
+			} else if (dstR > srcB) {
+				for (int r = srcA; r < dstR - cnt; r++) {
+					fRowHeights[r - 1] = fRowHeights[r - 1 + cnt];
+					for (int c = 1; c <= maxC; c++) { fDoc->CopyCell(fDoc, cell(c, r + cnt), cell(c, r)); fDoc->DisposeCell(cell(c, r + cnt)); }
 				}
-				dstR--;
+				insAt = dstR - cnt;
 			} else {
-				for (int r = srcR; r > dstR; r--) {
-					fRowHeights[r - 1] = fRowHeights[r - 2];
-					for (int c = 1; c <= maxC; c++) { fDoc->CopyCell(fDoc, cell(c, r - 1), cell(c, r)); fDoc->DisposeCell(cell(c, r - 1)); }
+				for (int r = srcB; r >= dstR + cnt; r--) {
+					fRowHeights[r - 1] = fRowHeights[r - 1 - cnt];
+					for (int c = 1; c <= maxC; c++) { fDoc->CopyCell(fDoc, cell(c, r - cnt), cell(c, r)); fDoc->DisposeCell(cell(c, r - cnt)); }
 				}
 			}
-			fRowHeights[dstR - 1] = hSrc;
-			for (int c = 1; c <= maxC; c++) {
-				cell dc(c, dstR); fDoc->DisposeCell(dc);
-				if (hf[c-1]) { try { TryToParseString(fm[c-1].c_str(), dc, fDoc, true); } catch (...) {} }
-				else if (vl[c-1].fType != eNoData) fDoc->NewCell(dc, vl[c-1], NULL);
-				fDoc->SetCellStyle(dc, st[c-1]);
+			for (int k = 0; k < cnt && insAt + k <= kRowCount; k++) {
+				int drRow = insAt + k; fRowHeights[drRow - 1] = buf[k].h;
+				for (int c = 1; c <= maxC; c++) {
+					cell dc(c, drRow); fDoc->DisposeCell(dc);
+					if (buf[k].hf[c-1]) { try { TryToParseString(buf[k].fm[c-1].c_str(), dc, fDoc, true); } catch (...) {} }
+					else if (buf[k].vl[c-1].fType != eNoData) fDoc->NewCell(dc, buf[k].vl[c-1], NULL);
+					fDoc->SetCellStyle(dc, buf[k].st[c-1]);
+				}
 			}
 			RebuildRowOffsets(); UpdateCanvasSize(); RecalculateOwningWorkbook();
-			SetSelection(cell(kColCount, dstR)); ExtendSelection(cell(1, dstR));
+			SetSelection(cell(kColCount, insAt)); ExtendSelection(cell(1, std::min((int)kRowCount, insAt + cnt - 1)));
 			NotifySelectionChanged(); NotifyDocumentChanged();
 		}
 		Invalidate(); if (fRowHeaderView) fRowHeaderView->Invalidate();
@@ -7808,7 +7826,8 @@ void SheetView::HandleExternalColumnHeaderMouseDown(BView* v, BPoint w)
 	int anchorCol = (mods & B_SHIFT_KEY) ? fAnchor.h : clickedCol;
 	range curSel = SelectionRange();
 	if (!(mods & B_SHIFT_KEY) && curSel.top == 1 && curSel.bottom >= kRowCount && clickedCol >= curSel.left && clickedCol <= curSel.right) {
-		fReorderingCol = clickedCol;
+		fReorderingCol = curSel.left;
+		fReorderColEnd = curSel.right;
 		fReorderTargetCol = clickedCol;
 		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 		return;
@@ -7860,7 +7879,8 @@ void SheetView::HandleExternalRowHeaderMouseDown(BView* v, BPoint w)
 	int anchorRow = (mods & B_SHIFT_KEY) ? fAnchor.v : clickedRow;
 	range curSel = SelectionRange();
 	if (!(mods & B_SHIFT_KEY) && curSel.left == 1 && curSel.right >= kColCount && clickedRow >= curSel.top && clickedRow <= curSel.bottom) {
-		fReorderingRow = clickedRow;
+		fReorderingRow = curSel.top;
+		fReorderRowEnd = curSel.bottom;
 		fReorderTargetRow = clickedRow;
 		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 		return;
