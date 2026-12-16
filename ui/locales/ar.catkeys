@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	2180798172
+1	Arabic	x-vnd.BeQuattro-BeQuatro	3515532795
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -19,8 +19,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		تشغيل الماكرو
-Conteggio	MainWindow		العدد
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
+Conteggio	MainWindow		العدد
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
@@ -83,6 +83,7 @@ Sinistro	BorderWindow		يسار
 Larghe:	PageSetupWindow		عرضًا:
 Lingua (al prossimo avvio):	PreferencesWindow		اللغة (عند التشغيل التالي):
 Ogni quanti minuti:	PreferencesWindow		كل عدد الدقائق:
+Inserisci righe sotto	SheetView		Insert Rows Below
 Intestazione 1	NamedStyleWindow		Heading 1
 Elimina foglio	MainWindow		حذف الورقة
 Importazione testo / CSV	MainWindow		Text / CSV Import
@@ -226,6 +227,7 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		خلية 
 Elimina colonna	MainWindow		حذف عمود
 Vai a	NameWindow		الانتقال إلى
 Colore bordo…	MainWindow		لون الحدود…
+Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		تعليق (اختياري):
 Intervallo dati o cella di destinazione non validi.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة.
 Aggregazione:	PivotWindow		التجميع:
@@ -239,6 +241,7 @@ Macro VBA	MainWindow		ماكرو VBA
 Inserisci riga	SheetView		إدراج صف
 Nessuna	ValidationWindow		بلا
 Non contiene celle vuote	ConditionalFormatWindow		لا يحتوي على خلايا فارغة
+Inserisci colonne dopo	SheetView		Insert Columns After
 Intervalli con nome	MainWindow		النطاقات المسماة
 Apri file di esempio	MainWindow		فتح ملف نموذجي
 Corsivo	MainWindow		مائل
@@ -371,8 +374,8 @@ Commento cella…	SheetView		تعليق الخلية…
 Minimo	Pivot		الحد الأدنى
 Generale	MainWindow		عام
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Buono	NamedStyleWindow		Good
 Nessuno	CsvExportWindow		بلا
@@ -444,8 +447,8 @@ Nuovo dalla selezione	NamedStyleWindow		جديد من التحديد
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Elimina	ScenarioWindow		حذف
+Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Impossibile aprire il file selezionato.	MainWindow		تعذر فتح الملف المحدد.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		قد لا تكون عملية الوصول إلى الهدف قد وجدت حلًا لـ %s. أقرب قيمة تم الحصول عليها: %.6g (الهدف: %.6g). لم يتم تعديل %s.
 Colore testo…	MainWindow		لون الخط…
@@ -464,6 +467,7 @@ Commento cella…	MainWindow		تعليق الخلية…
 Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	تحرير
 Esci	MainWindow		إنهاء
 Foglio protetto	SheetView		ورقة محمية
+Nascondi righe	SheetView		Hide Rows
 Conferma password:	PasswordWindow		تأكيد كلمة المرور:
 Applica	PreferencesWindow		تطبيق
 Prima giù, poi a destra	PageSetupWindow		لأسفل ثم لليمين
@@ -510,6 +514,7 @@ Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		نطاق الخلايا المتغيرة غير صالح.
+Inserisci colonne prima	SheetView		Insert Columns Before
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -559,8 +564,8 @@ Orizzontale	PageSetupWindow		أفقي
 Formattazione condizionale…	MainWindow		التنسيق الشرطي…
 Medio	BorderWindow		متوسط
 Esegui	GoalSeekWindow		تشغيل
-Ordina decrescente	SheetView		فرز تنازلي
 Mostra	ScenarioWindow		إظهار
+Ordina decrescente	SheetView		فرز تنازلي
 Nessun bordo	MainWindow		بلا حدود
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
@@ -589,6 +594,7 @@ Cancella	SheetView		مسح
 Linee	ChartWindow		خطوط
 Superiore	BorderWindow		علوي
 Preferenze	PreferencesWindow		التفضيلات
+Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		إنشاء
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
@@ -598,8 +604,8 @@ Intervallo:	NameWindow		النطاق:
 OK	AboutWindow		موافق
 Disegna	ChartWindow		رسم
 Ordina crescente	SheetView		فرز تصاعدي
-Inserisci	MainWindow		إدراج
 Aggiungi/Aggiorna	ScenarioWindow		إضافة/تحديث
+Inserisci	MainWindow		إدراج
 Dati	MainWindow		البيانات
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		نمط الجدول
@@ -653,6 +659,7 @@ Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		حد الخلية
 Grafico	MainWindow		مخطط
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		لا يمكن الإدراج: بعض الخلايا في أسفل الورقة ستتجاوز الحد.
+Mostra colonne nascoste	SheetView		Unhide Columns
 Riempi in basso	MainWindow		تعبئة لأسفل
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		هل تريد حذف الورقة \"%s\"؟ لا يمكن التراجع عن هذا الإجراء.
 Applica	AutoFilterWindow		Apply
@@ -665,6 +672,7 @@ Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
 Allinea a sinistra	MainWindow		محاذاة لليسار
 Centra verticalmente	MainWindow		محاذاة للوسط رأسيًا
+Nascondi colonne	SheetView		Hide Columns
 Rinomina	RenameSheetWindow		إعادة تسمية
 Massimo	PreferencesWindow		الحد الأقصى
 Somma	Pivot		المجموع
@@ -694,8 +702,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		إعادة فتح الملف�
 Annulla	PasswordWindow		إلغاء
 Operazione con la cella di destinazione:	PasteSpecialWindow		العملية مع خلية الوجهة:
 Corsivo	FormatCellsWindow		Italic
-Opzioni...	ChartWindow		خيارات...
 Seleziona...	ScenarioWindow		تحديد...
+Opzioni...	ChartWindow		خيارات...
 Apri…	MainWindow		فتح…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers

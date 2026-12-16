@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2180798172
+1	Polish	x-vnd.BeQuattro-BeQuatro	3515532795
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -19,8 +19,8 @@ Pastello	ChartWindow		Pastelowa
 Data odierna	MainWindow		Bieżąca data (Ctrl+;)
 Grassetto	FormatCellsWindow		Pogrubienie
 Esegui macro	MainWindow		Uruchom makro
-Conteggio	MainWindow		Licznik
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Znajdź wartość komórki zmienianej, która doprowadzi komórkę z formułą do żądanej wartości:
+Conteggio	MainWindow		Licznik
 Spesso	FormatCellsWindow		Gruba
 Informazioni su BeQuattro…	MainWindow		O programie BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
@@ -83,6 +83,7 @@ Sinistro	BorderWindow		Lewy
 Larghe:	PageSetupWindow		Na szerokość:
 Lingua (al prossimo avvio):	PreferencesWindow		Język (po ponownym uruchomieniu):
 Ogni quanti minuti:	PreferencesWindow		Co ile minut:
+Inserisci righe sotto	SheetView		Wstaw wiersze poniżej
 Intestazione 1	NamedStyleWindow		Nagłówek 1
 Elimina foglio	MainWindow		Usuń arkusz
 Importazione testo / CSV	MainWindow		Import tekstu / CSV
@@ -226,6 +227,7 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Komórka 
 Elimina colonna	MainWindow		Usuń kolumnę
 Vai a	NameWindow		Przejdź do
 Colore bordo…	MainWindow		Kolor obramowania…
+Inserisci righe sopra	SheetView		Wstaw wiersze powyżej
 Commento (facoltativo):	ScenarioWindow		Komentarz (opcjonalnie):
 Intervallo dati o cella di destinazione non validi.	MainWindow		Nieprawidłowy zakres danych lub komórka docelowa.
 Aggregazione:	PivotWindow		Agregacja:
@@ -239,6 +241,7 @@ Macro VBA	MainWindow		Makra VBA
 Inserisci riga	SheetView		Wstaw wiersz
 Nessuna	ValidationWindow		Brak
 Non contiene celle vuote	ConditionalFormatWindow		Nie zawiera pustych komórek
+Inserisci colonne dopo	SheetView		Wstaw kolumny za (z prawej)
 Intervalli con nome	MainWindow		Nazwane zakresy
 Apri file di esempio	MainWindow		Otwórz plik przykładowy
 Corsivo	MainWindow		Kursywa
@@ -371,8 +374,8 @@ Commento cella…	SheetView		Komentarz komórki…
 Minimo	Pivot		Minimum
 Generale	MainWindow		Ogólne
 Categoria:	FormatCellsWindow		Kategoria:
-Predefinita	ChartWindow		Domyślna
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Ustaw komórkę (musi zawierać formułę):
+Predefinita	ChartWindow		Domyślna
 Bordi e sfondo	FormatCellsWindow		Obramowanie i tło
 Buono	NamedStyleWindow		Dobry
 Nessuno	CsvExportWindow		Brak
@@ -444,8 +447,8 @@ Nuovo dalla selezione	NamedStyleWindow		Nowy z zaznaczenia
 Subtotali…	MainWindow		Sumy częściowe…
 Verticale:	FormatCellsWindow		W pionie:
 Importazione testo / CSV	CsvImportWindow		Import tekstu / CSV
-Combinato (barre+linee)	ChartWindow		Kombinowany (słupki+linie)
 Elimina	ScenarioWindow		Usuń
+Combinato (barre+linee)	ChartWindow		Kombinowany (słupki+linie)
 Impossibile aprire il file selezionato.	MainWindow		Nie można otworzyć wybranego pliku.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Funkcja Szukaj wyniku mogła nie znaleźć rozwiązania dla %s. Najbliższa uzyskana wartość: %.6g (cel: %.6g). Komórka %s nie została zmieniona.
 Colore testo…	MainWindow		Kolor tekstu…
@@ -464,6 +467,7 @@ Commento cella…	MainWindow		Komentarz komórki…
 Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	Edycja
 Esci	MainWindow		Zakończ
 Foglio protetto	SheetView		Arkusz chroniony
+Nascondi righe	SheetView		Ukryj wiersze
 Conferma password:	PasswordWindow		Potwierdź hasło:
 Applica	PreferencesWindow		Zastosuj
 Prima giù, poi a destra	PageSetupWindow		Najpierw w dół, potem w prawo
@@ -510,6 +514,7 @@ Orizzontale:	FormatCellsWindow		W poziomie:
 Destro	FormatCellsWindow		Prawa
 A capo automatico	FormatCellsWindow		Zawijaj tekst
 Intervallo delle celle variabili non valido.	MainWindow		Nieprawidłowy zakres komórek zmienianych.
+Inserisci colonne prima	SheetView		Wstaw kolumny przed (z lewej)
 Domyślny kolor tekstu	ColorWindow		Domyślny kolor tekstu
 Informazioni su BeQuattro	AboutWindow		O programie BeQuattro
 Subtotali	SubtotalsWindow		Sumy częściowe
@@ -559,8 +564,8 @@ Orizzontale	PageSetupWindow		Poziomo
 Formattazione condizionale…	MainWindow		Formatowanie warunkowe…
 Medio	BorderWindow		Średnia
 Esegui	GoalSeekWindow		Uruchom
-Ordina decrescente	SheetView		Sortuj malejąco
 Mostra	ScenarioWindow		Pokaż
+Ordina decrescente	SheetView		Sortuj malejąco
 Nessun bordo	MainWindow		Brak obramowania
 Poi per:	MultiSortWindow		Następnie według:
 Delimitatore testo:	CsvExportWindow		Ogranicznik tekstu:
@@ -589,6 +594,7 @@ Cancella	SheetView		Wyczyść
 Linee	ChartWindow		Liniowy
 Superiore	BorderWindow		Górny
 Preferenze	PreferencesWindow		Preferencje
+Mostra righe nascoste	SheetView		Odkryj wiersze
 Crea	WhatIfWindow		Utwórz
 Applica	SubtotalsWindow		Zastosuj
 Nessun bordo	FormatCellsWindow		Brak obramowania
@@ -598,8 +604,8 @@ Intervallo:	NameWindow		Zakres:
 OK	AboutWindow		OK
 Disegna	ChartWindow		Rysuj
 Ordina crescente	SheetView		Sortuj rosnąco
-Inserisci	MainWindow		Wstaw
 Aggiungi/Aggiorna	ScenarioWindow		Dodaj/Aktualizuj
+Inserisci	MainWindow		Wstaw
 Dati	MainWindow		Dane
 Więcej kolorów…	ColorWindow		Więcej kolorów…
 Stile tabella	MainWindow		Styl tabeli
@@ -653,6 +659,7 @@ Accent3	NamedStyleWindow		Akcent 3
 Bordo cella	MainWindow		Obramowanie komórki
 Grafico	MainWindow		Wykres
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Nie można wstawić: niektóre komórki na dole arkusza przekroczyłyby limit.
+Mostra colonne nascoste	SheetView		Odkryj kolumny
 Riempi in basso	MainWindow		Wypełnij w dół
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Usunąć arkusz \"%s\"? Tej operacji nie można cofnąć.
 Applica	AutoFilterWindow		Zastosuj
@@ -665,6 +672,7 @@ Inserisci funzione (fx)…	MainWindow		Wstaw funkcję (fx)…
 Non contiene testo	ConditionalFormatWindow		Nie zawiera tekstu
 Allinea a sinistra	MainWindow		Wyrównaj do lewej
 Centra verticalmente	MainWindow		Wyśrodkuj w pionie
+Nascondi colonne	SheetView		Ukryj kolumny
 Rinomina	RenameSheetWindow		Zmień nazwę
 Massimo	PreferencesWindow		Maksimum
 Somma	Pivot		Suma
@@ -694,8 +702,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		Ponownie otwórz ostatnie pli
 Annulla	PasswordWindow		Anuluj
 Operazione con la cella di destinazione:	PasteSpecialWindow		Operacja na komórce docelowej:
 Corsivo	FormatCellsWindow		Kursywa
-Opzioni...	ChartWindow		Opcje...
 Seleziona...	ScenarioWindow		Wybierz...
+Opzioni...	ChartWindow		Opcje...
 Apri…	MainWindow		Otwórz…
 Cerca:	FunctionWizardWindow		Szukaj:
 Numeri	FormatCellsWindow		Liczby

@@ -599,6 +599,10 @@ public:
 	void ClearAutoFilter();
 	void GroupSelectedRows();
 	void UngroupSelectedRows();
+	void HideSelectedColumns();
+	void UnhideColumnsAroundSelection();
+	void HideSelectedRows();
+	void UnhideRowsAroundSelection();
 	void ToggleRowGroup(int idx);
 	void RecomputeAutoFilterVisibility();
 	bool HasAutoFilter() const { return fHasAutoFilter; }
@@ -870,6 +874,7 @@ private:
 	// mostrata di nuovo, esattamente come Excel ricorda l'altezza di
 	// una riga nascosta.
 	std::vector<bool> fRowHidden;
+	std::vector<bool> fColHidden;
 	void RebuildColumnOffsets();
 	void RebuildRowOffsets();
 	// Indice di colonna/riga (1-based, sempre in [1, kColCount]/

@@ -498,6 +498,7 @@ SheetView::SheetView(CContainer* doc)
 	fColWidths.assign(kColCount, kColWidth);
 	fRowHeights.assign(kRowCount, kRowHeight);
 	fRowHidden.assign(kRowCount, false);
+	fColHidden.assign(kColCount, false);
 	RebuildColumnOffsets();
 	RebuildRowOffsets();
 
@@ -666,7 +667,7 @@ void SheetView::RebuildColumnOffsets()
 	fColOffsets.resize(kColCount + 1);
 	fColOffsets[0] = 0;
 	for (int i = 0; i < kColCount; i++)
-		fColOffsets[i + 1] = fColOffsets[i] + roundf(fColWidths[i] * fZoom);
+		fColOffsets[i + 1] = fColOffsets[i] + ((i < (int)fColHidden.size() && fColHidden[i]) ? 0.0f : roundf(fColWidths[i] * fZoom));
 }
 
 void SheetView::SetColumnWidths(const std::vector<std::pair<int, float> >& widths)
@@ -860,6 +861,44 @@ void SheetView::SetAutoFilter(range headerRange)
 	fAutoFilterRange = headerRange;
 	fFilterHiddenValues.clear();
 	Invalidate();
+}
+
+void SheetView::HideSelectedColumns()
+{
+	range sel = SelectionRange();
+	for (int c = sel.left; c <= sel.right; c++) fColHidden[c - 1] = true;
+	RebuildColumnOffsets(); UpdateCanvasSize(); Invalidate();
+	if (fColHeaderView) fColHeaderView->Invalidate();
+}
+
+void SheetView::UnhideColumnsAroundSelection()
+{
+	range sel = SelectionRange();
+	bool anyLocal = false;
+	int l = std::max(1, sel.left - 1), r = std::min((int)kColCount, sel.right + 1);
+	for (int c = l; c <= r; c++) if (fColHidden[c - 1]) { fColHidden[c - 1] = false; anyLocal = true; }
+	if (!anyLocal) std::fill(fColHidden.begin(), fColHidden.end(), false);
+	RebuildColumnOffsets(); UpdateCanvasSize(); Invalidate();
+	if (fColHeaderView) fColHeaderView->Invalidate();
+}
+
+void SheetView::HideSelectedRows()
+{
+	range sel = SelectionRange();
+	for (int r = sel.top; r <= sel.bottom; r++) fRowHidden[r - 1] = true;
+	RebuildRowOffsets(); UpdateCanvasSize(); Invalidate();
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
+}
+
+void SheetView::UnhideRowsAroundSelection()
+{
+	range sel = SelectionRange();
+	bool anyLocal = false;
+	int t = std::max(1, sel.top - 1), b = std::min((int)kRowCount, sel.bottom + 1);
+	for (int r = t; r <= b; r++) if (fRowHidden[r - 1]) { fRowHidden[r - 1] = false; anyLocal = true; }
+	if (!anyLocal) std::fill(fRowHidden.begin(), fRowHidden.end(), false);
+	RebuildRowOffsets(); UpdateCanvasSize(); Invalidate();
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
 }
 
 void SheetView::GroupSelectedRows()
@@ -1258,57 +1297,84 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 
 void SheetView::ShowColumnHeaderContextMenu(int clickedCol, BPoint screenAnchor)
 {
-	// Clic fuori dalla selezione corrente: si seleziona l'intera colonna
-	// cliccata. Clic DENTRO una selezione esistente (anche multi-colonna):
-	// la si lascia invariata, come ShowCellContextMenu -- cosi' tasto destro
-	// su C con A:C selezionate ne inserisce/elimina 3 in un colpo solo.
 	range sel = SelectionRange();
 	if (clickedCol < sel.left || clickedCol > sel.right) {
 		SetSelection(cell(clickedCol, kRowCount));
 		ExtendSelection(cell(clickedCol, 1));
+		sel = SelectionRange();
 	}
+	bool anyHidden = false;
+	for (size_t i = 0; i < fColHidden.size(); i++) if (fColHidden[i]) { anyHidden = true; break; }
 
 	BPopUpMenu menu("columnHeader");
-	BMenuItem* insertColItem = new CtxIconItem(B_TRANSLATE("Inserisci colonna"), NULL, kIconInsertCol);
-	menu.AddItem(insertColItem);
-	BMenuItem* deleteColItem = new CtxIconItem(B_TRANSLATE("Elimina colonna"), NULL, kIconDelete);
-	menu.AddItem(deleteColItem);
+	BMenuItem* insBefore = new CtxIconItem(B_TRANSLATE("Inserisci colonne prima"), NULL, kIconInsertCol);
+	BMenuItem* insAfter = new CtxIconItem(B_TRANSLATE("Inserisci colonne dopo"), NULL, kIconInsertCol);
+	BMenuItem* delCol = new CtxIconItem(B_TRANSLATE("Elimina colonna"), NULL, kIconDelete);
+	BMenuItem* hideCol = new CtxIconItem(B_TRANSLATE("Nascondi colonne"), NULL, kIconDelete);
+	BMenuItem* unhideCol = new CtxIconItem(B_TRANSLATE("Mostra colonne nascoste"), NULL, kIconInsertCol);
+	unhideCol->SetEnabled(anyHidden);
+	menu.AddItem(insBefore); menu.AddItem(insAfter); menu.AddItem(delCol);
+	menu.AddSeparatorItem();
+	menu.AddItem(hideCol); menu.AddItem(unhideCol);
 
 	ConvertToScreen(&screenAnchor);
 	BMenuItem* chosen = menu.Go(screenAnchor, false, false, false);
-	if (!chosen)
-		return;
-
-	if (chosen == insertColItem)
+	if (!chosen) return;
+	if (chosen == insBefore) InsertColumns();
+	else if (chosen == insAfter) {
+		int count = sel.right - sel.left + 1;
+		int targetCol = std::min((int)kColCount, sel.right + 1);
+		SetSelection(cell(targetCol, kRowCount));
+		ExtendSelection(cell(std::min((int)kColCount, targetCol + count - 1), 1));
 		InsertColumns();
-	else if (chosen == deleteColItem)
-		DeleteColumns();
+	}
+	else if (chosen == delCol) DeleteColumns();
+	else if (chosen == hideCol) HideSelectedColumns();
+	else if (chosen == unhideCol) UnhideColumnsAroundSelection();
 }
 
 void SheetView::ShowRowHeaderContextMenu(int clickedRow, BPoint screenAnchor)
 {
-	// Speculare a ShowColumnHeaderContextMenu sopra, sull'asse verticale.
 	range sel = SelectionRange();
 	if (clickedRow < sel.top || clickedRow > sel.bottom) {
 		SetSelection(cell(kColCount, clickedRow));
 		ExtendSelection(cell(1, clickedRow));
+		sel = SelectionRange();
 	}
+	bool anyHidden = false;
+	for (size_t i = 0; i < fRowHidden.size(); i++) if (fRowHidden[i]) { anyHidden = true; break; }
 
 	BPopUpMenu menu("rowHeader");
-	BMenuItem* insertRowItem = new CtxIconItem(B_TRANSLATE("Inserisci riga"), NULL, kIconInsertRow);
-	menu.AddItem(insertRowItem);
-	BMenuItem* deleteRowItem = new CtxIconItem(B_TRANSLATE("Elimina riga"), NULL, kIconDelete);
-	menu.AddItem(deleteRowItem);
+	BMenuItem* insAbove = new CtxIconItem(B_TRANSLATE("Inserisci righe sopra"), NULL, kIconInsertRow);
+	BMenuItem* insBelow = new CtxIconItem(B_TRANSLATE("Inserisci righe sotto"), NULL, kIconInsertRow);
+	BMenuItem* delRow = new CtxIconItem(B_TRANSLATE("Elimina riga"), NULL, kIconDelete);
+	BMenuItem* hideRow = new CtxIconItem(B_TRANSLATE("Nascondi righe"), NULL, kIconDelete);
+	BMenuItem* unhideRow = new CtxIconItem(B_TRANSLATE("Mostra righe nascoste"), NULL, kIconInsertRow);
+	unhideRow->SetEnabled(anyHidden);
+	BMenuItem* grpRow = new CtxIconItem(B_TRANSLATE("Raggruppa righe"), NULL, kIconInsertRow);
+	BMenuItem* ugrpRow = new CtxIconItem(B_TRANSLATE("Separa righe"), NULL, kIconDelete);
+	menu.AddItem(insAbove); menu.AddItem(insBelow); menu.AddItem(delRow);
+	menu.AddSeparatorItem();
+	menu.AddItem(hideRow); menu.AddItem(unhideRow);
+	menu.AddSeparatorItem();
+	menu.AddItem(grpRow); menu.AddItem(ugrpRow);
 
 	ConvertToScreen(&screenAnchor);
 	BMenuItem* chosen = menu.Go(screenAnchor, false, false, false);
-	if (!chosen)
-		return;
-
-	if (chosen == insertRowItem)
+	if (!chosen) return;
+	if (chosen == insAbove) InsertRows();
+	else if (chosen == insBelow) {
+		int count = sel.bottom - sel.top + 1;
+		int targetRow = std::min((int)kRowCount, sel.bottom + 1);
+		SetSelection(cell(kColCount, targetRow));
+		ExtendSelection(cell(1, std::min((int)kRowCount, targetRow + count - 1)));
 		InsertRows();
-	else if (chosen == deleteRowItem)
-		DeleteRows();
+	}
+	else if (chosen == delRow) DeleteRows();
+	else if (chosen == hideRow) HideSelectedRows();
+	else if (chosen == unhideRow) UnhideRowsAroundSelection();
+	else if (chosen == grpRow) GroupSelectedRows();
+	else if (chosen == ugrpRow) UngroupSelectedRows();
 }
 
 void SheetView::RecalculateWrappedRowHeights()
@@ -7267,8 +7333,19 @@ void SheetView::DrawExternalColumnHeader(BView* v, BRect)
 	v->SetHighColor(0, 0, 0); v->SetLowColor(230, 230, 230);
 	float sx = Bounds().left;
 	int fc = ColumnAtX(Bounds().left), lc = std::min((int)kColCount, ColumnAtX(Bounds().left + b.Width()) + 1);
-	for (int c = 1; c <= fFrozenCols; c++) { char n[8]; ColumnName(c, n); v->DrawString(n, BPoint(fColOffsets[c - 1] + 4, 15)); }
-	for (int c = fc; c <= lc; c++) { char n[8]; ColumnName(c, n); v->DrawString(n, BPoint(fColOffsets[c - 1] + 4 - sx, 15)); }
+	for (int c = 1; c <= fFrozenCols; c++) { if (fColHidden[c - 1]) continue; char n[8]; ColumnName(c, n); v->DrawString(n, BPoint(fColOffsets[c - 1] + 4, 15)); }
+	for (int c = fc; c <= lc; c++) {
+		if (fColHidden[c - 1]) {
+			float hx = fColOffsets[c - 1] - sx;
+			v->SetHighColor(30, 110, 220);
+			v->FillRect(BRect(hx - 1.5f, 1, hx + 1.5f, b.bottom - 1));
+			BPoint al[3] = {BPoint(hx - 5, 6), BPoint(hx - 2, 3), BPoint(hx - 2, 9)}; v->FillPolygon(al, 3);
+			BPoint ar[3] = {BPoint(hx + 5, 6), BPoint(hx + 2, 3), BPoint(hx + 2, 9)}; v->FillPolygon(ar, 3);
+			v->SetHighColor(0, 0, 0);
+			continue;
+		}
+		char n[8]; ColumnName(c, n); v->DrawString(n, BPoint(fColOffsets[c - 1] + 4 - sx, 15));
+	}
 	v->SetHighColor(195, 195, 195); v->StrokeLine(BPoint(0, b.bottom), BPoint(b.right, b.bottom));
 	for (int c = 1; c <= fFrozenCols && c < kColCount; c++) { float x = fColOffsets[c]; v->StrokeLine(BPoint(x, 0), BPoint(x, b.bottom)); }
 	for (int c = fc; c <= lc && c < kColCount; c++) { float x = fColOffsets[c] - sx; v->StrokeLine(BPoint(x, 0), BPoint(x, b.bottom)); }
@@ -7288,7 +7365,16 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 	float sy = Bounds().top;
 	int fr = RowAtY(Bounds().top), lr = std::min((int)kRowCount, RowAtY(Bounds().top + b.Height()) + 1);
 	for (int r = 1; r <= fFrozenRows; r++) { if (fRowHidden[r - 1]) continue; char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, (fRowOffsets[r - 1] + fRowHeights[r - 1]) - 5)); }
-	for (int r = fr; r <= lr; r++) { if (fRowHidden[r - 1]) continue; char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, (fRowOffsets[r - 1] + fRowHeights[r - 1]) - 5 - sy)); }
+	for (int r = fr; r <= lr; r++) {
+		if (fRowHidden[r - 1]) {
+			float hy = fRowOffsets[r - 1] - sy;
+			v->SetHighColor(30, 110, 220);
+			v->FillRect(BRect(1, hy - 1.5f, b.right - 14, hy + 1.5f));
+			v->SetHighColor(0, 0, 0);
+			continue;
+		}
+		char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, (fRowOffsets[r - 1] + fRowHeights[r - 1]) - 5 - sy));
+	}
 	v->SetHighColor(195, 195, 195); v->StrokeLine(BPoint(b.right, 0), BPoint(b.right, b.bottom));
 	for (int r = 1; r <= fFrozenRows && r < kRowCount; r++) { if (fRowHidden[r - 1]) continue; float y = fRowOffsets[r]; v->StrokeLine(BPoint(0, y), BPoint(b.right, y)); }
 	for (int r = fr; r <= lr && r < kRowCount; r++) { if (fRowHidden[r - 1]) continue; float y = fRowOffsets[r] - sy; v->StrokeLine(BPoint(0, y), BPoint(b.right, y)); }

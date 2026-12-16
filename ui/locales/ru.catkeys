@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	2180798172
+1	Russian	x-vnd.BeQuattro-BeQuatro	3515532795
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -19,8 +19,8 @@ Pastello	ChartWindow		Pastel
 Data odierna	MainWindow		Current Date (Ctrl+;)
 Grassetto	FormatCellsWindow		Bold
 Esegui macro	MainWindow		Выполнить макрос
-Conteggio	MainWindow		Счёт
 Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Найдите значение изменяемой ячейки, которое приводит ячейку формулы к нужному значению:
+Conteggio	MainWindow		Счёт
 Spesso	FormatCellsWindow		Thick
 Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Числовое сравнение (см. Оператор)
@@ -83,6 +83,7 @@ Sinistro	BorderWindow		Левая
 Larghe:	PageSetupWindow		По ширине:
 Lingua (al prossimo avvio):	PreferencesWindow		Язык (после следующего запуска):
 Ogni quanti minuti:	PreferencesWindow		Интервал в минутах:
+Inserisci righe sotto	SheetView		Insert Rows Below
 Intestazione 1	NamedStyleWindow		Heading 1
 Elimina foglio	MainWindow		Удалить лист
 Importazione testo / CSV	MainWindow		Text / CSV Import
@@ -226,6 +227,7 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Ячей�
 Elimina colonna	MainWindow		Удалить столбец
 Vai a	NameWindow		Перейти
 Colore bordo…	MainWindow		Цвет границы…
+Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		Комментарий (необязательно):
 Intervallo dati o cella di destinazione non validi.	MainWindow		Неверный диапазон данных или целевая ячейка.
 Aggregazione:	PivotWindow		Агрегирование:
@@ -239,6 +241,7 @@ Macro VBA	MainWindow		Макросы VBA
 Inserisci riga	SheetView		Вставить строку
 Nessuna	ValidationWindow		Нет
 Non contiene celle vuote	ConditionalFormatWindow		Не содержит пустых ячеек
+Inserisci colonne dopo	SheetView		Insert Columns After
 Intervalli con nome	MainWindow		Именованные диапазоны
 Apri file di esempio	MainWindow		Открыть образец файла
 Corsivo	MainWindow		Курсив
@@ -371,8 +374,8 @@ Commento cella…	SheetView		Примечание к ячейке…
 Minimo	Pivot		Минимум
 Generale	MainWindow		Общий
 Categoria:	FormatCellsWindow		Category:
-Predefinita	ChartWindow		Default
 Imposta cella (deve contenere una formula):	GoalSeekWindow		Установить в ячейке (должна содержать формулу):
+Predefinita	ChartWindow		Default
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
 Buono	NamedStyleWindow		Good
 Nessuno	CsvExportWindow		Нет
@@ -444,8 +447,8 @@ Nuovo dalla selezione	NamedStyleWindow		Создать из выделения
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
-Combinato (barre+linee)	ChartWindow		Комбинированная (гистограмма+график)
 Elimina	ScenarioWindow		Удалить
+Combinato (barre+linee)	ChartWindow		Комбинированная (гистограмма+график)
 Impossibile aprire il file selezionato.	MainWindow		Не удалось открыть выбранный файл.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Подбор параметра не смог найти точное решение для %s. Получено наиболее близкое значение: %.6g (цель: %.6g). %s не была изменена.
 Colore testo…	MainWindow		Цвет текста…
@@ -464,6 +467,7 @@ Commento cella…	MainWindow		Примечание к ячейке…
 Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	Редактирование
 Esci	MainWindow		Выход
 Foglio protetto	SheetView		Защищённый лист
+Nascondi righe	SheetView		Hide Rows
 Conferma password:	PasswordWindow		Подтверждение пароля:
 Applica	PreferencesWindow		Применить
 Prima giù, poi a destra	PageSetupWindow		Сверху вниз, затем поперёк
@@ -510,6 +514,7 @@ Orizzontale:	FormatCellsWindow		Horizontal:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Неверный диапазон изменяемых ячеек.
+Inserisci colonne prima	SheetView		Insert Columns Before
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -559,8 +564,8 @@ Orizzontale	PageSetupWindow		Горизонтально
 Formattazione condizionale…	MainWindow		Условное форматирование…
 Medio	BorderWindow		Средняя
 Esegui	GoalSeekWindow		Выполнить
-Ordina decrescente	SheetView		Сортировка по убыванию
 Mostra	ScenarioWindow		Показать
+Ordina decrescente	SheetView		Сортировка по убыванию
 Nessun bordo	MainWindow		Без границы
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
@@ -589,6 +594,7 @@ Cancella	SheetView		Очистить
 Linee	ChartWindow		Линии
 Superiore	BorderWindow		Верхняя
 Preferenze	PreferencesWindow		Параметры
+Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		Создать
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
@@ -598,8 +604,8 @@ Intervallo:	NameWindow		Диапазон:
 OK	AboutWindow		ОК
 Disegna	ChartWindow		Нарисовать
 Ordina crescente	SheetView		Сортировка по возрастанию
-Inserisci	MainWindow		Вставка
 Aggiungi/Aggiorna	ScenarioWindow		Добавить/Обновить
+Inserisci	MainWindow		Вставка
 Dati	MainWindow		Данные
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Стиль таблицы
@@ -653,6 +659,7 @@ Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		Граница ячейки
 Grafico	MainWindow		Диаграмма
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Невозможно вставить: некоторые ячейки в конце листа выйдут за предел.
+Mostra colonne nascoste	SheetView		Unhide Columns
 Riempi in basso	MainWindow		Заполнить вниз
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Удалить лист «%s»? Это действие нельзя отменить.
 Applica	AutoFilterWindow		Apply
@@ -665,6 +672,7 @@ Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Не содержит текст
 Allinea a sinistra	MainWindow		По левому краю
 Centra verticalmente	MainWindow		По центру
+Nascondi colonne	SheetView		Hide Columns
 Rinomina	RenameSheetWindow		Переименовать
 Massimo	PreferencesWindow		Максимум
 Somma	Pivot		Сумма
@@ -694,8 +702,8 @@ Riapri i file recenti all'avvio	PreferencesWindow		Открывать после
 Annulla	PasswordWindow		Отмена
 Operazione con la cella di destinazione:	PasteSpecialWindow		Операция с целевой ячейкой:
 Corsivo	FormatCellsWindow		Italic
-Opzioni...	ChartWindow		Параметры...
 Seleziona...	ScenarioWindow		Выбрать...
+Opzioni...	ChartWindow		Параметры...
 Apri…	MainWindow		Открыть…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
