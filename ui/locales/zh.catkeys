@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuattro	3380171217
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuattro	3604608604
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -89,6 +89,7 @@ Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di ca
 Colore sfondo	MainWindow		背景颜色
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		向右填充
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		删除工作表
 Stampa…	PageSetupWindow		打印…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -587,8 +588,8 @@ OK	AboutWindow		确定
 Disegna	ChartWindow		绘制
 Grassetto	SheetView		加粗
 Ordina crescente	SheetView		升序排序
-Inserisci	MainWindow		插入
 Aggiungi/Aggiorna	ScenarioWindow		添加/更新
+Inserisci	MainWindow		插入
 Dati	MainWindow		数据
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		表格样式
@@ -706,3 +707,4 @@ Generale	FormatCellsWindow		General
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		自动筛选
 Aggiungi/Aggiorna	NameWindow		添加/更新
+Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

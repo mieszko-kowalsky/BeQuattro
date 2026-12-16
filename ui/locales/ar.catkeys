@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuattro	3380171217
+1	Arabic	x-vnd.BeQuattro-BeQuattro	3604608604
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -89,6 +89,7 @@ Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di ca
 Colore sfondo	MainWindow		لون التعبئة
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		تعبئة لليمين
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		حذف الورقة
 Stampa…	PageSetupWindow		طباعة…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -587,8 +588,8 @@ OK	AboutWindow		موافق
 Disegna	ChartWindow		رسم
 Grassetto	SheetView		غامق
 Ordina crescente	SheetView		فرز تصاعدي
-Inserisci	MainWindow		إدراج
 Aggiungi/Aggiorna	ScenarioWindow		إضافة/تحديث
+Inserisci	MainWindow		إدراج
 Dati	MainWindow		البيانات
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		نمط الجدول
@@ -706,3 +707,4 @@ Generale	FormatCellsWindow		General
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		تصفية تلقائية
 Aggiungi/Aggiorna	NameWindow		إضافة/تحديث
+Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuattro	3380171217
+1	Japanese	x-vnd.BeQuattro-BeQuattro	3604608604
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -89,6 +89,7 @@ Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di ca
 Colore sfondo	MainWindow		塗りつぶしの色
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		右方向へコピー
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		シートの削除
 Stampa…	PageSetupWindow		印刷…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -587,8 +588,8 @@ OK	AboutWindow		OK
 Disegna	ChartWindow		描画
 Grassetto	SheetView		太字
 Ordina crescente	SheetView		昇順で並べ替え
-Inserisci	MainWindow		挿入
 Aggiungi/Aggiorna	ScenarioWindow		追加/更新
+Inserisci	MainWindow		挿入
 Dati	MainWindow		データ
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		テーブルスタイル
@@ -706,3 +707,4 @@ Generale	FormatCellsWindow		General
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		オートフィルター
 Aggiungi/Aggiorna	NameWindow		追加/更新
+Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

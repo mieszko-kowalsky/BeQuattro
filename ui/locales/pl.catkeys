@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuattro	3380171217
+1	Polish	x-vnd.BeQuattro-BeQuattro	3604608604
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -89,6 +89,7 @@ Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di ca
 Colore sfondo	MainWindow		Kolor tła
 Formato file	CsvImportWindow		Format pliku i separatory
 Riempi a destra	MainWindow		Wypełnij w prawo
+Esporta PDF	MainWindow		Eksportuj PDF
 Elimina foglio	SheetTabView		Usuń arkusz
 Stampa…	PageSetupWindow		Drukuj…
 Usa separatore migliaia	FormatCellsWindow		Użyj separatora tysięcy (1 000)
@@ -587,8 +588,8 @@ OK	AboutWindow		OK
 Disegna	ChartWindow		Rysuj
 Grassetto	SheetView		Pogrubienie
 Ordina crescente	SheetView		Sortuj rosnąco
-Inserisci	MainWindow		Wstaw
 Aggiungi/Aggiorna	ScenarioWindow		Dodaj/Aktualizuj
+Inserisci	MainWindow		Wstaw
 Dati	MainWindow		Dane
 Więcej kolorów…	ColorWindow		Więcej kolorów…
 Stile tabella	MainWindow		Styl tabeli
@@ -706,3 +707,4 @@ Generale	FormatCellsWindow		Ogólny
 Delimitatore testo:	CsvImportWindow		Ogranicznik tekstu:
 Filtro automatico	MainWindow		Autofiltr
 Aggiungi/Aggiorna	NameWindow		Dodaj/Aktualizuj
+Il foglio è vuoto: nulla da esportare.	MainWindow		Arkusz jest pusty: brak danych do wyeksportowania.

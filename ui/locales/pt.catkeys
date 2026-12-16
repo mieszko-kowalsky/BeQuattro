@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuattro	3380171217
+1	Portuguese	x-vnd.BeQuattro-BeQuattro	3604608604
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -89,6 +89,7 @@ Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di ca
 Colore sfondo	MainWindow		Cor de fundo
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		Preencher à direita
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		Eliminar folha
 Stampa…	PageSetupWindow		Imprimir…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -587,8 +588,8 @@ OK	AboutWindow		OK
 Disegna	ChartWindow		Desenhar
 Grassetto	SheetView		Negrito
 Ordina crescente	SheetView		Ordenar de forma crescente
-Inserisci	MainWindow		Inserir
 Aggiungi/Aggiorna	ScenarioWindow		Adicionar/Atualizar
+Inserisci	MainWindow		Inserir
 Dati	MainWindow		Dados
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Estilo de tabela
@@ -706,3 +707,4 @@ Generale	FormatCellsWindow		General
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		Filtro automático
 Aggiungi/Aggiorna	NameWindow		Adicionar/Atualizar
+Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

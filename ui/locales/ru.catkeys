@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuattro	3380171217
+1	Russian	x-vnd.BeQuattro-BeQuattro	3604608604
 Password	PasswordWindow		Пароль
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
@@ -89,6 +89,7 @@ Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di ca
 Colore sfondo	MainWindow		Цвет фона
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		Заполнить вправо
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		Удалить лист
 Stampa…	PageSetupWindow		Печать…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -587,8 +588,8 @@ OK	AboutWindow		ОК
 Disegna	ChartWindow		Нарисовать
 Grassetto	SheetView		Полужирный
 Ordina crescente	SheetView		Сортировка по возрастанию
-Inserisci	MainWindow		Вставка
 Aggiungi/Aggiorna	ScenarioWindow		Добавить/Обновить
+Inserisci	MainWindow		Вставка
 Dati	MainWindow		Данные
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Стиль таблицы
@@ -706,3 +707,4 @@ Generale	FormatCellsWindow		General
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		Автофильтр
 Aggiungi/Aggiorna	NameWindow		Добавить/Обновить
+Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

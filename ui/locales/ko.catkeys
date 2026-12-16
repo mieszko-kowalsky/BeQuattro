@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuattro	3380171217
+1	Korean	x-vnd.BeQuattro-BeQuattro	3604608604
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -89,6 +89,7 @@ Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di ca
 Colore sfondo	MainWindow		채우기 색
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		오른쪽으로 채우기
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		시트 삭제
 Stampa…	PageSetupWindow		인쇄…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -587,8 +588,8 @@ OK	AboutWindow		확인
 Disegna	ChartWindow		그리기
 Grassetto	SheetView		굵게
 Ordina crescente	SheetView		오름차순 정렬
-Inserisci	MainWindow		삽입
 Aggiungi/Aggiorna	ScenarioWindow		추가/업데이트
+Inserisci	MainWindow		삽입
 Dati	MainWindow		데이터
 Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		표 스타일
@@ -706,3 +707,4 @@ Generale	FormatCellsWindow		General
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		자동 필터
 Aggiungi/Aggiorna	NameWindow		추가/업데이트
+Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

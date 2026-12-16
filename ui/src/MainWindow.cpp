@@ -9315,9 +9315,12 @@ void MainWindow::MessageReceived(BMessage* message)
 			if (!fDoc || !fSheetView || message->FindRef("directory", &dirRef) != B_OK || message->FindString("name", &name) != B_OK) break;
 			BPath dirP(&dirRef); if (dirP.InitCheck() != B_OK) break;
 			dirP.Append(name.String());
-			range b; fDoc->GetBounds(b);
+			range b(0, 0, -1, -1); fDoc->GetBounds(b);
 			if (HasPrintArea()) b = fSheets[fActiveSheetIndex].printArea;
-			if (b.right < b.left || b.bottom < b.top) break;
+			if (b.left < 1 || b.top < 1 || b.right < b.left || b.bottom < b.top) {
+				(new BAlert(B_TRANSLATE("Esporta PDF"), B_TRANSLATE("Il foglio è vuoto: nulla da esportare."), B_TRANSLATE("OK")))->Go();
+				break;
+			}
 			AscdPrintSettings settings; GetActivePrintSettings(&settings);
 
 			PdfSheetData pdf; pdf.title = fDocumentName; pdf.showGrid = settings.printGrid;
@@ -9374,9 +9377,9 @@ void MainWindow::MessageReceived(BMessage* message)
 		{
 			entry_ref dirRef; BString name;
 			if (!fDoc || !fSheetView || message->FindRef("directory", &dirRef) != B_OK || message->FindString("name", &name) != B_OK) break;
-			range b; fDoc->GetBounds(b);
+			range b(0, 0, -1, -1); fDoc->GetBounds(b);
 			if (sCsvExpSel) b = fSheetView->SelectionRange();
-			if (b.right < b.left || b.bottom < b.top) break;
+			if (b.left < 1 || b.top < 1 || b.right < b.left || b.bottom < b.top) break;
 			std::string utf8Out;
 			for (int r = b.top; r <= b.bottom; r++) {
 				if (sCsvExpVis && fSheetView->IsRowHidden(r)) continue;
