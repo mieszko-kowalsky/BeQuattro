@@ -597,25 +597,21 @@ void SheetView::ScrollTo(BPoint where)
 	// stessa soluzione: senza queste invalidazioni esplicite il blit
 	// automatico di ScrollTo() le sposterebbe via come fantasmi
 	// invece di lasciarle ferme.
+	float vpW = Parent() ? Parent()->Bounds().Width() : 1600.0f;
+	float vpH = Parent() ? Parent()->Bounds().Height() : 1000.0f;
 	if (fFrozenRows > 0)
 	{
 		float frozenH = fRowOffsets[fFrozenRows];
-		BRect oldBand(Bounds().left, oldTop + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight),
-			Bounds().right, oldTop + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + frozenH - 1);
-		BRect newBand(Bounds().left, where.y + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight),
-			Bounds().right, where.y + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + frozenH - 1);
-		Invalidate(oldBand);
-		Invalidate(newBand);
+		float yOff = (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
+		Invalidate(BRect(where.x, oldTop + yOff, where.x + vpW, oldTop + yOff + frozenH));
+		Invalidate(BRect(where.x, where.y + yOff, where.x + vpW, where.y + yOff + frozenH));
 	}
 	if (fFrozenCols > 0)
 	{
 		float frozenW = fColOffsets[fFrozenCols];
-		BRect oldBand(oldLeft + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth), Bounds().top,
-			oldLeft + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + frozenW - 1, Bounds().bottom);
-		BRect newBand(where.x + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth), Bounds().top,
-			where.x + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + frozenW - 1, Bounds().bottom);
-		Invalidate(oldBand);
-		Invalidate(newBand);
+		float xOff = (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
+		Invalidate(BRect(oldLeft + xOff, where.y, oldLeft + xOff + frozenW, where.y + vpH));
+		Invalidate(BRect(where.x + xOff, where.y, where.x + xOff + frozenW, where.y + vpH));
 	}
 }
 
@@ -4347,12 +4343,15 @@ void SheetView::Draw(BRect updateRect)
 	// chiamata piu' volte in un solo Draw() (riquadro scorrevole piu'
 	// eventuali bande congelate), tutte devono vedere lo stesso
 	// istante di calcolo.
-	fCondFormatColors = fDoc ? fDoc->EvaluateConditionalFormatting()
-		: std::map<cell, rgb_color>();
-	fCondFormatDataBars = fDoc ? fDoc->EvaluateDataBarFormatting()
-		: std::map<cell, DataBarInfo>();
-	fCondFormatIcons = fDoc ? fDoc->EvaluateIconSetFormatting()
-		: std::map<cell, IconSetInfo>();
+	if (fDoc && !fDoc->GetConditionalFormatRules().empty()) {
+		fCondFormatColors = fDoc->EvaluateConditionalFormatting();
+		fCondFormatDataBars = fDoc->EvaluateDataBarFormatting();
+		fCondFormatIcons = fDoc->EvaluateIconSetFormatting();
+	} else {
+		fCondFormatColors.clear();
+		fCondFormatDataBars.clear();
+		fCondFormatIcons.clear();
+	}
 
 	BRect dataClip = updateRect;
 	if (!fSuppressPrintHeaders) {
