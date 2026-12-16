@@ -1204,34 +1204,6 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	// posto invece di duplicarne la logica.
 	BMenuItem* fmtDlgItem = new CtxIconItem(B_TRANSLATE("Formato celle" B_UTF8_ELLIPSIS), NULL, kIconHighlight);
 	menu.AddItem(fmtDlgItem);
-	BMenu* formatMenu = new BMenu(B_TRANSLATE("Formato celle"));
-	BMenuItem* boldItem = new CtxIconItem(B_TRANSLATE("Grassetto"), NULL, kIconBold);
-	formatMenu->AddItem(boldItem);
-	BMenuItem* italicItem = new CtxIconItem(B_TRANSLATE("Corsivo"), NULL, kIconItalic);
-	formatMenu->AddItem(italicItem);
-	BMenuItem* underlineItem = new CtxIconItem(B_TRANSLATE("Sottolineato"), NULL, kIconUnderline);
-	formatMenu->AddItem(underlineItem);
-	formatMenu->AddSeparatorItem();
-	BMenuItem* alignLeftItem = new CtxIconItem(B_TRANSLATE("Allinea a sinistra"), NULL, kIconAlignLeft);
-	formatMenu->AddItem(alignLeftItem);
-	BMenuItem* alignCenterItem = new CtxIconItem(B_TRANSLATE("Allinea al centro"), NULL, kIconAlignCenter);
-	formatMenu->AddItem(alignCenterItem);
-	BMenuItem* alignRightItem = new CtxIconItem(B_TRANSLATE("Allinea a destra"), NULL, kIconAlignRight);
-	formatMenu->AddItem(alignRightItem);
-	BMenuItem* alignTopItem = new CtxIconItem(B_TRANSLATE("Allinea in alto"), NULL, kIconAlignLeft);
-	formatMenu->AddItem(alignTopItem);
-	BMenuItem* alignMiddleItem = new CtxIconItem(B_TRANSLATE("Centra verticalmente"), NULL, kIconAlignCenter);
-	formatMenu->AddItem(alignMiddleItem);
-	BMenuItem* alignBottomItem = new CtxIconItem(B_TRANSLATE("Allinea in basso"), NULL, kIconAlignRight);
-	formatMenu->AddItem(alignBottomItem);
-	formatMenu->AddSeparatorItem();
-	BMenuItem* textColorItem = new CtxIconItem(B_TRANSLATE("Colore testo" B_UTF8_ELLIPSIS), NULL, kIconTextColor);
-	formatMenu->AddItem(textColorItem);
-	BMenuItem* bgColorItem = new CtxIconItem(B_TRANSLATE("Colore sfondo" B_UTF8_ELLIPSIS), NULL, kIconHighlight);
-	formatMenu->AddItem(bgColorItem);
-	BMenuItem* borderItem = new CtxIconItem(B_TRANSLATE("Bordo cella" B_UTF8_ELLIPSIS), NULL, kIconBorderColor);
-	formatMenu->AddItem(borderItem);
-	menu.AddItem(new CtxIconItem(formatMenu, kIconHighlight));
 	menu.AddSeparatorItem();
 
 	BMenuItem* commentItem = new CtxIconItem(hasComment
@@ -1278,30 +1250,6 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 		SortSelection(false);
 	else if (chosen == fmtDlgItem)
 		win->PostMessage('shfc');
-	else if (chosen == boldItem)
-		win->ToggleBold();
-	else if (chosen == italicItem)
-		win->ToggleItalic();
-	else if (chosen == underlineItem)
-		win->ToggleUnderline();
-	else if (chosen == alignLeftItem)
-		win->SetAlignment(eAlignLeft);
-	else if (chosen == alignCenterItem)
-		win->SetAlignment(eAlignCenter);
-	else if (chosen == alignRightItem)
-		win->SetAlignment(eAlignRight);
-	else if (chosen == alignTopItem)
-		win->SetVerticalAlignment(eVAlignTop);
-	else if (chosen == alignMiddleItem)
-		win->SetVerticalAlignment(eVAlignMiddle);
-	else if (chosen == alignBottomItem)
-		win->SetVerticalAlignment(eVAlignBottom);
-	else if (chosen == textColorItem)
-		win->ShowColorWindow(eTextColor);
-	else if (chosen == bgColorItem)
-		win->ShowColorWindow(eBackgroundColor);
-	else if (chosen == borderItem)
-		win->ShowBorderWindow();
 	else if (chosen == commentItem)
 		win->ShowCommentWindow(target.v, target.h);
 	else if (chosen == removeCommentItem)
