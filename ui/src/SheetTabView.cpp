@@ -36,7 +36,9 @@ SheetTabView::SheetTabView(const char* name, uint32 switchWhat, BHandler* target
 	fFirstVisible(0),
 	fScrolling(false),
 	fSwitchWhat(switchWhat),
-	fTarget(target)
+	fTarget(target),
+	fDragTabIndex(-1),
+	fDropTargetIndex(-1)
 {
 	SetExplicitMinSize(BSize(20, kTabHeight));
 	SetExplicitPreferredSize(BSize(B_SIZE_UNSET, kTabHeight));
@@ -305,6 +307,17 @@ void SheetTabView::Draw(BRect updateRect)
 		}
 	}
 
+	if (fDragTabIndex >= 0 && fDropTargetIndex >= 0 && !fVisible.empty()) {
+		float gx = fVisible.front().rect.left;
+		for (size_t v = 0; v < fVisible.size(); v++) {
+			if (fVisible[v].index == fDropTargetIndex) { gx = fVisible[v].rect.left; break; }
+			if (fVisible[v].index < fDropTargetIndex) gx = fVisible[v].rect.right;
+		}
+		SetHighColor(225, 40, 40);
+		SetPenSize(3.0f);
+		StrokeLine(BPoint(gx, b.top + 1), BPoint(gx, b.bottom - 1));
+		SetPenSize(1.0f);
+	}
 	if (fAddBtnRect.IsValid()) {
 		SetHighColor(tint_color(base, B_DARKEN_2_TINT));
 		StrokeRoundRect(fAddBtnRect, 3.0f, 3.0f);
@@ -420,6 +433,10 @@ void SheetTabView::MouseDown(BPoint where)
 			}
 			else if (fTarget)
 			{
+				fDragTabIndex = fVisible[i].index;
+				fDropTargetIndex = fVisible[i].index;
+				fDragStartPt = where;
+				SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 				BMessage switchMsg(fSwitchWhat);
 				switchMsg.AddInt32("index", fVisible[i].index);
 				BMessenger(fTarget).SendMessage(&switchMsg);
@@ -427,4 +444,34 @@ void SheetTabView::MouseDown(BPoint where)
 			break;
 		}
 	}
+}
+
+void SheetTabView::MouseMoved(BPoint where, uint32 transit, const BMessage* dragMessage)
+{
+	if (fDragTabIndex >= 0 && !fVisible.empty()) {
+		int target = fDragTabIndex;
+		for (size_t v = 0; v < fVisible.size(); v++) {
+			float mid = (fVisible[v].rect.left + fVisible[v].rect.right) * 0.5f;
+			if (where.x < mid) { target = fVisible[v].index; break; }
+			target = fVisible[v].index + 1;
+		}
+		if (target != fDropTargetIndex) { fDropTargetIndex = target; Invalidate(); }
+		return;
+	}
+	BView::MouseMoved(where, transit, dragMessage);
+}
+
+void SheetTabView::MouseUp(BPoint where)
+{
+	if (fDragTabIndex >= 0) {
+		int from = fDragTabIndex, to = fDropTargetIndex;
+		fDragTabIndex = -1; fDropTargetIndex = -1;
+		Invalidate();
+		if (fTarget && to >= 0 && to != from && to != from + 1) {
+			BMessage mv(kMsgMoveSheetRequest);
+			mv.AddInt32("from", from); mv.AddInt32("to", to);
+			BMessenger(fTarget).SendMessage(&mv);
+		}
+	}
+	BView::MouseUp(where);
 }

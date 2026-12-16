@@ -151,6 +151,14 @@ App::~App()
 
 bool App::QuitRequested()
 {
+	for (int32 i = 0; i < CountWindows(); i++) {
+		MainWindow* mw = dynamic_cast<MainWindow*>(WindowAt(i));
+		if (mw && mw->Lock()) {
+			bool ok = mw->QuitRequested();
+			mw->Unlock();
+			if (!ok) return false;
+		}
+	}
 	while (CountWindows() > 0) {
 		BWindow* win = WindowAt(0);
 		if (win && win->Lock())

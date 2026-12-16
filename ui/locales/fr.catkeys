@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuattro-BeQuattro	2400001527
+1	French	x-vnd.BeQuattro-BeQuatro	966599911
 Password	PasswordWindow		Mot de passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
@@ -67,6 +67,7 @@ Trasponi righe e colonne	PasteSpecialWindow		Transposer les lignes et les colonn
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		Espace ( )
 Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Les modifications non enregistrées seront perdues. Continuer ?
 Minimo:	ValidationWindow		Minimum :
 E:	ConditionalFormatWindow		Et :
@@ -140,6 +141,7 @@ Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Bordure gauche
 Annulla	MainWindow		Annuler
+Incolla speciale…	SheetView		Paste Special…
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Spécifiez la cellule formule, la valeur cible et la cellule à modifier.
 Allinea in basso	MainWindow		Aligner en bas
 Foglio1	MainWindow		Foglio1
@@ -174,6 +176,7 @@ Riferimento della cella input colonna non valido.	MainWindow		Référence de la 
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		Insérer dans la feuille
 Elenco di valori	ValidationWindow		Liste de valeurs
+Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		Rechercher et remplacer…
 Nessun dato da mostrare.	Chart		Aucune donnée à afficher.
 Importa	CsvImportWindow		Import
@@ -215,6 +218,7 @@ Percentuale:	PageSetupWindow		Pourcentage :
 Stampa	MainWindow		Imprimer
 Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		Graphique…
+Contenuto	MainWindow		Contents
 Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		Plages nommées…
 Argomenti:	FunctionWizardWindow		Arguments:
@@ -249,6 +253,7 @@ Corsivo	MainWindow		Italique
 Numero	MainWindow		Nombre
 Sistema	PreferencesWindow		Système
 Finisce con	ConditionalFormatWindow		Se termine par
+Tutto	SheetView		All
 Torta	ChartWindow		Secteurs
 Asse 2	ChartWindow		Axe 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Lignes comme 1:3, colonnes comme A:C (vide = aucun)
@@ -270,6 +275,7 @@ Slicer	MainWindow		Segment
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
+Solo formattazione	PasteSpecialWindow		Formats Only
 Intestazioni	PageSetupWindow		En-têtes
 Virgola (,)	PreferencesWindow		Virgule (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -304,8 +310,8 @@ Nome:	ScenarioWindow		Nom :
 Senza titolo	MainWindow		Sans titre
 Continua senza salvare	MainWindow		Continuer sans enregistrer
 Intervallo numerico	ValidationWindow		Plage numérique
-Abilita	MainWindow		Activer
 Medio	MainWindow		Moyen
+Abilita	MainWindow		Activer
 Collegamento ipertestuale	HyperlinkWindow		Lien hypertexte
 Aggiorna	NamedStyleWindow		Actualiser
 Valori (separati da virgola):	ValidationWindow		Valeurs (séparées par des virgules) :
@@ -348,13 +354,14 @@ Formato	PreferencesWindow		Format & Numbers
 La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		Atteindre…
-Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
+Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		Rechercher :
 Taglia	SheetView		Couper
 Nome:	NameWindow		Nom :
 Sinistro:	PageSetupWindow		Gauche :
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		Pourcentage
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		Ce document ne contient aucune macro VBA.
@@ -365,6 +372,7 @@ Taglia	MainWindow		Couper
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		Diviser
+Formattazione	MainWindow		Formatting
 Nuovo documento	MainWindow		Nouveau document
 Sostituisci con:	FindWindow		Remplacer par :
 Minimo	PivotWindow		Minimum
@@ -445,6 +453,7 @@ Grafico non implementato	MainWindow		Graphique non pris en charge
 Versione %u.%u.%u	AboutWindow		Version %u.%u.%u
 Ricalcolo in corso...	MainWindow		Recalcul en cours...
 Nuovo dalla selezione	NamedStyleWindow		Nouveau à partir de la sélection
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
@@ -516,6 +525,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Plage des cellules variables non valide.
 Inserisci colonne prima	SheetView		Insert Columns Before
+Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -646,6 +656,7 @@ Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		Séparateur décimal :
 Salva	CommentWindow		Enregistrer
 OK	MainWindow		OK
+Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Erreur lors de l'exécution de la macro \"%s\" :\n%s
 Apri	MainWindow		Ouvrir
 Mostra lo splash screen all'avvio	PreferencesWindow		Afficher l'écran de démarrage
@@ -695,9 +706,9 @@ Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Commentaire de cellule
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
+Dividi	DataToolsWindows		Split
 Massimo	PivotWindow		Maximum
 Nome del foglio:	RenameSheetWindow		Nom de la feuille :
-Dividi	DataToolsWindows		Split
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Couleur du texte
 Riapri i file recenti all'avvio	PreferencesWindow		Rouvrir les fichiers récents au démarrage

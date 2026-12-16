@@ -33,6 +33,7 @@ PasteSpecialWindow::PasteSpecialWindow(BMessenger target)
 	BPopUpMenu* contentMenu = new BPopUpMenu("content");
 	contentMenu->AddItem(new BMenuItem(B_TRANSLATE("Tutto (come Incolla)"), NULL));
 	contentMenu->AddItem(new BMenuItem(B_TRANSLATE("Solo valori"), NULL));
+	contentMenu->AddItem(new BMenuItem(B_TRANSLATE("Solo formattazione"), NULL));
 	contentMenu->ItemAt(0)->SetMarked(true);
 	fContentField = new BMenuField("contentField", B_TRANSLATE("Cosa incollare:"), contentMenu);
 
@@ -47,6 +48,7 @@ PasteSpecialWindow::PasteSpecialWindow(BMessenger target)
 		B_TRANSLATE("Operazione con la cella di destinazione:"), opMenu);
 
 	fTransposeBox = new BCheckBox("transpose", B_TRANSLATE("Trasponi righe e colonne"), NULL);
+	BCheckBox* skipBox = new BCheckBox("skipBlanks", B_TRANSLATE("Salta celle vuote"), NULL);
 
 	BButton* pasteButton = new BButton("paste", B_TRANSLATE("Incolla"),
 		new BMessage(kMsgPasteLocal));
@@ -58,6 +60,7 @@ PasteSpecialWindow::PasteSpecialWindow(BMessenger target)
 		.Add(fContentField)
 		.Add(fOperationField)
 		.Add(fTransposeBox)
+		.Add(skipBox)
 		.AddGroup(B_HORIZONTAL)
 			.AddGlue()
 			.Add(pasteButton)
@@ -82,7 +85,9 @@ void PasteSpecialWindow::MessageReceived(BMessage* message)
 		request.AddInt32("content", content);
 		request.AddInt32("operation", operation);
 		request.AddBool("transpose", fTransposeBox->Value() == B_CONTROL_ON);
+		if (BCheckBox* sb = dynamic_cast<BCheckBox*>(FindView("skipBlanks"))) request.AddBool("skipBlanks", sb->Value() == B_CONTROL_ON);
 		fTarget.SendMessage(&request);
+		Hide();
 		return;
 	}
 

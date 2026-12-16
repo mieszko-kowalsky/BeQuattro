@@ -1088,6 +1088,7 @@ private:
 		range r;
 		cell selBefore;
 		cell anchorBefore;
+		BPoint scrollBefore;
 		std::vector<UndoCellSnapshot> cells;
 		std::vector<float> colWidthsBefore;
 		std::vector<float> rowHeightsBefore;

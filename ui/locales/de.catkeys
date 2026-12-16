@@ -1,4 +1,4 @@
-1	German	x-vnd.BeQuattro-BeQuattro	2400001527
+1	German	x-vnd.BeQuattro-BeQuatro	966599911
 Password	PasswordWindow		Passwort
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Kopf-/Fußzeile
@@ -67,6 +67,7 @@ Trasponi righe e colonne	PasteSpecialWindow		Zeilen und Spalten transponieren
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		Leerzeichen ( )
 Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Nicht gespeicherte Änderungen gehen verloren. Fortfahren?
 Minimo:	ValidationWindow		Minimum:
 E:	ConditionalFormatWindow		Und:
@@ -140,6 +141,7 @@ Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Linker Rahmen
 Annulla	MainWindow		Rückgängig
+Incolla speciale…	SheetView		Paste Special…
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Geben Sie die Formelzelle, den Zielwert und die veränderbare Zelle an.
 Allinea in basso	MainWindow		Unten ausrichten
 Foglio1	MainWindow		Foglio1
@@ -174,6 +176,7 @@ Riferimento della cella input colonna non valido.	MainWindow		Ungültiger Bezug 
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		In Blatt einfügen
 Elenco di valori	ValidationWindow		Werteliste
+Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		Suchen und ersetzen…
 Nessun dato da mostrare.	Chart		Keine Daten zum Anzeigen.
 Importa	CsvImportWindow		Import
@@ -215,6 +218,7 @@ Percentuale:	PageSetupWindow		Prozent:
 Stampa	MainWindow		Drucken
 Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		Diagramm…
+Contenuto	MainWindow		Contents
 Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		Benannte Bereiche…
 Argomenti:	FunctionWizardWindow		Arguments:
@@ -249,6 +253,7 @@ Corsivo	MainWindow		Kursiv
 Numero	MainWindow		Zahl
 Sistema	PreferencesWindow		System
 Finisce con	ConditionalFormatWindow		Endet mit
+Tutto	SheetView		All
 Torta	ChartWindow		Kreis
 Asse 2	ChartWindow		Achse 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Zeilen wie 1:3, Spalten wie A:C (leer = keine)
@@ -270,6 +275,7 @@ Slicer	MainWindow		Slicer
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
+Solo formattazione	PasteSpecialWindow		Formats Only
 Intestazioni	PageSetupWindow		Überschriften
 Virgola (,)	PreferencesWindow		Komma (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -304,8 +310,8 @@ Nome:	ScenarioWindow		Name:
 Senza titolo	MainWindow		Unbenannt
 Continua senza salvare	MainWindow		Ohne Speichern fortfahren
 Intervallo numerico	ValidationWindow		Zahlenbereich
-Abilita	MainWindow		Aktivieren
 Medio	MainWindow		Mittel
+Abilita	MainWindow		Aktivieren
 Collegamento ipertestuale	HyperlinkWindow		Hyperlink
 Aggiorna	NamedStyleWindow		Aktualisieren
 Valori (separati da virgola):	ValidationWindow		Werte (durch Komma getrennt):
@@ -348,13 +354,14 @@ Formato	PreferencesWindow		Format & Numbers
 La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		Gehe zu…
-Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
+Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		Suchen:
 Taglia	SheetView		Ausschneiden
 Nome:	NameWindow		Name:
 Sinistro:	PageSetupWindow		Links:
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		Prozent
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		Dieses Dokument enthält keine VBA-Makros.
@@ -365,6 +372,7 @@ Taglia	MainWindow		Ausschneiden
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		Dividieren
+Formattazione	MainWindow		Formatting
 Nuovo documento	MainWindow		Neues Dokument
 Sostituisci con:	FindWindow		Ersetzen durch:
 Minimo	PivotWindow		Minimum
@@ -445,6 +453,7 @@ Grafico non implementato	MainWindow		Nicht unterstütztes Diagramm
 Versione %u.%u.%u	AboutWindow		Version %u.%u.%u
 Ricalcolo in corso...	MainWindow		Neuberechnung läuft...
 Nuovo dalla selezione	NamedStyleWindow		Neu aus Auswahl
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
@@ -516,6 +525,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Ungültiger Bereich der veränderbaren Zellen.
 Inserisci colonne prima	SheetView		Insert Columns Before
+Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -646,6 +656,7 @@ Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		Dezimaltrennzeichen:
 Salva	CommentWindow		Speichern
 OK	MainWindow		OK
+Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Fehler beim Ausführen des Makros \"%s\":\n%s
 Apri	MainWindow		Öffnen
 Mostra lo splash screen all'avvio	PreferencesWindow		Startbildschirm beim Start anzeigen
@@ -695,9 +706,9 @@ Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Zellkommentar
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
+Dividi	DataToolsWindows		Split
 Massimo	PivotWindow		Maximum
 Nome del foglio:	RenameSheetWindow		Blattname:
-Dividi	DataToolsWindows		Split
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Schriftfarbe
 Riapri i file recenti all'avvio	PreferencesWindow		Zuletzt verwendete Dateien beim Start erneut öffnen

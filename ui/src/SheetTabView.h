@@ -32,6 +32,7 @@ const uint32 kMsgDuplicateSheetRequest = 'dpsh';
 const uint32 kMsgDeleteSheetRequest = 'dlsr';
 const uint32 kMsgTabColorRequest = 'tcsr';
 const uint32 kMsgAddSheetTabRequest = 'nwsh';
+const uint32 kMsgMoveSheetRequest = 'mvsh';
 
 class SheetTabView : public BView {
 public:
@@ -45,6 +46,8 @@ public:
 
 	virtual void Draw(BRect updateRect);
 	virtual void MouseDown(BPoint where);
+	virtual void MouseMoved(BPoint where, uint32 transit, const BMessage* dragMessage);
+	virtual void MouseUp(BPoint where);
 	virtual void FrameResized(float width, float height);
 
 	virtual BSize MinSize();
@@ -105,6 +108,9 @@ private:
 	// altre schede non viene subito annullato dal ridisegno
 	// successivo).
 	BRect fAddBtnRect;
+	int fDragTabIndex;
+	int fDropTargetIndex;
+	BPoint fDragStartPt;
 	void Layout();
 	bool IsIndexVisible(int index) const;
 };

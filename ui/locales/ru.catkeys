@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuattro	2400001527
+1	Russian	x-vnd.BeQuattro-BeQuatro	966599911
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -67,6 +67,7 @@ Trasponi righe e colonne	PasteSpecialWindow		Транспонировать ст
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		Пробел ( )
 Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Несохранённые изменения будут потеряны. Продолжить?
 Minimo:	ValidationWindow		Минимум:
 E:	ConditionalFormatWindow		И:
@@ -140,6 +141,7 @@ Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Левая граница
 Annulla	MainWindow		Отменить
+Incolla speciale…	SheetView		Paste Special…
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Укажите ячейку формулы, целевое значение и изменяемую ячейку.
 Allinea in basso	MainWindow		По нижнему краю
 Foglio1	MainWindow		Foglio1
@@ -174,6 +176,7 @@ Riferimento della cella input colonna non valido.	MainWindow		Недопусти
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		Вставить на лист
 Elenco di valori	ValidationWindow		Список значений
+Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		Найти и заменить…
 Nessun dato da mostrare.	Chart		Нет данных для отображения.
 Importa	CsvImportWindow		Import
@@ -215,6 +218,7 @@ Percentuale:	PageSetupWindow		Процент:
 Stampa	MainWindow		Печать
 Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		Диаграмма…
+Contenuto	MainWindow		Contents
 Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		Именованные диапазоны…
 Argomenti:	FunctionWizardWindow		Arguments:
@@ -249,6 +253,7 @@ Corsivo	MainWindow		Курсив
 Numero	MainWindow		Число
 Sistema	PreferencesWindow		Системный
 Finisce con	ConditionalFormatWindow		Заканчивается на
+Tutto	SheetView		All
 Torta	ChartWindow		Круговая
 Asse 2	ChartWindow		Ось 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Строки как 1:3, столбцы как A:C (пусто = нет)
@@ -270,6 +275,7 @@ Slicer	MainWindow		Срез
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
+Solo formattazione	PasteSpecialWindow		Formats Only
 Intestazioni	PageSetupWindow		Заголовки
 Virgola (,)	PreferencesWindow		Запятая (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -304,8 +310,8 @@ Nome:	ScenarioWindow		Имя:
 Senza titolo	MainWindow		Без имени
 Continua senza salvare	MainWindow		Продолжить без сохранения
 Intervallo numerico	ValidationWindow		Числовой диапазон
-Abilita	MainWindow		Включить
 Medio	MainWindow		Средний
+Abilita	MainWindow		Включить
 Collegamento ipertestuale	HyperlinkWindow		Гиперссылка
 Aggiorna	NamedStyleWindow		Обновить
 Valori (separati da virgola):	ValidationWindow		Значения (через запятую):
@@ -348,13 +354,14 @@ Formato	PreferencesWindow		Format & Numbers
 La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		Перейти…
-Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
+Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		Поиск:
 Taglia	SheetView		Вырезать
 Nome:	NameWindow		Имя:
 Sinistro:	PageSetupWindow		Левое:
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		Процент
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		Этот документ не содержит VBA-макросов.
@@ -365,6 +372,7 @@ Taglia	MainWindow		Вырезать
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		Разделить
+Formattazione	MainWindow		Formatting
 Nuovo documento	MainWindow		Новый документ
 Sostituisci con:	FindWindow		Заменить на:
 Minimo	PivotWindow		Минимум
@@ -445,6 +453,7 @@ Grafico non implementato	MainWindow		Диаграмма не реализова�
 Versione %u.%u.%u	AboutWindow		Версия %u.%u.%u
 Ricalcolo in corso...	MainWindow		Пересчёт...
 Nuovo dalla selezione	NamedStyleWindow		Создать из выделения
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
@@ -516,6 +525,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Неверный диапазон изменяемых ячеек.
 Inserisci colonne prima	SheetView		Insert Columns Before
+Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -646,6 +656,7 @@ Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		Разделитель дробной части:
 Salva	CommentWindow		Сохранить
 OK	MainWindow		ОК
+Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Ошибка при выполнении макроса \"%s\":\n%s
 Apri	MainWindow		Открыть
 Mostra lo splash screen all'avvio	PreferencesWindow		Показывать заставку при запуске
@@ -695,9 +706,9 @@ Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Примечание к ячейке
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
+Dividi	DataToolsWindows		Split
 Massimo	PivotWindow		Максимум
 Nome del foglio:	RenameSheetWindow		Имя листа:
-Dividi	DataToolsWindows		Split
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Цвет текста
 Riapri i file recenti all'avvio	PreferencesWindow		Открывать последние файлы при запуске

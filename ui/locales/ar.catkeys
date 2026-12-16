@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuattro	2400001527
+1	Arabic	x-vnd.BeQuattro-BeQuatro	966599911
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -67,6 +67,7 @@ Trasponi righe e colonne	PasteSpecialWindow		نقل الصفوف والأعمد�
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		مسافة ( )
 Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		ستُفقد التغييرات غير المحفوظة. هل تريد المتابعة؟
 Minimo:	ValidationWindow		الحد الأدنى:
 E:	ConditionalFormatWindow		و:
@@ -140,6 +141,7 @@ Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		الحد الأيسر
 Annulla	MainWindow		تراجع
+Incolla speciale…	SheetView		Paste Special…
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		حدد خلية الصيغة والقيمة المطلوبة والخلية المتغيرة.
 Allinea in basso	MainWindow		محاذاة للأسفل
 Foglio1	MainWindow		Foglio1
@@ -174,6 +176,7 @@ Riferimento della cella input colonna non valido.	MainWindow		مرجع خلية 
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		إدراج في الورقة
 Elenco di valori	ValidationWindow		قائمة القيم
+Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		بحث واستبدال…
 Nessun dato da mostrare.	Chart		لا توجد بيانات لعرضها.
 Importa	CsvImportWindow		Import
@@ -215,6 +218,7 @@ Percentuale:	PageSetupWindow		النسبة المئوية:
 Stampa	MainWindow		طباعة
 Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		مخطط…
+Contenuto	MainWindow		Contents
 Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		النطاقات المسماة…
 Argomenti:	FunctionWizardWindow		Arguments:
@@ -249,6 +253,7 @@ Corsivo	MainWindow		مائل
 Numero	MainWindow		رقم
 Sistema	PreferencesWindow		النظام
 Finisce con	ConditionalFormatWindow		ينتهي بـ
+Tutto	SheetView		All
 Torta	ChartWindow		دائري
 Asse 2	ChartWindow		المحور 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		الصفوف مثل 1:3، الأعمدة مثل A:C (فارغ = بلا)
@@ -270,6 +275,7 @@ Slicer	MainWindow		شريحة التصفية
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
+Solo formattazione	PasteSpecialWindow		Formats Only
 Intestazioni	PageSetupWindow		العناوين
 Virgola (,)	PreferencesWindow		فاصلة (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -304,8 +310,8 @@ Nome:	ScenarioWindow		الاسم:
 Senza titolo	MainWindow		بلا عنوان
 Continua senza salvare	MainWindow		المتابعة دون حفظ
 Intervallo numerico	ValidationWindow		نطاق رقمي
-Abilita	MainWindow		تفعيل
 Medio	MainWindow		متوسط
+Abilita	MainWindow		تفعيل
 Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
 Aggiorna	NamedStyleWindow		تحديث
 Valori (separati da virgola):	ValidationWindow		القيم (مفصولة بفواصل):
@@ -348,13 +354,14 @@ Formato	PreferencesWindow		Format & Numbers
 La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		الانتقال إلى…
-Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
+Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		بحث عن:
 Taglia	SheetView		قص
 Nome:	NameWindow		الاسم:
 Sinistro:	PageSetupWindow		يسار:
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		نسبة مئوية
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		لا يحتوي هذا المستند على ماكرو VBA.
@@ -365,6 +372,7 @@ Taglia	MainWindow		قص
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		قسمة
+Formattazione	MainWindow		Formatting
 Nuovo documento	MainWindow		مستند جديد
 Sostituisci con:	FindWindow		استبدال بـ:
 Minimo	PivotWindow		الحد الأدنى
@@ -445,6 +453,7 @@ Grafico non implementato	MainWindow		مخطط غير مدعوم
 Versione %u.%u.%u	AboutWindow		الإصدار %u.%u.%u
 Ricalcolo in corso...	MainWindow		جارٍ إعادة الحساب...
 Nuovo dalla selezione	NamedStyleWindow		جديد من التحديد
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
@@ -516,6 +525,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		نطاق الخلايا المتغيرة غير صالح.
 Inserisci colonne prima	SheetView		Insert Columns Before
+Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -646,6 +656,7 @@ Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		الفاصلة العشرية:
 Salva	CommentWindow		حفظ
 OK	MainWindow		موافق
+Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		خطأ في تشغيل الماكرو \"%s\":\n%s
 Apri	MainWindow		فتح
 Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة البدء عند التشغيل
@@ -695,9 +706,9 @@ Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		تعليق الخلية
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
+Dividi	DataToolsWindows		Split
 Massimo	PivotWindow		الحد الأقصى
 Nome del foglio:	RenameSheetWindow		اسم الورقة:
-Dividi	DataToolsWindows		Split
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		لون الخط
 Riapri i file recenti all'avvio	PreferencesWindow		إعادة فتح الملفات الأخيرة عند التشغيل

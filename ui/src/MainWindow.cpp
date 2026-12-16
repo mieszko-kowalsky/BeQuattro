@@ -261,6 +261,9 @@ static const uint32 kMsgCut = 'acut';
 static const uint32 kMsgCopy = 'acpy';
 static const uint32 kMsgPaste = 'apst';
 static const uint32 kMsgClear = 'aclr';
+static const uint32 kMsgClearFormats = 'clrf';
+static const uint32 kMsgClearComments = 'clrc';
+static const uint32 kMsgClearAll = 'clra';
 static const uint32 kMsgSelectAll = 'asla';
 static const uint32 kMsgFillDown = 'afdn';
 static const uint32 kMsgFillRight = 'afrt';
@@ -1347,10 +1350,18 @@ MainWindow::MainWindow()
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Taglia"), new BMessage(kMsgCut), kIconCut, 'X'));
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Copia"), new BMessage(kMsgCopy), kIconCopy, 'C'));
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla"), new BMessage(kMsgPaste), kIconPaste, 'V'));
-	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla speciale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPasteSpecial), kIconPaste));
+	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla speciale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPasteSpecial), kIconPaste, 'V', B_SHIFT_KEY));
 	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Incolla CSV da appunti" B_UTF8_ELLIPSIS), new BMessage(kMsgPasteCsvClipboard), kIconPaste));
 	editMenu->AddSeparatorItem();
-	editMenu->AddItem(new IconMenuItem(B_TRANSLATE("Cancella"), new BMessage(kMsgClear), kIconDelete));
+	{
+		BMenu* clrMenu = new BMenu(B_TRANSLATE("Cancella"));
+		clrMenu->AddItem(new IconMenuItem(B_TRANSLATE("Contenuto"), new BMessage(kMsgClear), kIconDelete));
+		clrMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formattazione"), new BMessage(kMsgClearFormats), kIconHighlight));
+		clrMenu->AddItem(new IconMenuItem(B_TRANSLATE("Commenti e collegamenti"), new BMessage(kMsgClearComments), kIconComment));
+		clrMenu->AddSeparatorItem();
+		clrMenu->AddItem(new IconMenuItem(B_TRANSLATE("Tutto"), new BMessage(kMsgClearAll), kIconDelete));
+		editMenu->AddItem(new SubIconMenuItem(clrMenu, IconCatalog::Render(kIconDelete)));
+	}
 	editMenu->AddSeparatorItem();
 	// Niente scorciatoia Ctrl+A: su Haiku collide col byte generato da
 	// Ctrl+Inizio (vedi il commento in SheetView::HandleKey) -- voce
@@ -3941,14 +3952,22 @@ void MainWindow::StopAutoSaveRunner()
 	fAutoSaveRunner = NULL;
 }
 
+static std::vector<std::vector<CellStyle> > sCopiedStyles;
+static bool sSkipBlanksPaste = false;
+
 void MainWindow::CopySelection(bool cut)
 {
 	if (!fDoc)
 		return;
 
-	range sel = fSheetView->SelectionRange();
-	int numRows = sel.bottom - sel.top + 1;
-	int numCols = sel.right - sel.left + 1;
+	range sel = fSheetView->SelectionRange(), db(0, 0, -1, -1);
+	fDoc->GetBounds(db);
+	if (db.left >= 1 && db.top >= 1 && db.right >= db.left && db.bottom >= db.top) {
+		if (sel.right > db.right) sel.right = db.right;
+		if (sel.bottom > db.bottom) sel.bottom = db.bottom;
+	}
+	int numRows = std::max(1, sel.bottom - sel.top + 1);
+	int numCols = std::max(1, sel.right - sel.left + 1);
 
 	// Una sola cella resta testo semplice (compatibile con qualunque
 	// altra applicazione Haiku). Un intervallo piu' grande usa il
@@ -3965,6 +3984,7 @@ void MainWindow::CopySelection(bool cut)
 	// statico invece di ricopiare la formula stessa. Un secondo campo
 	// dati sullo stesso BMessage degli appunti, non un secondo giro di
 	// Lock/Clear/Commit.
+	sCopiedStyles.assign(numRows, std::vector<CellStyle>(numCols));
 	BString clipText, valuesText;
 	for (int i = 0; i < numRows; i++)
 	{
@@ -3982,6 +4002,7 @@ void MainWindow::CopySelection(bool cut)
 			}
 			cell src(sel.left + j, sel.top + i);
 			char text[4096];
+			fDoc->GetCellStyle(src, sCopiedStyles[i][j]);
 			fDoc->GetCellFormula(src, text, sizeof(text), false);
 			clipText << text;
 			fDoc->GetCellResult(src, text, sizeof(text), true);
@@ -4122,8 +4143,9 @@ void MainWindow::PasteSelection()
 						fieldText = grid[srcRow][srcCol].String();
 
 					cell dest(col, row);
-					if (fieldText[0] == 0)
-						fDoc->DisposeCell(dest);
+					if (fieldText[0] == 0) {
+						if (!sSkipBlanksPaste) fDoc->DisposeCell(dest);
+					}
 					else
 					{
 						try
@@ -4215,7 +4237,8 @@ void MainWindow::HandlePasteSpecialRequest(int32 content, int32 operation, bool 
 			destRange = sel; // stesso comportamento di PasteSelection
 		else
 			destRange = range(anchor.h, anchor.v,
-				anchor.h + numCols - 1, anchor.v + numRows - 1);
+				std::min((int)kColCount, anchor.h + numCols - 1),
+				std::min((int)kRowCount, anchor.v + numRows - 1));
 
 		// Protezione foglio (Fase 32): controllata PRIMA di scrivere,
 		// stesso principio di PasteSelection/CommitEditing.
@@ -4281,6 +4304,7 @@ void MainWindow::HandlePasteSpecialRequest(int32 content, int32 operation, bool 
 			}
 		}
 
+		fSheetView->RecalculateWrappedRowHeights();
 		RecalculateActiveWorkbook(destRange);
 		fSheetView->Invalidate();
 		fSheetView->SetSelection(destRange.TopLeft());
@@ -8834,6 +8858,21 @@ void MainWindow::MessageReceived(BMessage* message)
 			NewSheet();
 			break;
 
+		case kMsgMoveSheetRequest:
+		{
+			int32 from = -1, to = -1;
+			if (message->FindInt32("from", &from) != B_OK || message->FindInt32("to", &to) != B_OK) break;
+			if (from < 0 || from >= (int32)fSheets.size() || to < 0 || to > (int32)fSheets.size()) break;
+			if (to == from || to == from + 1) break;
+			AscdSheet moved = fSheets[from];
+			fSheets.erase(fSheets.begin() + from);
+			int insertIdx = (to > from) ? (to - 1) : to;
+			fSheets.insert(fSheets.begin() + insertIdx, moved);
+			fActiveSheetIndex = insertIdx;
+			RebuildSheetTabs();
+			MarkModified();
+			break;
+		}
 		case kMsgDuplicateSheetRequest:
 		{
 			int32 index = fActiveSheetIndex;
@@ -9133,6 +9172,36 @@ void MainWindow::MessageReceived(BMessage* message)
 			PasteSelection();
 			break;
 
+		case kMsgClearFormats:
+		case kMsgClearComments:
+		case kMsgClearAll:
+		{
+			if (!fDoc || !fSheetView) break;
+			range sel = fSheetView->SelectionRange(), db(0, 0, -1, -1);
+			fDoc->GetBounds(db);
+			if (db.left < 1 || db.top < 1 || db.right < db.left || db.bottom < db.top) break;
+			sel.left = std::max(sel.left, db.left); sel.top = std::max(sel.top, db.top);
+			sel.right = std::min(sel.right, db.right); sel.bottom = std::min(sel.bottom, db.bottom);
+			if (sel.left > sel.right || sel.top > sel.bottom) break;
+			if (!fSheetView->GuardProtectedEdit(sel)) break;
+			fSheetView->SaveUndoState(sel);
+			CellStyle defStyle;
+			for (int r = sel.top; r <= sel.bottom; r++) {
+				for (int c = sel.left; c <= sel.right; c++) {
+					cell cc(c, r);
+					if (message->what == kMsgClearFormats || message->what == kMsgClearAll)
+						fDoc->SetCellStyle(cc, defStyle);
+					if (message->what == kMsgClearComments || message->what == kMsgClearAll) {
+						fDoc->SetComment(cc, "");
+						fDoc->SetHyperlink(cc, "");
+					}
+					if (message->what == kMsgClearAll)
+						fDoc->ClearCellContent(cc);
+				}
+			}
+			RecalculateActiveWorkbook(sel); fSheetView->Invalidate(); SelectionChanged(fSheetView->Selection()); DocumentChanged();
+			break;
+		}
 		case kMsgClear:
 			DeleteSelection();
 			break;
@@ -9839,6 +9908,23 @@ void MainWindow::MessageReceived(BMessage* message)
 			message->FindInt32("content", &content);
 			message->FindInt32("operation", &operation);
 			message->FindBool("transpose", &transpose);
+			message->FindBool("skipBlanks", &sSkipBlanksPaste);
+			if (content == 2 && !sCopiedStyles.empty() && fDoc && fSheetView) {
+				range sel = fSheetView->SelectionRange();
+				int sR = (int)sCopiedStyles.size(), sC = (int)sCopiedStyles[0].size();
+				int dR = std::max(sel.bottom - sel.top + 1, transpose ? sC : sR);
+				int dC = std::max(sel.right - sel.left + 1, transpose ? sR : sC);
+				range dst(sel.left, sel.top, std::min((int)kColCount, sel.left + dC - 1), std::min((int)kRowCount, sel.top + dR - 1));
+				if (fSheetView->GuardProtectedEdit(dst)) {
+					fSheetView->SaveUndoState(dst);
+					for (int r = dst.top; r <= dst.bottom; r++) for (int c = dst.left; c <= dst.right; c++) {
+						int ir = (r - dst.top) % (transpose ? sC : sR), ic = (c - dst.left) % (transpose ? sR : sC);
+						fDoc->SetCellStyle(cell(c, r), transpose ? sCopiedStyles[ic][ir] : sCopiedStyles[ir][ic]);
+					}
+					fSheetView->RecalculateWrappedRowHeights(); fSheetView->Invalidate(); MarkModified();
+				}
+				break;
+			}
 			HandlePasteSpecialRequest(content, operation, transpose);
 			break;
 		}

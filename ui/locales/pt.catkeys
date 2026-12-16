@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuattro	2400001527
+1	Portuguese	x-vnd.BeQuattro-BeQuatro	966599911
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
@@ -67,6 +67,7 @@ Trasponi righe e colonne	PasteSpecialWindow		Transpor linhas e colunas
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		Espaço ( )
 Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		As alterações não guardadas serão perdidas. Continuar?
 Minimo:	ValidationWindow		Mínimo:
 E:	ConditionalFormatWindow		E:
@@ -140,6 +141,7 @@ Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Contorno esquerdo
 Annulla	MainWindow		Desfazer
+Incolla speciale…	SheetView		Paste Special…
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Especifique a célula de fórmula, o valor pretendido e a célula a alterar.
 Allinea in basso	MainWindow		Alinhar à base
 Foglio1	MainWindow		Foglio1
@@ -174,6 +176,7 @@ Riferimento della cella input colonna non valido.	MainWindow		Referência da cé
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		Inserir na folha
 Elenco di valori	ValidationWindow		Lista de valores
+Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		Localizar e substituir…
 Nessun dato da mostrare.	Chart		Não há dados para mostrar.
 Importa	CsvImportWindow		Import
@@ -215,6 +218,7 @@ Percentuale:	PageSetupWindow		Percentagem:
 Stampa	MainWindow		Imprimir
 Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		Gráfico…
+Contenuto	MainWindow		Contents
 Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		Intervalos com nome…
 Argomenti:	FunctionWizardWindow		Arguments:
@@ -249,6 +253,7 @@ Corsivo	MainWindow		Itálico
 Numero	MainWindow		Número
 Sistema	PreferencesWindow		Sistema
 Finisce con	ConditionalFormatWindow		Termina com
+Tutto	SheetView		All
 Torta	ChartWindow		Circular
 Asse 2	ChartWindow		Eixo 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Linhas como 1:3, colunas como A:C (vazio = nenhum)
@@ -270,6 +275,7 @@ Slicer	MainWindow		Slicer
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
+Solo formattazione	PasteSpecialWindow		Formats Only
 Intestazioni	PageSetupWindow		Cabeçalhos
 Virgola (,)	PreferencesWindow		Vírgula (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -304,8 +310,8 @@ Nome:	ScenarioWindow		Nome:
 Senza titolo	MainWindow		Sem título
 Continua senza salvare	MainWindow		Continuar sem guardar
 Intervallo numerico	ValidationWindow		Intervalo numérico
-Abilita	MainWindow		Ativar
 Medio	MainWindow		Médio
+Abilita	MainWindow		Ativar
 Collegamento ipertestuale	HyperlinkWindow		Hiperligação
 Aggiorna	NamedStyleWindow		Atualizar
 Valori (separati da virgola):	ValidationWindow		Valores (separados por vírgula):
@@ -348,13 +354,14 @@ Formato	PreferencesWindow		Format & Numbers
 La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		Ir para…
-Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
+Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		Procurar:
 Taglia	SheetView		Cortar
 Nome:	NameWindow		Nome:
 Sinistro:	PageSetupWindow		Esquerdo:
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		Percentagem
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		Este documento não contém macros VBA.
@@ -365,6 +372,7 @@ Taglia	MainWindow		Cortar
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		Dividir
+Formattazione	MainWindow		Formatting
 Nuovo documento	MainWindow		Novo documento
 Sostituisci con:	FindWindow		Substituir por:
 Minimo	PivotWindow		Mínimo
@@ -445,6 +453,7 @@ Grafico non implementato	MainWindow		Gráfico não implementado
 Versione %u.%u.%u	AboutWindow		Versão %u.%u.%u
 Ricalcolo in corso...	MainWindow		A recalcular...
 Nuovo dalla selezione	NamedStyleWindow		Novo a partir da seleção
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
@@ -516,6 +525,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Intervalo das células variáveis inválido.
 Inserisci colonne prima	SheetView		Insert Columns Before
+Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -646,6 +656,7 @@ Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		Separador decimal:
 Salva	CommentWindow		Guardar
 OK	MainWindow		OK
+Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Erro ao executar a macro \"%s\":\n%s
 Apri	MainWindow		Abrir
 Mostra lo splash screen all'avvio	PreferencesWindow		Mostrar o ecrã inicial ao arrancar
@@ -695,9 +706,9 @@ Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		Comentário da célula
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
+Dividi	DataToolsWindows		Split
 Massimo	PivotWindow		Máximo
 Nome del foglio:	RenameSheetWindow		Nome da folha:
-Dividi	DataToolsWindows		Split
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Cor do texto
 Riapri i file recenti all'avvio	PreferencesWindow		Reabrir os ficheiros recentes ao arrancar

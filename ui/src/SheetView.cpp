@@ -25,6 +25,7 @@
 #include <Bitmap.h>
 #include <BitmapStream.h>
 #include <Catalog.h>
+#include <Clipboard.h>
 #include <Cursor.h>
 #include <DataIO.h>
 #include <Directory.h>
@@ -1278,30 +1279,36 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	menu.AddItem(copyItem);
 	BMenuItem* pasteItem = new CtxIconItem(B_TRANSLATE("Incolla"), NULL, kIconPaste);
 	menu.AddItem(pasteItem);
+	BMenuItem* pasteSpecItem = new CtxIconItem(B_TRANSLATE("Incolla speciale" B_UTF8_ELLIPSIS), NULL, kIconPaste);
+	menu.AddItem(pasteSpecItem);
 	BMenuItem* pasteCsvItem = new CtxIconItem(B_TRANSLATE("Incolla CSV da appunti" B_UTF8_ELLIPSIS), NULL, kIconPaste);
 	menu.AddItem(pasteCsvItem);
+	bool hasClipText = false;
+	if (be_clipboard->Lock()) {
+		const void* cd = NULL; ssize_t cl = 0;
+		hasClipText = (be_clipboard->Data() && be_clipboard->Data()->FindData("text/plain", B_MIME_TYPE, &cd, &cl) == B_OK && cl > 0);
+		be_clipboard->Unlock();
+	}
+	pasteItem->SetEnabled(hasClipText);
+	pasteSpecItem->SetEnabled(hasClipText);
+	pasteCsvItem->SetEnabled(hasClipText);
 	menu.AddSeparatorItem();
-	BMenuItem* clearItem = new CtxIconItem(B_TRANSLATE("Cancella"), NULL, kIconDelete);
-	menu.AddItem(clearItem);
-	menu.AddSeparatorItem();
-	BMenuItem* insertRowItem = new CtxIconItem(B_TRANSLATE("Inserisci riga"), NULL, kIconInsertRow);
-	menu.AddItem(insertRowItem);
-	BMenuItem* insertColItem = new CtxIconItem(B_TRANSLATE("Inserisci colonna"), NULL, kIconInsertCol);
-	menu.AddItem(insertColItem);
-	BMenuItem* deleteRowItem = new CtxIconItem(B_TRANSLATE("Elimina riga"), NULL, kIconDelete);
-	menu.AddItem(deleteRowItem);
-	menu.AddSeparatorItem();
-	BMenuItem* groupRowItem = new CtxIconItem(B_TRANSLATE("Raggruppa righe"), NULL, kIconInsertRow);
-	menu.AddItem(groupRowItem);
-	BMenuItem* ungroupRowItem = new CtxIconItem(B_TRANSLATE("Separa righe"), NULL, kIconDelete);
-	menu.AddItem(ungroupRowItem);
-	BMenuItem* deleteColItem = new CtxIconItem(B_TRANSLATE("Elimina colonna"), NULL, kIconDelete);
-	menu.AddItem(deleteColItem);
+	BMenu* clrSub = new BMenu(B_TRANSLATE("Cancella"));
+	BMenuItem* clearItem = new CtxIconItem(B_TRANSLATE("Contenuto"), NULL, kIconDelete);
+	BMenuItem* clearFmtItem = new CtxIconItem(B_TRANSLATE("Formattazione"), NULL, kIconHighlight);
+	BMenuItem* clearComItem = new CtxIconItem(B_TRANSLATE("Commenti e collegamenti"), NULL, kIconComment);
+	BMenuItem* clearAllItem = new CtxIconItem(B_TRANSLATE("Tutto"), NULL, kIconDelete);
+	clrSub->AddItem(clearItem); clrSub->AddItem(clearFmtItem); clrSub->AddItem(clearComItem);
+	clrSub->AddSeparatorItem(); clrSub->AddItem(clearAllItem);
+	menu.AddItem(new CtxIconItem(clrSub, kIconDelete));
 	menu.AddSeparatorItem();
 	BMenuItem* sortAscItem = new CtxIconItem(B_TRANSLATE("Ordina crescente"), NULL, kIconSortAscending);
 	menu.AddItem(sortAscItem);
 	BMenuItem* sortDescItem = new CtxIconItem(B_TRANSLATE("Ordina decrescente"), NULL, kIconSortDescending);
 	menu.AddItem(sortDescItem);
+	bool multiRowSel = (SelectionRange().bottom > SelectionRange().top);
+	sortAscItem->SetEnabled(multiRowSel);
+	sortDescItem->SetEnabled(multiRowSel);
 	menu.AddSeparatorItem();
 
 	// "Formato celle" e' un sottomenu che raggruppa voci gia' esistenti
@@ -1336,22 +1343,18 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 		win->CopySelection(false);
 	else if (chosen == pasteItem)
 		win->PasteSelection();
+	else if (chosen == pasteSpecItem)
+		win->PostMessage('shps');
 	else if (chosen == pasteCsvItem)
 		win->PostMessage('pscv');
 	else if (chosen == clearItem)
 		ClearSelection();
-	else if (chosen == insertRowItem)
-		InsertRows();
-	else if (chosen == insertColItem)
-		InsertColumns();
-	else if (chosen == deleteRowItem)
-		DeleteRows();
-	else if (chosen == groupRowItem)
-		GroupSelectedRows();
-	else if (chosen == ungroupRowItem)
-		UngroupSelectedRows();
-	else if (chosen == deleteColItem)
-		DeleteColumns();
+	else if (chosen == clearFmtItem)
+		win->PostMessage('clrf');
+	else if (chosen == clearComItem)
+		win->PostMessage('clrc');
+	else if (chosen == clearAllItem)
+		win->PostMessage('clra');
 	else if (chosen == sortAscItem)
 		SortSelection(true);
 	else if (chosen == sortDescItem)
@@ -1786,7 +1789,12 @@ void SheetView::ClearSelection()
 	if (!fDoc)
 		return;
 
-	range sel = SelectionRange();
+	range sel = SelectionRange(), db(0, 0, -1, -1);
+	fDoc->GetBounds(db);
+	if (db.left < 1 || db.top < 1 || db.right < db.left || db.bottom < db.top) return;
+	sel.left = std::max(sel.left, db.left); sel.top = std::max(sel.top, db.top);
+	sel.right = std::min(sel.right, db.right); sel.bottom = std::min(sel.bottom, db.bottom);
+	if (sel.left > sel.right || sel.top > sel.bottom) return;
 	if (!GuardProtectedEdit(sel))
 		return;
 	SaveUndoState(sel);
@@ -2288,6 +2296,7 @@ SheetView::UndoSnapshot SheetView::CaptureSnapshot(range r) const
 	snap.r = r;
 	snap.selBefore = fSelection;
 	snap.anchorBefore = fAnchor;
+	snap.scrollBefore = Bounds().LeftTop();
 	snap.colWidthsBefore = fColWidths;
 	snap.rowHeightsBefore = fRowHeights;
 
@@ -2871,8 +2880,9 @@ void SheetView::Undo()
 	fRedoStack.push_back(CaptureSnapshot(toRestore.r));
 	ApplySnapshot(toRestore);
 
-	SetSelection(toRestore.anchorBefore);
-	ExtendSelection(toRestore.selBefore);
+	SetSelection(toRestore.selBefore);
+	ExtendSelection(toRestore.anchorBefore);
+	ScrollTo(toRestore.scrollBefore);
 	Invalidate(CellRect(toRestore.r.TopLeft()) | CellRect(toRestore.r.BotRight()));
 	NotifySelectionChanged();
 	NotifyDocumentChanged();
@@ -3014,8 +3024,9 @@ void SheetView::Redo()
 	fUndoStack.push_back(CaptureSnapshot(toRestore.r));
 	ApplySnapshot(toRestore);
 
-	SetSelection(toRestore.anchorBefore);
-	ExtendSelection(toRestore.selBefore);
+	SetSelection(toRestore.selBefore);
+	ExtendSelection(toRestore.anchorBefore);
+	ScrollTo(toRestore.scrollBefore);
 	Invalidate(CellRect(toRestore.r.TopLeft()) | CellRect(toRestore.r.BotRight()));
 	NotifySelectionChanged();
 	NotifyDocumentChanged();

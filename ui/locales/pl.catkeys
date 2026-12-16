@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuattro	2400001527
+1	Polish	x-vnd.BeQuattro-BeQuatro	966599911
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -67,6 +67,7 @@ Trasponi righe e colonne	PasteSpecialWindow		Transponuj wiersze i kolumny
 Anteprima di stampa	PageSetupWindow		Podgląd wydruku
 Spazio ( )	PreferencesWindow		Spacja ( )
 Spazio	CsvImportWindow		Spacja
+Commenti e collegamenti	MainWindow		Komentarze i linki
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Niezapisane zmiany zostaną utracone. Kontynuować?
 Minimo:	ValidationWindow		Minimum:
 E:	ConditionalFormatWindow		Oraz:
@@ -140,6 +141,7 @@ Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Wyszukiwanie i odwołania
 Bordo sinistro	MainWindow		Obramowanie lewe
 Annulla	MainWindow		Cofnij
+Incolla speciale…	SheetView		Wklej specjalnie…
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Określ komórkę z formułą, wartość docelową i komórkę zmienianą.
 Allinea in basso	MainWindow		Wyrównaj do dołu
 Foglio1	MainWindow		Arkusz1
@@ -174,6 +176,7 @@ Riferimento della cella input colonna non valido.	MainWindow		Nieprawidłowe odw
 Statistica	FunctionWizardWindow		Statystyczne
 Inserisci nel foglio	ChartWindow		Wstaw do arkusza
 Elenco di valori	ValidationWindow		Lista wartości
+Contenuto	SheetView		Zawartość
 Trova e sostituisci…	MainWindow		Znajdź i zamień…
 Nessun dato da mostrare.	Chart		Brak danych do wyświetlenia.
 Importa	CsvImportWindow		Importuj
@@ -215,6 +218,7 @@ Percentuale:	PageSetupWindow		Procent:
 Stampa	MainWindow		Drukuj
 Virgola (,)	CsvImportWindow		Przecinek (,)
 Grafico…	MainWindow		Wykres…
+Contenuto	MainWindow		Zawartość
 Automatico	CsvImportWindow		Automatyczny
 Intervalli con nome…	MainWindow		Nazwane zakresy…
 Argomenti:	FunctionWizardWindow		Argumenty:
@@ -249,6 +253,7 @@ Corsivo	MainWindow		Kursywa
 Numero	MainWindow		Liczbowy
 Sistema	PreferencesWindow		Systemowy
 Finisce con	ConditionalFormatWindow		Kończy się na
+Tutto	SheetView		Wszystko
 Torta	ChartWindow		Kołowy
 Asse 2	ChartWindow		Oś pomocnicza
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Wiersze np. 1:3, kolumny np. A:C (puste = brak)
@@ -270,6 +275,7 @@ Slicer	MainWindow		Fragmentator
 Formato celle	FormatCellsWindow		Formatuj komórki
 Vista	PreferencesWindow		Widok i pasek stanu
 Rimuovi tutto	SubtotalsWindow		Usuń wszystkie
+Solo formattazione	PasteSpecialWindow		Tylko formatowanie
 Intestazioni	PageSetupWindow		Nagłówki
 Virgola (,)	PreferencesWindow		Przecinek (,)
 Area di stampa:	PageSetupWindow		Obszar wydruku:
@@ -304,8 +310,8 @@ Nome:	ScenarioWindow		Nazwa:
 Senza titolo	MainWindow		Bez tytułu
 Continua senza salvare	MainWindow		Kontynuuj bez zapisywania
 Intervallo numerico	ValidationWindow		Zakres liczbowy
-Abilita	MainWindow		Włącz
 Medio	MainWindow		Średnie
+Abilita	MainWindow		Włącz
 Collegamento ipertestuale	HyperlinkWindow		Hiperłącze
 Aggiorna	NamedStyleWindow		Aktualizuj
 Valori (separati da virgola):	ValidationWindow		Wartości (oddzielone przecinkami):
@@ -348,13 +354,14 @@ Formato	PreferencesWindow		Format i liczby
 La prima riga contiene intestazioni	MultiSortWindow		Pierwszy wiersz zawiera nagłówki
 Logica	FunctionWizardWindow		Logiczne
 Vai a…	MainWindow		Przejdź do…
-Editor macro VBA	MainWindow		Edytor makr VBA
 Considera separatori consecutivi come uno solo	DataToolsWindows		Traktuj kolejne separatory jako jeden
+Editor macro VBA	MainWindow		Edytor makr VBA
 Cerca:	FindWindow		Szukaj:
 Taglia	SheetView		Wytnij
 Nome:	NameWindow		Nazwa:
 Sinistro:	PageSetupWindow		Lewy:
 Inserisci funzione (fx)	MainWindow		Wstaw funkcję (fx)
+Formattazione	SheetView		Formatowanie
 Percentuale	ConditionalFormatWindow		Procent
 Testo	FunctionWizardWindow		Tekstowe
 Questo documento non contiene macro VBA.	MainWindow		Ten dokument nie zawiera makr VBA.
@@ -365,6 +372,7 @@ Taglia	MainWindow		Wytnij
 Matematica	FunctionWizardWindow		Matematyczne
 Sostituisci in tutti i fogli	FindWindow		Zamień we wszystkich arkuszach
 Dividi	PasteSpecialWindow		Podziel
+Formattazione	MainWindow		Formatowanie
 Nuovo documento	MainWindow		Nowy dokument
 Sostituisci con:	FindWindow		Zamień na:
 Minimo	PivotWindow		Minimum
@@ -445,6 +453,7 @@ Grafico non implementato	MainWindow		Nieobsługiwany wykres
 Versione %u.%u.%u	AboutWindow		Wersja %u.%u.%u
 Ricalcolo in corso...	MainWindow		Przeliczanie...
 Nuovo dalla selezione	NamedStyleWindow		Nowy z zaznaczenia
+Commenti e collegamenti	SheetView		Komentarze i linki
 Subtotali…	MainWindow		Sumy częściowe…
 Verticale:	FormatCellsWindow		W pionie:
 Importazione testo / CSV	CsvImportWindow		Import tekstu / CSV
@@ -516,6 +525,7 @@ Destro	FormatCellsWindow		Prawa
 A capo automatico	FormatCellsWindow		Zawijaj tekst
 Intervallo delle celle variabili non valido.	MainWindow		Nieprawidłowy zakres komórek zmienianych.
 Inserisci colonne prima	SheetView		Wstaw kolumny przed (z lewej)
+Tutto	MainWindow		Wszystko
 Domyślny kolor tekstu	ColorWindow		Domyślny kolor tekstu
 Informazioni su BeQuattro	AboutWindow		O programie BeQuattro
 Subtotali	SubtotalsWindow		Sumy częściowe
@@ -646,6 +656,7 @@ Rileva numeri e date	CsvImportWindow		Rozpoznawaj liczby i daty
 Separatore decimale:	PreferencesWindow		Separator dziesiętny:
 Salva	CommentWindow		Zapisz
 OK	MainWindow		OK
+Salta celle vuote	PasteSpecialWindow		Pomiń puste komórki
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Błąd podczas wykonywania makra \"%s\":\n%s
 Apri	MainWindow		Otwórz
 Mostra lo splash screen all'avvio	PreferencesWindow		Pokaż ekran powitalny przy uruchamianiu
@@ -695,9 +706,9 @@ Virgola (,)	DataToolsWindows		Przecinek (,)
 Commento cella	MainWindow		Komentarz komórki
 Punto e virgola (;)	CsvExportWindow		Średnik (;)
 Formato celle…	SheetView		Formatuj komórki…
+Dividi	DataToolsWindows		Podziel
 Massimo	PivotWindow		Maksimum
 Nome del foglio:	RenameSheetWindow		Nazwa arkusza:
-Dividi	DataToolsWindows		Podziel
 Raggruppa colonne	MainWindow		Grupuj kolumny
 Colore testo	MainWindow		Kolor tekstu
 Riapri i file recenti all'avvio	PreferencesWindow		Ponownie otwórz ostatnie pliki przy uruchamianiu

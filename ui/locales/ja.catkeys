@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuattro	2400001527
+1	Japanese	x-vnd.BeQuattro-BeQuatro	966599911
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -67,6 +67,7 @@ Trasponi righe e colonne	PasteSpecialWindow		行/列の入れ替え
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		スペース ( )
 Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		保存されていない変更は失われます。続けますか？
 Minimo:	ValidationWindow		最小値:
 E:	ConditionalFormatWindow		かつ:
@@ -140,6 +141,7 @@ Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		左罫線
 Annulla	MainWindow		元に戻す
+Incolla speciale…	SheetView		Paste Special…
 Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		数式セル、目標値、変化させるセルを指定してください。
 Allinea in basso	MainWindow		下揃え
 Foglio1	MainWindow		Foglio1
@@ -174,6 +176,7 @@ Riferimento della cella input colonna non valido.	MainWindow		列の入力セル
 Statistica	FunctionWizardWindow		Statistical
 Inserisci nel foglio	ChartWindow		シートに挿入
 Elenco di valori	ValidationWindow		リスト
+Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		検索と置換…
 Nessun dato da mostrare.	Chart		表示するデータがありません。
 Importa	CsvImportWindow		Import
@@ -215,6 +218,7 @@ Percentuale:	PageSetupWindow		倍率 (%):
 Stampa	MainWindow		印刷
 Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		グラフ…
+Contenuto	MainWindow		Contents
 Automatico	CsvImportWindow		Automatic
 Intervalli con nome…	MainWindow		名前付き範囲…
 Argomenti:	FunctionWizardWindow		Arguments:
@@ -249,6 +253,7 @@ Corsivo	MainWindow		斜体
 Numero	MainWindow		数値
 Sistema	PreferencesWindow		システム
 Finisce con	ConditionalFormatWindow		次の文字列で終わる
+Tutto	SheetView		All
 Torta	ChartWindow		円
 Asse 2	ChartWindow		軸 2
 Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		行は 1:3、列は A:C の形式 (空欄 = なし)
@@ -270,6 +275,7 @@ Slicer	MainWindow		スライサー
 Formato celle	FormatCellsWindow		Format Cells
 Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
+Solo formattazione	PasteSpecialWindow		Formats Only
 Intestazioni	PageSetupWindow		ヘッダー/フッター
 Virgola (,)	PreferencesWindow		カンマ (,)
 Area di stampa:	PageSetupWindow		Print area:
@@ -304,8 +310,8 @@ Nome:	ScenarioWindow		名前:
 Senza titolo	MainWindow		名称未設定
 Continua senza salvare	MainWindow		保存しないで続ける
 Intervallo numerico	ValidationWindow		数値の範囲
-Abilita	MainWindow		有効にする
 Medio	MainWindow		中線
+Abilita	MainWindow		有効にする
 Collegamento ipertestuale	HyperlinkWindow		ハイパーリンク
 Aggiorna	NamedStyleWindow		更新
 Valori (separati da virgola):	ValidationWindow		元の値 (カンマ区切り):
@@ -348,13 +354,14 @@ Formato	PreferencesWindow		Format & Numbers
 La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
 Vai a…	MainWindow		ジャンプ…
-Editor macro VBA	MainWindow		VBA macro editor
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
+Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		検索する文字列:
 Taglia	SheetView		切り取り
 Nome:	NameWindow		名前:
 Sinistro:	PageSetupWindow		左:
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		パーセンテージ
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		このドキュメントにはVBAマクロがありません。
@@ -365,6 +372,7 @@ Taglia	MainWindow		切り取り
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		除算
+Formattazione	MainWindow		Formatting
 Nuovo documento	MainWindow		新規ドキュメント
 Sostituisci con:	FindWindow		置換後の文字列:
 Minimo	PivotWindow		最小
@@ -445,6 +453,7 @@ Grafico non implementato	MainWindow		未対応のグラフ
 Versione %u.%u.%u	AboutWindow		バージョン %u.%u.%u
 Ricalcolo in corso...	MainWindow		再計算しています...
 Nuovo dalla selezione	NamedStyleWindow		選択範囲から新規作成
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
 Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
@@ -516,6 +525,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		変化させるセルの範囲が正しくありません。
 Inserisci colonne prima	SheetView		Insert Columns Before
+Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Subtotali	SubtotalsWindow		Subtotals
@@ -646,6 +656,7 @@ Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		小数点の記号:
 Salva	CommentWindow		保存
 OK	MainWindow		OK
+Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		マクロ \"%s\" の実行エラー:\n%s
 Apri	MainWindow		開く
 Mostra lo splash screen all'avvio	PreferencesWindow		起動時にスプラッシュ画面を表示
@@ -695,9 +706,9 @@ Virgola (,)	DataToolsWindows		Comma (,)
 Commento cella	MainWindow		セルのコメント
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
+Dividi	DataToolsWindows		Split
 Massimo	PivotWindow		最大
 Nome del foglio:	RenameSheetWindow		シート名:
-Dividi	DataToolsWindows		Split
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		フォントの色
 Riapri i file recenti all'avvio	PreferencesWindow		起動時に最近使ったファイルを再度開く
