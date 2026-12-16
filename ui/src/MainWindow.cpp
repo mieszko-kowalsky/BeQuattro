@@ -1307,7 +1307,6 @@ MainWindow::MainWindow()
 	// bisogno di una scorciatoia da tastiera dedicata.
 	BMenu* saveAsMenu = new BMenu(B_TRANSLATE("Salva con nome" B_UTF8_ELLIPSIS));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato nativo (.ascd)"), new BMessage(kMsgSaveAsAscd), kIconSave));
-	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("CSV (.csv)"), new BMessage(kMsgSaveAsCsv), kIconSave));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Excel (.xlsx)"), new BMessage(kMsgSaveAsXlsx), kIconSave));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("OpenDocument (.ods)"), new BMessage(kMsgSaveAsOds), kIconSave));
 	fileMenu->AddItem(new SubIconMenuItem(saveAsMenu, IconCatalog::Render(kIconSave)));
