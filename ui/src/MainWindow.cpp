@@ -1283,6 +1283,7 @@ MainWindow::MainWindow()
 	BMenuBar* menuBar = new BMenuBar("menu");
 	BMenu* fileMenu = new BMenu(B_TRANSLATE("File"));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo"), new BMessage(kMsgNew), kIconNew, 'N'));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet), kIconNew));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Apri" B_UTF8_ELLIPSIS), new BMessage(kMsgOpen), kIconOpen, 'O'));
 	fRecentMenu = new BMenu(B_TRANSLATE("Apri recenti"));
 	fileMenu->AddItem(new SubIconMenuItem(fRecentMenu, IconCatalog::Render(kIconOpen)));
@@ -1679,8 +1680,6 @@ MainWindow::MainWindow()
 	// "Nuovo foglio" in cima: stesso comando di kMsgNewSheet gia' nel
 	// menu Dati sopra (vedi il commento li'), ripetuto qui perche' e'
 	// dove Excel lo mette e dove l'utente lo ha cercato per primo.
-	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet), kIconNew));
-	insertMenu->AddSeparatorItem();
 	// "Grafico..." non "Grafico a barre...": la finestra che questo
 	// comando apre (ChartWindow) ha gia' un selettore che copre tutti e
 	// sette i tipi (barre/linee/torta/area/dispersione/combinato/barre
