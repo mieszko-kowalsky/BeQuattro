@@ -1071,6 +1071,8 @@ private:
 	};
 	struct UndoSnapshot {
 		range r;
+		cell selBefore;
+		cell anchorBefore;
 		std::vector<UndoCellSnapshot> cells;
 		// Trascinamento/ridimensionamento di un'immagine incorporata (vedi
 		// SaveImageUndoState): -1 vuol dire "istantanea normale di celle"

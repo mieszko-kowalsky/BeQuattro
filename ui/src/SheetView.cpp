@@ -2211,6 +2211,8 @@ SheetView::UndoSnapshot SheetView::CaptureSnapshot(range r) const
 {
 	UndoSnapshot snap;
 	snap.r = r;
+	snap.selBefore = fSelection;
+	snap.anchorBefore = fAnchor;
 
 	CCellIterator iter(fDoc, &r);
 	cell c;
@@ -2765,8 +2767,8 @@ void SheetView::Undo()
 	fRedoStack.push_back(CaptureSnapshot(toRestore.r));
 	ApplySnapshot(toRestore);
 
-	SetSelection(toRestore.r.TopLeft());
-	ExtendSelection(toRestore.r.BotRight());
+	SetSelection(toRestore.anchorBefore);
+	ExtendSelection(toRestore.selBefore);
 	Invalidate(CellRect(toRestore.r.TopLeft()) | CellRect(toRestore.r.BotRight()));
 	NotifySelectionChanged();
 	NotifyDocumentChanged();
@@ -2898,8 +2900,8 @@ void SheetView::Redo()
 	fUndoStack.push_back(CaptureSnapshot(toRestore.r));
 	ApplySnapshot(toRestore);
 
-	SetSelection(toRestore.r.TopLeft());
-	ExtendSelection(toRestore.r.BotRight());
+	SetSelection(toRestore.anchorBefore);
+	ExtendSelection(toRestore.selBefore);
 	Invalidate(CellRect(toRestore.r.TopLeft()) | CellRect(toRestore.r.BotRight()));
 	NotifySelectionChanged();
 	NotifyDocumentChanged();
