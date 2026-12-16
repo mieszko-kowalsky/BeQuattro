@@ -1028,6 +1028,10 @@ static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* font
 			// al file. SetFlat() da sola e' pubblica (Button.h) e basta a
 			// ottenere lo stesso stile visivo senza la classe intera.
 			button->SetFlat(true);
+			if (def.message == kMsgToggleBold || def.message == kMsgToggleItalic || def.message == kMsgToggleUnderline
+				|| def.message == kMsgSetAlignment || def.message == kMsgSetVerticalAlignment
+				|| def.message == kMsgToggleWrapText || def.message == kMsgSetFormat)
+				button->SetBehavior(BButton::B_TOGGLE_BEHAVIOR);
 
 			if (def.icon != NULL)
 			{
@@ -5037,6 +5041,7 @@ void MainWindow::ToggleBold()
 
 	ApplyFontToRange(fDoc, fSheetView->SelectionRange(), family, newStyle, size, color);
 	fSheetView->Invalidate();
+	UpdateFontFields(fSheetView->Selection());
 	MarkModified();
 }
 
@@ -5074,6 +5079,7 @@ void MainWindow::ToggleItalic()
 
 	ApplyFontToRange(fDoc, fSheetView->SelectionRange(), family, newStyle, size, color);
 	fSheetView->Invalidate();
+	UpdateFontFields(fSheetView->Selection());
 	MarkModified();
 }
 
@@ -5096,6 +5102,7 @@ void MainWindow::SetAlignment(char alignment)
 			fDoc->SetCellStyle(c, cs);
 		}
 	fSheetView->Invalidate();
+	UpdateFontFields(fSheetView->Selection());
 	MarkModified();
 }
 
@@ -5118,6 +5125,7 @@ void MainWindow::SetVerticalAlignment(char alignment)
 			fDoc->SetCellStyle(c, cs);
 		}
 	fSheetView->Invalidate();
+	UpdateFontFields(fSheetView->Selection());
 	MarkModified();
 }
 
@@ -5351,6 +5359,7 @@ void MainWindow::ToggleUnderline()
 			fDoc->SetCellStyle(c, cs);
 		}
 	fSheetView->Invalidate();
+	UpdateFontFields(fSheetView->Selection());
 	MarkModified();
 }
 
@@ -5386,6 +5395,7 @@ void MainWindow::ToggleWrapText()
 		}
 	fSheetView->RecalculateWrappedRowHeights();
 	fSheetView->Invalidate();
+	UpdateFontFields(fSheetView->Selection());
 	MarkModified();
 }
 
@@ -5489,6 +5499,25 @@ void MainWindow::UpdateFontFields(cell c)
 			break;
 		}
 	}
+	BString styStr(style);
+	bool isBold = styStr.IFindFirst("Bold") >= 0;
+	bool isItalic = styStr.IFindFirst("Italic") >= 0;
+	int fmtKind = cs.fFormat & 0x000F;
+	auto setBtn = [&](const char* nm, bool on) {
+		if (BButton* b = dynamic_cast<BButton*>(FindView(nm))) b->SetValue(on ? B_CONTROL_ON : B_CONTROL_OFF);
+	};
+	setBtn("toolBold", isBold);
+	setBtn("toolItalic", isItalic);
+	setBtn("toolUnderline", cs.fUnderline);
+	setBtn("toolWrapText", cs.fWrapText);
+	setBtn("toolAlignLeft", cs.fAlignment == eAlignLeft);
+	setBtn("toolAlignCenter", cs.fAlignment == eAlignCenter);
+	setBtn("toolAlignRight", cs.fAlignment == eAlignRight);
+	setBtn("toolAlignTop", cs.fVerticalAlignment == eVAlignTop);
+	setBtn("toolAlignMiddle", cs.fVerticalAlignment == eVAlignMiddle);
+	setBtn("toolAlignBottom", cs.fVerticalAlignment == eVAlignBottom);
+	setBtn("toolCurrency", fmtKind == eCurrency);
+	setBtn("toolPercent", fmtKind == ePercent);
 }
 
 // Rimuove dall'elenco gli intervalli uniti che si sovrappongono a
@@ -7710,6 +7739,7 @@ void MainWindow::SetCellFormat(int32 format)
 			fDoc->SetCellStyle(c, cs);
 		}
 	fSheetView->Invalidate();
+	UpdateFontFields(fSheetView->Selection());
 	MarkModified();
 }
 
