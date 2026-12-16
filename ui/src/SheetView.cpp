@@ -597,6 +597,10 @@ void SheetView::ScrollTo(BPoint where)
 	// stessa soluzione: senza queste invalidazioni esplicite il blit
 	// automatico di ScrollTo() le sposterebbe via come fantasmi
 	// invece di lasciarle ferme.
+	if (fFrozenRows > 0 || fFrozenCols > 0)
+	{
+		Invalidate(Bounds());
+	}
 	if (fFrozenRows > 0)
 	{
 		float frozenH = fRowOffsets[fFrozenRows];
@@ -1394,6 +1398,10 @@ void SheetView::ShowColumnHeaderContextMenu(int clickedCol, BPoint screenAnchor)
 	BMenuItem* grpCol = new CtxIconItem(B_TRANSLATE("Raggruppa colonne"), NULL, kIconInsertCol);
 	BMenuItem* ugrpCol = new CtxIconItem(B_TRANSLATE("Separa colonne"), NULL, kIconDelete);
 	menu.AddItem(grpCol); menu.AddItem(ugrpCol);
+	menu.AddSeparatorItem();
+	BMenuItem* frzFirstCol = new CtxIconItem(B_TRANSLATE("Blocca prima colonna"), NULL, kIconFreeze);
+	frzFirstCol->SetMarked(fFrozenCols == 1);
+	menu.AddItem(frzFirstCol);
 
 	ConvertToScreen(&screenAnchor);
 	BMenuItem* chosen = menu.Go(screenAnchor, false, false, false);
@@ -1411,6 +1419,7 @@ void SheetView::ShowColumnHeaderContextMenu(int clickedCol, BPoint screenAnchor)
 	else if (chosen == unhideCol) UnhideColumnsAroundSelection();
 	else if (chosen == grpCol) GroupSelectedColumns();
 	else if (chosen == ugrpCol) UngroupSelectedColumns();
+	else if (chosen == frzFirstCol) { SetFreezePanes(fFrozenRows, fFrozenCols == 1 ? 0 : 1); if (Window()) Window()->PostMessage('syfr'); }
 }
 
 void SheetView::ShowRowHeaderContextMenu(int clickedRow, BPoint screenAnchor)
@@ -1438,6 +1447,10 @@ void SheetView::ShowRowHeaderContextMenu(int clickedRow, BPoint screenAnchor)
 	menu.AddItem(hideRow); menu.AddItem(unhideRow);
 	menu.AddSeparatorItem();
 	menu.AddItem(grpRow); menu.AddItem(ugrpRow);
+	menu.AddSeparatorItem();
+	BMenuItem* frzTopRow = new CtxIconItem(B_TRANSLATE("Blocca riga superiore"), NULL, kIconFreeze);
+	frzTopRow->SetMarked(fFrozenRows == 1);
+	menu.AddItem(frzTopRow);
 
 	ConvertToScreen(&screenAnchor);
 	BMenuItem* chosen = menu.Go(screenAnchor, false, false, false);
@@ -1455,6 +1468,7 @@ void SheetView::ShowRowHeaderContextMenu(int clickedRow, BPoint screenAnchor)
 	else if (chosen == unhideRow) UnhideRowsAroundSelection();
 	else if (chosen == grpRow) GroupSelectedRows();
 	else if (chosen == ugrpRow) UngroupSelectedRows();
+	else if (chosen == frzTopRow) { SetFreezePanes(fFrozenRows == 1 ? 0 : 1, fFrozenCols); if (Window()) Window()->PostMessage('syfr'); }
 }
 
 void SheetView::RecalculateWrappedRowHeights()
@@ -3656,6 +3670,10 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 
 	BRegion clip(clipRect);
 	ConstrainClippingRegion(&clip);
+	if (xOrigin != 0 || yOrigin != 0) {
+		SetHighColor(255, 255, 255);
+		FillRect(clipRect);
+	}
 
 	// Sfondo colorato per cella (letto dal file importato o impostato
 	// a mano -- vedi CellStyle::fLowColor), disegnato PRIMA delle righe

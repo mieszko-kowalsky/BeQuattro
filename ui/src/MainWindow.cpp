@@ -2234,7 +2234,7 @@ void MainWindow::SwitchToSheet(int index)
 	else
 		fSheetView->ClearAutoFilter();
 	fSheetView->SetFilterHiddenValues(fSheets[index].filterHiddenValues);
-	fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+	PostMessage('syfr');
 	if (fAutoFilterMenuItem)
 		fAutoFilterMenuItem->SetMarked(fSheetView->HasAutoFilter());
 	if (fProtectMenuItem)
@@ -3004,7 +3004,7 @@ void MainWindow::OpenFile(const entry_ref& ref)
 	fSheetView->SetFilterHiddenValues(fSheets[0].filterHiddenValues);
 	fSheetView->SetProtected(fSheets[0].isProtected);
 	fSheetView->SetProtectionHash(fSheets[0].protection);
-	fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+	PostMessage('syfr');
 	if (fAutoFilterMenuItem)
 		fAutoFilterMenuItem->SetMarked(fSheetView->HasAutoFilter());
 	if (fProtectMenuItem)
@@ -3351,7 +3351,7 @@ void MainWindow::HandleFileLoadResult(BMessage* message)
 	fSheetView->SetFilterHiddenValues(fSheets[0].filterHiddenValues);
 	fSheetView->SetProtected(fSheets[0].isProtected);
 	fSheetView->SetProtectionHash(fSheets[0].protection);
-	fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+	PostMessage('syfr');
 	if (fAutoFilterMenuItem)
 		fAutoFilterMenuItem->SetMarked(fSheetView->HasAutoFilter());
 	if (fProtectMenuItem)
@@ -9894,17 +9894,24 @@ void MainWindow::MessageReceived(BMessage* message)
 			ShowGoToWindow();
 			break;
 
+		case 'syfr':
+			PostMessage('syfr');
+			if (BMenuBar* mb = KeyMenuBar()) {
+				if (BMenuItem* m1 = mb->FindItem(kMsgFreezeTopRow)) m1->SetMarked(fSheetView->FrozenRows() == 1);
+				if (BMenuItem* m2 = mb->FindItem(kMsgFreezeFirstCol)) m2->SetMarked(fSheetView->FrozenCols() == 1);
+			}
+			break;
 		case kMsgToggleFreeze:
 			fSheetView->ToggleFreezePanes();
-			fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+			PostMessage('syfr');
 			break;
 		case kMsgFreezeTopRow:
-			fSheetView->SetFreezePanes(fSheetView->FrozenRows() == 1 && fSheetView->FrozenCols() == 0 ? 0 : 1, 0);
-			fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+			fSheetView->SetFreezePanes(fSheetView->FrozenRows() == 1 ? 0 : 1, fSheetView->FrozenCols());
+			PostMessage('syfr');
 			break;
 		case kMsgFreezeFirstCol:
-			fSheetView->SetFreezePanes(0, fSheetView->FrozenCols() == 1 && fSheetView->FrozenRows() == 0 ? 0 : 1);
-			fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+			fSheetView->SetFreezePanes(fSheetView->FrozenRows(), fSheetView->FrozenCols() == 1 ? 0 : 1);
+			PostMessage('syfr');
 			break;
 
 		case kMsgToggleAutoFilter:
