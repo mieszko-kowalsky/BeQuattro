@@ -4555,8 +4555,15 @@ void MainWindow::ShowGoToWindow()
 	fGoToWindow->Activate();
 }
 
+static ColorTarget sLastColorTarget = eTextColor;
+
 void MainWindow::ShowColorWindow(ColorTarget target)
 {
+	if (fColorWindow && !fColorWindow->IsHidden() && sLastColorTarget == target && fColorTargetSheetIndex < 0) {
+		fColorWindow->Hide();
+		return;
+	}
+	sLastColorTarget = target;
 	if (!fColorWindow)
 		fColorWindow = new ColorWindow(BMessenger(this));
 
