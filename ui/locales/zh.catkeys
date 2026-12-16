@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	966599911
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuattro	3711466322
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -169,8 +169,8 @@ Nessuna anteprima	PageSetupWindow		无预览
 Ricerca obiettivo	GoalSeekWindow		单变量求解
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Traccia dipendenti	MainWindow		追踪从属单元格
 Tabulazione	DataToolsWindows		Tab
+Traccia dipendenti	MainWindow		追踪从属单元格
 Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		列输入单元格引用无效。
 Statistica	FunctionWizardWindow		Statistical
@@ -609,6 +609,7 @@ Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		创建
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Blocca prima colonna	MainWindow		Freeze First Column
 Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		密码错误：无法打开文件。
 Intervallo:	NameWindow		区域：
@@ -654,6 +655,7 @@ Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow
 Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		小数点符号：
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		保存
 OK	MainWindow		确定
 Salta celle vuote	PasteSpecialWindow		Skip blanks
@@ -664,6 +666,7 @@ Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo
 Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		要记住的最近文件数：
@@ -731,6 +734,7 @@ Copia	MainWindow		复制
 Tutto (come Incolla)	PasteSpecialWindow		全部（等同于粘贴）
 Piè di pagina:	PageSetupWindow		页脚：
 Valori in centimetri	PageSetupWindow		数值以厘米为单位
+Blocca riga superiore	MainWindow		Freeze Top Row
 Specifica almeno una cella input (riga o colonna).	MainWindow		请至少指定一个输入单元格（行或列）。
 Altezza di una pagina	PageSetupWindow		调整为页高
 Generale	FormatCellsWindow		General

@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	966599911
+1	Russian	x-vnd.BeQuattro-BeQuattro	3711466322
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -169,8 +169,8 @@ Nessuna anteprima	PageSetupWindow		Нет предпросмотра
 Ricerca obiettivo	GoalSeekWindow		Подбор параметра
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Traccia dipendenti	MainWindow		Отследить зависимые ячейки
 Tabulazione	DataToolsWindows		Tab
+Traccia dipendenti	MainWindow		Отследить зависимые ячейки
 Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		Недопустимая ссылка на ячейку ввода столбца.
 Statistica	FunctionWizardWindow		Statistical
@@ -609,6 +609,7 @@ Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		Создать
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Blocca prima colonna	MainWindow		Freeze First Column
 Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		Неверный пароль: не удалось открыть файл.
 Intervallo:	NameWindow		Диапазон:
@@ -654,6 +655,7 @@ Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow
 Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		Разделитель дробной части:
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		Сохранить
 OK	MainWindow		ОК
 Salta celle vuote	PasteSpecialWindow		Skip blanks
@@ -664,6 +666,7 @@ Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo
 Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		Вертикально
 Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Запоминать последних файлов:
@@ -731,6 +734,7 @@ Copia	MainWindow		Копировать
 Tutto (come Incolla)	PasteSpecialWindow		Всё (как обычная вставка)
 Piè di pagina:	PageSetupWindow		Нижний колонтитул:
 Valori in centimetri	PageSetupWindow		Значения в сантиметрах
+Blocca riga superiore	MainWindow		Freeze Top Row
 Specifica almeno una cella input (riga o colonna).	MainWindow		Укажите хотя бы одну ячейку ввода (строку или столбец).
 Altezza di una pagina	PageSetupWindow		По высоте страницы
 Generale	FormatCellsWindow		General

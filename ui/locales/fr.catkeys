@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuattro-BeQuatro	966599911
+1	French	x-vnd.BeQuattro-BeQuattro	3711466322
 Password	PasswordWindow		Mot de passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
@@ -169,8 +169,8 @@ Nessuna anteprima	PageSetupWindow		Aucun aperçu
 Ricerca obiettivo	GoalSeekWindow		Valeur cible
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Traccia dipendenti	MainWindow		Repérer les dépendants
 Tabulazione	DataToolsWindows		Tab
+Traccia dipendenti	MainWindow		Repérer les dépendants
 Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		Référence de la cellule d'entrée colonne non valide.
 Statistica	FunctionWizardWindow		Statistical
@@ -609,6 +609,7 @@ Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		Créer
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Blocca prima colonna	MainWindow		Freeze First Column
 Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		Mot de passe incorrect : impossible d'ouvrir le fichier.
 Intervallo:	NameWindow		Plage :
@@ -654,6 +655,7 @@ Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow
 Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		Séparateur décimal :
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		Enregistrer
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Skip blanks
@@ -664,6 +666,7 @@ Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo
 Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		Vertical
 Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Fichiers récents à mémoriser :
@@ -731,6 +734,7 @@ Copia	MainWindow		Copier
 Tutto (come Incolla)	PasteSpecialWindow		Tout (comme Coller)
 Piè di pagina:	PageSetupWindow		Pied de page :
 Valori in centimetri	PageSetupWindow		Valeurs en centimètres
+Blocca riga superiore	MainWindow		Freeze Top Row
 Specifica almeno una cella input (riga o colonna).	MainWindow		Spécifiez au moins une cellule d'entrée (ligne ou colonne).
 Altezza di una pagina	PageSetupWindow		Ajuster à la hauteur de la page
 Generale	FormatCellsWindow		General

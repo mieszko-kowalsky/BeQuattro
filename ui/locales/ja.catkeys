@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	966599911
+1	Japanese	x-vnd.BeQuattro-BeQuattro	3711466322
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -169,8 +169,8 @@ Nessuna anteprima	PageSetupWindow		プレビューなし
 Ricerca obiettivo	GoalSeekWindow		ゴールシーク
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Traccia dipendenti	MainWindow		参照先のトレース
 Tabulazione	DataToolsWindows		Tab
+Traccia dipendenti	MainWindow		参照先のトレース
 Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		列の入力セルの参照が正しくありません。
 Statistica	FunctionWizardWindow		Statistical
@@ -609,6 +609,7 @@ Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		作成
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Blocca prima colonna	MainWindow		Freeze First Column
 Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		パスワードが正しくありません。ファイルを開けませんでした。
 Intervallo:	NameWindow		範囲:
@@ -654,6 +655,7 @@ Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow
 Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		小数点の記号:
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		保存
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Skip blanks
@@ -664,6 +666,7 @@ Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo
 Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		垂直
 Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		記憶する最近使ったファイルの数:
@@ -731,6 +734,7 @@ Copia	MainWindow		コピー
 Tutto (come Incolla)	PasteSpecialWindow		すべて (貼り付けと同じ)
 Piè di pagina:	PageSetupWindow		フッター:
 Valori in centimetri	PageSetupWindow		単位: センチメートル
+Blocca riga superiore	MainWindow		Freeze Top Row
 Specifica almeno una cella input (riga o colonna).	MainWindow		行または列の入力セルを少なくとも 1 つ指定してください。
 Altezza di una pagina	PageSetupWindow		ページの高さに合わせる
 Generale	FormatCellsWindow		General

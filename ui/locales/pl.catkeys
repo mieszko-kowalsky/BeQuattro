@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	966599911
+1	Polish	x-vnd.BeQuattro-BeQuattro	3711466322
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -169,8 +169,8 @@ Nessuna anteprima	PageSetupWindow		Brak podglądu
 Ricerca obiettivo	GoalSeekWindow		Szukaj wyniku
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Separator:
-Traccia dipendenti	MainWindow		Śledź zależności
 Tabulazione	DataToolsWindows		Tabulator
+Traccia dipendenti	MainWindow		Śledź zależności
 Superiore	FormatCellsWindow		Górna
 Riferimento della cella input colonna non valido.	MainWindow		Nieprawidłowe odwołanie do kolumnowej komórki wejściowej.
 Statistica	FunctionWizardWindow		Statystyczne
@@ -609,6 +609,7 @@ Mostra righe nascoste	SheetView		Odkryj wiersze
 Crea	WhatIfWindow		Utwórz
 Applica	SubtotalsWindow		Zastosuj
 Nessun bordo	FormatCellsWindow		Brak obramowania
+Blocca prima colonna	MainWindow		Zablokuj pierwszą kolumnę
 Accent6	NamedStyleWindow		Akcent 6
 Password errata: impossibile aprire il file.	MainWindow		Nieprawidłowe hasło: nie można otworzyć pliku.
 Intervallo:	NameWindow		Zakres:
@@ -654,6 +655,7 @@ Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow
 Orientamento	PageSetupWindow		Orientacja strony
 Rileva numeri e date	CsvImportWindow		Rozpoznawaj liczby i daty
 Separatore decimale:	PreferencesWindow		Separator dziesiętny:
+Blocca riquadri alla selezione	MainWindow		Zablokuj okienka przy zaznaczeniu
 Salva	CommentWindow		Zapisz
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Pomiń puste komórki
@@ -664,6 +666,7 @@ Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork Atomo123
 Separa righe	MainWindow		Rozgrupuj wiersze
 Verticale	PageSetupWindow		Pionowo
 Generale	PreferencesWindow		Ogólne
+Analisi e automazione	MainWindow		Analiza i automatyzacja
 Ordina Z → A	AutoFilterWindow		Sortuj od Z do A
 Spazio ( )	DataToolsWindows		Spacja ( )
 File recenti da ricordare:	PreferencesWindow		Liczba zapamiętywanych ostatnich plików:
@@ -731,6 +734,7 @@ Copia	MainWindow		Kopiuj
 Tutto (come Incolla)	PasteSpecialWindow		Wszystko (jak Wklej)
 Piè di pagina:	PageSetupWindow		Stopka:
 Valori in centimetri	PageSetupWindow		Wartości w centymetrach
+Blocca riga superiore	MainWindow		Zablokuj górny wiersz
 Specifica almeno una cella input (riga o colonna).	MainWindow		Określ co najmniej jedną komórkę wejściową (wierszową lub kolumnową).
 Altezza di una pagina	PageSetupWindow		Dopasuj do wysokości jednej strony
 Generale	FormatCellsWindow		Ogólny

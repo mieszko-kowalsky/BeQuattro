@@ -4443,6 +4443,18 @@ void SheetView::Draw(BRect updateRect)
 			bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + frozenW - 1, bounds.bottom);
 		DrawCellBand(band, 1, fFrozenCols, firstRow, lastRow, bounds.left, 0);
 	}
+	if (fFrozenRows > 0) {
+		float fy = bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + frozenH - 1;
+		SetHighColor(45, 95, 180); SetPenSize(2.0f);
+		StrokeLine(BPoint(bounds.left, fy), BPoint(bounds.right, fy));
+		SetPenSize(1.0f);
+	}
+	if (fFrozenCols > 0) {
+		float fx = bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + frozenW - 1;
+		SetHighColor(45, 95, 180); SetPenSize(2.0f);
+		StrokeLine(BPoint(fx, bounds.top), BPoint(fx, bounds.bottom));
+		SetPenSize(1.0f);
+	}
 	if (fFrozenRows > 0 && fFrozenCols > 0)
 	{
 		// Angolo (righe E colonne congelate): ferma su entrambi gli

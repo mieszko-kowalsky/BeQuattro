@@ -306,6 +306,8 @@ static const uint32 kMsgShowPasteSpecial = 'shps';
 static const uint32 kMsgPasteCsvClipboard = 'pscv';
 static const uint32 kMsgShowGoTo = 'shgt';
 static const uint32 kMsgToggleFreeze = 'frzp';
+static const uint32 kMsgFreezeTopRow = 'frzr';
+static const uint32 kMsgFreezeFirstCol = 'frzc';
 static const uint32 kMsgToggleProtectSheet = 'prsh';
 static const uint32 kMsgLockSelection = 'lcks';
 static const uint32 kMsgUnlockSelection = 'ulks';
@@ -1549,105 +1551,44 @@ MainWindow::MainWindow()
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Convalida dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowValidationWindow), kIconValidate));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Rimuovi duplicati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowRemoveDuplicates), kIconDelete));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Testo in colonne" B_UTF8_ELLIPSIS), new BMessage(kMsgShowTextToColumns), kIconInsertCol));
-	// Tabella dati (Tier 4, What-if Data Tables a una/due variabili):
-	// stesso posto della scheda "Dati" di Excel ("Analisi di
-	// simulazione > Tabella dati") -- vedi MainWindow::
-	// ApplyWhatIfDataTable.
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Tabella dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowWhatIfWindow), kIconTable));
-	// Gestione scenari (Tier 4, l'altra meta' di "Tabella dati" -- vedi
-	// ROADMAP.md e Scenario.h): stesso posto della scheda "Dati" di
-	// Excel ("Analisi di simulazione > Gestione scenari") -- vedi
-	// MainWindow::HandleDefineScenario/HandleDeleteScenario/
-	// HandleShowScenario.
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Gestione scenari" B_UTF8_ELLIPSIS), new BMessage(kMsgShowScenarioWindow), kIconNamedRange));
-	// Ricerca obiettivo (Tier 3, "Path to full Excel parity" -- Goal
-	// Seek): stesso posto della scheda "Dati" di Excel ("Analisi di
-	// simulazione > Ricerca obiettivo") -- vedi MainWindow::
-	// ApplyGoalSeek/HandleGoalSeekRequest.
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ricerca obiettivo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowGoalSeekWindow), kIconGoTo));
-	// Esegui macro (v4.0 "Scripting", Fase 4 -- UI dell'interprete VBA):
-	// sempre disponibile, il controllo vero (il documento ha davvero
-	// macro? l'utente le ha abilitate per questa sessione?) avviene al
-	// clic, in MainWindow::ShowMacroListWindow, non qui.
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esegui macro" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroWindow), kIconAutoSum));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Editor macro VBA" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroEditor), kIconComment));
-	dataMenu->AddSeparatorItem();
-	// Filtro automatico (revisione dei menu: prima non esisteva NESSUN
-	// comando per attivarlo su un foglio nativo/nuovo -- SetAutoFilter
-	// veniva chiamato solo dall'importazione XLSX, vedi ParseSheet in
-	// XlsxTranslator.cpp. Bloccava anche gli Slicer su un foglio non
-	// importato, dato che uno slicer richiede un AutoFilter gia' attivo
-	// sul foglio -- vedi HandleInsertSlicer). Si applica alla riga in
-	// cima alla selezione corrente (l'intestazione), stesso principio di
-	// "Blocca riquadri"/fFreezeMenuItem sopra: un interruttore con segno
-	// di spunta, sincronizzato a ogni cambio di foglio.
 	fAutoFilterMenuItem = new IconMenuItem(B_TRANSLATE("Filtro automatico"), new BMessage(kMsgToggleAutoFilter), kIconFind);
 	dataMenu->AddItem(fAutoFilterMenuItem);
-	dataMenu->AddSeparatorItem();
-	// Stile tabella con nome (Tier 4 "named table styles", vedi
-	// TableStyles.h): si applica alla tabella strutturata che contiene la
-	// cella attiva (MainWindow::ApplyTableStyleToSelection cerca in
-	// CContainer::GetTables()), non serve selezionare l'intero
-	// intervallo dati come per Colore sfondo/Convalida dati sopra --
-	// coerente con come Excel applica uno stile tabella dalla scheda
-	// "Progettazione tabella" cliccando ovunque dentro la tabella.
 	{
 		BMenu* tableStyleMenu = new BMenu(B_TRANSLATE("Stile tabella"));
-		BMessage* noneMsg = new BMessage(kMsgSetTableStyle);
-		noneMsg->AddInt32("style", -1);
+		BMessage* noneMsg = new BMessage(kMsgSetTableStyle); noneMsg->AddInt32("style", -1);
 		tableStyleMenu->AddItem(new BMenuItem(B_TRANSLATE("Nessuno"), noneMsg));
 		tableStyleMenu->AddSeparatorItem();
-		for (int i = 0; i < kTableStyleCount; i++)
-		{
-			BMessage* styleMsg = new BMessage(kMsgSetTableStyle);
-			styleMsg->AddInt32("style", i);
+		for (int i = 0; i < kTableStyleCount; i++) {
+			BMessage* styleMsg = new BMessage(kMsgSetTableStyle); styleMsg->AddInt32("style", i);
 			tableStyleMenu->AddItem(new BMenuItem(kTableStyles[i].name, styleMsg));
 		}
 		dataMenu->AddItem(new SubIconMenuItem(tableStyleMenu, IconCatalog::Render(kIconTable)));
 	}
+	{
+		BMenu* advMenu = new BMenu(B_TRANSLATE("Analisi e automazione"));
+		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Tabella dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowWhatIfWindow), kIconTable));
+		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Gestione scenari" B_UTF8_ELLIPSIS), new BMessage(kMsgShowScenarioWindow), kIconNamedRange));
+		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ricerca obiettivo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowGoalSeekWindow), kIconGoTo));
+		advMenu->AddSeparatorItem();
+		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esegui macro" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroWindow), kIconAutoSum));
+		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Editor macro VBA" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroEditor), kIconComment));
+		dataMenu->AddItem(new SubIconMenuItem(advMenu, IconCatalog::Render(kIconAutoSum)));
+	}
 	dataMenu->AddSeparatorItem();
-	// Il numero di righe/colonne e il punto vengono dalla selezione
-	// corrente (SheetView::SelectionRange()), non da una selezione di
-	// intestazione -- BeQuattro non ha ancora un modo per selezionare
-	// un'intera riga/colonna cliccando l'intestazione. Quattro voci
-	// separate ed esplicite invece dell'unico comando "Inserisci"/
-	// "Elimina" di Sum-It storico (che inferiva riga o colonna dal
-	// fatto che la selezione coprisse un'intera riga/colonna): senza
-	// quel gesto sarebbe ambiguo qui.
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci riga"), new BMessage(kMsgInsertRows), kIconInsertRow));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci colonna"), new BMessage(kMsgInsertColumns), kIconInsertCol));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina riga"), new BMessage(kMsgDeleteRows), kIconDelete));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina colonna"), new BMessage(kMsgDeleteColumns), kIconDelete));
 	dataMenu->AddSeparatorItem();
-	// Elimina/Rinomina foglio non compaiono qui apposta: si scelgono
-	// col tasto destro sulla scheda del foglio (SheetTabView), dove il
-	// foglio bersaglio e' scelto dal clic stesso -- un elenco/indice da
-	// scegliere qui sarebbe ridondante e piu' scomodo. "Nuovo foglio"
-	// invece non ha un bersaglio da scegliere (aggiunge sempre in
-	// coda), quindi qui nel menu ha senso quanto la maniglia "+" di
-	// Excel/LibreOffice Calc dopo l'ultima scheda -- non implementata
-	// per restare nello scope di questo punto della Fase 13. Ripetuta
-	// anche nel menu Inserisci sotto (bug segnalato dall'utente: "su
-	// insert non posso inserire un nuovo foglio" -- in Excel "Inserisci
-	// foglio" vive li', non insieme a riga/colonna): stesso
-	// kMsgNewSheet, nessuna logica duplicata.
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet), kIconNew));
+	{
+		BMenu* freezeSub = new BMenu(B_TRANSLATE("Blocca riquadri"));
+		fFreezeMenuItem = new IconMenuItem(B_TRANSLATE("Blocca riquadri alla selezione"), new BMessage(kMsgToggleFreeze), kIconFreeze);
+		freezeSub->AddItem(fFreezeMenuItem);
+		freezeSub->AddItem(new IconMenuItem(B_TRANSLATE("Blocca riga superiore"), new BMessage(kMsgFreezeTopRow), kIconFreeze));
+		freezeSub->AddItem(new IconMenuItem(B_TRANSLATE("Blocca prima colonna"), new BMessage(kMsgFreezeFirstCol), kIconFreeze));
+		dataMenu->AddItem(new SubIconMenuItem(freezeSub, IconCatalog::Render(kIconFreeze)));
+	}
 	dataMenu->AddSeparatorItem();
-	// Blocca tutto cio' che sta sopra/a sinistra della cella attiva
-	// (come Excel): voce con segno di spunta, sincronizzato a ogni
-	// attivazione/cambio foglio -- vedi SheetView::ToggleFreezePanes.
-	fFreezeMenuItem = new IconMenuItem(B_TRANSLATE("Blocca riquadri"), new BMessage(kMsgToggleFreeze), kIconFreeze);
-	dataMenu->AddItem(fFreezeMenuItem);
-	dataMenu->AddSeparatorItem();
-	// Protezione foglio (Fase 32): voce con segno di spunta, stesso
-	// principio di fFreezeMenuItem sopra -- sincronizzata a ogni
-	// attivazione/cambio foglio (vedi SwitchToSheet). Le celle
-	// bloccate/sbloccate sono un attributo separato per cella
-	// (CellStyle::fLocked, tutte bloccate di default): questi due
-	// comandi scelgono ESPLICITAMENTE blocca/sblocca sulla selezione
-	// corrente invece di un'unica voce "a interruttore" (una selezione
-	// mista bloccata+sbloccata non avrebbe uno stato singolo da
-	// invertire).
 	fProtectMenuItem = new IconMenuItem(B_TRANSLATE("Proteggi foglio"), new BMessage(kMsgToggleProtectSheet), kIconValidate);
 	dataMenu->AddItem(fProtectMenuItem);
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Blocca celle selezionate"), new BMessage(kMsgLockSelection), kIconFreeze));
@@ -9955,6 +9896,14 @@ void MainWindow::MessageReceived(BMessage* message)
 
 		case kMsgToggleFreeze:
 			fSheetView->ToggleFreezePanes();
+			fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+			break;
+		case kMsgFreezeTopRow:
+			fSheetView->SetFreezePanes(fSheetView->FrozenRows() == 1 && fSheetView->FrozenCols() == 0 ? 0 : 1, 0);
+			fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
+			break;
+		case kMsgFreezeFirstCol:
+			fSheetView->SetFreezePanes(0, fSheetView->FrozenCols() == 1 && fSheetView->FrozenRows() == 0 ? 0 : 1);
 			fFreezeMenuItem->SetMarked(fSheetView->HasFreezePanes());
 			break;
 

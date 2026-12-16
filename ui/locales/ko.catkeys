@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	966599911
+1	Korean	x-vnd.BeQuattro-BeQuattro	3711466322
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -169,8 +169,8 @@ Nessuna anteprima	PageSetupWindow		미리 보기 없음
 Ricerca obiettivo	GoalSeekWindow		목표값 찾기
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Traccia dipendenti	MainWindow		참조하는 셀 추적
 Tabulazione	DataToolsWindows		Tab
+Traccia dipendenti	MainWindow		참조하는 셀 추적
 Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		열 입력 셀 참조가 올바르지 않습니다.
 Statistica	FunctionWizardWindow		Statistical
@@ -609,6 +609,7 @@ Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		만들기
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Blocca prima colonna	MainWindow		Freeze First Column
 Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		비밀번호가 올바르지 않습니다. 파일을 열 수 없습니다.
 Intervallo:	NameWindow		범위:
@@ -654,6 +655,7 @@ Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow
 Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		소수점 기호:
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		저장
 OK	MainWindow		확인
 Salta celle vuote	PasteSpecialWindow		Skip blanks
@@ -664,6 +666,7 @@ Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo
 Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		세로
 Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		기억할 최근 파일 수:
@@ -731,6 +734,7 @@ Copia	MainWindow		복사
 Tutto (come Incolla)	PasteSpecialWindow		모두(붙여넣기와 동일)
 Piè di pagina:	PageSetupWindow		바닥글:
 Valori in centimetri	PageSetupWindow		센티미터 단위
+Blocca riga superiore	MainWindow		Freeze Top Row
 Specifica almeno una cella input (riga o colonna).	MainWindow		행 또는 열 입력 셀을 하나 이상 지정하세요.
 Altezza di una pagina	PageSetupWindow		페이지 높이에 맞추기
 Generale	FormatCellsWindow		General

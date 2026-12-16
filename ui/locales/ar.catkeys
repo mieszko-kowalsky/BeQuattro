@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	966599911
+1	Arabic	x-vnd.BeQuattro-BeQuattro	3711466322
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -169,8 +169,8 @@ Nessuna anteprima	PageSetupWindow		لا توجد معاينة
 Ricerca obiettivo	GoalSeekWindow		الوصول إلى الهدف
 Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Traccia dipendenti	MainWindow		تتبع التابعات
 Tabulazione	DataToolsWindows		Tab
+Traccia dipendenti	MainWindow		تتبع التابعات
 Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		مرجع خلية إدخال العمود غير صالح.
 Statistica	FunctionWizardWindow		Statistical
@@ -609,6 +609,7 @@ Mostra righe nascoste	SheetView		Unhide Rows
 Crea	WhatIfWindow		إنشاء
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Blocca prima colonna	MainWindow		Freeze First Column
 Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		كلمة مرور خاطئة: تعذر فتح الملف.
 Intervallo:	NameWindow		النطاق:
@@ -654,6 +655,7 @@ Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow
 Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Separatore decimale:	PreferencesWindow		الفاصلة العشرية:
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		حفظ
 OK	MainWindow		موافق
 Salta celle vuote	PasteSpecialWindow		Skip blanks
@@ -664,6 +666,7 @@ Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo
 Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		رأسي
 Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		عدد الملفات الأخيرة المراد تذكرها:
@@ -731,6 +734,7 @@ Copia	MainWindow		نسخ
 Tutto (come Incolla)	PasteSpecialWindow		الكل (مثل اللصق)
 Piè di pagina:	PageSetupWindow		التذييل:
 Valori in centimetri	PageSetupWindow		القيم بالسنتيمتر
+Blocca riga superiore	MainWindow		Freeze Top Row
 Specifica almeno una cella input (riga o colonna).	MainWindow		حدد خلية إدخال واحدة على الأقل (صف أو عمود).
 Altezza di una pagina	PageSetupWindow		ارتفاع صفحة واحدة
 Generale	FormatCellsWindow		General
