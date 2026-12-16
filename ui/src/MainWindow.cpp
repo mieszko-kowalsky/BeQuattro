@@ -1437,9 +1437,6 @@ MainWindow::MainWindow()
 		// Bordo cella (Fase 13): lati/spessore/colore insieme, con
 		// anteprima -- vedi BorderWindow.h. Le voci sotto (un lato/aspetto
 		// alla volta) restano come scorciatoie rapide, non sostituite.
-		borderMenu->AddItem(new BMenuItem(B_TRANSLATE("Bordo cella" B_UTF8_ELLIPSIS),
-			new BMessage(kMsgShowBorderWindow)));
-		borderMenu->AddSeparatorItem();
 		// Bordi di cella (Fase 11): un lato alla volta, come Grassetto/
 		// Corsivo sopra -- vedi MainWindow::ToggleBorder ("side" nello
 		// stesso ordine di CellStyle::fTBorderColor/fLBorderColor/
