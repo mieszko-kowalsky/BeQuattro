@@ -1045,6 +1045,15 @@ private:
 	// nuovi valori se il trascinamento supera davvero il bordo della
 	// selezione di partenza.
 	bool fAutoFilling;
+	bool fDraggingRange;
+	int fReorderingCol;
+	int fReorderTargetCol;
+	int fReorderingRow;
+	int fReorderTargetRow;
+	range fDragSourceRange;
+	range fDragTargetRange;
+	cell fDragGrabOffset;
+	bool SelectionBorderContains(BPoint where) const;
 	range fAutoFillSourceRange;
 	range fAutoFillPreviewRange;
 	BPoint fAutoFillDragStart;
@@ -1080,6 +1089,8 @@ private:
 		cell selBefore;
 		cell anchorBefore;
 		std::vector<UndoCellSnapshot> cells;
+		std::vector<float> colWidthsBefore;
+		std::vector<float> rowHeightsBefore;
 		// Trascinamento/ridimensionamento di un'immagine incorporata (vedi
 		// SaveImageUndoState): -1 vuol dire "istantanea normale di celle"
 		// come sopra (r/cells), un indice >= 0 vuol dire invece "solo

@@ -84,6 +84,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Built-in multi-sheet OpenDocument (`.ods`) as primary format (`OdsBookIO`):** Made multi-sheet `.ods` the default save/load format directly inside BeQuattro (preserving all sheets, formulas, cell styles, colors, borders, and column widths without external translators), while retaining full `.ascd` compatibility.
 
+* **Cell range Drag & Drop (`Move` & `Ctrl+Drag Copy`):** Grab any edge of the active selection border to move cells (or hold `Ctrl` to copy them) across the grid with live green target preview and full `Ctrl+Z` Undo support.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

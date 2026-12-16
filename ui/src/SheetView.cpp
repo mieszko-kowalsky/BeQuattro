@@ -455,6 +455,12 @@ SheetView::SheetView(CContainer* doc)
 	fRowHeaderView(NULL),
 	fZoom(1.0f),
 	fAutoFilling(false),
+	fDraggingRange(false),
+	fReorderingCol(0),
+	fReorderTargetCol(0),
+	fReorderingRow(0),
+	fReorderTargetRow(0),
+	fDragGrabOffset(0, 0),
 	fCharts(NULL),
 	fDraggingChartIndex(-1),
 	fResizingChartIndex(-1),
@@ -2282,6 +2288,8 @@ SheetView::UndoSnapshot SheetView::CaptureSnapshot(range r) const
 	snap.r = r;
 	snap.selBefore = fSelection;
 	snap.anchorBefore = fAnchor;
+	snap.colWidthsBefore = fColWidths;
+	snap.rowHeightsBefore = fRowHeights;
 
 	CCellIterator iter(fDoc, &r);
 	cell c;
@@ -2640,6 +2648,14 @@ void SheetView::ApplySnapshot(const UndoSnapshot& snap)
 		fDoc->SetCellStyle(c, style);
 	}
 
+	if (!snap.colWidthsBefore.empty() && snap.colWidthsBefore.size() == fColWidths.size()) {
+		fColWidths = snap.colWidthsBefore; RebuildColumnOffsets();
+		if (fColHeaderView) fColHeaderView->Invalidate();
+	}
+	if (!snap.rowHeightsBefore.empty() && snap.rowHeightsBefore.size() == fRowHeights.size()) {
+		fRowHeights = snap.rowHeightsBefore; RebuildRowOffsets();
+		if (fRowHeaderView) fRowHeaderView->Invalidate();
+	}
 	RecalculateOwningWorkbook(snap.r);
 }
 
@@ -4233,6 +4249,19 @@ void SheetView::SlicerButtonRects(const SlicerObject& obj, std::vector<BRect>* o
 // ma sull'angolo in basso a destra della selezione corrente (lo stesso
 // "selOuter" gia' calcolato da Draw() per il riquadro blu di selezione,
 // vedi SelectionRange/PinnedCellRect).
+bool SheetView::SelectionBorderContains(BPoint where) const
+{
+	range selRange = SelectionRange();
+	BRect r = PinnedCellRect(selRange.TopLeft()) | PinnedCellRect(selRange.BotRight());
+	if (selRange.left == selRange.right && selRange.top == selRange.bottom)
+		r = ActiveCellRect(fSelection);
+	if (FillHandleRect().Contains(where))
+		return false;
+	BRect outer = r.InsetByCopy(-3.0f, -3.0f);
+	BRect inner = r.InsetByCopy(3.0f, 3.0f);
+	return outer.Contains(where) && !inner.Contains(where);
+}
+
 BRect SheetView::FillHandleRect() const
 {
 	range selRange = SelectionRange();
@@ -4518,6 +4547,92 @@ void SheetView::Draw(BRect updateRect)
 	// alterna HighColor/LowColor pixel per pixel -- lo standard BeOS/
 	// Haiku per un bordo "in corso di trascinamento") sull'intervallo su
 	// cui MouseUp scrivera' i nuovi valori se il rilascio avviene qui.
+	if (fReorderingCol > 0 && fReorderTargetCol >= 1)
+	{
+		float gx = (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fColOffsets[fReorderTargetCol - 1];
+		SetHighColor(225, 40, 40);
+		SetPenSize(3.0f);
+		StrokeLine(BPoint(gx, Bounds().top), BPoint(gx, Bounds().bottom));
+		SetPenSize(1.0f);
+	}
+	if (fReorderingRow > 0 && fReorderTargetRow >= 1)
+	{
+		float gy = (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + fRowOffsets[fReorderTargetRow - 1];
+		SetHighColor(225, 40, 40);
+		SetPenSize(3.0f);
+		StrokeLine(BPoint(Bounds().left, gy), BPoint(Bounds().right, gy));
+		SetPenSize(1.0f);
+	}
+	if (fDraggingRange)
+	{
+		BRect dstRect = PinnedCellRect(fDragTargetRange.TopLeft())
+			| PinnedCellRect(fDragTargetRange.BotRight());
+		SetDrawingMode(B_OP_ALPHA);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
+		SetHighColor(40, 165, 95, 45);
+		FillRect(dstRect);
+		SetDrawingMode(B_OP_COPY);
+		SetHighColor(30, 145, 75);
+		SetPenSize(2.0f);
+		StrokeRect(dstRect);
+		SetPenSize(1.0f);
+	}
+	if (fDraggingRange)
+	{
+		BRect dstRect = PinnedCellRect(fDragTargetRange.TopLeft())
+			| PinnedCellRect(fDragTargetRange.BotRight());
+		SetDrawingMode(B_OP_ALPHA);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
+		SetHighColor(40, 165, 95, 45);
+		FillRect(dstRect);
+		SetDrawingMode(B_OP_COPY);
+		SetHighColor(30, 145, 75);
+		SetPenSize(2.0f);
+		StrokeRect(dstRect);
+		SetPenSize(1.0f);
+	}
+	if (fDraggingRange)
+	{
+		fDraggingRange = false;
+		range src = fDragSourceRange, dst = fDragTargetRange;
+		bool copyMode = (modifiers() & B_CONTROL_KEY) != 0;
+		if (fDoc && !(src.left == dst.left && src.top == dst.top))
+		{
+			range affected = UnionRange(src, dst);
+			if (GuardProtectedEdit(copyMode ? dst : affected))
+			{
+				SaveUndoState(copyMode ? dst : affected);
+				int nRows = src.bottom - src.top + 1, nCols = src.right - src.left + 1;
+				struct DragCell { bool hasF; std::string form; Value val; CellStyle style; std::string link; };
+				std::vector<std::vector<DragCell> > buf(nRows, std::vector<DragCell>(nCols));
+				for (int r = 0; r < nRows; r++) {
+					for (int c = 0; c < nCols; c++) {
+						cell sc(src.left + c, src.top + r);
+						buf[r][c].hasF = (fDoc->GetCellFormula(sc) != NULL);
+						if (buf[r][c].hasF) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); buf[r][c].form = std::string("=") + fb; }
+						else fDoc->GetValue(sc, buf[r][c].val);
+						fDoc->GetCellStyle(sc, buf[r][c].style);
+						buf[r][c].link = fDoc->GetHyperlink(sc);
+						if (!copyMode) { fDoc->DisposeCell(sc); fDoc->SetHyperlink(sc, ""); }
+					}
+				}
+				for (int r = 0; r < nRows; r++) {
+					for (int c = 0; c < nCols; c++) {
+						cell dc(dst.left + c, dst.top + r);
+						if (buf[r][c].hasF) { try { TryToParseString(buf[r][c].form.c_str(), dc, fDoc, true); } catch (...) {} }
+						else if (buf[r][c].val.fType == eNoData) fDoc->DisposeCell(dc);
+						else fDoc->NewCell(dc, buf[r][c].val, NULL);
+						fDoc->SetCellStyle(dc, buf[r][c].style);
+						if (!buf[r][c].link.empty()) fDoc->SetHyperlink(dc, buf[r][c].link);
+					}
+				}
+				RecalculateOwningWorkbook(affected);
+				SetSelection(dst.TopLeft()); ExtendSelection(dst.BotRight());
+				NotifySelectionChanged(); NotifyDocumentChanged();
+			}
+		}
+		Invalidate();
+	}
 	if (fAutoFilling)
 	{
 		BRect previewRect = PinnedCellRect(fAutoFillPreviewRange.TopLeft())
@@ -5407,6 +5522,16 @@ void SheetView::MouseDown(BPoint where)
 	// precedenza delle maniglie di ridimensionamento di immagini/
 	// grafici piu' sopra. Niente ciclo all'indietro qui: esiste al
 	// massimo UNA selezione (e quindi una sola maniglia) per volta.
+	if (SelectionBorderContains(where))
+	{
+		fDraggingRange = true;
+		fDragSourceRange = SelectionRange();
+		fDragTargetRange = fDragSourceRange;
+		cell grab = CellAt(where);
+		fDragGrabOffset = cell(std::max(0, grab.h - fDragSourceRange.left), std::max(0, grab.v - fDragSourceRange.top));
+		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
+		return;
+	}
 	if (FillHandleRect().Contains(where))
 	{
 		fAutoFilling = true;
@@ -5537,6 +5662,100 @@ void SheetView::MouseUp(BPoint where)
 	fDragging = false;
 	delete fAutoScrollRunner;
 	fAutoScrollRunner = NULL;
+	if (fReorderingCol > 0 && fDoc) {
+		int srcC = fReorderingCol, dstC = fReorderTargetCol;
+		bool copyCol = (modifiers() & B_CONTROL_KEY) != 0;
+		fReorderingCol = 0; fReorderTargetCol = 0;
+		if (copyCol || (dstC != srcC && dstC != srcC + 1)) {
+			range db(0,0,-1,-1); fDoc->GetBounds(db);
+			int maxR = std::max(1, (int)db.bottom), maxC = std::min((int)kColCount, std::max((int)db.right + 1, std::max(srcC, dstC)));
+			SaveUndoState(range(1, 1, maxC, maxR));
+			std::vector<bool> hf(maxR); std::vector<std::string> fm(maxR); std::vector<Value> vl(maxR); std::vector<CellStyle> st(maxR);
+			float wSrc = fColWidths[srcC - 1];
+			for (int r = 1; r <= maxR; r++) {
+				cell sc(srcC, r); hf[r-1] = (fDoc->GetCellFormula(sc) != NULL);
+				if (hf[r-1]) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); fm[r-1] = std::string("=") + fb; }
+				else fDoc->GetValue(sc, vl[r-1]);
+				fDoc->GetCellStyle(sc, st[r-1]);
+				if (!copyCol) fDoc->DisposeCell(sc);
+			}
+			if (copyCol) {
+				for (int c = maxC; c > dstC; c--) {
+					fColWidths[c - 1] = fColWidths[c - 2];
+					for (int r = 1; r <= maxR; r++) { fDoc->DisposeCell(cell(c, r)); fDoc->CopyCell(fDoc, cell(c - 1, r), cell(c, r)); }
+				}
+			} else if (dstC > srcC) {
+				for (int c = srcC; c < dstC - 1; c++) {
+					fColWidths[c - 1] = fColWidths[c];
+					for (int r = 1; r <= maxR; r++) { fDoc->CopyCell(fDoc, cell(c + 1, r), cell(c, r)); fDoc->DisposeCell(cell(c + 1, r)); }
+				}
+				dstC--;
+			} else {
+				for (int c = srcC; c > dstC; c--) {
+					fColWidths[c - 1] = fColWidths[c - 2];
+					for (int r = 1; r <= maxR; r++) { fDoc->CopyCell(fDoc, cell(c - 1, r), cell(c, r)); fDoc->DisposeCell(cell(c - 1, r)); }
+				}
+			}
+			fColWidths[dstC - 1] = wSrc;
+			for (int r = 1; r <= maxR; r++) {
+				cell dc(dstC, r); fDoc->DisposeCell(dc);
+				if (hf[r-1]) { try { TryToParseString(fm[r-1].c_str(), dc, fDoc, true); } catch (...) {} }
+				else if (vl[r-1].fType != eNoData) fDoc->NewCell(dc, vl[r-1], NULL);
+				fDoc->SetCellStyle(dc, st[r-1]);
+			}
+			RebuildColumnOffsets(); UpdateCanvasSize(); RecalculateOwningWorkbook();
+			SetSelection(cell(dstC, kRowCount)); ExtendSelection(cell(dstC, 1));
+			NotifySelectionChanged(); NotifyDocumentChanged();
+		}
+		Invalidate(); if (fColHeaderView) fColHeaderView->Invalidate();
+	}
+	if (fReorderingRow > 0 && fDoc) {
+		int srcR = fReorderingRow, dstR = fReorderTargetRow;
+		bool copyRow = (modifiers() & B_CONTROL_KEY) != 0;
+		fReorderingRow = 0; fReorderTargetRow = 0;
+		if (copyRow || (dstR != srcR && dstR != srcR + 1)) {
+			range db(0,0,-1,-1); fDoc->GetBounds(db);
+			int maxC = std::max(1, (int)db.right), maxR = std::min((int)kRowCount, std::max((int)db.bottom + 1, std::max(srcR, dstR)));
+			SaveUndoState(range(1, 1, maxC, maxR));
+			std::vector<bool> hf(maxC); std::vector<std::string> fm(maxC); std::vector<Value> vl(maxC); std::vector<CellStyle> st(maxC);
+			float hSrc = fRowHeights[srcR - 1];
+			for (int c = 1; c <= maxC; c++) {
+				cell sc(c, srcR); hf[c-1] = (fDoc->GetCellFormula(sc) != NULL);
+				if (hf[c-1]) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); fm[c-1] = std::string("=") + fb; }
+				else fDoc->GetValue(sc, vl[c-1]);
+				fDoc->GetCellStyle(sc, st[c-1]);
+				if (!copyRow) fDoc->DisposeCell(sc);
+			}
+			if (copyRow) {
+				for (int r = maxR; r > dstR; r--) {
+					fRowHeights[r - 1] = fRowHeights[r - 2];
+					for (int c = 1; c <= maxC; c++) { fDoc->DisposeCell(cell(c, r)); fDoc->CopyCell(fDoc, cell(c, r - 1), cell(c, r)); }
+				}
+			} else if (dstR > srcR) {
+				for (int r = srcR; r < dstR - 1; r++) {
+					fRowHeights[r - 1] = fRowHeights[r];
+					for (int c = 1; c <= maxC; c++) { fDoc->CopyCell(fDoc, cell(c, r + 1), cell(c, r)); fDoc->DisposeCell(cell(c, r + 1)); }
+				}
+				dstR--;
+			} else {
+				for (int r = srcR; r > dstR; r--) {
+					fRowHeights[r - 1] = fRowHeights[r - 2];
+					for (int c = 1; c <= maxC; c++) { fDoc->CopyCell(fDoc, cell(c, r - 1), cell(c, r)); fDoc->DisposeCell(cell(c, r - 1)); }
+				}
+			}
+			fRowHeights[dstR - 1] = hSrc;
+			for (int c = 1; c <= maxC; c++) {
+				cell dc(c, dstR); fDoc->DisposeCell(dc);
+				if (hf[c-1]) { try { TryToParseString(fm[c-1].c_str(), dc, fDoc, true); } catch (...) {} }
+				else if (vl[c-1].fType != eNoData) fDoc->NewCell(dc, vl[c-1], NULL);
+				fDoc->SetCellStyle(dc, st[c-1]);
+			}
+			RebuildRowOffsets(); UpdateCanvasSize(); RecalculateOwningWorkbook();
+			SetSelection(cell(kColCount, dstR)); ExtendSelection(cell(1, dstR));
+			NotifySelectionChanged(); NotifyDocumentChanged();
+		}
+		Invalidate(); if (fRowHeaderView) fRowHeaderView->Invalidate();
+	}
 	fDraggingColHeader = false;
 	fDraggingRowHeader = false;
 	fMousePointDragging = false;
@@ -5779,6 +5998,20 @@ void SheetView::MouseUp(BPoint where)
 
 void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessage)
 {
+	if (fReorderingCol > 0) {
+		float x = where.x - (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
+		int tc = ColumnAtX(x);
+		if (x > (fColOffsets[tc - 1] + fColOffsets[tc]) * 0.5f) tc = std::min((int)kColCount, tc + 1);
+		if (tc != fReorderTargetCol) { fReorderTargetCol = tc; Invalidate(); if (fColHeaderView) fColHeaderView->Invalidate(); }
+		return;
+	}
+	if (fReorderingRow > 0) {
+		float y = where.y - (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
+		int tr = RowAtY(y);
+		if (y > (fRowOffsets[tr - 1] + fRowOffsets[tr]) * 0.5f) tr = std::min((int)kRowCount, tr + 1);
+		if (tr != fReorderTargetRow) { fReorderTargetRow = tr; Invalidate(); if (fRowHeaderView) fRowHeaderView->Invalidate(); }
+		return;
+	}
 	if (fDraggingColHeader) {
 		ExtendSelection(cell(ColumnAtX(where.x - (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth)), 1));
 		return;
@@ -6018,6 +6251,8 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 			&& where.y >= bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight)
 			&& RowBoundaryAt(where.y - (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight)) > 0)
 			hoverCursor = 2;
+		else if (SelectionBorderContains(where))
+			hoverCursor = 3;
 		else if (fImages)
 		{
 			// Immagine incorporata: stesso indizio visivo del
@@ -7560,6 +7795,13 @@ void SheetView::HandleExternalColumnHeaderMouseDown(BView* v, BPoint w)
 	int clickedCol = ColumnAtX(mapped.x); int32 mods = 0;
 	if (Window() && Window()->CurrentMessage()) Window()->CurrentMessage()->FindInt32("modifiers", &mods);
 	int anchorCol = (mods & B_SHIFT_KEY) ? fAnchor.h : clickedCol;
+	range curSel = SelectionRange();
+	if (!(mods & B_SHIFT_KEY) && curSel.top == 1 && curSel.bottom >= kRowCount && clickedCol >= curSel.left && clickedCol <= curSel.right) {
+		fReorderingCol = clickedCol;
+		fReorderTargetCol = clickedCol;
+		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
+		return;
+	}
 	SetSelection(cell(anchorCol, kRowCount)); ExtendSelection(cell(clickedCol, 1));
 	fDraggingColHeader = true; SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 }
@@ -7605,6 +7847,13 @@ void SheetView::HandleExternalRowHeaderMouseDown(BView* v, BPoint w)
 	int clickedRow = RowAtY(mapped.y); int32 mods = 0;
 	if (Window() && Window()->CurrentMessage()) Window()->CurrentMessage()->FindInt32("modifiers", &mods);
 	int anchorRow = (mods & B_SHIFT_KEY) ? fAnchor.v : clickedRow;
+	range curSel = SelectionRange();
+	if (!(mods & B_SHIFT_KEY) && curSel.left == 1 && curSel.right >= kColCount && clickedRow >= curSel.top && clickedRow <= curSel.bottom) {
+		fReorderingRow = clickedRow;
+		fReorderTargetRow = clickedRow;
+		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
+		return;
+	}
 	SetSelection(cell(kColCount, anchorRow)); ExtendSelection(cell(1, clickedRow));
 	fDraggingRowHeader = true; SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 }
