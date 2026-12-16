@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2270258394
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2180798172
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -359,6 +359,7 @@ Rimuovi commento	SheetView		删除批注
 Pagina	PageSetupWindow		页
 Taglia	MainWindow		剪切
 Matematica	FunctionWizardWindow		Math
+Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		除
 Nuovo documento	MainWindow		新建文档
 Sostituisci con:	FindWindow		替换为:

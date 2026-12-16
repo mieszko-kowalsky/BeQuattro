@@ -32,11 +32,15 @@ FindWindow::FindWindow(BMessenger target)
 {
 	fTabView = new BTabView("findTabs", B_WIDTH_FROM_LABEL);
 
+	// Zakladka 1: Znajdz
 	BGroupView* findTab = new BGroupView(B_VERTICAL, 8);
 	findTab->SetName(B_TRANSLATE("Trova"));
 	fFindSearchField = new BTextControl("fsearch", B_TRANSLATE("Cerca:"), "", new BMessage(kMsgFindNextLocal));
 	fFindSearchField->SetModificationMessage(new BMessage(kMsgSyncFindText));
 	fFindSearchField->SetTarget(this);
+
+	fFindAllSheetsBox = new BCheckBox("fallsheets", B_TRANSLATE("Cerca in tutti i fogli"), NULL);
+	fFindAllSheetsBox->SetValue(B_CONTROL_ON);
 
 	BButton* findAllBtn = new BButton("findAll", B_TRANSLATE("Trova tutto"), new BMessage(kMsgFindAllLocal));
 	findAllBtn->SetTarget(this);
@@ -48,20 +52,23 @@ FindWindow::FindWindow(BMessenger target)
 	fResultsList->SetSelectionMessage(new BMessage(kMsgResultSelected));
 	fResultsList->SetInvocationMessage(new BMessage(kMsgResultSelected));
 	BScrollView* resScroll = new BScrollView("resSc", fResultsList, 0, false, true);
-	resScroll->SetExplicitMinSize(BSize(400, 145));
+	resScroll->SetExplicitMinSize(BSize(400, 140));
 
 	BLayoutBuilder::Group<>(findTab, B_VERTICAL, 6).SetInsets(10)
 		.Add(fFindSearchField)
-		.AddGroup(B_HORIZONTAL, 8).AddGlue().Add(findAllBtn).Add(findNextBtn1).End()
+		.AddGroup(B_HORIZONTAL, 8).Add(fFindAllSheetsBox).AddGlue().Add(findAllBtn).Add(findNextBtn1).End()
 		.Add(fCountLabel)
 		.Add(resScroll);
 
+	// Zakladka 2: Zamien (domyslnie tylko w biezacym arkuszu!)
 	BGroupView* repTab = new BGroupView(B_VERTICAL, 8);
 	repTab->SetName(B_TRANSLATE("Sostituisci"));
 	fRepSearchField = new BTextControl("rsearch", B_TRANSLATE("Cerca:"), "", new BMessage(kMsgFindNextLocal));
 	fRepSearchField->SetModificationMessage(new BMessage(kMsgSyncRepText));
 	fRepSearchField->SetTarget(this);
 	fReplaceField = new BTextControl("replace", B_TRANSLATE("Sostituisci con:"), "", NULL);
+	fRepAllSheetsBox = new BCheckBox("rallsheets", B_TRANSLATE("Sostituisci in tutti i fogli"), NULL);
+	fRepAllSheetsBox->SetValue(B_CONTROL_OFF);
 
 	BGridView* repGrid = new BGridView(8, 6);
 	BLayoutBuilder::Grid<>(repGrid)
@@ -77,6 +84,7 @@ FindWindow::FindWindow(BMessenger target)
 
 	BLayoutBuilder::Group<>(repTab, B_VERTICAL, 8).SetInsets(10)
 		.Add(repGrid)
+		.Add(fRepAllSheetsBox)
 		.AddGroup(B_HORIZONTAL, 8).AddGlue().Add(repAllBtn).Add(repBtn).Add(findNextBtn2).End()
 		.AddGlue();
 
@@ -85,17 +93,10 @@ FindWindow::FindWindow(BMessenger target)
 
 	fMatchCaseBox = new BCheckBox("mcase", B_TRANSLATE("Maiuscole/minuscole"), NULL);
 	fWholeCellBox = new BCheckBox("wcell", B_TRANSLATE("Intera cella"), NULL);
-	fAllSheetsBox = new BCheckBox("allsheets", B_TRANSLATE("Cerca in tutti i fogli"), NULL);
-	fAllSheetsBox->SetValue(B_CONTROL_ON);
-
-	BGridView* optGrid = new BGridView(16, 4);
-	BLayoutBuilder::Grid<>(optGrid).SetInsets(10, 4, 10, 6)
-		.Add(fMatchCaseBox, 0, 0).Add(fWholeCellBox, 1, 0)
-		.Add(fAllSheetsBox, 0, 1, 2, 1);
 
 	BLayoutBuilder::Group<>(this, B_VERTICAL, 4).SetInsets(8)
 		.Add(fTabView)
-		.Add(optGrid);
+		.AddGroup(B_HORIZONTAL, 16).SetInsets(10, 4, 10, 6).Add(fMatchCaseBox).Add(fWholeCellBox).AddGlue().End();
 
 	fResultsList->SetTarget(this);
 	fFindSearchField->MakeFocus(true);
@@ -118,13 +119,14 @@ void FindWindow::JumpToCurrentResult() {
 }
 
 void FindWindow::SendSearchMessage(uint32 what) {
-	BString q = (fTabView->Selection() == 1) ? fRepSearchField->Text() : fFindSearchField->Text();
+	bool isRep = (fTabView->Selection() == 1);
+	BString q = isRep ? fRepSearchField->Text() : fFindSearchField->Text();
 	BMessage forward(what);
 	forward.AddString("text", q.String());
 	forward.AddString("replace", fReplaceField->Text());
 	forward.AddBool("matchCase", fMatchCaseBox->Value() == B_CONTROL_ON);
 	forward.AddBool("wholeCell", fWholeCellBox->Value() == B_CONTROL_ON);
-	forward.AddBool("allSheets", fAllSheetsBox->Value() == B_CONTROL_ON);
+	forward.AddBool("allSheets", (isRep ? fRepAllSheetsBox : fFindAllSheetsBox)->Value() == B_CONTROL_ON);
 	fTarget.SendMessage(&forward);
 }
 
@@ -141,7 +143,7 @@ void FindWindow::MessageReceived(BMessage* message) {
 				fFindSearchField->SetText(fRepSearchField->Text());
 			return;
 		case kMsgFindNextLocal:
-			if (!fResultAddrs.empty()) {
+			if (!fResultAddrs.empty() && fTabView->Selection() == 0) {
 				int32 cur = fResultsList->CurrentSelection();
 				int32 next = (cur < 0) ? 0 : ((cur + 1) % (int32)fResultAddrs.size());
 				fResultsList->Select(next);

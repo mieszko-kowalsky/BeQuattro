@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2270258394
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2180798172
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -359,6 +359,7 @@ Rimuovi commento	SheetView		コメントの削除
 Pagina	PageSetupWindow		ページ
 Taglia	MainWindow		切り取り
 Matematica	FunctionWizardWindow		Math
+Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		除算
 Nuovo documento	MainWindow		新規ドキュメント
 Sostituisci con:	FindWindow		置換後の文字列:

@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2270258394
+1	Polish	x-vnd.BeQuattro-BeQuatro	2180798172
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -359,6 +359,7 @@ Rimuovi commento	SheetView		Usuń komentarz
 Pagina	PageSetupWindow		Strona
 Taglia	MainWindow		Wytnij
 Matematica	FunctionWizardWindow		Matematyczne
+Sostituisci in tutti i fogli	FindWindow		Zamień we wszystkich arkuszach
 Dividi	PasteSpecialWindow		Podziel
 Nuovo documento	MainWindow		Nowy dokument
 Sostituisci con:	FindWindow		Zamień na:

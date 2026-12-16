@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	2270258394
+1	Arabic	x-vnd.BeQuattro-BeQuatro	2180798172
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -359,6 +359,7 @@ Rimuovi commento	SheetView		إزالة التعليق
 Pagina	PageSetupWindow		صفحة
 Taglia	MainWindow		قص
 Matematica	FunctionWizardWindow		Math
+Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		قسمة
 Nuovo documento	MainWindow		مستند جديد
 Sostituisci con:	FindWindow		استبدال بـ:

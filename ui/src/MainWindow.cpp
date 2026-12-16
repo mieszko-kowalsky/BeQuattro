@@ -2002,6 +2002,9 @@ bool MainWindow::ConfirmDiscardChanges()
 	return alert->Go() == 1;
 }
 
+struct WbUndoCell { int sheet; cell c; bool hasForm; std::string form; Value val; };
+static std::vector<std::vector<WbUndoCell> > sWorkbookUndoStack;
+
 void MainWindow::ResetWorkbook(const char* name)
 {
 	// Rilascia tutti i fogli precedenti (Release(), mai delete diretto
@@ -2009,6 +2012,7 @@ void MainWindow::ResetWorkbook(const char* name)
 	for (size_t i = 0; i < fSheets.size(); i++)
 		fSheets[i].doc->Release();
 	fSheets.clear();
+	sWorkbookUndoStack.clear();
 
 	// Un documento nuovo non ha mai macro da fidarsi: vedi il commento
 	// su fMacrosTrustedThisSession in MainWindow.h.
@@ -9083,7 +9087,20 @@ void MainWindow::MessageReceived(BMessage* message)
 		}
 
 		case kMsgUndo:
-			fSheetView->Undo();
+			if (!sWorkbookUndoStack.empty()) {
+				const std::vector<WbUndoCell>& snap = sWorkbookUndoStack.back();
+				for (size_t i = 0; i < snap.size(); i++) {
+					if (snap[i].sheet < 0 || snap[i].sheet >= (int)fSheets.size()) continue;
+					CContainer* d = fSheets[snap[i].sheet].doc;
+					if (snap[i].hasForm) { try { TryToParseString(snap[i].form.c_str(), snap[i].c, d, true); } catch (...) {} }
+					else if (snap[i].val.fType == eNoData) d->DisposeCell(snap[i].c);
+					else d->NewCell(snap[i].c, snap[i].val, NULL);
+				}
+				sWorkbookUndoStack.pop_back();
+				RecalculateActiveWorkbook(); fSheetView->Invalidate(); SelectionChanged(fSheetView->Selection()); MarkModified();
+			} else {
+				fSheetView->Undo();
+			}
 			break;
 
 		case kMsgRedo:
@@ -9583,11 +9600,12 @@ void MainWindow::MessageReceived(BMessage* message)
 			int sStart = allSh ? 0 : fActiveSheetIndex;
 			int sEnd = allSh ? ((int)fSheets.size() - 1) : fActiveSheetIndex;
 			int totalReplaced = 0;
+			std::vector<WbUndoCell> wbSnap;
 			for (int s = sStart; s <= sEnd; s++) {
 				CContainer* doc = fSheets[s].doc; if (!doc) continue;
 				range b(0, 0, -1, -1); doc->GetBounds(b);
 				if (b.left < 1 || b.top < 1 || b.right < b.left || b.bottom < b.top) continue;
-				if (s == fActiveSheetIndex) fSheetView->SaveUndoState(b);
+				if (!allSh && s == fActiveSheetIndex) fSheetView->SaveUndoState(b);
 				for (int r = b.top; r <= b.bottom; r++) {
 					for (int c = b.left; c <= b.right; c++) {
 						cell cc(c, r);
@@ -9600,6 +9618,11 @@ void MainWindow::MessageReceived(BMessage* message)
 						bool hit = wCell ? (mCase ? orig == text : orig.ICompare(text) == 0)
 							: (mCase ? orig.FindFirst(text) >= 0 : orig.IFindFirst(text) >= 0);
 						if (!hit) continue;
+						if (allSh) {
+							WbUndoCell uc; uc.sheet = s; uc.c = cc; uc.hasForm = isForm;
+							if (isForm) uc.form = std::string("=") + fb; else doc->GetValue(cc, uc.val);
+							wbSnap.push_back(uc);
+						}
 						BString rep(orig);
 						if (wCell) rep = replace;
 						else if (mCase) rep.ReplaceAll(text.String(), replace.String());
@@ -9613,12 +9636,12 @@ void MainWindow::MessageReceived(BMessage* message)
 					}
 				}
 			}
+			if (allSh && !wbSnap.empty()) sWorkbookUndoStack.push_back(wbSnap);
 			RecalculateActiveWorkbook(); fSheetView->Invalidate(); SelectionChanged(fSheetView->Selection()); MarkModified();
 			char msgBuf[128]; snprintf(msgBuf, sizeof(msgBuf), B_TRANSLATE("%d cella/e sostituita/e."), totalReplaced);
 			(new BAlert(B_TRANSLATE("Sostituisci tutto"), msgBuf, B_TRANSLATE("OK")))->Go();
 			break;
 		}
-
 		case kMsgFormatPainter:
 			if (fSheetView) fSheetView->StartFormatPainter();
 			break;

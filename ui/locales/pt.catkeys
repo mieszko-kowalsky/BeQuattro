@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuatro	2270258394
+1	Portuguese	x-vnd.BeQuattro-BeQuatro	2180798172
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
@@ -359,6 +359,7 @@ Rimuovi commento	SheetView		Remover comentário
 Pagina	PageSetupWindow		Página
 Taglia	MainWindow		Cortar
 Matematica	FunctionWizardWindow		Math
+Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		Dividir
 Nuovo documento	MainWindow		Novo documento
 Sostituisci con:	FindWindow		Substituir por:

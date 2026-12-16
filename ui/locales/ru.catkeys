@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	2270258394
+1	Russian	x-vnd.BeQuattro-BeQuatro	2180798172
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -359,6 +359,7 @@ Rimuovi commento	SheetView		Удалить примечание
 Pagina	PageSetupWindow		Страница
 Taglia	MainWindow		Вырезать
 Matematica	FunctionWizardWindow		Math
+Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		Разделить
 Nuovo documento	MainWindow		Новый документ
 Sostituisci con:	FindWindow		Заменить на:

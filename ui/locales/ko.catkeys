@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	2270258394
+1	Korean	x-vnd.BeQuattro-BeQuatro	2180798172
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -359,6 +359,7 @@ Rimuovi commento	SheetView		메모 삭제
 Pagina	PageSetupWindow		페이지
 Taglia	MainWindow		잘라내기
 Matematica	FunctionWizardWindow		Math
+Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
 Dividi	PasteSpecialWindow		나누기
 Nuovo documento	MainWindow		새 문서
 Sostituisci con:	FindWindow		바꿀 내용:

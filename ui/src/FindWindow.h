@@ -36,7 +36,8 @@ private:
 	BTextControl* fReplaceField;
 	BCheckBox* fMatchCaseBox;
 	BCheckBox* fWholeCellBox;
-	BCheckBox* fAllSheetsBox;
+	BCheckBox* fFindAllSheetsBox;
+	BCheckBox* fRepAllSheetsBox;
 	BListView* fResultsList;
 	BStringView* fCountLabel;
 	std::vector<int32> fResultSheets;
