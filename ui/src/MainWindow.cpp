@@ -270,6 +270,8 @@ static const uint32 kMsgShowMultiSort = 'shms';
 static const uint32 kMsgShowSubtotals = 'shsb';
 static const uint32 kMsgGroupRows = 'grpr';
 static const uint32 kMsgUngroupRows = 'ugrp';
+static const uint32 kMsgGroupCols = 'grpc';
+static const uint32 kMsgUngroupCols = 'ugrc';
 static const uint32 kMsgInsertRows = 'ainr';
 static const uint32 kMsgInsertColumns = 'ainc';
 static const uint32 kMsgDeleteRows = 'adlr';
@@ -1526,6 +1528,8 @@ MainWindow::MainWindow()
 	dataMenu->AddSeparatorItem();
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Raggruppa righe"), new BMessage(kMsgGroupRows), kIconInsertRow));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Separa righe"), new BMessage(kMsgUngroupRows), kIconDelete));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Raggruppa colonne"), new BMessage(kMsgGroupCols), kIconInsertCol));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Separa colonne"), new BMessage(kMsgUngroupCols), kIconDelete));
 	dataMenu->AddSeparatorItem();
 	// Convalida dati (Fase 13, spostata qui da Formato -- vedi il
 	// commento li'): si applica a tutta la selezione, come il vero
@@ -1971,6 +1975,7 @@ void MainWindow::UpdateTitle()
 	// direttamente, perche' UpdateTitle() e' gia' chiamata da tutti
 	// loro per il titolo.
 	RefreshCellModeText();
+	if (fSheetView) UpdateFontFields(fSheetView->Selection());
 }
 
 void MainWindow::MarkModified()
@@ -1985,6 +1990,7 @@ void MainWindow::MarkModified()
 void MainWindow::DocumentChanged()
 {
 	MarkModified();
+	if (fSheetView) UpdateFontFields(fSheetView->Selection());
 	RefreshWatchWindow();
 }
 
@@ -5559,6 +5565,14 @@ void MainWindow::UpdateFontFields(cell c)
 	setBtn("toolAlignBottom", cs.fVerticalAlignment == eVAlignBottom);
 	setBtn("toolCurrency", fmtKind == eCurrency);
 	setBtn("toolPercent", fmtKind == ePercent);
+	bool canU = (fSheetView && fSheetView->CanUndo()) || !sWorkbookUndoStack.empty();
+	bool canR = (fSheetView && fSheetView->CanRedo());
+	if (BButton* ub = dynamic_cast<BButton*>(FindView("toolUndo"))) ub->SetEnabled(canU);
+	if (BButton* rb = dynamic_cast<BButton*>(FindView("toolRedo"))) rb->SetEnabled(canR);
+	if (BMenuBar* mb = KeyMenuBar()) {
+		if (BMenuItem* mi = mb->FindItem(kMsgUndo)) mi->SetEnabled(canU);
+		if (BMenuItem* mi = mb->FindItem(kMsgRedo)) mi->SetEnabled(canR);
+	}
 }
 
 // Rimuove dall'elenco gli intervalli uniti che si sovrappongono a
@@ -9140,6 +9154,12 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		case kMsgUngroupRows:
 			if (fSheetView) fSheetView->UngroupSelectedRows();
+			break;
+		case kMsgGroupCols:
+			if (fSheetView) fSheetView->GroupSelectedColumns();
+			break;
+		case kMsgUngroupCols:
+			if (fSheetView) fSheetView->UngroupSelectedColumns();
 			break;
 		case kMsgShowSubtotals:
 		{

@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	3515532795
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		千位分隔符：
 Crea	PivotWindow		创建
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		已存在同名样式。
 Nessun valore positivo da mostrare.	Chart		没有可显示的正值。
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		左上角
 Elimina colonna	MainWindow		删除列
 Vai a	NameWindow		定位
 Colore bordo…	MainWindow		边框颜色…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		注释（可选）：
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		数据区域或目标单元格无效。
 Aggregazione:	PivotWindow		汇总方式：
 Lati	BorderWindow		边
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		粘贴内容：
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		名称：
 Senza titolo	MainWindow		未命名
 Continua senza salvare	MainWindow		继续但不保存
 Intervallo numerico	ValidationWindow		数字范围
-Nome:	ScenarioWindow		名称：
 Abilita	MainWindow		启用
 Medio	MainWindow		中等
 Collegamento ipertestuale	HyperlinkWindow		超链接
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		无法打开所选文件。
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		单变量求解可能未能找到 %s 的解。得到的最接近值为：%.6g（目标：%.6g）。%s 未被修改。
 Colore testo…	MainWindow		字体颜色…
 Impossibile avviare il caricamento del file.	MainWindow		无法开始加载文件。
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		可变单元格（仅限一个连续区域）：
 Dimensione carattere	MainWindow		字号
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		可变单元格（仅限一个连续区域）：
 Alte:	PageSetupWindow		高：
 Lineare	ChartSeriesOptionsWindow		线性
 Conteggio	PreferencesWindow		计数
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		最大值
 Nome del foglio:	RenameSheetWindow		工作表名称：
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		字体颜色
 Riapri i file recenti all'avvio	PreferencesWindow		启动时重新打开最近的文件
 Annulla	PasswordWindow		取消
@@ -708,6 +710,7 @@ Apri…	MainWindow		打开…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		启用自动保存（备份）
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		正在读取文件…
 Tipo:	ConditionalFormatWindow		类型：
 Ordina decrescente	MainWindow		降序排序
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		数值以厘米为单位
 Specifica almeno una cella input (riga o colonna).	MainWindow		请至少指定一个输入单元格（行或列）。
 Altezza di una pagina	PageSetupWindow		调整为页高
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		自动筛选
 Aggiungi/Aggiorna	NameWindow		添加/更新

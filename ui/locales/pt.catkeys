@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuatro	3515532795
+1	Portuguese	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Separador de milhares:
 Crea	PivotWindow		Criar
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		Já existe um estilo com este nome.
 Nessun valore positivo da mostrare.	Chart		Nenhum valor positivo para mostrar.
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Célula d
 Elimina colonna	MainWindow		Eliminar coluna
 Vai a	NameWindow		Ir para
 Colore bordo…	MainWindow		Cor do contorno…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		Comentário (opcional):
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		Intervalo de dados ou célula de destino inválidos.
 Aggregazione:	PivotWindow		Agregação:
 Lati	BorderWindow		Lados
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		O que colar:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		Nome:
 Senza titolo	MainWindow		Sem título
 Continua senza salvare	MainWindow		Continuar sem guardar
 Intervallo numerico	ValidationWindow		Intervalo numérico
-Nome:	ScenarioWindow		Nome:
 Abilita	MainWindow		Ativar
 Medio	MainWindow		Médio
 Collegamento ipertestuale	HyperlinkWindow		Hiperligação
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		Não foi possível abrir o f
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		A funcionalidade Atingir meta pode não ter encontrado uma solução para %s. Valor mais próximo obtido: %.6g (meta: %.6g). %s não foi alterada.
 Colore testo…	MainWindow		Cor do texto…
 Impossibile avviare il caricamento del file.	MainWindow		Não foi possível iniciar o carregamento do ficheiro.
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Células variáveis (apenas um intervalo contíguo):
 Dimensione carattere	MainWindow		Tamanho do tipo de letra
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Células variáveis (apenas um intervalo contíguo):
 Alte:	PageSetupWindow		Altura:
 Lineare	ChartSeriesOptionsWindow		Linear
 Conteggio	PreferencesWindow		Contagem
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		Máximo
 Nome del foglio:	RenameSheetWindow		Nome da folha:
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Cor do texto
 Riapri i file recenti all'avvio	PreferencesWindow		Reabrir os ficheiros recentes ao arrancar
 Annulla	PasswordWindow		Cancelar
@@ -708,6 +710,7 @@ Apri…	MainWindow		Abrir…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Ativar a gravação automática (cópia de segurança)
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		A ler o ficheiro...
 Tipo:	ConditionalFormatWindow		Tipo:
 Ordina decrescente	MainWindow		Ordenar de forma decrescente
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		Valores em centímetros
 Specifica almeno una cella input (riga o colonna).	MainWindow		Especifique pelo menos uma célula de entrada (linha ou coluna).
 Altezza di una pagina	PageSetupWindow		Ajustar à altura da página
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		Filtro automático
 Aggiungi/Aggiorna	NameWindow		Adicionar/Atualizar

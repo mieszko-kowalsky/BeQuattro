@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	3515532795
+1	Polish	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Separator tysięcy
 Rimuovi duplicati	DataToolsWindows		Usuń duplikaty
 Separatore delle migliaia:	PreferencesWindow		Separator tysięcy:
 Crea	PivotWindow		Utwórz
+Separa colonne	MainWindow		Rozgrupuj kolumny
 Esiste gia' uno stile con questo nome.	MainWindow		Styl o tej nazwie już istnieje.
 Nessun valore positivo da mostrare.	Chart		Brak wartości dodatnich do wyświetlenia.
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Komórka 
 Elimina colonna	MainWindow		Usuń kolumnę
 Vai a	NameWindow		Przejdź do
 Colore bordo…	MainWindow		Kolor obramowania…
-Inserisci righe sopra	SheetView		Wstaw wiersze powyżej
 Commento (facoltativo):	ScenarioWindow		Komentarz (opcjonalnie):
+Inserisci righe sopra	SheetView		Wstaw wiersze powyżej
 Intervallo dati o cella di destinazione non validi.	MainWindow		Nieprawidłowy zakres danych lub komórka docelowa.
 Aggregazione:	PivotWindow		Agregacja:
 Lati	BorderWindow		Krawędzie
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		Co wkleić:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Paleta:
 Ad ogni cambiamento in:	SubtotalsWindow		Przy każdej zmianie w:
+Nome:	ScenarioWindow		Nazwa:
 Senza titolo	MainWindow		Bez tytułu
 Continua senza salvare	MainWindow		Kontynuuj bez zapisywania
 Intervallo numerico	ValidationWindow		Zakres liczbowy
-Nome:	ScenarioWindow		Nazwa:
 Abilita	MainWindow		Włącz
 Medio	MainWindow		Średnie
 Collegamento ipertestuale	HyperlinkWindow		Hiperłącze
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		Nie można otworzyć wybrane
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Funkcja Szukaj wyniku mogła nie znaleźć rozwiązania dla %s. Najbliższa uzyskana wartość: %.6g (cel: %.6g). Komórka %s nie została zmieniona.
 Colore testo…	MainWindow		Kolor tekstu…
 Impossibile avviare il caricamento del file.	MainWindow		Nie można rozpocząć wczytywania pliku.
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Komórki zmieniane (jeden ciągły zakres):
 Dimensione carattere	MainWindow		Rozmiar czcionki
 Esporta CSV…	MainWindow		Eksportuj CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Komórki zmieniane (jeden ciągły zakres):
 Alte:	PageSetupWindow		Na wysokość:
 Lineare	ChartSeriesOptionsWindow		Liniowa
 Conteggio	PreferencesWindow		Licznik
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Formatuj komórki…
 Massimo	PivotWindow		Maksimum
 Nome del foglio:	RenameSheetWindow		Nazwa arkusza:
 Dividi	DataToolsWindows		Podziel
+Raggruppa colonne	MainWindow		Grupuj kolumny
 Colore testo	MainWindow		Kolor tekstu
 Riapri i file recenti all'avvio	PreferencesWindow		Ponownie otwórz ostatnie pliki przy uruchamianiu
 Annulla	PasswordWindow		Anuluj
@@ -708,6 +710,7 @@ Apri…	MainWindow		Otwórz…
 Cerca:	FunctionWizardWindow		Szukaj:
 Numeri	FormatCellsWindow		Liczby
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Włącz automatyczny zapis (kopia zapasowa)
+Raggruppa colonne	SheetView		Grupuj kolumny
 Lettura del file...	MainWindow		Wczytywanie pliku...
 Tipo:	ConditionalFormatWindow		Typ:
 Ordina decrescente	MainWindow		Sortuj malejąco
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		Wartości w centymetrach
 Specifica almeno una cella input (riga o colonna).	MainWindow		Określ co najmniej jedną komórkę wejściową (wierszową lub kolumnową).
 Altezza di una pagina	PageSetupWindow		Dopasuj do wysokości jednej strony
 Generale	FormatCellsWindow		Ogólny
+Separa colonne	SheetView		Rozgrupuj kolumny
 Delimitatore testo:	CsvImportWindow		Ogranicznik tekstu:
 Filtro automatico	MainWindow		Autofiltr
 Aggiungi/Aggiorna	NameWindow		Dodaj/Aktualizuj

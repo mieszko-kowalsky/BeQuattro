@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuattro-BeQuatro	3515532795
+1	English	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		Password
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Thousands separator:
 Crea	PivotWindow		Create
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		A style with this name already exists.
 Nessun valore positivo da mostrare.	Chart		No positive value to show.
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Formula c
 Elimina colonna	MainWindow		Delete column
 Vai a	NameWindow		Go to
 Colore bordo…	MainWindow		Border color…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		Comment (optional):
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		Invalid data range or destination cell.
 Aggregazione:	PivotWindow		Aggregation:
 Lati	BorderWindow		Sides
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		What to paste:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		Name:
 Senza titolo	MainWindow		Untitled
 Continua senza salvare	MainWindow		Continue without saving
 Intervallo numerico	ValidationWindow		Number range
-Nome:	ScenarioWindow		Name:
 Abilita	MainWindow		Enable
 Medio	MainWindow		Medium
 Collegamento ipertestuale	HyperlinkWindow		Hyperlink
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		Couldn't open the selected f
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Goal Seek may not have found a solution for %s. Closest value reached: %.6g (target: %.6g). %s was not changed.
 Colore testo…	MainWindow		Text color…
 Impossibile avviare il caricamento del file.	MainWindow		Couldn't start loading the file.
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Changing cells (a single contiguous range):
 Dimensione carattere	MainWindow		Font size
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Changing cells (a single contiguous range):
 Alte:	PageSetupWindow		Tall:
 Lineare	ChartSeriesOptionsWindow		Linear
 Conteggio	PreferencesWindow		Count
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		Maximum
 Nome del foglio:	RenameSheetWindow		Sheet name:
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Text color
 Riapri i file recenti all'avvio	PreferencesWindow		Reopen recent files on launch
 Annulla	PasswordWindow		Cancel
@@ -708,6 +710,7 @@ Apri…	MainWindow		Open…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Enable automatic saving (backup)
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		Reading file...
 Tipo:	ConditionalFormatWindow		Type:
 Ordina decrescente	MainWindow		Sort descending
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		Values in centimeters
 Specifica almeno una cella input (riga o colonna).	MainWindow		Specify at least one input cell (row or column).
 Altezza di una pagina	PageSetupWindow		Fit to page height
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		AutoFilter
 Aggiungi/Aggiorna	NameWindow		Add/Update

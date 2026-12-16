@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	3515532795
+1	Korean	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		천 단위 구분 기호:
 Crea	PivotWindow		만들기
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		같은 이름의 스타일이 이미 있습니다.
 Nessun valore positivo da mostrare.	Chart		표시할 양수 값이 없습니다.
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		왼쪽 �
 Elimina colonna	MainWindow		열 삭제
 Vai a	NameWindow		이동
 Colore bordo…	MainWindow		테두리 색…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		설명(선택 사항):
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		데이터 범위 또는 대상 셀이 올바르지 않습니다.
 Aggregazione:	PivotWindow		요약 방법:
 Lati	BorderWindow		테두리 위치
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		붙여넣을 항목:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		이름:
 Senza titolo	MainWindow		제목 없음
 Continua senza salvare	MainWindow		저장하지 않고 계속
 Intervallo numerico	ValidationWindow		숫자 범위
-Nome:	ScenarioWindow		이름:
 Abilita	MainWindow		활성화
 Medio	MainWindow		보통 선
 Collegamento ipertestuale	HyperlinkWindow		하이퍼링크
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		선택한 파일을 열 수 
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		목표값 찾기가 %s에 대한 해를 찾지 못했을 수 있습니다. 가장 근접한 값: %.6g(목표값: %.6g). %s은(는) 변경되지 않았습니다.
 Colore testo…	MainWindow		글꼴 색…
 Impossibile avviare il caricamento del file.	MainWindow		파일 불러오기를 시작할 수 없습니다.
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		변경 셀(연속된 범위 하나):
 Dimensione carattere	MainWindow		글꼴 크기
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		변경 셀(연속된 범위 하나):
 Alte:	PageSetupWindow		용지 높이:
 Lineare	ChartSeriesOptionsWindow		선형
 Conteggio	PreferencesWindow		개수
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		최대
 Nome del foglio:	RenameSheetWindow		시트 이름:
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		글꼴 색
 Riapri i file recenti all'avvio	PreferencesWindow		시작 시 최근 파일 다시 열기
 Annulla	PasswordWindow		취소
@@ -708,6 +710,7 @@ Apri…	MainWindow		열기…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		자동 저장 사용(백업)
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		파일을 읽는 중...
 Tipo:	ConditionalFormatWindow		유형:
 Ordina decrescente	MainWindow		내림차순 정렬
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		센티미터 단위
 Specifica almeno una cella input (riga o colonna).	MainWindow		행 또는 열 입력 셀을 하나 이상 지정하세요.
 Altezza di una pagina	PageSetupWindow		페이지 높이에 맞추기
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		자동 필터
 Aggiungi/Aggiorna	NameWindow		추가/업데이트

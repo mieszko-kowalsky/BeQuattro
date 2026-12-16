@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuattro-BeQuatro	3515532795
+1	French	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		Mot de passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Séparateur de milliers :
 Crea	PivotWindow		Créer
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		Un style portant ce nom existe déjà.
 Nessun valore positivo da mostrare.	Chart		Aucune valeur positive à afficher.
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Cellule f
 Elimina colonna	MainWindow		Supprimer la colonne
 Vai a	NameWindow		Atteindre
 Colore bordo…	MainWindow		Couleur de bordure…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		Commentaire (facultatif) :
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		Plage de données ou cellule de destination non valide.
 Aggregazione:	PivotWindow		Agrégation :
 Lati	BorderWindow		Côtés
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		Que coller :
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		Nom :
 Senza titolo	MainWindow		Sans titre
 Continua senza salvare	MainWindow		Continuer sans enregistrer
 Intervallo numerico	ValidationWindow		Plage numérique
-Nome:	ScenarioWindow		Nom :
 Abilita	MainWindow		Activer
 Medio	MainWindow		Moyen
 Collegamento ipertestuale	HyperlinkWindow		Lien hypertexte
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		Impossible d'ouvrir le fichi
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		La valeur cible n'a peut-être pas trouvé de solution pour %s. Valeur la plus proche obtenue : %.6g (cible : %.6g). %s n'a pas été modifiée.
 Colore testo…	MainWindow		Couleur du texte…
 Impossibile avviare il caricamento del file.	MainWindow		Impossible de démarrer le chargement du fichier.
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Cellules variables (une seule plage contiguë) :
 Dimensione carattere	MainWindow		Taille de police
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Cellules variables (une seule plage contiguë) :
 Alte:	PageSetupWindow		Hauteur :
 Lineare	ChartSeriesOptionsWindow		Linéaire
 Conteggio	PreferencesWindow		Nombre
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		Maximum
 Nome del foglio:	RenameSheetWindow		Nom de la feuille :
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Couleur du texte
 Riapri i file recenti all'avvio	PreferencesWindow		Rouvrir les fichiers récents au démarrage
 Annulla	PasswordWindow		Annuler
@@ -708,6 +710,7 @@ Apri…	MainWindow		Ouvrir…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Activer l'enregistrement automatique (sauvegarde)
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		Lecture du fichier...
 Tipo:	ConditionalFormatWindow		Type :
 Ordina decrescente	MainWindow		Trier par ordre décroissant
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		Valeurs en centimètres
 Specifica almeno una cella input (riga o colonna).	MainWindow		Spécifiez au moins une cellule d'entrée (ligne ou colonne).
 Altezza di una pagina	PageSetupWindow		Ajuster à la hauteur de la page
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		Filtre automatique
 Aggiungi/Aggiorna	NameWindow		Ajouter/Mettre à jour

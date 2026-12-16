@@ -686,7 +686,8 @@ void SheetView::SetColumnWidths(const std::vector<std::pair<int, float> >& width
 	RebuildColumnOffsets();
 	UpdateCanvasSize();
 	Invalidate();
-	}
+	if (fColHeaderView) fColHeaderView->Invalidate();
+}
 
 void SheetView::SetShowGrid(bool show)
 {
@@ -782,7 +783,8 @@ void SheetView::SetSingleColumnWidth(int col, float width)
 	RebuildColumnOffsets();
 	UpdateCanvasSize();
 	Invalidate();
-	}
+	if (fColHeaderView) fColHeaderView->Invalidate();
+}
 
 void SheetView::SetRowHeights(const std::vector<std::pair<int, float> >& heights)
 {
@@ -800,7 +802,8 @@ void SheetView::SetRowHeights(const std::vector<std::pair<int, float> >& heights
 	RebuildRowOffsets();
 	UpdateCanvasSize();
 	Invalidate();
-	}
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
+}
 
 std::vector<std::pair<int, float> > SheetView::CustomRowHeights() const
 {
@@ -825,7 +828,8 @@ void SheetView::SetHiddenRows(const std::vector<int>& rows)
 	RebuildRowOffsets();
 	UpdateCanvasSize();
 	Invalidate();
-	}
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
+}
 
 std::vector<int> SheetView::HiddenRows() const
 {
@@ -901,9 +905,66 @@ void SheetView::UnhideRowsAroundSelection()
 	if (fRowHeaderView) fRowHeaderView->Invalidate();
 }
 
+void SheetView::SaveGroupUndoState()
+{
+	UndoSnapshot snap;
+	snap.isGroupSnapshot = true;
+	snap.rowGroupsBefore = fRowGroups;
+	snap.colGroupsBefore = fColGroups;
+	snap.rowHiddenBefore = fRowHidden;
+	snap.colHiddenBefore = fColHidden;
+	fUndoStack.push_back(snap);
+	fRedoStack.clear();
+	NotifyDocumentChanged();
+}
+
+void SheetView::GroupSelectedColumns()
+{
+	range sel = SelectionRange();
+	SaveGroupUndoState();
+	if (sel.right <= sel.left) return;
+	for (size_t i = 0; i < fColGroups.size(); i++)
+		if (fColGroups[i].left == sel.left && fColGroups[i].right == sel.right) return;
+	ColGroup g = { sel.left, sel.right, false };
+	fColGroups.push_back(g);
+	std::sort(fColGroups.begin(), fColGroups.end(), [](const ColGroup& a, const ColGroup& b) { return a.left < b.left; });
+	Invalidate();
+	if (fColHeaderView) fColHeaderView->Invalidate();
+}
+
+void SheetView::UngroupSelectedColumns()
+{
+	range sel = SelectionRange();
+	SaveGroupUndoState();
+	for (int i = (int)fColGroups.size() - 1; i >= 0; i--) {
+		if (fColGroups[i].right >= sel.left && fColGroups[i].left <= sel.right) {
+			for (int c = fColGroups[i].left; c <= fColGroups[i].right; c++) fColHidden[c - 1] = false;
+			fColGroups.erase(fColGroups.begin() + i);
+		}
+	}
+	RebuildColumnOffsets(); UpdateCanvasSize(); FixupScrollBars(); Invalidate();
+	if (fColHeaderView) fColHeaderView->Invalidate();
+}
+
+void SheetView::ToggleColGroup(int idx)
+{
+	if (idx < 0 || idx >= (int)fColGroups.size()) return;
+	fColGroups[idx].collapsed = !fColGroups[idx].collapsed;
+	fColHidden[fColGroups[idx].left - 1] = false;
+	for (int c = fColGroups[idx].left + 1; c <= fColGroups[idx].right; c++)
+		fColHidden[c - 1] = fColGroups[idx].collapsed;
+	RebuildColumnOffsets(); UpdateCanvasSize(); FixupScrollBars();
+	float grpLeftX = fColOffsets[fColGroups[idx].left - 1];
+	if (grpLeftX < Bounds().left) ScrollTo(BPoint(grpLeftX, Bounds().top));
+	SetSelection(cell(fColGroups[idx].left, fSelection.v));
+	Invalidate();
+	if (fColHeaderView) fColHeaderView->Invalidate();
+}
+
 void SheetView::GroupSelectedRows()
 {
 	range sel = SelectionRange();
+	SaveGroupUndoState();
 	if (sel.bottom <= sel.top) return;
 	for (size_t i = 0; i < fRowGroups.size(); i++)
 		if (fRowGroups[i].top == sel.top && fRowGroups[i].bottom == sel.bottom) return;
@@ -917,6 +978,7 @@ void SheetView::GroupSelectedRows()
 void SheetView::UngroupSelectedRows()
 {
 	range sel = SelectionRange();
+	SaveGroupUndoState();
 	for (int i = (int)fRowGroups.size() - 1; i >= 0; i--) {
 		if (fRowGroups[i].bottom >= sel.top && fRowGroups[i].top <= sel.bottom) {
 			for (int r = fRowGroups[i].top; r <= fRowGroups[i].bottom; r++) fRowHidden[r - 1] = false;
@@ -937,6 +999,7 @@ void SheetView::ToggleRowGroup(int idx)
 	RebuildRowOffsets(); UpdateCanvasSize(); FixupScrollBars();
 	float grpTopY = fRowOffsets[fRowGroups[idx].top - 1];
 	if (grpTopY < Bounds().top) ScrollTo(BPoint(Bounds().left, grpTopY));
+	SetSelection(cell(fSelection.h, fRowGroups[idx].top));
 	Invalidate();
 	if (fRowHeaderView) fRowHeaderView->Invalidate();
 }
@@ -1316,6 +1379,10 @@ void SheetView::ShowColumnHeaderContextMenu(int clickedCol, BPoint screenAnchor)
 	menu.AddItem(insBefore); menu.AddItem(insAfter); menu.AddItem(delCol);
 	menu.AddSeparatorItem();
 	menu.AddItem(hideCol); menu.AddItem(unhideCol);
+	menu.AddSeparatorItem();
+	BMenuItem* grpCol = new CtxIconItem(B_TRANSLATE("Raggruppa colonne"), NULL, kIconInsertCol);
+	BMenuItem* ugrpCol = new CtxIconItem(B_TRANSLATE("Separa colonne"), NULL, kIconDelete);
+	menu.AddItem(grpCol); menu.AddItem(ugrpCol);
 
 	ConvertToScreen(&screenAnchor);
 	BMenuItem* chosen = menu.Go(screenAnchor, false, false, false);
@@ -1331,6 +1398,8 @@ void SheetView::ShowColumnHeaderContextMenu(int clickedCol, BPoint screenAnchor)
 	else if (chosen == delCol) DeleteColumns();
 	else if (chosen == hideCol) HideSelectedColumns();
 	else if (chosen == unhideCol) UnhideColumnsAroundSelection();
+	else if (chosen == grpCol) GroupSelectedColumns();
+	else if (chosen == ugrpCol) UngroupSelectedColumns();
 }
 
 void SheetView::ShowRowHeaderContextMenu(int clickedRow, BPoint screenAnchor)
@@ -2521,6 +2590,15 @@ void SheetView::ApplySnapshot(const UndoSnapshot& snap)
 	// Istantanea di celle unite/divise: stesso principio esatto di
 	// isCondFormatSnapshot sopra, ma su fMergedRanges -- nessun modo di
 	// "aggiornare" un elenco esistente, va sostituito per intero.
+	if (snap.isGroupSnapshot)
+	{
+		fRowGroups = snap.rowGroupsBefore; fColGroups = snap.colGroupsBefore;
+		fRowHidden = snap.rowHiddenBefore; fColHidden = snap.colHiddenBefore;
+		RebuildColumnOffsets(); RebuildRowOffsets(); UpdateCanvasSize(); FixupScrollBars();
+		if (fColHeaderView) fColHeaderView->Invalidate();
+		if (fRowHeaderView) fRowHeaderView->Invalidate();
+		return;
+	}
 	if (snap.isMergeSnapshot)
 	{
 		fDoc->ClearMergedRanges();
@@ -2755,6 +2833,16 @@ void SheetView::Undo()
 		return;
 	}
 	// Celle unite/divise: stesso scambio simmetrico dei due rami sopra.
+	if (toRestore.isGroupSnapshot)
+	{
+		UndoSnapshot cur; cur.isGroupSnapshot = true;
+		cur.rowGroupsBefore = fRowGroups; cur.colGroupsBefore = fColGroups;
+		cur.rowHiddenBefore = fRowHidden; cur.colHiddenBefore = fColHidden;
+		fRedoStack.push_back(cur);
+		ApplySnapshot(toRestore);
+		Invalidate(); NotifyDocumentChanged();
+		return;
+	}
 	if (toRestore.isMergeSnapshot)
 	{
 		fRedoStack.push_back(CaptureMergeSnapshot());
@@ -2888,6 +2976,16 @@ void SheetView::Redo()
 		return;
 	}
 	// Celle unite/divise: vedi il commento nel ramo equivalente di Undo() sopra.
+	if (toRestore.isGroupSnapshot)
+	{
+		UndoSnapshot cur; cur.isGroupSnapshot = true;
+		cur.rowGroupsBefore = fRowGroups; cur.colGroupsBefore = fColGroups;
+		cur.rowHiddenBefore = fRowHidden; cur.colHiddenBefore = fColHidden;
+		fUndoStack.push_back(cur);
+		ApplySnapshot(toRestore);
+		Invalidate(); NotifyDocumentChanged();
+		return;
+	}
 	if (toRestore.isMergeSnapshot)
 	{
 		fUndoStack.push_back(CaptureMergeSnapshot());
@@ -3548,6 +3646,7 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 				continue;
 			for (int col = firstCol; col <= lastCol; col++)
 			{
+				if (fColHidden[col - 1]) continue;
 				cell c(col, row);
 				CellStyle cs;
 				fDoc->GetCellStyle(c, cs);
@@ -3615,7 +3714,7 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 	{
 		SetHighColor(220, 220, 220);
 		for (int col = firstCol; col <= lastCol; col++)
-			StrokeLine(BPoint(xOrigin + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fColOffsets[col - 1], clipRect.top),
+			if (!fColHidden[col - 1]) StrokeLine(BPoint(xOrigin + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fColOffsets[col - 1], clipRect.top),
 				BPoint(xOrigin + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fColOffsets[col - 1], clipRect.bottom));
 		for (int row = firstRow; row <= lastRow; row++)
 		{
@@ -3647,6 +3746,7 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 				continue;
 			for (int col = firstCol; col <= lastCol; col++)
 			{
+				if (fColHidden[col - 1]) continue;
 				cell c(col, row);
 				CellStyle cs;
 				fDoc->GetCellStyle(c, cs);
@@ -3750,6 +3850,7 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 				continue;
 			for (int col = firstCol; col <= lastCol; col++)
 			{
+				if (fColHidden[col - 1]) continue;
 				cell c(col, row);
 
 				// Celle unite: solo la cella in alto a sinistra
@@ -7352,6 +7453,26 @@ void SheetView::DrawExternalColumnHeader(BView* v, BRect)
 	for (int c = 1; c <= fFrozenCols && c < kColCount; c++) { float x = fColOffsets[c]; v->StrokeLine(BPoint(x, 0), BPoint(x, b.bottom)); }
 	for (int c = fc; c <= lc && c < kColCount; c++) { float x = fColOffsets[c] - sx; v->StrokeLine(BPoint(x, 0), BPoint(x, b.bottom)); }
 	range sel = SelectionRange();
+	for (size_t i = 0; i < fColGroups.size(); i++) {
+		const ColGroup& g = fColGroups[i];
+		float x1 = fColOffsets[g.left - 1] - (g.left <= fFrozenCols ? 0 : sx);
+		float x2 = fColOffsets[g.right] - (g.right <= fFrozenCols ? 0 : sx);
+		if (x2 < 0 || x1 > b.right) continue;
+		float by = 2.0f;
+		BRect btn(x1 + 22.0f, by, x1 + 31.0f, by + 9.0f);
+		if (!g.collapsed && x2 > btn.right + 3.0f) {
+			v->SetHighColor(60, 105, 185);
+			v->StrokeLine(BPoint(btn.right, by + 4.5f), BPoint(x2 - 3.0f, by + 4.5f));
+			v->StrokeLine(BPoint(x2 - 3.0f, by + 4.5f), BPoint(x2 - 3.0f, b.bottom - 2.0f));
+		}
+		v->SetHighColor(g.collapsed ? rgb_color{225, 236, 252, 255} : rgb_color{248, 250, 253, 255});
+		v->FillRect(btn);
+		v->SetHighColor(45, 90, 175);
+		v->StrokeRect(btn);
+		v->StrokeLine(BPoint(btn.left + 2.0f, btn.top + 4.5f), BPoint(btn.right - 2.0f, btn.top + 4.5f));
+		if (g.collapsed)
+			v->StrokeLine(BPoint(btn.left + 4.5f, btn.top + 2.0f), BPoint(btn.left + 4.5f, btn.bottom - 2.0f));
+	}
 	if (sel.left >= 1 && sel.right <= kColCount) {
 		float x1 = fColOffsets[sel.left - 1] - (sel.left <= fFrozenCols ? 0 : sx);
 		float x2 = fColOffsets[sel.right] - (sel.right <= fFrozenCols ? 0 : sx);
@@ -7410,6 +7531,13 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 
 void SheetView::HandleExternalColumnHeaderMouseDown(BView* v, BPoint w)
 {
+	float sx = Bounds().left;
+	for (size_t i = 0; i < fColGroups.size(); i++) {
+		const ColGroup& g = fColGroups[i];
+		float x1 = fColOffsets[g.left - 1] - (g.left <= fFrozenCols ? 0 : sx);
+		BRect btn(x1 + 20.0f, 0.0f, x1 + 34.0f, 13.0f);
+		if (btn.Contains(w)) { ToggleColGroup((int)i); return; }
+	}
 	BPoint mapped(w.x + Bounds().left, Bounds().top);
 	int32 btns = 0; if (Window() && Window()->CurrentMessage()) Window()->CurrentMessage()->FindInt32("buttons", &btns);
 	if (btns & B_SECONDARY_MOUSE_BUTTON) { ShowColumnHeaderContextMenu(ColumnAtX(mapped.x), ConvertFromScreen(v->ConvertToScreen(w))); return; }

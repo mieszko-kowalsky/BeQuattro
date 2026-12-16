@@ -1,4 +1,4 @@
-1	Spanish	x-vnd.BeQuattro-BeQuatro	3515532795
+1	Spanish	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		Contraseña
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		Separador de miles:
 Crea	PivotWindow		Crear
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		Ya existe un estilo con este nombre.
 Nessun valore positivo da mostrare.	Chart		No hay ningún valor positivo para mostrar.
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Celda de 
 Elimina colonna	MainWindow		Eliminar columna
 Vai a	NameWindow		Ir a
 Colore bordo…	MainWindow		Color de borde…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		Comentario (opcional):
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		Rango de datos o celda de destino no válidos.
 Aggregazione:	PivotWindow		Agregación:
 Lati	BorderWindow		Lados
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		Qué pegar:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		Nombre:
 Senza titolo	MainWindow		Sin título
 Continua senza salvare	MainWindow		Continuar sin guardar
 Intervallo numerico	ValidationWindow		Rango numérico
-Nome:	ScenarioWindow		Nombre:
 Abilita	MainWindow		Habilitar
 Medio	MainWindow		Medium
 Collegamento ipertestuale	HyperlinkWindow		Hipervínculo
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		No se pudo abrir el archivo 
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Es posible que Buscar objetivo no haya encontrado una solución para %s. Valor más cercano obtenido: %.6g (objetivo: %.6g). %s no se ha modificado.
 Colore testo…	MainWindow		Color de texto…
 Impossibile avviare il caricamento del file.	MainWindow		No se pudo iniciar la carga del archivo.
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Celdas variables (un solo rango contiguo):
 Dimensione carattere	MainWindow		Tamaño de fuente
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Celdas variables (un solo rango contiguo):
 Alte:	PageSetupWindow		De alto:
 Lineare	ChartSeriesOptionsWindow		Lineal
 Conteggio	PreferencesWindow		Recuento
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		Máximo
 Nome del foglio:	RenameSheetWindow		Nombre de la hoja:
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Color de texto
 Riapri i file recenti all'avvio	PreferencesWindow		Reabrir los archivos recientes al iniciar
 Annulla	PasswordWindow		Cancelar
@@ -708,6 +710,7 @@ Apri…	MainWindow		Abrir…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Activar el guardado automático (copia de seguridad)
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		Leyendo el archivo...
 Tipo:	ConditionalFormatWindow		Tipo:
 Ordina decrescente	MainWindow		Orden descendente
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		Valores en centímetros
 Specifica almeno una cella input (riga o colonna).	MainWindow		Especifica al menos una celda de entrada (fila o columna).
 Altezza di una pagina	PageSetupWindow		Alto de una página
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		Autofiltro
 Aggiungi/Aggiorna	NameWindow		Agregar/Actualizar

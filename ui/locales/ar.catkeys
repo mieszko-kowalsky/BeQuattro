@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	3515532795
+1	Arabic	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		فاصل الآلاف:
 Crea	PivotWindow		إنشاء
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		يوجد نمط بهذا الاسم بالفعل.
 Nessun valore positivo da mostrare.	Chart		لا توجد قيمة موجبة لعرضها.
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		خلية 
 Elimina colonna	MainWindow		حذف عمود
 Vai a	NameWindow		الانتقال إلى
 Colore bordo…	MainWindow		لون الحدود…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		تعليق (اختياري):
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة.
 Aggregazione:	PivotWindow		التجميع:
 Lati	BorderWindow		الجوانب
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		ماذا تريد لصقه:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		الاسم:
 Senza titolo	MainWindow		بلا عنوان
 Continua senza salvare	MainWindow		المتابعة دون حفظ
 Intervallo numerico	ValidationWindow		نطاق رقمي
-Nome:	ScenarioWindow		الاسم:
 Abilita	MainWindow		تفعيل
 Medio	MainWindow		متوسط
 Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		تعذر فتح الملف �
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		قد لا تكون عملية الوصول إلى الهدف قد وجدت حلًا لـ %s. أقرب قيمة تم الحصول عليها: %.6g (الهدف: %.6g). لم يتم تعديل %s.
 Colore testo…	MainWindow		لون الخط…
 Impossibile avviare il caricamento del file.	MainWindow		تعذر بدء تحميل الملف.
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		الخلايا المتغيرة (نطاق متجاور واحد فقط):
 Dimensione carattere	MainWindow		حجم الخط
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		الخلايا المتغيرة (نطاق متجاور واحد فقط):
 Alte:	PageSetupWindow		ارتفاعًا:
 Lineare	ChartSeriesOptionsWindow		خطي
 Conteggio	PreferencesWindow		العدد
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		الحد الأقصى
 Nome del foglio:	RenameSheetWindow		اسم الورقة:
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		لون الخط
 Riapri i file recenti all'avvio	PreferencesWindow		إعادة فتح الملفات الأخيرة عند التشغيل
 Annulla	PasswordWindow		إلغاء
@@ -708,6 +710,7 @@ Apri…	MainWindow		فتح…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		تفعيل الحفظ التلقائي (نسخة احتياطية)
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		جارٍ قراءة الملف...
 Tipo:	ConditionalFormatWindow		النوع:
 Ordina decrescente	MainWindow		فرز تنازلي
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		القيم بالسنتيمتر
 Specifica almeno una cella input (riga o colonna).	MainWindow		حدد خلية إدخال واحدة على الأقل (صف أو عمود).
 Altezza di una pagina	PageSetupWindow		ارتفاع صفحة واحدة
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		تصفية تلقائية
 Aggiungi/Aggiorna	NameWindow		إضافة/تحديث

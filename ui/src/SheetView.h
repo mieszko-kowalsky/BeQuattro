@@ -231,6 +231,7 @@ public:
 	// mutare CContainer::fMergedRanges -- stesso principio esatto di
 	// SaveCondFormatUndoState sopra.
 	void SaveMergeUndoState();
+	void SaveGroupUndoState();
 	bool CanUndo() const { return !fUndoStack.empty(); }
 	bool CanRedo() const { return !fRedoStack.empty(); }
 	void Undo();
@@ -604,6 +605,9 @@ public:
 	void HideSelectedRows();
 	void UnhideRowsAroundSelection();
 	void ToggleRowGroup(int idx);
+	void GroupSelectedColumns();
+	void UngroupSelectedColumns();
+	void ToggleColGroup(int idx);
 	void RecomputeAutoFilterVisibility();
 	bool HasAutoFilter() const { return fHasAutoFilter; }
 	range AutoFilterRange() const { return fAutoFilterRange; }
@@ -1069,6 +1073,8 @@ private:
 		Value val;
 		CellStyle style;
 	};
+	struct RowGroup { int top; int bottom; bool collapsed; };
+	struct ColGroup { int left; int right; bool collapsed; };
 	struct UndoSnapshot {
 		range r;
 		cell selBefore;
@@ -1118,6 +1124,11 @@ private:
 		// com'era prima di MergeCells/UnmergeCells, non un singolo
 		// intervallo.
 		bool isMergeSnapshot = false;
+		bool isGroupSnapshot = false;
+		std::vector<RowGroup> rowGroupsBefore;
+		std::vector<ColGroup> colGroupsBefore;
+		std::vector<bool> rowHiddenBefore;
+		std::vector<bool> colHiddenBefore;
 		std::vector<range> mergedRangesBefore;
 		// Cancellazione di un'immagine incorporata (DeleteSelectedImage):
 		// a differenza di imageIndex sopra (solo scarto/dimensione, per
@@ -1309,8 +1320,8 @@ private:
 	// Stessa idea, per eCondIconSet (Tier 3, Fase C).
 	std::map<cell, IconSetInfo> fCondFormatIcons;
 
-	struct RowGroup { int top; int bottom; bool collapsed; };
 	std::vector<RowGroup> fRowGroups;
+	std::vector<ColGroup> fColGroups;
 	bool fHasAutoFilter;
 	range fAutoFilterRange;
 	std::map<int, std::vector<BString> > fFilterHiddenValues;

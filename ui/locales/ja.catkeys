@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	3515532795
+1	Japanese	x-vnd.BeQuattro-BeQuattro	2400001527
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -31,6 +31,7 @@ Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		桁区切り記号:
 Crea	PivotWindow		作成
+Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		この名前のスタイルは既に存在します。
 Nessun valore positivo da mostrare.	Chart		表示できる正の値がありません。
 ‹	PageSetupWindow		‹
@@ -227,8 +228,8 @@ Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		左上に
 Elimina colonna	MainWindow		列の削除
 Vai a	NameWindow		ジャンプ
 Colore bordo…	MainWindow		罫線の色…
-Inserisci righe sopra	SheetView		Insert Rows Above
 Commento (facoltativo):	ScenarioWindow		コメント (省略可):
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		データ範囲または出力先のセルが正しくありません。
 Aggregazione:	PivotWindow		集計方法:
 Lati	BorderWindow		罫線の位置
@@ -299,10 +300,10 @@ Cosa incollare:	PasteSpecialWindow		貼り付ける内容:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Nome:	ScenarioWindow		名前:
 Senza titolo	MainWindow		名称未設定
 Continua senza salvare	MainWindow		保存しないで続ける
 Intervallo numerico	ValidationWindow		数値の範囲
-Nome:	ScenarioWindow		名前:
 Abilita	MainWindow		有効にする
 Medio	MainWindow		中線
 Collegamento ipertestuale	HyperlinkWindow		ハイパーリンク
@@ -453,9 +454,9 @@ Impossibile aprire il file selezionato.	MainWindow		選択したファイルを�
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		ゴールシークは %s の解を見つけられなかった可能性があります。得られた最も近い値: %.6g (目標値: %.6g)。%s は変更されていません。
 Colore testo…	MainWindow		フォントの色…
 Impossibile avviare il caricamento del file.	MainWindow		ファイルの読み込みを開始できませんでした。
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		変化させるセル (連続した 1 つの範囲のみ):
 Dimensione carattere	MainWindow		フォントサイズ
 Esporta CSV…	MainWindow		Export CSV…
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		変化させるセル (連続した 1 つの範囲のみ):
 Alte:	PageSetupWindow		縦:
 Lineare	ChartSeriesOptionsWindow		線形
 Conteggio	PreferencesWindow		データの個数
@@ -697,6 +698,7 @@ Formato celle…	SheetView		Format Cells…
 Massimo	PivotWindow		最大
 Nome del foglio:	RenameSheetWindow		シート名:
 Dividi	DataToolsWindows		Split
+Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		フォントの色
 Riapri i file recenti all'avvio	PreferencesWindow		起動時に最近使ったファイルを再度開く
 Annulla	PasswordWindow		キャンセル
@@ -708,6 +710,7 @@ Apri…	MainWindow		開く…
 Cerca:	FunctionWizardWindow		Search:
 Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		自動保存を有効にする (バックアップ)
+Raggruppa colonne	SheetView		Group Columns
 Lettura del file...	MainWindow		ファイルを読み込んでいます...
 Tipo:	ConditionalFormatWindow		種類:
 Ordina decrescente	MainWindow		降順で並べ替え
@@ -720,6 +723,7 @@ Valori in centimetri	PageSetupWindow		単位: センチメートル
 Specifica almeno una cella input (riga o colonna).	MainWindow		行または列の入力セルを少なくとも 1 つ指定してください。
 Altezza di una pagina	PageSetupWindow		ページの高さに合わせる
 Generale	FormatCellsWindow		General
+Separa colonne	SheetView		Ungroup Columns
 Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		オートフィルター
 Aggiungi/Aggiorna	NameWindow		追加/更新
