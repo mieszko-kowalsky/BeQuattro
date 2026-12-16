@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2240214036
+1	Polish	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		Nazwa:
 Intervallo numerico	ValidationWindow		Zakres liczbowy
 Senza titolo	MainWindow		Bez tytułu
 Continua senza salvare	MainWindow		Kontynuuj bez zapisywania
+Collegamento ipertestuale	HyperlinkWindow		Hiperłącze
 Medio	MainWindow		Średnie
 Abilita	MainWindow		Włącz
-Collegamento ipertestuale	HyperlinkWindow		Hiperłącze
 Aggiorna	NamedStyleWindow		Aktualizuj
 Valori (separati da virgola):	ValidationWindow		Wartości (oddzielone przecinkami):
 Convalida dati	MainWindow		Sprawdź poprawność
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		Nie można rozpocząć 
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Komórki zmieniane (jeden ciągły zakres):
 Dimensione carattere	MainWindow		Rozmiar czcionki
 Esporta CSV…	MainWindow		Eksportuj CSV…
+Esporta HTML…	MainWindow		Eksportuj HTML…
 Alte:	PageSetupWindow		Na wysokość:
 Lineare	ChartSeriesOptionsWindow		Liniowa
 Intervallo:	FillSeriesWindow		Zakres:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		Kolor karty…
 Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Powyżej/poniżej średniej
 Colonne da confrontare:	DataToolsWindows		Kolumny do porównania:
+Esporta HTML	MainWindow		Eksportuj HTML
 Rinomina foglio…	SheetTabView		Zmień nazwę arkusza…
 Nessuna procedura Sub trovata nel codice.	MainWindow		Nie znaleziono żadnej procedury Sub w kodzie.
 Rinomina foglio	RenameSheetWindow		Zmień nazwę arkusza
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Orientacja strony
 Rileva numeri e date	CsvImportWindow		Rozpoznawaj liczby i daty
 Direzione:	FillSeriesWindow		Kierunek:
 Separatore decimale:	PreferencesWindow		Separator dziesiętny:
-Blocca riquadri alla selezione	MainWindow		Zablokuj okienka przy zaznaczeniu
 Salva	CommentWindow		Zapisz
+Blocca riquadri alla selezione	MainWindow		Zablokuj okienka przy zaznaczeniu
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Pomiń puste komórki
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Błąd podczas wykonywania makra \"%s\":\n%s

@@ -43,6 +43,7 @@
 #include "CsvImportWindow.h"
 #include "CsvExportWindow.h"
 #include "PdfExport.h"
+#include "HtmlExport.h"
 #include "OdsBookIO.h"
 #include "VbaMacroRunner.h"
 #include "VbaModuleSource.h"
@@ -285,6 +286,8 @@ static const uint32 kMsgPrint = 'aprt';
 static const uint32 kMsgShowCsvExport = 'shcx';
 static const uint32 kMsgExportPdf = 'expf';
 static const uint32 kMsgExportPdfSaveRef = 'exps';
+static const uint32 kMsgExportHtml = 'exht';
+static const uint32 kMsgExportHtmlSaveRef = 'exhs';
 static const uint32 kMsgCsvExportSaveRef = 'cxsr';
 static int32 sCsvExpEnc = 0; static char sCsvExpSep = ';'; static char sCsvExpQuote = '"'; static bool sCsvExpVis = true; static bool sCsvExpSel = false;
 static const uint32 kMsgPageSetup = 'apgs';
@@ -1326,6 +1329,7 @@ MainWindow::MainWindow()
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta CSV" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCsvExport), kIconSave));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta PDF" B_UTF8_ELLIPSIS), new BMessage(kMsgExportPdf), kIconPrint));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta HTML" B_UTF8_ELLIPSIS), new BMessage(kMsgExportHtml), kIconSave));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Anteprima di stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPageSetup), kIconPrint));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
@@ -9496,6 +9500,66 @@ void MainWindow::MessageReceived(BMessage* message)
 			fSheetView->DeleteColumns();
 			break;
 
+		case kMsgExportHtml:
+		{
+			BFilePanel* panel = new BFilePanel(B_SAVE_PANEL, new BMessenger(this), NULL, 0, false, new BMessage(kMsgExportHtmlSaveRef));
+			BString defName = BaseNameWithoutExtension(fDocumentName); defName << ".html";
+			panel->SetSaveText(defName.String());
+			panel->Show();
+			break;
+		}
+		case kMsgExportHtmlSaveRef:
+		{
+			entry_ref dirRef; BString name;
+			if (!fSheetView || message->FindRef("directory", &dirRef) != B_OK || message->FindString("name", &name) != B_OK) break;
+			BPath dirP(&dirRef); if (dirP.InitCheck() != B_OK) break;
+			dirP.Append(name.String());
+			std::vector<HtmlSheet> htmlSheets;
+			CContainer* origDoc = fDoc;
+			for (size_t s = 0; s < fSheets.size(); s++) {
+				CContainer* sDoc = fSheets[s].doc; if (!sDoc) continue;
+				range b(0, 0, -1, -1); sDoc->GetBounds(b);
+				if ((int)s == fActiveSheetIndex && HasPrintArea()) b = fSheets[s].printArea;
+				if (b.left < 1 || b.top < 1 || b.right < b.left || b.bottom < b.top) continue;
+				fSheetView->SetDocument(sDoc);
+				HtmlSheet hs; hs.name = fSheets[s].name; hs.showGrid = fSheets[s].showGrid;
+				for (int c = b.left; c <= b.right; c++) hs.colWidths.push_back((int)s == fActiveSheetIndex ? fSheetView->ColumnWidth(c) : 80.0f);
+				int nR = b.bottom - b.top + 1, nC = b.right - b.left + 1;
+				hs.rows.assign(nR, std::vector<HtmlCell>(nC));
+				for (int r = 0; r < nR; r++) {
+					for (int c = 0; c < nC; c++) {
+						cell cc(b.left + c, b.top + r); CellStyle cs; sDoc->GetCellStyle(cc, cs);
+						font_family ff; font_style fs; float fsz; rgb_color fcol;
+						GetCellFontInfo(cs.fFont, &ff, &fs, &fsz, &fcol);
+						HtmlCell& hc = hs.rows[r][c];
+						hc.text = fSheetView->FormattedCellText(cc);
+						hc.bg = cs.fLowColor; hc.fg = cs.fHighColor;
+						hc.bold = (BString(fs).IFindFirst("Bold") >= 0);
+						hc.italic = (BString(fs).IFindFirst("Italic") >= 0);
+						hc.underline = cs.fUnderline; hc.align = cs.fAlignment;
+						hc.tBrd = cs.fTBorderColor; hc.bBrd = cs.fBBorderColor; hc.lBrd = cs.fLBorderColor; hc.rBrd = cs.fRBorderColor; hc.brdCol = cs.fBorderColor;
+					}
+				}
+				const std::vector<range>& merges = sDoc->GetMergedRanges();
+				for (size_t m = 0; m < merges.size(); m++) {
+					const range& mr = merges[m];
+					if (mr.left < b.left || mr.top < b.top || mr.right > b.right || mr.bottom > b.bottom) continue;
+					int r0 = mr.top - b.top, c0 = mr.left - b.left;
+					hs.rows[r0][c0].rowSpan = mr.bottom - mr.top + 1;
+					hs.rows[r0][c0].colSpan = mr.right - mr.left + 1;
+					for (int rr = r0; rr <= mr.bottom - b.top; rr++)
+						for (int cc2 = c0; cc2 <= mr.right - b.left; cc2++)
+							if (rr != r0 || cc2 != c0) hs.rows[rr][cc2].skip = true;
+				}
+				htmlSheets.push_back(hs);
+			}
+			fSheetView->SetDocument(origDoc);
+			if (htmlSheets.empty()) { (new BAlert(B_TRANSLATE("Esporta HTML"), B_TRANSLATE("Il foglio è vuoto: nulla da esportare."), B_TRANSLATE("OK")))->Go(); break; }
+			if (ExportWorkbookToHtml(dirP.Path(), fDocumentName, htmlSheets)) {
+				BNode n(dirP.Path()); BNodeInfo ni(&n); ni.SetType("text/html");
+			}
+			break;
+		}
 		case kMsgExportPdf:
 		{
 			BFilePanel* panel = new BFilePanel(B_SAVE_PANEL, new BMessenger(this), NULL, 0, false, new BMessage(kMsgExportPdfSaveRef));

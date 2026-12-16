@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	2240214036
+1	Arabic	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		الاسم:
 Intervallo numerico	ValidationWindow		نطاق رقمي
 Senza titolo	MainWindow		بلا عنوان
 Continua senza salvare	MainWindow		المتابعة دون حفظ
+Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
 Medio	MainWindow		متوسط
 Abilita	MainWindow		تفعيل
-Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
 Aggiorna	NamedStyleWindow		تحديث
 Valori (separati da virgola):	ValidationWindow		القيم (مفصولة بفواصل):
 Convalida dati	MainWindow		تحقق
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		تعذر بدء تحم�
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		الخلايا المتغيرة (نطاق متجاور واحد فقط):
 Dimensione carattere	MainWindow		حجم الخط
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		ارتفاعًا:
 Lineare	ChartSeriesOptionsWindow		خطي
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		لون علامة التبويب…
 Operatore:	ConditionalFormatWindow		المعامل:
 Sopra/sotto la media	ConditionalFormatWindow		أعلى/أقل من المتوسط
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		إعادة تسمية الورقة…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		الفاصلة العشرية:
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		حفظ
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		موافق
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		خطأ في تشغيل الماكرو \"%s\":\n%s

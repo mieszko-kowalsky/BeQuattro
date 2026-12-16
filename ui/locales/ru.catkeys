@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	2240214036
+1	Russian	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		Имя:
 Intervallo numerico	ValidationWindow		Числовой диапазон
 Senza titolo	MainWindow		Без имени
 Continua senza salvare	MainWindow		Продолжить без сохранения
+Collegamento ipertestuale	HyperlinkWindow		Гиперссылка
 Medio	MainWindow		Средний
 Abilita	MainWindow		Включить
-Collegamento ipertestuale	HyperlinkWindow		Гиперссылка
 Aggiorna	NamedStyleWindow		Обновить
 Valori (separati da virgola):	ValidationWindow		Значения (через запятую):
 Convalida dati	MainWindow		Проверить
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		Не удалось н�
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Изменяемые ячейки (только один смежный диапазон):
 Dimensione carattere	MainWindow		Размер шрифта
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		По высоте:
 Lineare	ChartSeriesOptionsWindow		Линейная
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		Цвет ярлычка…
 Operatore:	ConditionalFormatWindow		Оператор:
 Sopra/sotto la media	ConditionalFormatWindow		Выше/ниже среднего
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		Переименовать лист…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Переименовать лист
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		Разделитель дробной части:
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		Сохранить
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		ОК
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Ошибка при выполнении макроса \"%s\":\n%s

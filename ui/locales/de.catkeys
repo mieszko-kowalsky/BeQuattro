@@ -1,4 +1,4 @@
-1	German	x-vnd.BeQuattro-BeQuatro	2240214036
+1	German	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		Passwort
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Kopf-/Fußzeile
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		Name:
 Intervallo numerico	ValidationWindow		Zahlenbereich
 Senza titolo	MainWindow		Unbenannt
 Continua senza salvare	MainWindow		Ohne Speichern fortfahren
+Collegamento ipertestuale	HyperlinkWindow		Hyperlink
 Medio	MainWindow		Mittel
 Abilita	MainWindow		Aktivieren
-Collegamento ipertestuale	HyperlinkWindow		Hyperlink
 Aggiorna	NamedStyleWindow		Aktualisieren
 Valori (separati da virgola):	ValidationWindow		Werte (durch Komma getrennt):
 Convalida dati	MainWindow		Überprüfen
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		Das Laden der Datei kon
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Veränderbare Zellen (nur ein zusammenhängender Bereich):
 Dimensione carattere	MainWindow		Schriftgröße
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		Hoch:
 Lineare	ChartSeriesOptionsWindow		Linear
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		Registerfarbe…
 Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Über/unter dem Durchschnitt
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		Blatt umbenennen…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Blatt umbenennen
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		Dezimaltrennzeichen:
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		Speichern
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Fehler beim Ausführen des Makros \"%s\":\n%s

@@ -66,7 +66,8 @@ SOURCES := src/App.cpp src/MainWindow.cpp src/SheetView.cpp src/SheetHeaders.cpp
 	src/WhatIfWindow.cpp \
 	src/ScenarioWindow.cpp \
 	src/GoalSeekWindow.cpp \
-	src/MacroListWindow.cpp src/MacroEditorWindow.cpp src/FunctionWizardWindow.cpp src/CsvImportWindow.cpp src/CsvExportWindow.cpp src/PdfExport.cpp src/MiniZip.cpp src/OdsBookIO.cpp src/AutoFilterWindow.cpp src/MultiSortWindow.cpp src/SubtotalsWindow.cpp \
+	src/MacroListWindow.cpp src/MacroEditorWindow.cpp src/FunctionWizardWindow.cpp src/CsvImportWindow.cpp src/CsvExportWindow.cpp src/PdfExport.cpp \
+	src/HtmlExport.cpp src/MiniZip.cpp src/OdsBookIO.cpp src/AutoFilterWindow.cpp src/MultiSortWindow.cpp src/SubtotalsWindow.cpp \
 	src/NamedStyleWindow.cpp \
 	src/ConditionalFormatWindow.cpp \
 	src/PasswordWindow.cpp \

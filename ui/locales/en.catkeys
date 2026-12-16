@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuattro-BeQuatro	2240214036
+1	English	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		Password
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		Name:
 Intervallo numerico	ValidationWindow		Number range
 Senza titolo	MainWindow		Untitled
 Continua senza salvare	MainWindow		Continue without saving
+Collegamento ipertestuale	HyperlinkWindow		Hyperlink
 Medio	MainWindow		Medium
 Abilita	MainWindow		Enable
-Collegamento ipertestuale	HyperlinkWindow		Hyperlink
 Aggiorna	NamedStyleWindow		Update
 Valori (separati da virgola):	ValidationWindow		Values (comma-separated):
 Convalida dati	MainWindow		Validate
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		Couldn't start loading 
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Changing cells (a single contiguous range):
 Dimensione carattere	MainWindow		Font size
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		Tall:
 Lineare	ChartSeriesOptionsWindow		Linear
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		Sheet color…
 Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Above/below average
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		Rename sheet…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Rename sheet
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		Decimal separator:
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		Save
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Error running macro \"%s\":\n%s

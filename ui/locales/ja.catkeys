@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2240214036
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		名前:
 Intervallo numerico	ValidationWindow		数値の範囲
 Senza titolo	MainWindow		名称未設定
 Continua senza salvare	MainWindow		保存しないで続ける
+Collegamento ipertestuale	HyperlinkWindow		ハイパーリンク
 Medio	MainWindow		中線
 Abilita	MainWindow		有効にする
-Collegamento ipertestuale	HyperlinkWindow		ハイパーリンク
 Aggiorna	NamedStyleWindow		更新
 Valori (separati da virgola):	ValidationWindow		元の値 (カンマ区切り):
 Convalida dati	MainWindow		入力規則
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		ファイルの読み�
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		変化させるセル (連続した 1 つの範囲のみ):
 Dimensione carattere	MainWindow		フォントサイズ
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		縦:
 Lineare	ChartSeriesOptionsWindow		線形
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		シート見出しの色…
 Operatore:	ConditionalFormatWindow		演算子:
 Sopra/sotto la media	ConditionalFormatWindow		平均より上/下
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		シート名の変更…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		シート名の変更
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		小数点の記号:
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		保存
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		マクロ \"%s\" の実行エラー:\n%s

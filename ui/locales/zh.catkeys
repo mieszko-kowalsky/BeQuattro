@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2240214036
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		名称：
 Intervallo numerico	ValidationWindow		数字范围
 Senza titolo	MainWindow		未命名
 Continua senza salvare	MainWindow		继续但不保存
+Collegamento ipertestuale	HyperlinkWindow		超链接
 Medio	MainWindow		中等
 Abilita	MainWindow		启用
-Collegamento ipertestuale	HyperlinkWindow		超链接
 Aggiorna	NamedStyleWindow		刷新
 Valori (separati da virgola):	ValidationWindow		值（以逗号分隔）：
 Convalida dati	MainWindow		验证
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		无法开始加载文�
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		可变单元格（仅限一个连续区域）：
 Dimensione carattere	MainWindow		字号
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		高：
 Lineare	ChartSeriesOptionsWindow		线性
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		工作表标签颜色…
 Operatore:	ConditionalFormatWindow		运算符：
 Sopra/sotto la media	ConditionalFormatWindow		高于/低于平均值
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		重命名工作表…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		重命名工作表
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		小数点符号：
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		保存
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		确定
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		运行宏 \"%s\" 时出错：\n%s

@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	2240214036
+1	Korean	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		이름:
 Intervallo numerico	ValidationWindow		숫자 범위
 Senza titolo	MainWindow		제목 없음
 Continua senza salvare	MainWindow		저장하지 않고 계속
+Collegamento ipertestuale	HyperlinkWindow		하이퍼링크
 Medio	MainWindow		보통 선
 Abilita	MainWindow		활성화
-Collegamento ipertestuale	HyperlinkWindow		하이퍼링크
 Aggiorna	NamedStyleWindow		업데이트
 Valori (separati da virgola):	ValidationWindow		원본(쉼표로 구분):
 Convalida dati	MainWindow		유효성 검사
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		파일 불러오기를 
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		변경 셀(연속된 범위 하나):
 Dimensione carattere	MainWindow		글꼴 크기
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		용지 높이:
 Lineare	ChartSeriesOptionsWindow		선형
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		시트 탭 색…
 Operatore:	ConditionalFormatWindow		연산자:
 Sopra/sotto la media	ConditionalFormatWindow		평균 초과/미만
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		시트 이름 바꾸기…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		시트 이름 바꾸기
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		소수점 기호:
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		저장
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		확인
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		매크로 \"%s\" 실행 오류:\n%s

@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuatro	2240214036
+1	Portuguese	x-vnd.BeQuattro-BeQuatro	2997791166
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
@@ -321,9 +321,9 @@ Nome:	ScenarioWindow		Nome:
 Intervallo numerico	ValidationWindow		Intervalo numérico
 Senza titolo	MainWindow		Sem título
 Continua senza salvare	MainWindow		Continuar sem guardar
+Collegamento ipertestuale	HyperlinkWindow		Hiperligação
 Medio	MainWindow		Médio
 Abilita	MainWindow		Ativar
-Collegamento ipertestuale	HyperlinkWindow		Hiperligação
 Aggiorna	NamedStyleWindow		Atualizar
 Valori (separati da virgola):	ValidationWindow		Valores (separados por vírgula):
 Convalida dati	MainWindow		Validar
@@ -477,6 +477,7 @@ Impossibile avviare il caricamento del file.	MainWindow		Não foi possível inic
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Células variáveis (apenas um intervalo contíguo):
 Dimensione carattere	MainWindow		Tamanho do tipo de letra
 Esporta CSV…	MainWindow		Export CSV…
+Esporta HTML…	MainWindow		Export HTML…
 Alte:	PageSetupWindow		Altura:
 Lineare	ChartSeriesOptionsWindow		Linear
 Intervallo:	FillSeriesWindow		Range:
@@ -602,6 +603,7 @@ Colore scheda…	SheetTabView		Cor do separador…
 Operatore:	ConditionalFormatWindow		Operador:
 Sopra/sotto la media	ConditionalFormatWindow		Acima/abaixo da média
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		Mudar o nome da folha…
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Mudar o nome da folha
@@ -675,8 +677,8 @@ Orientamento	PageSetupWindow		Page Orientation
 Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
 Separatore decimale:	PreferencesWindow		Separador decimal:
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 Salva	CommentWindow		Guardar
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
 OK	MainWindow		OK
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Erro ao executar a macro \"%s\":\n%s
