@@ -14,8 +14,9 @@ class BTextControl;
 
 class FormatCellsWindow : public BWindow {
 public:
-	FormatCellsWindow(BMessenger target);
+	FormatCellsWindow(BMessenger target, int initialTab = 0);
 	void LoadFromStyle(const CellStyle& cs, double sampleVal);
+	void SelectTab(int tab);
 	virtual void MessageReceived(BMessage* msg);
 	virtual bool QuitRequested();
 private:

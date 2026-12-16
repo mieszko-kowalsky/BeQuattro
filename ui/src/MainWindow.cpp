@@ -4634,33 +4634,13 @@ void MainWindow::ShowTabColorWindow(int index)
 
 void MainWindow::ShowBorderWindow()
 {
-	if (!fBorderWindow)
-		fBorderWindow = new BorderWindow(BMessenger(this));
-
-	CellStyle cs;
-	if (fDoc)
-		fDoc->GetCellStyle(fSheetView->Selection(), cs);
-
-	// Spessore da mostrare in anteprima: il primo lato gia' presente
-	// (se nessuno ce l'ha, 1/Sottile come punto di partenza normale).
-	int thickness = 1;
-	if (cs.fTBorderColor) thickness = cs.fTBorderColor;
-	else if (cs.fLBorderColor) thickness = cs.fLBorderColor;
-	else if (cs.fBBorderColor) thickness = cs.fBBorderColor;
-	else if (cs.fRBorderColor) thickness = cs.fRBorderColor;
-
-	// Stesso motivo di fNameWindow/fColorWindow sopra: SetInitial tocca
-	// le BView interne di BorderWindow, che vive sul proprio thread.
-	if (fBorderWindow->Lock())
-	{
-		fBorderWindow->SetInitial(cs.fTBorderColor != 0, cs.fLBorderColor != 0,
-			cs.fBBorderColor != 0, cs.fRBorderColor != 0, thickness, cs.fBorderColor);
-		fBorderWindow->Unlock();
-	}
-
-	if (fBorderWindow->IsHidden())
-		fBorderWindow->Show();
-	fBorderWindow->Activate();
+	if (!fDoc || !fSheetView) return;
+	CellStyle cs; fDoc->GetCellStyle(fSheetView->Selection(), cs);
+	Value v; double sv = (fDoc->GetValue(fSheetView->Selection(), v) && v.fType == eNumData && !v.IsNan()) ? (double)v : 1234.56;
+	FormatCellsWindow* w = new FormatCellsWindow(BMessenger(this));
+	w->LoadFromStyle(cs, sv);
+	w->SelectTab(2);
+	w->Show();
 }
 
 void MainWindow::ShowPreferencesWindow()

@@ -100,7 +100,7 @@ public:
 private: BMessenger fWin; bool fT, fB, fL, fR; int fTh; rgb_color fCol;
 };
 
-FormatCellsWindow::FormatCellsWindow(BMessenger target)
+FormatCellsWindow::FormatCellsWindow(BMessenger target, int initialTab)
 	: BWindow(BRect(180, 140, 620, 480), B_TRANSLATE("Formato celle"),
 		B_FLOATING_WINDOW_LOOK, B_FLOATING_APP_WINDOW_FEEL,
 		B_NOT_ZOOMABLE | B_NOT_RESIZABLE | B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS),
@@ -208,6 +208,7 @@ FormatCellsWindow::FormatCellsWindow(BMessenger target)
 	tabs->AddTab(tBrd);
 
 	BButton* applyBtn = new BButton("apply", B_TRANSLATE("Applica"), new BMessage(kMsgFcApply)); applyBtn->MakeDefault(true);
+	if (initialTab >= 0 && initialTab < 3) tabs->Select(initialTab);
 	BLayoutBuilder::Group<>(this, B_VERTICAL, 8).SetInsets(10).Add(tabs).AddGroup(B_HORIZONTAL).AddGlue().Add(applyBtn).End();
 }
 
@@ -295,3 +296,5 @@ void FormatCellsWindow::MessageReceived(BMessage* m) {
 		default: BWindow::MessageReceived(m);
 	}
 }
+
+void FormatCellsWindow::SelectTab(int tab) { if (BTabView* tv = dynamic_cast<BTabView*>(FindView("fcTabs"))) { if (tab >= 0 && tab < tv->CountTabs()) tv->Select(tab); } }
