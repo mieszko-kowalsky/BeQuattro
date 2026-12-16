@@ -42,6 +42,7 @@
 #include "CsvImportWindow.h"
 #include "CsvExportWindow.h"
 #include "PdfExport.h"
+#include "OdsBookIO.h"
 #include "VbaMacroRunner.h"
 #include "VbaModuleSource.h"
 #include "NamedStyleWindow.h"
@@ -1310,9 +1311,9 @@ MainWindow::MainWindow()
 	// "Salva con nome" mostra sempre il pannello per scelta, non ha
 	// bisogno di una scorciatoia da tastiera dedicata.
 	BMenu* saveAsMenu = new BMenu(B_TRANSLATE("Salva con nome" B_UTF8_ELLIPSIS));
-	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato nativo (.ascd)"), new BMessage(kMsgSaveAsAscd), kIconSave));
-	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Excel (.xlsx)"), new BMessage(kMsgSaveAsXlsx), kIconSave));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("OpenDocument (.ods)"), new BMessage(kMsgSaveAsOds), kIconSave));
+	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Excel (.xlsx)"), new BMessage(kMsgSaveAsXlsx), kIconSave));
+	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato Atomo (.ascd)"), new BMessage(kMsgSaveAsAscd), kIconSave));
 	fileMenu->AddItem(new SubIconMenuItem(saveAsMenu, IconCatalog::Render(kIconSave)));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta CSV" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCsvExport), kIconSave));
@@ -2761,7 +2762,9 @@ static int32 OpenFileThreadEntry(void* data)
 	{
 		SendFooterProgress(job->target, 0.05f, B_TRANSLATE("Lettura del file..."));
 
-		if (IsASCDBookFile(&file))
+		if (IsODSBookFile(&file))
+			ok = LoadODSBook(&file, newSheets) == B_OK;
+		else if (IsASCDBookFile(&file))
 		{
 			// Cartella di lavoro nativa multi-foglio (Fase 9): si legge
 			// direttamente, senza passare dal Translation Kit -- stesso
@@ -2924,7 +2927,11 @@ void MainWindow::OpenFile(const entry_ref& ref)
 	// gemello in XlsxTranslator.cpp su "unsupportedCharts".
 	BMessage translateExtension;
 
-	if (IsASCDBookFile(&file))
+	if (IsODSBookFile(&file))
+	{
+		ok = LoadODSBook(&file, &newSheets) == B_OK;
+	}
+	else if (IsASCDBookFile(&file))
 	{
 		// Cartella di lavoro nativa multi-foglio (Fase 9): si legge
 		// direttamente, senza passare dal Translation Kit -- stesso
@@ -3508,8 +3515,11 @@ void MainWindow::Save()
 		}
 		SaveToFile(fFileDirRef, fDocumentName.String());
 	}
-	else
+	else {
+		BString defOds = BaseNameWithoutExtension(fDocumentName); defOds << ".ods";
+		fSavePanel->SetSaveText(defOds.String());
 		fSavePanel->Show();
+	}
 }
 
 const std::vector<unsigned char>* MainWindow::WorkbookVbaProject() const
@@ -3543,13 +3553,16 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 	// esplicitamente come ".xlsx" deve continuare a spogliare le macro,
 	// esattamente come fa Excel stesso.
 	BString nameStr(name);
-	uint32 outType = kAtomoNativeFormat;
+	uint32 outType = kAtomoOdsFormat;
 	bool isXlsm = false;
+	int32 ascdPos = nameStr.IFindLast(".ascd");
 	int32 csvPos = nameStr.IFindLast(".csv");
 	int32 xlsxPos = nameStr.IFindLast(".xlsx");
 	int32 xlsmPos = nameStr.IFindLast(".xlsm");
 	int32 odsPos = nameStr.IFindLast(".ods");
-	if (csvPos >= 0 && csvPos == nameStr.Length() - 4)
+	if (ascdPos >= 0 && ascdPos == nameStr.Length() - 5)
+		outType = kAtomoNativeFormat;
+	else if (csvPos >= 0 && csvPos == nameStr.Length() - 4)
 		outType = kAtomoCsvFormat;
 	else if (xlsxPos >= 0 && xlsxPos == nameStr.Length() - 5)
 		outType = kAtomoXlsxFormat;
@@ -3558,8 +3571,9 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 		outType = kAtomoXlsxFormat;
 		isXlsm = true;
 	}
-	else if (odsPos >= 0 && odsPos == nameStr.Length() - 4)
-		outType = kAtomoOdsFormat;
+	else if (odsPos < 0 || odsPos != nameStr.Length() - 4)
+		nameStr << ".ods";
+	name = nameStr.String();
 
 	BDirectory directory(&dir);
 	BFile file(&directory, name, B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
@@ -3567,6 +3581,23 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 	{
 		BAlert* alert = new BAlert(B_TRANSLATE("Errore"), B_TRANSLATE("Impossibile creare il file."), B_TRANSLATE("OK"));
 		alert->Go();
+		return;
+	}
+
+	if (outType == kAtomoOdsFormat)
+	{
+		fSheets[fActiveSheetIndex].charts = fCharts;
+		fSheets[fActiveSheetIndex].colWidths = fSheetView->CustomColumnWidths();
+		status_t err = SaveODSBook(fSheets, &file);
+		if (err != B_OK) {
+			(new BAlert(B_TRANSLATE("Errore"), B_TRANSLATE("Scrittura del file fallita."), B_TRANSLATE("OK")))->Go();
+			return;
+		}
+		BNodeInfo nodeInfo(&file);
+		if (nodeInfo.InitCheck() == B_OK)
+			nodeInfo.SetType("application/vnd.oasis.opendocument.spreadsheet");
+		fDocumentName = name; fFileDirRef = dir; fFileWasEncrypted = false; fModified = false;
+		UpdateTitle(); StartOrUpdateAutoSaveRunner();
 		return;
 	}
 

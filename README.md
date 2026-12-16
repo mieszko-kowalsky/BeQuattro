@@ -82,6 +82,8 @@ This fork builds upon the original [Atomo123](https://github.com) project with u
 
 * **Formula parenthesis matching (`HighlightMatchingParens`):** Highlights matching `(` and `)` pairs in bold blue (or unmatched parentheses in red) in both the in-cell editor and the top formula bar.
 
+* **Built-in multi-sheet OpenDocument (`.ods`) as primary format (`OdsBookIO`):** Made multi-sheet `.ods` the default save/load format directly inside BeQuattro (preserving all sheets, formulas, cell styles, colors, borders, and column widths without external translators), while retaining full `.ascd` compatibility.
+
 ## Status
 
 **v0.2.6 released; v0.2.7 in progress** — see [ROADMAP.md](ROADMAP.md) for the phased plan

@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuattro	3831103785
+1	Arabic	x-vnd.BeQuattro-BeQuattro	388717800
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -517,6 +517,7 @@ Tipo:	ChartWindow		النوع:
 Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		مختلف عن
 Bordo inferiore	MainWindow		الحد السفلي
+Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	إلغاء
 Inferiore	BorderWindow		سفلي
 Applica	FormatCellsWindow		Apply
@@ -567,7 +568,6 @@ Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in 
 Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
 Opzioni serie	ChartSeriesOptionsWindow		خيارات السلسلة
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
-Formato nativo (.ascd)	MainWindow		التنسيق الأصلي (.ascd)
 Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		مائل
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		الخلية التي تحاول تعديلها محمية. لتعديلها، قم أولًا بإلغاء تأمين الخلية (البيانات > إلغاء تأمين الخلايا المحددة) أو قم بإلغاء حماية الورقة (البيانات > حماية الورقة).

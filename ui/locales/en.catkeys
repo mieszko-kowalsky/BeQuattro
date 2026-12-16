@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuattro-BeQuattro	3831103785
+1	English	x-vnd.BeQuattro-BeQuattro	388717800
 Password	PasswordWindow		Password
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
@@ -517,6 +517,7 @@ Tipo:	ChartWindow		Type:
 Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		Not equal to
 Bordo inferiore	MainWindow		Bottom border
+Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Cancel
 Inferiore	BorderWindow		Bottom
 Applica	FormatCellsWindow		Apply
@@ -567,7 +568,6 @@ Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in 
 Rinomina foglio	RenameSheetWindow		Rename sheet
 Opzioni serie	ChartSeriesOptionsWindow		Series options
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
-Formato nativo (.ascd)	MainWindow		Native format (.ascd)
 Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		Italic
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		The cell you're trying to edit is protected. To edit it, first unlock the cell (Data > Unlock selected cells) or turn off sheet protection (Data > Protect sheet).

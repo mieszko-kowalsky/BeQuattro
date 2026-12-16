@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuattro	3831103785
+1	Portuguese	x-vnd.BeQuattro-BeQuattro	388717800
 Password	PasswordWindow		Palavra-passe
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
 Modifica	MainWindow		Editar
@@ -517,6 +517,7 @@ Tipo:	ChartWindow		Tipo:
 Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		Diferente de
 Bordo inferiore	MainWindow		Contorno inferior
+Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Cancelar
 Inferiore	BorderWindow		Inferior
 Applica	FormatCellsWindow		Apply
@@ -567,7 +568,6 @@ Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in 
 Rinomina foglio	RenameSheetWindow		Mudar o nome da folha
 Opzioni serie	ChartSeriesOptionsWindow		Opções da série
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
-Formato nativo (.ascd)	MainWindow		Formato nativo (.ascd)
 Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		Itálico
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		A célula que está a tentar editar está protegida. Para a editar, desbloqueie primeiro a célula (Dados > Desbloquear células selecionadas) ou desative a proteção da folha (Dados > Proteger folha).

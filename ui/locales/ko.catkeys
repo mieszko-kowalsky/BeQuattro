@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuattro	3831103785
+1	Korean	x-vnd.BeQuattro-BeQuattro	388717800
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -517,6 +517,7 @@ Tipo:	ChartWindow		종류:
 Ordina A → Z	AutoFilterWindow		Sort A → Z
 Diverso da	ConditionalFormatWindow		다음 값과 다름
 Bordo inferiore	MainWindow		아래쪽 테두리
+Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	취소
 Inferiore	BorderWindow		아래쪽
 Applica	FormatCellsWindow		Apply
@@ -567,7 +568,6 @@ Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in 
 Rinomina foglio	RenameSheetWindow		시트 이름 바꾸기
 Opzioni serie	ChartSeriesOptionsWindow		계열 옵션
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
-Formato nativo (.ascd)	MainWindow		기본 형식(.ascd)
 Raggruppa righe	SheetView		Group Rows
 Corsivo	NamedStyleWindow		기울임꼴
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		편집하려는 셀은 보호되어 있습니다. 편집하려면 먼저 셀 잠금을 해제하거나(데이터 > 선택한 셀 잠금 해제) 시트 보호를 해제하세요(데이터 > 시트 보호).

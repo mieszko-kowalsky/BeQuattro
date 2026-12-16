@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuattro	3831103785
+1	Polish	x-vnd.BeQuattro-BeQuattro	388717800
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -517,6 +517,7 @@ Tipo:	ChartWindow		Typ:
 Ordina A → Z	AutoFilterWindow		Sortuj od A do Z
 Diverso da	ConditionalFormatWindow		Różne od
 Bordo inferiore	MainWindow		Obramowanie dolne
+Formato Atomo (.ascd)	MainWindow		Format Atomo (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Anuluj
 Inferiore	BorderWindow		Dolny
 Applica	FormatCellsWindow		Zastosuj
@@ -567,7 +568,6 @@ Nessuna procedura Sub trovata nel codice.	MainWindow		Nie znaleziono żadnej pro
 Rinomina foglio	RenameSheetWindow		Zmień nazwę arkusza
 Opzioni serie	ChartSeriesOptionsWindow		Opcje serii
 La prima riga contiene intestazioni	DataToolsWindows		Pierwszy wiersz zawiera nagłówki
-Formato nativo (.ascd)	MainWindow		Format natywny (.ascd)
 Raggruppa righe	SheetView		Grupuj wiersze
 Corsivo	NamedStyleWindow		Kursywa
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		Komórka, którą próbujesz edytować, jest chroniona. Aby ją edytować, najpierw odblokuj komórkę (Dane > Odblokuj zaznaczone komórki) lub wyłącz ochronę arkusza (Dane > Chroń arkusz).
