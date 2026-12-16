@@ -4595,7 +4595,7 @@ void SheetView::Draw(BRect updateRect)
 	{
 		fDraggingRange = false;
 		range src = fDragSourceRange, dst = fDragTargetRange;
-		bool copyMode = (modifiers() & B_CONTROL_KEY) != 0;
+		bool copyMode = (modifiers() & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0;
 		if (fDoc && !(src.left == dst.left && src.top == dst.top))
 		{
 			range affected = UnionRange(src, dst);
@@ -5664,7 +5664,7 @@ void SheetView::MouseUp(BPoint where)
 	fAutoScrollRunner = NULL;
 	if (fReorderingCol > 0 && fDoc) {
 		int srcC = fReorderingCol, dstC = fReorderTargetCol;
-		bool copyCol = (modifiers() & B_CONTROL_KEY) != 0;
+		bool copyCol = (modifiers() & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0;
 		fReorderingCol = 0; fReorderTargetCol = 0;
 		if (copyCol || (dstC != srcC && dstC != srcC + 1)) {
 			range db(0,0,-1,-1); fDoc->GetBounds(db);
@@ -5711,7 +5711,7 @@ void SheetView::MouseUp(BPoint where)
 	}
 	if (fReorderingRow > 0 && fDoc) {
 		int srcR = fReorderingRow, dstR = fReorderTargetRow;
-		bool copyRow = (modifiers() & B_CONTROL_KEY) != 0;
+		bool copyRow = (modifiers() & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0;
 		fReorderingRow = 0; fReorderTargetRow = 0;
 		if (copyRow || (dstR != srcR && dstR != srcR + 1)) {
 			range db(0,0,-1,-1); fDoc->GetBounds(db);
