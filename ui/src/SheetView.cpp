@@ -4364,6 +4364,16 @@ void SheetView::Draw(BRect updateRect)
 		if (dataClip.top < Bounds().top + fPrintTopInset + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight)) dataClip.top = Bounds().top + fPrintTopInset + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
 	}
 	BRegion dataRegion(dataClip);
+	if (fFrozenRows > 0) {
+		float fh = fRowOffsets[fFrozenRows];
+		float y0 = Bounds().top + fPrintTopInset + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
+		dataRegion.Exclude(BRect(Bounds().left, y0, Bounds().right, y0 + fh - 1));
+	}
+	if (fFrozenCols > 0) {
+		float fw = fColOffsets[fFrozenCols];
+		float x0 = Bounds().left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
+		dataRegion.Exclude(BRect(x0, Bounds().top, x0 + fw - 1, Bounds().bottom));
+	}
 	ConstrainClippingRegion(&dataRegion);
 	SetHighColor(255, 255, 255);
 	FillRect(updateRect);
