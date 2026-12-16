@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuattro	3910121194
+1	Polish	x-vnd.BeQuattro-BeQuattro	3831103785
 Password	PasswordWindow		Hasło
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
 Modifica	MainWindow		Edycja
@@ -25,6 +25,7 @@ Informazioni su BeQuattro…	MainWindow		O programie BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Porównanie liczbowe (patrz Operator)
 Destra	FormatCellsWindow		Do prawej
 Więcej kolorów	ColorWindow		Więcej kolorów
+Intestazione 4	NamedStyleWindow		Nagłówek 4
 Separatore migliaia	MainWindow		Separator tysięcy
 Rimuovi duplicati	DataToolsWindows		Usuń duplikaty
 Separatore delle migliaia:	PreferencesWindow		Separator tysięcy:
@@ -103,6 +104,7 @@ Dimensione:	FormatCellsWindow		Rozmiar:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Do wstawienia fragmentatora wymagany jest aktywny Autofiltr.
 Esiste già un foglio con questo nome.	MainWindow		Arkusz o tej nazwie już istnieje.
 Scambia righe/colonne	ChartWindow		Zamień wiersze/kolumny
+Totale	NamedStyleWindow		Suma
 Continua comunque	MainWindow		Kontynuuj mimo to
 Modifiche non salvate	MainWindow		Niezapisane zmiany
 Titolo (facoltativo):	ChartWindow		Tytuł (opcjonalnie):
@@ -144,6 +146,7 @@ Non tra	ConditionalFormatWindow		Spoza przedziału
 Rimuovi frecce	MainWindow		Usuń strzałki
 Gestione scenari…	MainWindow		Menedżer scenariuszy…
 Apri	HyperlinkWindow		Otwórz
+Accent4	NamedStyleWindow		Akcent 4
 Rinomina foglio	MainWindow		Zmień nazwę arkusza
 Media	Pivot		Średnia
 Massimo:	ValidationWindow		Maksimum:
@@ -199,6 +202,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		Serializacja dokumentu nie powiodła się.
 Sottile	FormatCellsWindow		Cienka
 Punto e virgola (;)	PreferencesWindow		Średnik (;)
+Accent1	NamedStyleWindow		Akcent 1
 Ordina per:	MultiSortWindow		Sortuj według:
 Impossibile creare il file.	MainWindow		Nie można utworzyć pliku.
 Disabilita	MainWindow		Wyłącz
@@ -369,6 +373,7 @@ Nessuno	CsvExportWindow		Brak
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Zmniejsz miejsca dziesiętne
 Cancella area di stampa	PageSetupWindow		Wyczyść obszar wydruku
+Accent5	NamedStyleWindow		Akcent 5
 Aggiungi subtotale a:	SubtotalsWindow		Dodaj sumę częściową do:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P strona, &N liczba stron, &D data
 Cambiando la cella:	GoalSeekWindow		Zmieniając komórkę:
@@ -419,6 +424,7 @@ Nuovo	MainWindow		Nowy
 Scrittura del file fallita.	MainWindow		Zapis pliku nie powiódł się.
 Rimuovi duplicati…	MainWindow		Usuń duplikaty…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		Nieprawidłowe odwołanie do komórki \"Ustaw\".
+Accent2	NamedStyleWindow		Akcent 2
 Inserisci funzione (fx)	FunctionWizardWindow		Wstaw funkcję (fx)
 Elimina riga	SheetView		Usuń wiersz
 OK	PasswordWindow		OK
@@ -580,6 +586,7 @@ Preferenze	PreferencesWindow		Preferencje
 Crea	WhatIfWindow		Utwórz
 Applica	SubtotalsWindow		Zastosuj
 Nessun bordo	FormatCellsWindow		Brak obramowania
+Accent6	NamedStyleWindow		Akcent 6
 Password errata: impossibile aprire il file.	MainWindow		Nieprawidłowe hasło: nie można otworzyć pliku.
 Intervallo:	NameWindow		Zakres:
 OK	AboutWindow		OK
@@ -636,6 +643,7 @@ Generale	PreferencesWindow		Ogólne
 Ordina Z → A	AutoFilterWindow		Sortuj od Z do A
 Spazio ( )	DataToolsWindows		Spacja ( )
 File recenti da ricordare:	PreferencesWindow		Liczba zapamiętywanych ostatnich plików:
+Accent3	NamedStyleWindow		Akcent 3
 Bordo cella	MainWindow		Obramowanie komórki
 Grafico	MainWindow		Wykres
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Nie można wstawić: niektóre komórki na dole arkusza przekroczyłyby limit.

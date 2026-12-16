@@ -260,6 +260,14 @@ static const char* TranslateBuiltInStyleName(const std::string& raw)
 	if (raw == "Intestazione 1") return B_TRANSLATE("Intestazione 1");
 	if (raw == "Intestazione 2") return B_TRANSLATE("Intestazione 2");
 	if (raw == "Intestazione 3") return B_TRANSLATE("Intestazione 3");
+	if (raw == "Intestazione 4") return B_TRANSLATE("Intestazione 4");
+	if (raw == "Totale") return B_TRANSLATE("Totale");
+	if (raw == "Accent1") return B_TRANSLATE("Accent1");
+	if (raw == "Accent2") return B_TRANSLATE("Accent2");
+	if (raw == "Accent3") return B_TRANSLATE("Accent3");
+	if (raw == "Accent4") return B_TRANSLATE("Accent4");
+	if (raw == "Accent5") return B_TRANSLATE("Accent5");
+	if (raw == "Accent6") return B_TRANSLATE("Accent6");
 	return raw.c_str();
 }
 

@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuattro	3910121194
+1	Japanese	x-vnd.BeQuattro-BeQuattro	3831103785
 Password	PasswordWindow		パスワード
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
@@ -25,6 +25,7 @@ Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数値の比較 (演算子を参照)
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
+Intestazione 4	NamedStyleWindow		Heading 4
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		桁区切り記号:
@@ -103,6 +104,7 @@ Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		スライサーを挿入するには、オートフィルターを有効にする必要があります。
 Esiste già un foglio con questo nome.	MainWindow		同じ名前のシートが既に存在します。
 Scambia righe/colonne	ChartWindow		行/列の切り替え
+Totale	NamedStyleWindow		Total
 Continua comunque	MainWindow		続行する
 Modifiche non salvate	MainWindow		保存されていない変更
 Titolo (facoltativo):	ChartWindow		タイトル (省略可):
@@ -144,6 +146,7 @@ Non tra	ConditionalFormatWindow		次の値の間ではない
 Rimuovi frecce	MainWindow		トレース矢印の削除
 Gestione scenari…	MainWindow		シナリオの管理…
 Apri	HyperlinkWindow		開く
+Accent4	NamedStyleWindow		Accent 4
 Rinomina foglio	MainWindow		シート名の変更
 Media	Pivot		平均
 Massimo:	ValidationWindow		最大値:
@@ -199,6 +202,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		ドキュメントのシリアル化に失敗しました。
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		セミコロン (;)
+Accent1	NamedStyleWindow		Accent 1
 Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		ファイルを作成できませんでした。
 Disabilita	MainWindow		無効にする
@@ -369,6 +373,7 @@ Nessuno	CsvExportWindow		なし
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P ページ番号、&N 総ページ数、&D 日付
 Cambiando la cella:	GoalSeekWindow		変化させるセル:
@@ -419,6 +424,7 @@ Nuovo	MainWindow		新規
 Scrittura del file fallita.	MainWindow		ファイルの書き込みに失敗しました。
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"目標値を設定するセル\" の参照が正しくありません。
+Accent2	NamedStyleWindow		Accent 2
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		行の削除
 OK	PasswordWindow		OK
@@ -580,6 +586,7 @@ Preferenze	PreferencesWindow		環境設定
 Crea	WhatIfWindow		作成
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		パスワードが正しくありません。ファイルを開けませんでした。
 Intervallo:	NameWindow		範囲:
 OK	AboutWindow		OK
@@ -636,6 +643,7 @@ Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		記憶する最近使ったファイルの数:
+Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		セルの罫線
 Grafico	MainWindow		グラフ
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		挿入できません。シート下端の一部のセルが上限を超えてしまいます。

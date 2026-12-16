@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuattro	3910121194
+1	Korean	x-vnd.BeQuattro-BeQuattro	3831103785
 Password	PasswordWindow		비밀번호
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
 Modifica	MainWindow		편집
@@ -25,6 +25,7 @@ Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		숫자 비교(연산자 참조)
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
+Intestazione 4	NamedStyleWindow		Heading 4
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		천 단위 구분 기호:
@@ -103,6 +104,7 @@ Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		슬라이서를 삽입하려면 자동 필터가 활성화되어 있어야 합니다.
 Esiste già un foglio con questo nome.	MainWindow		같은 이름의 시트가 이미 있습니다.
 Scambia righe/colonne	ChartWindow		행/열 전환
+Totale	NamedStyleWindow		Total
 Continua comunque	MainWindow		계속 진행
 Modifiche non salvate	MainWindow		저장하지 않은 변경 사항
 Titolo (facoltativo):	ChartWindow		제목(선택 사항):
@@ -144,6 +146,7 @@ Non tra	ConditionalFormatWindow		해당 범위 외
 Rimuovi frecce	MainWindow		연결선 제거
 Gestione scenari…	MainWindow		시나리오 관리…
 Apri	HyperlinkWindow		열기
+Accent4	NamedStyleWindow		Accent 4
 Rinomina foglio	MainWindow		시트 이름 바꾸기
 Media	Pivot		평균
 Massimo:	ValidationWindow		최대값:
@@ -199,6 +202,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		문서를 직렬화하지 못했습니다.
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		세미콜론 (;)
+Accent1	NamedStyleWindow		Accent 1
 Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		파일을 만들 수 없습니다.
 Disabilita	MainWindow		비활성화
@@ -369,6 +373,7 @@ Nessuno	CsvExportWindow		없음
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P 페이지 번호, &N 전체 페이지 수, &D 날짜
 Cambiando la cella:	GoalSeekWindow		값을 바꿀 셀:
@@ -419,6 +424,7 @@ Nuovo	MainWindow		새로 만들기
 Scrittura del file fallita.	MainWindow		파일을 쓰지 못했습니다.
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"수식 셀\" 참조가 올바르지 않습니다.
+Accent2	NamedStyleWindow		Accent 2
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		행 삭제
 OK	PasswordWindow		확인
@@ -580,6 +586,7 @@ Preferenze	PreferencesWindow		환경설정
 Crea	WhatIfWindow		만들기
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		비밀번호가 올바르지 않습니다. 파일을 열 수 없습니다.
 Intervallo:	NameWindow		범위:
 OK	AboutWindow		확인
@@ -636,6 +643,7 @@ Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		기억할 최근 파일 수:
+Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		셀 테두리
 Grafico	MainWindow		차트
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		삽입할 수 없습니다. 시트 아래쪽의 일부 셀이 한계를 벗어납니다.

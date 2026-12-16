@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuattro	3910121194
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuattro	3831103785
 Password	PasswordWindow		密码
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
 Modifica	MainWindow		编辑
@@ -25,6 +25,7 @@ Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		数值比较（参见运算符）
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
+Intestazione 4	NamedStyleWindow		Heading 4
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		千位分隔符：
@@ -103,6 +104,7 @@ Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		插入切片器需要启用自动筛选。
 Esiste già un foglio con questo nome.	MainWindow		已存在同名工作表。
 Scambia righe/colonne	ChartWindow		切换行/列
+Totale	NamedStyleWindow		Total
 Continua comunque	MainWindow		仍然继续
 Modifiche non salvate	MainWindow		未保存的更改
 Titolo (facoltativo):	ChartWindow		标题（可选）：
@@ -144,6 +146,7 @@ Non tra	ConditionalFormatWindow		未介于
 Rimuovi frecce	MainWindow		删除箭头
 Gestione scenari…	MainWindow		方案管理器…
 Apri	HyperlinkWindow		打开
+Accent4	NamedStyleWindow		Accent 4
 Rinomina foglio	MainWindow		重命名工作表
 Media	Pivot		平均值
 Massimo:	ValidationWindow		最大值：
@@ -199,6 +202,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		文档序列化失败。
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		分号 (;)
+Accent1	NamedStyleWindow		Accent 1
 Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		无法创建文件。
 Disabilita	MainWindow		禁用
@@ -369,6 +373,7 @@ Nessuno	CsvExportWindow		无
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		第 &P 页，共 &N 页，&D 日期
 Cambiando la cella:	GoalSeekWindow		可变单元格：
@@ -419,6 +424,7 @@ Nuovo	MainWindow		新建
 Scrittura del file fallita.	MainWindow		写入文件失败。
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		\"目标\"单元格引用无效。
+Accent2	NamedStyleWindow		Accent 2
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		删除行
 OK	PasswordWindow		确定
@@ -580,6 +586,7 @@ Preferenze	PreferencesWindow		首选项
 Crea	WhatIfWindow		创建
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		密码错误：无法打开文件。
 Intervallo:	NameWindow		区域：
 OK	AboutWindow		确定
@@ -636,6 +643,7 @@ Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		要记住的最近文件数：
+Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		单元格边框
 Grafico	MainWindow		图表
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		无法插入：工作表底部的部分单元格将超出限制。

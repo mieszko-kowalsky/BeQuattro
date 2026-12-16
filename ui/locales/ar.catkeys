@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuattro	3910121194
+1	Arabic	x-vnd.BeQuattro-BeQuattro	3831103785
 Password	PasswordWindow		كلمة المرور
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
@@ -25,6 +25,7 @@ Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
+Intestazione 4	NamedStyleWindow		Heading 4
 Separatore migliaia	MainWindow		Thousands Separator
 Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore delle migliaia:	PreferencesWindow		فاصل الآلاف:
@@ -103,6 +104,7 @@ Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		يلزم تفعيل التصفية التلقائية لإدراج شريحة تصفية.
 Esiste già un foglio con questo nome.	MainWindow		توجد ورقة بهذا الاسم بالفعل.
 Scambia righe/colonne	ChartWindow		تبديل الصفوف/الأعمدة
+Totale	NamedStyleWindow		Total
 Continua comunque	MainWindow		المتابعة على أي حال
 Modifiche non salvate	MainWindow		تغييرات غير محفوظة
 Titolo (facoltativo):	ChartWindow		العنوان (اختياري):
@@ -144,6 +146,7 @@ Non tra	ConditionalFormatWindow		ليس بين
 Rimuovi frecce	MainWindow		إزالة الأسهم
 Gestione scenari…	MainWindow		إدارة السيناريوهات…
 Apri	HyperlinkWindow		فتح
+Accent4	NamedStyleWindow		Accent 4
 Rinomina foglio	MainWindow		إعادة تسمية الورقة
 Media	Pivot		المتوسط
 Massimo:	ValidationWindow		الحد الأقصى:
@@ -199,6 +202,7 @@ Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle p
 Serializzazione del documento fallita.	MainWindow		فشل تسلسل المستند.
 Sottile	FormatCellsWindow		Thin
 Punto e virgola (;)	PreferencesWindow		فاصلة منقوطة (;)
+Accent1	NamedStyleWindow		Accent 1
 Ordina per:	MultiSortWindow		Sort by:
 Impossibile creare il file.	MainWindow		تعذر إنشاء الملف.
 Disabilita	MainWindow		تعطيل
@@ -369,6 +373,7 @@ Nessuno	CsvExportWindow		بلا
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
 Cambiando la cella:	GoalSeekWindow		بتغيير الخلية:
@@ -419,6 +424,7 @@ Nuovo	MainWindow		جديد
 Scrittura del file fallita.	MainWindow		فشلت كتابة الملف.
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		مرجع خلية \"الصيغة\" غير صالح.
+Accent2	NamedStyleWindow		Accent 2
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		حذف صف
 OK	PasswordWindow		موافق
@@ -580,6 +586,7 @@ Preferenze	PreferencesWindow		التفضيلات
 Crea	WhatIfWindow		إنشاء
 Applica	SubtotalsWindow		Apply
 Nessun bordo	FormatCellsWindow		No border
+Accent6	NamedStyleWindow		Accent 6
 Password errata: impossibile aprire il file.	MainWindow		كلمة مرور خاطئة: تعذر فتح الملف.
 Intervallo:	NameWindow		النطاق:
 OK	AboutWindow		موافق
@@ -636,6 +643,7 @@ Generale	PreferencesWindow		General
 Ordina Z → A	AutoFilterWindow		Sort Z → A
 Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		عدد الملفات الأخيرة المراد تذكرها:
+Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		حد الخلية
 Grafico	MainWindow		مخطط
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		لا يمكن الإدراج: بعض الخلايا في أسفل الورقة ستتجاوز الحد.
