@@ -419,7 +419,7 @@ private:
 SheetView::SheetView(CContainer* doc)
 	:
 	BView(FullCanvasFrame(), "SheetView", B_FOLLOW_NONE,
-		B_WILL_DRAW | B_FRAME_EVENTS),
+		B_WILL_DRAW | B_FRAME_EVENTS | B_FULL_UPDATE_ON_RESIZE),
 	fResizingColumn(0),
 	fResizingRow(0),
 	fResizeDragStart(0),
@@ -574,44 +574,13 @@ void SheetView::ScrollTo(BPoint where)
 	// celle normali) e quelle nuove (dove ora devono comparire le
 	// intestazioni vere, altrimenti si vedrebbe il contenuto delle
 	// celle scorso li' sotto).
-	float oldTop = Bounds().top;
-	float oldLeft = Bounds().left;
 	BView::ScrollTo(where);
 
 	if (fColHeaderView) fColHeaderView->Invalidate();
 	if (fRowHeaderView) fRowHeaderView->Invalidate();
-	BRect oldColHeaderBand(Bounds().left, oldTop, Bounds().right, oldTop + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) - 1);
-	BRect newColHeaderBand(Bounds().left, where.y, Bounds().right, where.y + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) - 1);
-	Invalidate(oldColHeaderBand);
-	Invalidate(newColHeaderBand);
-
-	
-	BRect oldRowHeaderBand(oldLeft, Bounds().top, oldLeft + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) - 1, Bounds().bottom);
-	BRect newRowHeaderBand(where.x, Bounds().top, where.x + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) - 1, Bounds().bottom);
-	Invalidate(oldRowHeaderBand);
-	Invalidate(newRowHeaderBand);
-
-	// Blocca riquadri: le bande di celle congelate (non solo le
-	// intestazioni sopra) sono anch'esse "incollate" allo schermo
-	// durante lo scroll (vedi Draw()) -- stesso identico problema e
-	// stessa soluzione: senza queste invalidazioni esplicite il blit
-	// automatico di ScrollTo() le sposterebbe via come fantasmi
-	// invece di lasciarle ferme.
-	float vpW = Parent() ? Parent()->Bounds().Width() : 1600.0f;
-	float vpH = Parent() ? Parent()->Bounds().Height() : 1000.0f;
-	if (fFrozenRows > 0)
-	{
-		float frozenH = fRowOffsets[fFrozenRows];
-		float yOff = (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
-		Invalidate(BRect(where.x, oldTop + yOff, where.x + vpW, oldTop + yOff + frozenH));
-		Invalidate(BRect(where.x, where.y + yOff, where.x + vpW, where.y + yOff + frozenH));
-	}
-	if (fFrozenCols > 0)
-	{
-		float frozenW = fColOffsets[fFrozenCols];
-		float xOff = (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
-		Invalidate(BRect(oldLeft + xOff, where.y, oldLeft + xOff + frozenW, where.y + vpH));
-		Invalidate(BRect(where.x + xOff, where.y, where.x + xOff + frozenW, where.y + vpH));
+	if (Window()) {
+		if (BView* ft = Window()->FindView("frozenTop")) if (!ft->IsHidden()) ft->Invalidate();
+		if (BView* fl = Window()->FindView("frozenLeft")) if (!fl->IsHidden()) fl->Invalidate();
 	}
 }
 
@@ -672,7 +641,7 @@ void SheetView::RebuildColumnOffsets()
 	fColOffsets.resize(kColCount + 1);
 	fColOffsets[0] = 0;
 	for (int i = 0; i < kColCount; i++)
-		fColOffsets[i + 1] = fColOffsets[i] + ((i < (int)fColHidden.size() && fColHidden[i]) ? 0.0f : roundf(fColWidths[i] * fZoom));
+		fColOffsets[i + 1] = fColOffsets[i] + (((i < (int)fColHidden.size() && fColHidden[i]) || i < fFrozenCols) ? 0.0f : roundf(fColWidths[i] * fZoom));
 }
 
 void SheetView::SetColumnWidths(const std::vector<std::pair<int, float> >& widths)
@@ -740,7 +709,42 @@ void SheetView::SetFreezePanes(int rows, int cols)
 
 	fFrozenRows = rows;
 	fFrozenCols = cols;
-	Invalidate();
+	RebuildRowOffsets();
+	RebuildColumnOffsets();
+	UpdateCanvasSize();
+	FixupScrollBars();
+	if (Window()) {
+		float fh = 0.0f;
+		for (int r = 0; r < fFrozenRows; r++) if (!fRowHidden[r]) fh += roundf(fRowHeights[r] * fZoom);
+		float fw = 0.0f;
+		for (int c = 0; c < fFrozenCols; c++) if (!fColHidden[c]) fw += roundf(fColWidths[c] * fZoom);
+		float leftTotal = 48.0f + fw;
+		if (BView* ch0 = Window()->FindView("cornerHeader")) {
+			ch0->SetExplicitMinSize(BSize(leftTotal, 20)); ch0->SetExplicitMaxSize(BSize(leftTotal, 20));
+		}
+		if (BView* fc = Window()->FindView("frozenCorner")) {
+			fc->SetExplicitMinSize(BSize(leftTotal, fh)); fc->SetExplicitMaxSize(BSize(leftTotal, fh));
+			fc->Invalidate();
+		}
+		if (BView* ft = Window()->FindView("frozenTop")) {
+			ft->SetExplicitMinSize(BSize(0, fh)); ft->SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, fh));
+			ft->Invalidate();
+		}
+		if (BView* fl = Window()->FindView("frozenLeft")) {
+			fl->SetExplicitMinSize(BSize(fw, 0)); fl->SetExplicitMaxSize(BSize(fw, B_SIZE_UNLIMITED));
+			fl->Invalidate();
+		}
+	}
+	if (fSelection.h <= fFrozenCols || fSelection.v <= fFrozenRows || fAnchor.h <= fFrozenCols || fAnchor.v <= fFrozenRows) {
+		cell safe(std::max(fFrozenCols + 1, (int)fSelection.h), std::max(fFrozenRows + 1, (int)fSelection.v));
+		fSelection = safe;
+		fAnchor = safe;
+		NotifySelectionChanged();
+	}
+	if (fColHeaderView) fColHeaderView->Invalidate();
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
+	Invalidate(Bounds());
+	if (Window()) Window()->UpdateIfNeeded();
 }
 
 void SheetView::ToggleFreezePanes()
@@ -1555,7 +1559,7 @@ void SheetView::RebuildRowOffsets()
 		// resta intatta (la sua "altezza vera", ripristinata quando
 		// torna visibile), solo il contributo alla somma cumulativa
 		// diventa zero.
-		float h = fRowHidden[i] ? 0 : roundf(fRowHeights[i] * fZoom);
+		float h = (fRowHidden[i] || i < fFrozenRows) ? 0 : roundf(fRowHeights[i] * fZoom);
 		fRowOffsets[i + 1] = fRowOffsets[i] + h;
 	}
 }
@@ -4275,6 +4279,10 @@ void SheetView::SlicerButtonRects(const SlicerObject& obj, std::vector<BRect>* o
 bool SheetView::SelectionBorderContains(BPoint where) const
 {
 	range selRange = SelectionRange();
+	if (selRange.right > fFrozenCols && selRange.bottom > fFrozenRows) {
+		selRange.left = (short)std::max((int)selRange.left, fFrozenCols + 1);
+		selRange.top = (short)std::max((int)selRange.top, fFrozenRows + 1);
+	}
 	BRect r = PinnedCellRect(selRange.TopLeft()) | PinnedCellRect(selRange.BotRight());
 	if (selRange.left == selRange.right && selRange.top == selRange.bottom)
 		r = ActiveCellRect(fSelection);
@@ -4288,6 +4296,10 @@ bool SheetView::SelectionBorderContains(BPoint where) const
 BRect SheetView::FillHandleRect() const
 {
 	range selRange = SelectionRange();
+	if (selRange.right > fFrozenCols && selRange.bottom > fFrozenRows) {
+		selRange.left = (short)std::max((int)selRange.left, fFrozenCols + 1);
+		selRange.top = (short)std::max((int)selRange.top, fFrozenRows + 1);
+	}
 	BRect selOuter = PinnedCellRect(selRange.TopLeft()) | PinnedCellRect(selRange.BotRight());
 	const float kHandleSize = 6;
 	return BRect(selOuter.right - kHandleSize, selOuter.bottom - kHandleSize,
@@ -4359,16 +4371,6 @@ void SheetView::Draw(BRect updateRect)
 		if (dataClip.top < Bounds().top + fPrintTopInset + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight)) dataClip.top = Bounds().top + fPrintTopInset + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
 	}
 	BRegion dataRegion(dataClip);
-	if (fFrozenRows > 0) {
-		float fh = fRowOffsets[fFrozenRows];
-		float y0 = Bounds().top + fPrintTopInset + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
-		dataRegion.Exclude(BRect(Bounds().left, y0, Bounds().right, y0 + fh - 1));
-	}
-	if (fFrozenCols > 0) {
-		float fw = fColOffsets[fFrozenCols];
-		float x0 = Bounds().left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
-		dataRegion.Exclude(BRect(x0, Bounds().top, x0 + fw - 1, Bounds().bottom));
-	}
 	ConstrainClippingRegion(&dataRegion);
 	SetHighColor(255, 255, 255);
 	FillRect(updateRect);
@@ -4438,38 +4440,7 @@ void SheetView::Draw(BRect updateRect)
 		}
 	}
 
-	// Blocca riquadri: le bande congelate si disegnano SEMPRE per
-	// intero (non ritagliate su updateRect come il riquadro scorrevole
-	// sopra) -- sono in genere poche righe/colonne, il costo e'
-	// trascurabile, ed evita di dover calcolare quale porzione di una
-	// banda "incollata allo schermo" (vedi ScrollTo()) ricade
-	// davvero nell'updateRect corrente, che userebbe uno spazio di
-	// coordinate diverso da quello (virtuale) di ColumnAtX/RowAtY.
 	BRect bounds = Bounds();
-	float frozenW = fFrozenCols > 0 ? fColOffsets[fFrozenCols] : 0;
-	float frozenH = fFrozenRows > 0 ? fRowOffsets[fFrozenRows] : 0;
-
-	if (fFrozenRows > 0) {
-		float y0 = bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
-		BRect band(bounds.left, y0, bounds.right, y0 + frozenH - 1);
-		DrawCellBand(band, firstCol, lastCol, 1, fFrozenRows, 0, bounds.top);
-		SetHighColor(45, 95, 180); SetPenSize(2.0f); StrokeLine(BPoint(bounds.left, y0 + frozenH - 1), BPoint(bounds.right, y0 + frozenH - 1)); SetPenSize(1.0f);
-	}
-	if (fFrozenCols > 0) {
-		float x0 = bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
-		BRect band(x0, bounds.top, x0 + frozenW - 1, bounds.bottom);
-		DrawCellBand(band, 1, fFrozenCols, firstRow, lastRow, bounds.left, 0);
-		SetHighColor(45, 95, 180); SetPenSize(2.0f); StrokeLine(BPoint(x0 + frozenW - 1, bounds.top), BPoint(x0 + frozenW - 1, bounds.bottom)); SetPenSize(1.0f);
-	}
-	if (fFrozenRows > 0 && fFrozenCols > 0)
-	{
-		// Angolo (righe E colonne congelate): ferma su entrambi gli
-		// assi, non scorre mai.
-		BRect band(bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth), bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight),
-			bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + frozenW - 1, bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + frozenH - 1);
-		DrawCellBand(band, 1, fFrozenCols, 1, fFrozenRows, bounds.left, bounds.top);
-	}
-
 	// Titoli di stampa (righe/colonne da ripetere su OGNI pagina, vedi
 	// SetPrintTitles): tre bande congelate come quelle di Blocca riquadri
 	// sopra, ma con righe/colonne SCELTE (non 1..fFrozen) e solo durante
@@ -7674,9 +7645,8 @@ void SheetView::DrawExternalColumnHeader(BView* v, BRect)
 	BRect b = v->Bounds();
 	v->SetHighColor(230, 230, 230); v->FillRect(b);
 	v->SetHighColor(0, 0, 0); v->SetLowColor(230, 230, 230);
-	float sx = Bounds().left;
-	int fc = ColumnAtX(Bounds().left), lc = std::min((int)kColCount, ColumnAtX(Bounds().left + b.Width()) + 1);
-	for (int c = 1; c <= fFrozenCols; c++) { if (fColHidden[c - 1]) continue; char n[8]; ColumnName(c, n); v->DrawString(n, BPoint(fColOffsets[c - 1] + 4, 15)); }
+	float sx = roundf(Bounds().left);
+	int fc = std::max(fFrozenCols + 1, ColumnAtX(Bounds().left)), lc = std::min((int)kColCount, ColumnAtX(Bounds().left + b.Width()) + 1);
 	for (int c = fc; c <= lc; c++) {
 		if (fColHidden[c - 1]) {
 			float hx = fColOffsets[c - 1] - sx;
@@ -7690,7 +7660,6 @@ void SheetView::DrawExternalColumnHeader(BView* v, BRect)
 		char n[8]; ColumnName(c, n); v->DrawString(n, BPoint(fColOffsets[c - 1] + 4 - sx, 15));
 	}
 	v->SetHighColor(195, 195, 195); v->StrokeLine(BPoint(0, b.bottom), BPoint(b.right, b.bottom));
-	for (int c = 1; c <= fFrozenCols && c < kColCount; c++) { float x = fColOffsets[c]; v->StrokeLine(BPoint(x, 0), BPoint(x, b.bottom)); }
 	for (int c = fc; c <= lc && c < kColCount; c++) { float x = fColOffsets[c] - sx; v->StrokeLine(BPoint(x, 0), BPoint(x, b.bottom)); }
 	range sel = SelectionRange();
 	for (size_t i = 0; i < fColGroups.size(); i++) {
@@ -7725,7 +7694,7 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 	BRect b = v->Bounds();
 	v->SetHighColor(230, 230, 230); v->FillRect(b);
 	v->SetHighColor(0, 0, 0); v->SetLowColor(230, 230, 230);
-	float sy = Bounds().top;
+	float sy = roundf(Bounds().top);
 	int fr = std::max(fFrozenRows + 1, RowAtY(Bounds().top + (fFrozenRows > 0 ? fRowOffsets[fFrozenRows] : 0))), lr = std::min((int)kRowCount, RowAtY(Bounds().top + b.Height()) + 1);
 	for (int r = fr; r <= lr; r++) {
 		if (fRowHidden[r - 1]) {
@@ -7738,13 +7707,6 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 		char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, (fRowOffsets[r - 1] + fRowHeights[r - 1]) - 5 - sy));
 	}
 	v->SetHighColor(195, 195, 195); v->StrokeLine(BPoint(b.right, 0), BPoint(b.right, b.bottom));
-	if (fFrozenRows > 0) {
-		float fh = fRowOffsets[fFrozenRows];
-		v->SetHighColor(230, 230, 230); v->FillRect(BRect(0, 0, b.right - 1, fh));
-		v->SetHighColor(0, 0, 0);
-		for (int r = 1; r <= fFrozenRows; r++) { if (fRowHidden[r - 1]) continue; char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, fRowOffsets[r] - 5)); }
-		v->SetHighColor(45, 95, 180); v->SetPenSize(2.0f); v->StrokeLine(BPoint(0, fh - 1), BPoint(b.right, fh - 1)); v->SetPenSize(1.0f);
-	}
 	for (int r = fr; r <= lr && r < kRowCount; r++) { if (fRowHidden[r - 1]) continue; float y = fRowOffsets[r] - sy; v->StrokeLine(BPoint(0, y), BPoint(b.right, y)); }
 	range sel = SelectionRange();
 	for (size_t i = 0; i < fRowGroups.size(); i++) {
@@ -7776,7 +7738,7 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 
 void SheetView::HandleExternalColumnHeaderMouseDown(BView* v, BPoint w)
 {
-	float sx = Bounds().left;
+	float sx = roundf(Bounds().left);
 	for (size_t i = 0; i < fColGroups.size(); i++) {
 		const ColGroup& g = fColGroups[i];
 		float x1 = fColOffsets[g.left - 1] - (g.left <= fFrozenCols ? 0 : sx);
@@ -7828,7 +7790,7 @@ void SheetView::HandleExternalColumnHeaderMouseUp(BPoint w) { MouseUp(w); }
 
 void SheetView::HandleExternalRowHeaderMouseDown(BView* v, BPoint w)
 {
-	float sy = Bounds().top;
+	float sy = roundf(Bounds().top);
 	for (size_t i = 0; i < fRowGroups.size(); i++) {
 		const RowGroup& g = fRowGroups[i];
 		float y1 = fRowOffsets[g.top - 1] - (g.top <= fFrozenRows ? 0 : sy);
@@ -7878,3 +7840,171 @@ void SheetView::HandleExternalRowHeaderMouseMoved(BView* v, BPoint w, uint32 tr,
 }
 
 void SheetView::HandleExternalRowHeaderMouseUp(BPoint w) { MouseUp(w); }
+
+void SheetView::DrawExternalFrozenCorner(BView* v, BRect)
+{
+	BRect b = v->Bounds();
+	v->SetHighColor(230, 230, 230); v->FillRect(b);
+	float y = 0.0f;
+	for (int r = 1; r <= fFrozenRows; r++) {
+		if (fRowHidden[r - 1]) continue;
+		float rh = roundf(fRowHeights[r - 1] * fZoom);
+		v->SetHighColor(0, 0, 0); v->SetLowColor(230, 230, 230);
+		char n[16]; snprintf(n, sizeof(n), "%d", r);
+		v->DrawString(n, BPoint(4, y + rh - 5));
+		y += rh;
+		v->SetHighColor(195, 195, 195); v->StrokeLine(BPoint(0, y - 1), BPoint(b.right, y - 1));
+	}
+	v->SetHighColor(195, 195, 195); v->StrokeLine(BPoint(b.right, 0), BPoint(b.right, b.bottom));
+	if (fDoc && fFrozenCols > 0) {
+		float x = 48.0f;
+		for (int c = 1; c <= fFrozenCols; c++) {
+			if (fColHidden[c - 1]) continue;
+			float cw = roundf(fColWidths[c - 1] * fZoom);
+			float ry = 0.0f;
+			for (int r = 1; r <= fFrozenRows; r++) {
+				if (fRowHidden[r - 1]) continue;
+				float rh = roundf(fRowHeights[r - 1] * fZoom);
+				BRect cr(x, ry, x + cw, ry + rh);
+				CellStyle cs; fDoc->GetCellStyle(cell(c, r), cs);
+				v->SetHighColor(cs.fLowColor); v->FillRect(cr);
+				v->SetHighColor(220, 220, 220); v->StrokeRect(cr);
+				BString txt = FormattedCellText(cell(c, r));
+				if (txt.Length() > 0) {
+					v->SetHighColor(cs.fHighColor); v->SetLowColor(cs.fLowColor);
+					gFontSizeTable.SetFontID(v, cs.fFont);
+					v->DrawString(txt.String(), BPoint(cr.left + 3, cr.bottom - 5));
+				}
+				ry += rh;
+			}
+			x += cw;
+		}
+		v->SetHighColor(45, 95, 180); v->SetPenSize(2.0f); v->StrokeLine(BPoint(b.right, 0), BPoint(b.right, b.bottom)); v->SetPenSize(1.0f);
+	}
+	v->SetHighColor(45, 95, 180); v->SetPenSize(2.0f); v->StrokeLine(BPoint(0, b.bottom), BPoint(b.right, b.bottom)); v->SetPenSize(1.0f);
+}
+
+void SheetView::HandleExternalFrozenCornerMouseDown(BView*, BPoint w)
+{
+	float y = 0.0f;
+	for (int r = 1; r <= fFrozenRows; r++) {
+		if (fRowHidden[r - 1]) continue;
+		float rh = roundf(fRowHeights[r - 1] * fZoom);
+		if (w.y >= y && w.y < y + rh) { SetSelection(cell(kColCount, r)); ExtendSelection(cell(1, r)); return; }
+		y += rh;
+	}
+}
+
+void SheetView::DrawExternalFrozenTop(BView* v, BRect)
+{
+	BRect b = v->Bounds();
+	if (b.Width() < 0 || b.Height() < 0) return;
+	BBitmap bmp(b, B_RGB32, true);
+	BView* ov = new BView(b, "ftBuf", B_FOLLOW_NONE, 0);
+	if (bmp.Lock()) {
+		bmp.AddChild(ov);
+		ov->SetHighColor(255, 255, 255); ov->FillRect(b);
+		if (fDoc && fFrozenRows > 0) {
+			float sx = roundf(Bounds().left);
+			int fc = std::max(fFrozenCols + 1, ColumnAtX(sx)), lc = std::min((int)kColCount, ColumnAtX(sx + b.Width()) + 1);
+			float y = 0.0f;
+			for (int r = 1; r <= fFrozenRows; r++) {
+				if (fRowHidden[r - 1]) continue;
+				float rh = roundf(fRowHeights[r - 1] * fZoom);
+				for (int c = fc; c <= lc; c++) {
+					if (fColHidden[c - 1]) continue;
+					float x1 = roundf(fColOffsets[c - 1] - sx), x2 = roundf(fColOffsets[c] - sx);
+					BRect cr(x1, y, x2, y + rh);
+					CellStyle cs; fDoc->GetCellStyle(cell(c, r), cs);
+					ov->SetHighColor(cs.fLowColor); ov->FillRect(cr);
+					ov->SetHighColor(220, 220, 220); ov->StrokeRect(cr);
+					BString txt = FormattedCellText(cell(c, r));
+					if (txt.Length() > 0) {
+						ov->SetHighColor(cs.fHighColor); ov->SetLowColor(cs.fLowColor);
+						gFontSizeTable.SetFontID(ov, cs.fFont);
+						float tx = cr.left + 3;
+						if (cs.fAlignment == eAlignCenter) tx = cr.left + (cr.Width() - ov->StringWidth(txt.String())) * 0.5f;
+						else if (cs.fAlignment == eAlignRight) tx = cr.right - ov->StringWidth(txt.String()) - 3;
+						BRegion rc(cr); ov->ConstrainClippingRegion(&rc);
+						ov->DrawString(txt.String(), BPoint(tx, cr.bottom - 5));
+						ov->ConstrainClippingRegion(NULL);
+					}
+				}
+				y += rh;
+			}
+		}
+		ov->SetHighColor(45, 95, 180); ov->SetPenSize(2.0f); ov->StrokeLine(BPoint(0, b.bottom), BPoint(b.right, b.bottom)); ov->SetPenSize(1.0f);
+		ov->Sync(); bmp.RemoveChild(ov); bmp.Unlock();
+		v->DrawBitmap(&bmp, BPoint(0, 0));
+	}
+	delete ov;
+}
+
+void SheetView::HandleExternalFrozenTopMouseDown(BView*, BPoint w)
+{
+	float sx = roundf(Bounds().left); int col = ColumnAtX(w.x + sx);
+	float y = 0.0f;
+	for (int r = 1; r <= fFrozenRows; r++) {
+		if (fRowHidden[r - 1]) continue;
+		float rh = roundf(fRowHeights[r - 1] * fZoom);
+		if (w.y >= y && w.y < y + rh) { SetSelection(cell(col, r)); MakeFocus(true); return; }
+		y += rh;
+	}
+}
+
+void SheetView::DrawExternalFrozenLeft(BView* v, BRect)
+{
+	BRect b = v->Bounds();
+	if (b.Width() < 0 || b.Height() < 0) return;
+	BBitmap bmp(b, B_RGB32, true);
+	BView* ov = new BView(b, "flBuf", B_FOLLOW_NONE, 0);
+	if (bmp.Lock()) {
+		bmp.AddChild(ov);
+		ov->SetHighColor(255, 255, 255); ov->FillRect(b);
+		if (fDoc && fFrozenCols > 0) {
+			float sy = roundf(Bounds().top);
+			int fr = std::max(fFrozenRows + 1, RowAtY(sy)), lr = std::min((int)kRowCount, RowAtY(sy + b.Height()) + 1);
+			float x = 0.0f;
+			for (int c = 1; c <= fFrozenCols; c++) {
+				if (fColHidden[c - 1]) continue;
+				float cw = roundf(fColWidths[c - 1] * fZoom);
+				for (int r = fr; r <= lr; r++) {
+					if (fRowHidden[r - 1]) continue;
+					float y1 = roundf(fRowOffsets[r - 1] - sy), y2 = roundf(fRowOffsets[r] - sy);
+					BRect cr(x, y1, x + cw, y2);
+					CellStyle cs; fDoc->GetCellStyle(cell(c, r), cs);
+					ov->SetHighColor(cs.fLowColor); ov->FillRect(cr);
+					ov->SetHighColor(220, 220, 220); ov->StrokeRect(cr);
+					BString txt = FormattedCellText(cell(c, r));
+					if (txt.Length() > 0) {
+						ov->SetHighColor(cs.fHighColor); ov->SetLowColor(cs.fLowColor);
+						gFontSizeTable.SetFontID(ov, cs.fFont);
+						float tx = cr.left + 3;
+						if (cs.fAlignment == eAlignCenter) tx = cr.left + (cr.Width() - ov->StringWidth(txt.String())) * 0.5f;
+						else if (cs.fAlignment == eAlignRight) tx = cr.right - ov->StringWidth(txt.String()) - 3;
+						BRegion rc(cr); ov->ConstrainClippingRegion(&rc);
+						ov->DrawString(txt.String(), BPoint(tx, cr.bottom - 5));
+						ov->ConstrainClippingRegion(NULL);
+					}
+				}
+				x += cw;
+			}
+		}
+		ov->SetHighColor(45, 95, 180); ov->SetPenSize(2.0f); ov->StrokeLine(BPoint(b.right, 0), BPoint(b.right, b.bottom)); ov->SetPenSize(1.0f);
+		ov->Sync(); bmp.RemoveChild(ov); bmp.Unlock();
+		v->DrawBitmap(&bmp, BPoint(0, 0));
+	}
+	delete ov;
+}
+
+void SheetView::HandleExternalFrozenLeftMouseDown(BView*, BPoint w)
+{
+	float sy = roundf(Bounds().top); int row = RowAtY(w.y + sy);
+	float x = 0.0f;
+	for (int c = 1; c <= fFrozenCols; c++) {
+		if (fColHidden[c - 1]) continue;
+		float cw = roundf(fColWidths[c - 1] * fZoom);
+		if (w.x >= x && w.x < x + cw) { SetSelection(cell(c, row)); MakeFocus(true); return; }
+		x += cw;
+	}
+}

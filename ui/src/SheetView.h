@@ -65,6 +65,12 @@ public:
 	void			HandleExternalRowHeaderMouseDown(BView* v, BPoint w);
 	void			HandleExternalRowHeaderMouseMoved(BView* v, BPoint w, uint32 tr, const BMessage* m);
 	void			HandleExternalRowHeaderMouseUp(BPoint w);
+	void DrawExternalFrozenCorner(BView* view, BRect updateRect);
+	void HandleExternalFrozenCornerMouseDown(BView* view, BPoint where);
+	void DrawExternalFrozenTop(BView* view, BRect updateRect);
+	void HandleExternalFrozenTopMouseDown(BView* view, BPoint where);
+	void DrawExternalFrozenLeft(BView* view, BRect updateRect);
+	void HandleExternalFrozenLeftMouseDown(BView* view, BPoint where);
 	SheetView(CContainer* doc);
 	virtual ~SheetView();
 

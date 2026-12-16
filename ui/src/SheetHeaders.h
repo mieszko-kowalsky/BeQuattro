@@ -36,4 +36,31 @@ private:
 	SheetView* fSheet;
 };
 
+class FrozenCornerView : public BView {
+public:
+	FrozenCornerView(SheetView* sheet);
+	virtual void Draw(BRect updateRect);
+	virtual void MouseDown(BPoint where);
+private:
+	SheetView* fSheet;
+};
+
+class FrozenTopView : public BView {
+public:
+	FrozenTopView(SheetView* sheet);
+	virtual void Draw(BRect updateRect);
+	virtual void MouseDown(BPoint where);
+private:
+	SheetView* fSheet;
+};
+
+class FrozenLeftView : public BView {
+public:
+	FrozenLeftView(SheetView* sheet);
+	virtual void Draw(BRect updateRect);
+	virtual void MouseDown(BPoint where);
+private:
+	SheetView* fSheet;
+};
+
 #endif

@@ -49,3 +49,36 @@ void RowHeaderView::Draw(BRect updateRect) { if (fSheet) fSheet->DrawExternalRow
 void RowHeaderView::MouseDown(BPoint w) { if (fSheet) fSheet->HandleExternalRowHeaderMouseDown(this, w); }
 void RowHeaderView::MouseMoved(BPoint w, uint32 tr, const BMessage* m) { if (fSheet) fSheet->HandleExternalRowHeaderMouseMoved(this, w, tr, m); }
 void RowHeaderView::MouseUp(BPoint w) { if (fSheet) fSheet->HandleExternalRowHeaderMouseUp(w); }
+
+FrozenCornerView::FrozenCornerView(SheetView* sheet)
+	: BView("frozenCorner", B_WILL_DRAW), fSheet(sheet)
+{
+	SetViewColor(230, 230, 230);
+	SetExplicitMinSize(BSize(48, 0));
+	SetExplicitMaxSize(BSize(48, 0));
+}
+
+void FrozenCornerView::Draw(BRect updateRect) { if (fSheet) fSheet->DrawExternalFrozenCorner(this, updateRect); }
+void FrozenCornerView::MouseDown(BPoint w) { if (fSheet) fSheet->HandleExternalFrozenCornerMouseDown(this, w); }
+
+FrozenTopView::FrozenTopView(SheetView* sheet)
+	: BView("frozenTop", B_WILL_DRAW | B_FRAME_EVENTS), fSheet(sheet)
+{
+	SetViewColor(255, 255, 255);
+	SetExplicitMinSize(BSize(0, 0));
+	SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, 0));
+}
+
+void FrozenTopView::Draw(BRect updateRect) { if (fSheet) fSheet->DrawExternalFrozenTop(this, updateRect); }
+void FrozenTopView::MouseDown(BPoint w) { if (fSheet) fSheet->HandleExternalFrozenTopMouseDown(this, w); }
+
+FrozenLeftView::FrozenLeftView(SheetView* sheet)
+	: BView("frozenLeft", B_WILL_DRAW | B_FRAME_EVENTS), fSheet(sheet)
+{
+	SetViewColor(255, 255, 255);
+	SetExplicitMinSize(BSize(0, 0));
+	SetExplicitMaxSize(BSize(0, B_SIZE_UNLIMITED));
+}
+
+void FrozenLeftView::Draw(BRect updateRect) { if (fSheet) fSheet->DrawExternalFrozenLeft(this, updateRect); }
+void FrozenLeftView::MouseDown(BPoint w) { if (fSheet) fSheet->HandleExternalFrozenLeftMouseDown(this, w); }

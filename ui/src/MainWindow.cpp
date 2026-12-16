@@ -1804,7 +1804,12 @@ MainWindow::MainWindow()
 					.Add([&]() { auto* ch = new ColumnHeaderView(fSheetView); fSheetView->SetHeaderViews(ch, NULL); return ch; }())
 				.End()
 				.AddGroup(B_HORIZONTAL, 0)
+					.Add(new FrozenCornerView(fSheetView))
+					.Add(new FrozenTopView(fSheetView))
+				.End()
+				.AddGroup(B_HORIZONTAL, 0)
 					.Add([&]() { auto* rh = new RowHeaderView(fSheetView); fSheetView->SetHeaderViews(this->FindView("colHeader"), rh); return rh; }())
+					.Add(new FrozenLeftView(fSheetView))
 					.Add(scroll)
 				.End()
 				.AddGroup(B_HORIZONTAL, 0)
@@ -9895,12 +9900,15 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 
 		case 'syfr':
-			PostMessage('syfr');
+		{
+			bool customFreeze = fSheetView->HasFreezePanes() && fSheetView->FrozenRows() != 1 && fSheetView->FrozenCols() != 1;
+			if (fFreezeMenuItem) fFreezeMenuItem->SetMarked(customFreeze);
 			if (BMenuBar* mb = KeyMenuBar()) {
 				if (BMenuItem* m1 = mb->FindItem(kMsgFreezeTopRow)) m1->SetMarked(fSheetView->FrozenRows() == 1);
 				if (BMenuItem* m2 = mb->FindItem(kMsgFreezeFirstCol)) m2->SetMarked(fSheetView->FrozenCols() == 1);
 			}
 			break;
+		}
 		case kMsgToggleFreeze:
 			fSheetView->ToggleFreezePanes();
 			PostMessage('syfr');
