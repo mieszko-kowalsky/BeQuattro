@@ -1286,7 +1286,7 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	bool hasClipText = false;
 	if (be_clipboard->Lock()) {
 		const void* cd = NULL; ssize_t cl = 0;
-		hasClipText = (be_clipboard->Data() && be_clipboard->Data()->FindData("text/plain", B_MIME_TYPE, &cd, &cl) == B_OK && cl > 0);
+		hasClipText = (be_clipboard->Data() && be_clipboard->Data()->FindData("text/plain", B_MIME_TYPE, &cd, &cl) == B_OK && cl > 0 && ((const char*)cd)[0] != '\0');
 		be_clipboard->Unlock();
 	}
 	pasteItem->SetEnabled(hasClipText);

@@ -2571,6 +2571,17 @@ void MainWindow::RebuildRecentMenu()
 void MainWindow::MenusBeginning()
 {
 	RebuildRecentMenu();
+	bool hasClip = false;
+	if (be_clipboard->Lock()) {
+		const void* cd = NULL; ssize_t cl = 0;
+		hasClip = (be_clipboard->Data() && be_clipboard->Data()->FindData("text/plain", B_MIME_TYPE, &cd, &cl) == B_OK && cl > 0 && ((const char*)cd)[0] != '\0');
+		be_clipboard->Unlock();
+	}
+	if (BMenuBar* mb = KeyMenuBar()) {
+		if (BMenuItem* mi = mb->FindItem(kMsgPaste)) mi->SetEnabled(hasClip);
+		if (BMenuItem* mi = mb->FindItem(kMsgShowPasteSpecial)) mi->SetEnabled(hasClip);
+		if (BMenuItem* mi = mb->FindItem(kMsgPasteCsvClipboard)) mi->SetEnabled(hasClip);
+	}
 	BWindow::MenusBeginning();
 }
 
@@ -4156,9 +4167,13 @@ void MainWindow::PasteSelection()
 						{
 						}
 					}
+					if (!sCopiedStyles.empty() && sCopiedStyles.size() == (size_t)numRows && sCopiedStyles[0].size() == (size_t)numCols) {
+						fDoc->SetCellStyle(dest, sCopiedStyles[srcRow][srcCol]);
+					}
 				}
 			}
 
+			fSheetView->RecalculateWrappedRowHeights();
 			RecalculateActiveWorkbook(destRange);
 			fSheetView->Invalidate();
 			fSheetView->SetSelection(destRange.TopLeft());
@@ -4264,12 +4279,17 @@ void MainWindow::HandlePasteSpecialRequest(int32 content, int32 operation, bool 
 
 				if (operation == 0)
 				{
-					if (fieldText[0] == 0)
-						fDoc->DisposeCell(dest);
-					else
-					{
+					if (fieldText[0] == 0) {
+						if (!sSkipBlanksPaste) fDoc->DisposeCell(dest);
+					} else {
 						try { TryToParseString(fieldText, dest, fDoc, true); }
 						catch (...) { }
+					}
+					if (content == 0 && !sCopiedStyles.empty() && (!sSkipBlanksPaste || fieldText[0] != 0)) {
+						int sR = (int)sCopiedStyles.size(), sC = (int)sCopiedStyles[0].size();
+						int ir = (row - destRange.top) % (transpose ? sC : sR);
+						int ic = (col - destRange.left) % (transpose ? sR : sC);
+						fDoc->SetCellStyle(dest, transpose ? sCopiedStyles[ic][ir] : sCopiedStyles[ir][ic]);
 					}
 				}
 				else if (fieldText[0] != 0)
