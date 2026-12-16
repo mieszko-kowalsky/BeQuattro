@@ -1,5 +1,6 @@
-1	English	x-vnd.BeQuattro-BeQuattro	388717800
+1	English	x-vnd.BeQuattro-BeQuatro	2270258394
 Password	PasswordWindow		Password
+Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
 Modifica	MainWindow		Edit
 (nessuno)	MainWindow		(none)
@@ -131,6 +132,7 @@ Minore o uguale a	ConditionalFormatWindow		Less than or equal to
 Gestione stili cella	NamedStyleWindow		Cell style manager
 Tra	ConditionalFormatWindow		Between
 Bordo destro	MainWindow		Right border
+Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		The destination cell overlaps the data range: choose one outside the source data.
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
@@ -141,6 +143,7 @@ Allinea in basso	MainWindow		Align bottom
 Foglio1	MainWindow		Sheet1
 Intervalli con nome	NameWindow		Named ranges
 Gestione scenari	ScenarioWindow		Scenario manager
+Risultati:	FindWindow		Results:
 Bordo cella	BorderWindow		Cell border
 Non tra	ConditionalFormatWindow		Not between
 Rimuovi frecce	MainWindow		Remove arrows
@@ -276,6 +279,7 @@ Linea di tendenza:	ChartSeriesOptionsWindow		Trendline:
 Domyślny kolor obramowania	ColorWindow		Default border color
 Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		Starts with
+Trova	FindWindow		Find
 Simbolo valuta:	PreferencesWindow		Currency symbol:
 di	PageSetupWindow		of
 Applica alla selezione	ConditionalFormatWindow		Apply to selection
@@ -315,6 +319,7 @@ Applica	ChartSeriesOptionsWindow		Apply
 Traccia precedenti	MainWindow		Trace precedents
 Editor macro VBA…	MainWindow		VBA macro editor…
 Password:	PasswordWindow		Password:
+Cerca in tutti i fogli	FindWindow		Search in all sheets
 Uguale a	ConditionalFormatWindow		Equal to
 Unisci celle	MainWindow		Merge cells
 Aggiorna tabelle pivot	MainWindow		Refresh pivot tables
@@ -418,6 +423,7 @@ Media	PivotWindow		Average
 Tabella pivot	MainWindow		Pivot table
 Allinea in alto	MainWindow		Align top
 Salva	MainWindow		Save
+Maiuscole/minuscole	FindWindow		Match case
 Sottolineato	NamedStyleWindow		Underline
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		New
@@ -557,9 +563,9 @@ Mostra	ScenarioWindow		Show
 Nessun bordo	MainWindow		No border
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		Align center
 Colore scheda…	SheetTabView		Sheet color…
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		Operator:
 Sopra/sotto la media	ConditionalFormatWindow		Above/below average
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -573,7 +579,6 @@ Corsivo	NamedStyleWindow		Italic
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		The cell you're trying to edit is protected. To edit it, first unlock the cell (Data > Unlock selected cells) or turn off sheet protection (Data > Protect sheet).
 Somma	MainWindow		Sum
 Sinistro	FormatCellsWindow		Left
-OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Campo Colonne:	PivotWindow		Columns field:
 Minimo	PreferencesWindow		Minimum
 Percentuale	FormatCellsWindow		Percent

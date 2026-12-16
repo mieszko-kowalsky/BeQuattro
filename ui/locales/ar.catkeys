@@ -1,5 +1,6 @@
-1	Arabic	x-vnd.BeQuattro-BeQuattro	388717800
+1	Arabic	x-vnd.BeQuattro-BeQuatro	2270258394
 Password	PasswordWindow		كلمة المرور
+Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
 Modifica	MainWindow		تحرير
 (nessuno)	MainWindow		(بلا)
@@ -131,6 +132,7 @@ Minore o uguale a	ConditionalFormatWindow		أصغر من أو يساوي
 Gestione stili cella	NamedStyleWindow		إدارة أنماط الخلايا
 Tra	ConditionalFormatWindow		بين
 Bordo destro	MainWindow		الحد الأيمن
+Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		تتداخل خلية الوجهة مع نطاق البيانات: اختر خلية خارج بيانات المصدر.
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
@@ -141,6 +143,7 @@ Allinea in basso	MainWindow		محاذاة للأسفل
 Foglio1	MainWindow		Foglio1
 Intervalli con nome	NameWindow		النطاقات المسماة
 Gestione scenari	ScenarioWindow		إدارة السيناريوهات
+Risultati:	FindWindow		Results:
 Bordo cella	BorderWindow		حد الخلية
 Non tra	ConditionalFormatWindow		ليس بين
 Rimuovi frecce	MainWindow		إزالة الأسهم
@@ -276,6 +279,7 @@ Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
 Domyślny kolor obramowania	ColorWindow		Default border color
 Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		يبدأ بـ
+Trova	FindWindow		Find
 Simbolo valuta:	PreferencesWindow		رمز العملة:
 di	PageSetupWindow		من
 Applica alla selezione	ConditionalFormatWindow		تطبيق على التحديد
@@ -315,6 +319,7 @@ Applica	ChartSeriesOptionsWindow		تطبيق
 Traccia precedenti	MainWindow		تتبع السوابق
 Editor macro VBA…	MainWindow		VBA macro editor…
 Password:	PasswordWindow		كلمة المرور:
+Cerca in tutti i fogli	FindWindow		Search in all sheets
 Uguale a	ConditionalFormatWindow		يساوي
 Unisci celle	MainWindow		دمج الخلايا
 Aggiorna tabelle pivot	MainWindow		تحديث الجداول المحورية
@@ -418,6 +423,7 @@ Media	PivotWindow		المتوسط
 Tabella pivot	MainWindow		جدول محوري
 Allinea in alto	MainWindow		محاذاة للأعلى
 Salva	MainWindow		حفظ
+Maiuscole/minuscole	FindWindow		Match case
 Sottolineato	NamedStyleWindow		تسطير
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		جديد
@@ -557,9 +563,9 @@ Mostra	ScenarioWindow		إظهار
 Nessun bordo	MainWindow		بلا حدود
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		محاذاة للوسط
 Colore scheda…	SheetTabView		لون علامة التبويب…
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		المعامل:
 Sopra/sotto la media	ConditionalFormatWindow		أعلى/أقل من المتوسط
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -573,7 +579,6 @@ Corsivo	NamedStyleWindow		مائل
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		الخلية التي تحاول تعديلها محمية. لتعديلها، قم أولًا بإلغاء تأمين الخلية (البيانات > إلغاء تأمين الخلايا المحددة) أو قم بإلغاء حماية الورقة (البيانات > حماية الورقة).
 Somma	MainWindow		المجموع
 Sinistro	FormatCellsWindow		Left
-OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Campo Colonne:	PivotWindow		حقل الأعمدة:
 Minimo	PreferencesWindow		الحد الأدنى
 Percentuale	FormatCellsWindow		Percent

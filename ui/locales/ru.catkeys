@@ -1,5 +1,6 @@
-1	Russian	x-vnd.BeQuattro-BeQuattro	388717800
+1	Russian	x-vnd.BeQuattro-BeQuatro	2270258394
 Password	PasswordWindow		Пароль
+Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
 Modifica	MainWindow		Правка
 (nessuno)	MainWindow		(нет)
@@ -131,6 +132,7 @@ Minore o uguale a	ConditionalFormatWindow		Меньше или равно
 Gestione stili cella	NamedStyleWindow		Управление стилями ячеек
 Tra	ConditionalFormatWindow		Между
 Bordo destro	MainWindow		Правая граница
+Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		Целевая ячейка пересекается с диапазоном данных: выберите ячейку вне исходных данных.
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
@@ -141,6 +143,7 @@ Allinea in basso	MainWindow		По нижнему краю
 Foglio1	MainWindow		Foglio1
 Intervalli con nome	NameWindow		Именованные диапазоны
 Gestione scenari	ScenarioWindow		Диспетчер сценариев
+Risultati:	FindWindow		Results:
 Bordo cella	BorderWindow		Граница ячейки
 Non tra	ConditionalFormatWindow		Не между
 Rimuovi frecce	MainWindow		Удалить стрелки
@@ -276,6 +279,7 @@ Linea di tendenza:	ChartSeriesOptionsWindow		Линия тренда:
 Domyślny kolor obramowania	ColorWindow		Default border color
 Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		Начинается на
+Trova	FindWindow		Find
 Simbolo valuta:	PreferencesWindow		Символ валюты:
 di	PageSetupWindow		из
 Applica alla selezione	ConditionalFormatWindow		Применить к выделению
@@ -315,6 +319,7 @@ Applica	ChartSeriesOptionsWindow		Применить
 Traccia precedenti	MainWindow		Отследить влияющие ячейки
 Editor macro VBA…	MainWindow		VBA macro editor…
 Password:	PasswordWindow		Пароль:
+Cerca in tutti i fogli	FindWindow		Search in all sheets
 Uguale a	ConditionalFormatWindow		Равно
 Unisci celle	MainWindow		Объединить ячейки
 Aggiorna tabelle pivot	MainWindow		Обновить сводные таблицы
@@ -418,6 +423,7 @@ Media	PivotWindow		Среднее
 Tabella pivot	MainWindow		Сводная таблица
 Allinea in alto	MainWindow		По верхнему краю
 Salva	MainWindow		Сохранить
+Maiuscole/minuscole	FindWindow		Match case
 Sottolineato	NamedStyleWindow		Подчёркнутый
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		Создать
@@ -557,9 +563,9 @@ Mostra	ScenarioWindow		Показать
 Nessun bordo	MainWindow		Без границы
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		По центру
 Colore scheda…	SheetTabView		Цвет ярлычка…
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		Оператор:
 Sopra/sotto la media	ConditionalFormatWindow		Выше/ниже среднего
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -573,7 +579,6 @@ Corsivo	NamedStyleWindow		Курсив
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		Ячейка, которую вы пытаетесь изменить, защищена. Чтобы изменить её, сначала снимите защиту с ячейки (Данные > Снять защиту с выделенных ячеек) или отключите защиту листа (Данные > Защитить лист).
 Somma	MainWindow		Сумма
 Sinistro	FormatCellsWindow		Left
-OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Campo Colonne:	PivotWindow		Поле «Столбцы»:
 Minimo	PreferencesWindow		Минимум
 Percentuale	FormatCellsWindow		Percent

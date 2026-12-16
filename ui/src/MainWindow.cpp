@@ -687,7 +687,7 @@ static const ToolbarButtonDef kProvisionalToolbarButtons[] = {
 	// come l'icona "Replace" vera di Excel/Word -- le due frecce isolate
 	// del tentativo precedente non facevano capire il legame con la
 	// ricerca (segnalato dall'utente). Vedi DrawReplaceIcon piu' sotto.
-	{ "toolReplace", B_TRANSLATE_MARK("Sostituisci"), kMsgFind, NULL, NULL, 0, NULL, DrawReplaceIcon },
+	{ "toolReplace", B_TRANSLATE_MARK("Sostituisci"), 'shrp', NULL, NULL, 0, NULL, DrawReplaceIcon },
 	// I quattro pulsanti sotto usavano un glifo di testo ("%", "A↑"...)
 	// disegnato con DrawString a 9pt: illeggibile/sproporzionato a
 	// 16x16, segnalato dall'utente come "terribile". Ora un vero
@@ -9496,6 +9496,61 @@ void MainWindow::MessageReceived(BMessage* message)
 			ShowFindWindow();
 			break;
 
+		case 'shrp':
+		{
+			ShowFindWindow();
+			if (fFindWindow && fFindWindow->Lock()) { fFindWindow->SelectTab(1); fFindWindow->Unlock(); }
+			break;
+		}
+		case kMsgFindJumpTo:
+		{
+			int32 sh = 0; BString addr;
+			if (message->FindInt32("sheet", &sh) == B_OK && sh >= 0 && sh < (int32)fSheets.size())
+				SwitchToSheet((int)sh);
+			if (message->FindString("addr", &addr) == B_OK)
+				HandleGoToRequest(addr.String());
+			break;
+		}
+		case kMsgFindAll:
+		{
+			BString text; bool mCase = false, wCell = false, allSh = false;
+			message->FindString("text", &text);
+			message->FindBool("matchCase", &mCase);
+			message->FindBool("wholeCell", &wCell);
+			message->FindBool("allSheets", &allSh);
+			if (fSheets.empty() || text.Length() == 0) break;
+			BMessage res(kMsgFindResults);
+			res.AddBool("multiSheet", allSh && fSheets.size() > 1);
+			int sStart = allSh ? 0 : fActiveSheetIndex;
+			int sEnd = allSh ? ((int)fSheets.size() - 1) : fActiveSheetIndex;
+			for (int s = sStart; s <= sEnd; s++) {
+				CContainer* doc = fSheets[s].doc;
+				if (!doc) continue;
+				range b(0, 0, -1, -1); doc->GetBounds(b);
+				if (b.left < 1 || b.top < 1 || b.right < b.left || b.bottom < b.top) continue;
+				for (int r = b.top; r <= b.bottom; r++) {
+					for (int c = b.left; c <= b.right; c++) {
+						cell cc(c, r);
+						char fb[4096], rb[4096];
+						doc->GetCellFormula(cc, fb, sizeof(fb), false);
+						doc->GetCellResult(cc, rb, sizeof(rb), true);
+						BString s1(fb), s2(rb);
+						bool hit = false;
+						if (wCell) hit = mCase ? (s1 == text || s2 == text) : (s1.ICompare(text) == 0 || s2.ICompare(text) == 0);
+						else hit = mCase ? (s1.FindFirst(text) >= 0 || s2.FindFirst(text) >= 0) : (s1.IFindFirst(text) >= 0 || s2.IFindFirst(text) >= 0);
+						if (hit) {
+							char cn[8], addr[24]; ColumnName(c, cn); snprintf(addr, sizeof(addr), "%s%d", cn, r);
+							res.AddInt32("sheet", s);
+							res.AddString("sheetName", fSheets[s].name.String());
+							res.AddString("addr", addr);
+							res.AddString("preview", rb[0] ? rb : fb);
+						}
+					}
+				}
+			}
+			if (fFindWindow) BMessenger(fFindWindow).SendMessage(&res);
+			break;
+		}
 		case kMsgFindNext:
 		{
 			BString text;

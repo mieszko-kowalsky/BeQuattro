@@ -1,5 +1,6 @@
-1	Japanese	x-vnd.BeQuattro-BeQuattro	388717800
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2270258394
 Password	PasswordWindow		パスワード
+Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
 Modifica	MainWindow		編集
 (nessuno)	MainWindow		(なし)
@@ -131,6 +132,7 @@ Minore o uguale a	ConditionalFormatWindow		次の値以下
 Gestione stili cella	NamedStyleWindow		セルのスタイルの管理
 Tra	ConditionalFormatWindow		次の値の間
 Bordo destro	MainWindow		右罫線
+Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		出力先のセルがデータ範囲と重なっています。元のデータ範囲外のセルを選択してください。
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
@@ -141,6 +143,7 @@ Allinea in basso	MainWindow		下揃え
 Foglio1	MainWindow		Foglio1
 Intervalli con nome	NameWindow		名前付き範囲
 Gestione scenari	ScenarioWindow		シナリオの管理
+Risultati:	FindWindow		Results:
 Bordo cella	BorderWindow		セルの罫線
 Non tra	ConditionalFormatWindow		次の値の間ではない
 Rimuovi frecce	MainWindow		トレース矢印の削除
@@ -276,6 +279,7 @@ Linea di tendenza:	ChartSeriesOptionsWindow		トレンドライン:
 Domyślny kolor obramowania	ColorWindow		Default border color
 Ordina personalizzato…	MainWindow		Custom Sort…
 Inizia con	ConditionalFormatWindow		次の文字列で始まる
+Trova	FindWindow		Find
 Simbolo valuta:	PreferencesWindow		通貨記号:
 di	PageSetupWindow		/
 Applica alla selezione	ConditionalFormatWindow		選択範囲に適用
@@ -315,6 +319,7 @@ Applica	ChartSeriesOptionsWindow		適用
 Traccia precedenti	MainWindow		参照元のトレース
 Editor macro VBA…	MainWindow		VBA macro editor…
 Password:	PasswordWindow		パスワード:
+Cerca in tutti i fogli	FindWindow		Search in all sheets
 Uguale a	ConditionalFormatWindow		次の値に等しい
 Unisci celle	MainWindow		セルを結合
 Aggiorna tabelle pivot	MainWindow		ピボットテーブルの更新
@@ -418,6 +423,7 @@ Media	PivotWindow		平均
 Tabella pivot	MainWindow		ピボットテーブル
 Allinea in alto	MainWindow		上揃え
 Salva	MainWindow		保存
+Maiuscole/minuscole	FindWindow		Match case
 Sottolineato	NamedStyleWindow		下線
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		新規
@@ -557,9 +563,9 @@ Mostra	ScenarioWindow		表示
 Nessun bordo	MainWindow		枠なし
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
+Editor macro VBA	MacroEditorWindow		VBA macro editor
 Allinea al centro	MainWindow		中央揃え
 Colore scheda…	SheetTabView		シート見出しの色…
-Editor macro VBA	MacroEditorWindow		VBA macro editor
 Operatore:	ConditionalFormatWindow		演算子:
 Sopra/sotto la media	ConditionalFormatWindow		平均より上/下
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
@@ -573,7 +579,6 @@ Corsivo	NamedStyleWindow		斜体
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		変更しようとしているセルは保護されています。変更するには、まずセルのロックを解除する (データ > 選択したセルのロックを解除) か、シートの保護を解除してください (データ > シートの保護)。
 Somma	MainWindow		合計
 Sinistro	FormatCellsWindow		Left
-OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Campo Colonne:	PivotWindow		列フィールド:
 Minimo	PreferencesWindow		最小値
 Percentuale	FormatCellsWindow		Percent
