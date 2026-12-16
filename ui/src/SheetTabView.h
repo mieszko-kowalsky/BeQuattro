@@ -31,6 +31,7 @@ const uint32 kMsgRenameSheetRequest = 'rnsr';
 const uint32 kMsgDuplicateSheetRequest = 'dpsh';
 const uint32 kMsgDeleteSheetRequest = 'dlsr';
 const uint32 kMsgTabColorRequest = 'tcsr';
+const uint32 kMsgAddSheetTabRequest = 'nwsh';
 
 class SheetTabView : public BView {
 public:
@@ -103,6 +104,7 @@ private:
 	// SetSheets, cosi' scorrere manualmente con le frecce per guardare
 	// altre schede non viene subito annullato dal ridisegno
 	// successivo).
+	BRect fAddBtnRect;
 	void Layout();
 	bool IsIndexVisible(int index) const;
 };

@@ -74,13 +74,14 @@ void SheetTabView::SetSheets(const std::vector<BString>& names, int activeIndex,
 	fTabs.clear();
 	BFont font;
 	GetFont(&font);
+	float closeExtra = (names.size() > 1) ? 14.0f : 0.0f;
 	for (size_t i = 0; i < names.size(); i++)
 	{
 		TabInfo t;
 		t.name = names[i];
-		t.width = font.StringWidth(t.name.String()) + kTabPadding * 2;
-		if (t.width < kMinTabWidth)
-			t.width = kMinTabWidth;
+		t.width = font.StringWidth(t.name.String()) + kTabPadding * 2 + closeExtra;
+		if (t.width < kMinTabWidth + closeExtra)
+			t.width = kMinTabWidth + closeExtra;
 		t.hasColor = hasColor && i < hasColor->size() && (*hasColor)[i];
 		t.color = { 0, 0, 0, 255 };
 		if (t.hasColor && colors && i < colors->size())
@@ -143,7 +144,8 @@ void SheetTabView::Layout()
 	}
 
 	BRect b = Bounds();
-	float total = 0;
+	const float kAddBtnW = 24.0f;
+	float total = kAddBtnW;
 	for (size_t i = 0; i < fTabs.size(); i++)
 		total += fTabs[i].width;
 
@@ -160,13 +162,11 @@ void SheetTabView::Layout()
 	}
 
 	float x = fScrolling ? kArrowWidth * 2 : 0;
-	float maxX = b.right;
+	float maxX = b.right - 24.0f;
 
 	for (int i = fFirstVisible; i < (int)fTabs.size(); i++)
 	{
 		float w = fTabs[i].width;
-		// La prima scheda si disegna comunque anche se non ci sta
-		// tutta (meglio tagliata che nessuna scheda visibile).
 		if (x + w > maxX && !fVisible.empty())
 			break;
 		VisibleTab v;
@@ -175,6 +175,7 @@ void SheetTabView::Layout()
 		fVisible.push_back(v);
 		x += w;
 	}
+	fAddBtnRect = BRect(x + 3.0f, b.top + 2.0f, x + 21.0f, b.bottom - 2.0f);
 }
 
 void SheetTabView::Draw(BRect updateRect)
@@ -286,13 +287,32 @@ void SheetTabView::Draw(BRect updateRect)
 
 		float textY = tab.rect.top
 			+ (tab.rect.Height() - (fh.ascent + fh.descent)) / 2 + fh.ascent;
-		BRect textClip = tab.rect.InsetByCopy(kTabPadding - 4, 0);
+		float rightInset = (fTabs.size() > 1) ? (kTabPadding + 10.0f) : (kTabPadding - 4.0f);
+		BRect textClip(tab.rect.left + kTabPadding - 4.0f, tab.rect.top, tab.rect.right - rightInset, tab.rect.bottom);
 		ConstrainClippingRegion(NULL);
 		BRegion clipRegion(textClip);
 		ConstrainClippingRegion(&clipRegion);
 		DrawString(fTabs[tab.index].name.String(),
 			BPoint(tab.rect.left + kTabPadding, textY));
 		ConstrainClippingRegion(NULL);
+
+		if (fTabs.size() > 1) {
+			float cx = tab.rect.right - 11.0f;
+			float cy = (tab.rect.top + tab.rect.bottom) * 0.5f;
+			SetHighColor(tint_color(ui_color(B_PANEL_TEXT_COLOR), B_LIGHTEN_1_TINT));
+			StrokeLine(BPoint(cx - 3.0f, cy - 3.0f), BPoint(cx + 3.0f, cy + 3.0f));
+			StrokeLine(BPoint(cx - 3.0f, cy + 3.0f), BPoint(cx + 3.0f, cy - 3.0f));
+		}
+	}
+
+	if (fAddBtnRect.IsValid()) {
+		SetHighColor(tint_color(base, B_DARKEN_2_TINT));
+		StrokeRoundRect(fAddBtnRect, 3.0f, 3.0f);
+		SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
+		float px = (fAddBtnRect.left + fAddBtnRect.right) * 0.5f;
+		float py = (fAddBtnRect.top + fAddBtnRect.bottom) * 0.5f;
+		StrokeLine(BPoint(px - 4.0f, py), BPoint(px + 4.0f, py));
+		StrokeLine(BPoint(px, py - 4.0f), BPoint(px, py + 4.0f));
 	}
 }
 
@@ -337,10 +357,25 @@ void SheetTabView::MouseDown(BPoint where)
 		msg->FindInt32("clicks", &clicks);
 	}
 
+	if (!(buttons & B_SECONDARY_MOUSE_BUTTON) && fAddBtnRect.Contains(where) && fTarget) {
+		BMessenger(fTarget).SendMessage(kMsgAddSheetTabRequest);
+		return;
+	}
+
 	for (size_t i = 0; i < fVisible.size(); i++)
 	{
 		if (fVisible[i].rect.Contains(where))
 		{
+			if (!(buttons & B_SECONDARY_MOUSE_BUTTON) && fTabs.size() > 1 && fTarget) {
+				BRect closeR(fVisible[i].rect.right - 18.0f, fVisible[i].rect.top + 3.0f,
+					fVisible[i].rect.right - 4.0f, fVisible[i].rect.bottom - 3.0f);
+				if (closeR.Contains(where)) {
+					BMessage delReq(kMsgDeleteSheetRequest);
+					delReq.AddInt32("index", fVisible[i].index);
+					BMessenger(fTarget).SendMessage(&delReq);
+					return;
+				}
+			}
 			if (buttons & B_SECONDARY_MOUSE_BUTTON)
 			{
 				BPopUpMenu menu("sheetTabContext");
