@@ -9570,10 +9570,52 @@ void MainWindow::MessageReceived(BMessage* message)
 
 		case kMsgReplaceAll:
 		{
-			BString text, replace;
-			if (message->FindString("text", &text) == B_OK
-				&& message->FindString("replace", &replace) == B_OK)
+			BString text, replace; bool mCase = false, wCell = false, allSh = false;
+			if (message->FindString("text", &text) != B_OK || message->FindString("replace", &replace) != B_OK || text.Length() == 0)
+				break;
+			message->FindBool("matchCase", &mCase);
+			message->FindBool("wholeCell", &wCell);
+			message->FindBool("allSheets", &allSh);
+			if (!allSh && !mCase && !wCell) {
 				ReplaceAll(text.String(), replace.String());
+				break;
+			}
+			int sStart = allSh ? 0 : fActiveSheetIndex;
+			int sEnd = allSh ? ((int)fSheets.size() - 1) : fActiveSheetIndex;
+			int totalReplaced = 0;
+			for (int s = sStart; s <= sEnd; s++) {
+				CContainer* doc = fSheets[s].doc; if (!doc) continue;
+				range b(0, 0, -1, -1); doc->GetBounds(b);
+				if (b.left < 1 || b.top < 1 || b.right < b.left || b.bottom < b.top) continue;
+				if (s == fActiveSheetIndex) fSheetView->SaveUndoState(b);
+				for (int r = b.top; r <= b.bottom; r++) {
+					for (int c = b.left; c <= b.right; c++) {
+						cell cc(c, r);
+						bool isForm = (doc->GetCellFormula(cc) != NULL);
+						char fb[4096], rb[4096];
+						doc->GetCellFormula(cc, fb, sizeof(fb), false);
+						doc->GetCellResult(cc, rb, sizeof(rb), true);
+						BString orig = isForm ? (BString("=") << fb) : BString(rb[0] ? rb : fb);
+						if (orig.Length() == 0) continue;
+						bool hit = wCell ? (mCase ? orig == text : orig.ICompare(text) == 0)
+							: (mCase ? orig.FindFirst(text) >= 0 : orig.IFindFirst(text) >= 0);
+						if (!hit) continue;
+						BString rep(orig);
+						if (wCell) rep = replace;
+						else if (mCase) rep.ReplaceAll(text.String(), replace.String());
+						else rep = ReplaceAllCaseInsensitive(orig, text, replace);
+						if (isForm || (rep.Length() > 0 && rep[0] == '=')) {
+							try { TryToParseString(rep.String(), cc, doc, true); } catch (...) {}
+						} else {
+							doc->NewCell(cc, Value(rep.String()), NULL);
+						}
+						totalReplaced++;
+					}
+				}
+			}
+			RecalculateActiveWorkbook(); fSheetView->Invalidate(); SelectionChanged(fSheetView->Selection()); MarkModified();
+			char msgBuf[128]; snprintf(msgBuf, sizeof(msgBuf), B_TRANSLATE("%d cella/e sostituita/e."), totalReplaced);
+			(new BAlert(B_TRANSLATE("Sostituisci tutto"), msgBuf, B_TRANSLATE("OK")))->Go();
 			break;
 		}
 
