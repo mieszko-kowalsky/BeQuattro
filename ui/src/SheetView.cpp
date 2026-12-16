@@ -597,10 +597,6 @@ void SheetView::ScrollTo(BPoint where)
 	// stessa soluzione: senza queste invalidazioni esplicite il blit
 	// automatico di ScrollTo() le sposterebbe via come fantasmi
 	// invece di lasciarle ferme.
-	if (fFrozenRows > 0 || fFrozenCols > 0)
-	{
-		Invalidate(Bounds());
-	}
 	if (fFrozenRows > 0)
 	{
 		float frozenH = fRowOffsets[fFrozenRows];
@@ -4454,57 +4450,17 @@ void SheetView::Draw(BRect updateRect)
 	float frozenW = fFrozenCols > 0 ? fColOffsets[fFrozenCols] : 0;
 	float frozenH = fFrozenRows > 0 ? fRowOffsets[fFrozenRows] : 0;
 
-	auto drawFrozenOffscreen = [&](BRect band, int c1, int c2, int r1, int r2, float xo, float yo) {
-		BRect inter = band & updateRect;
-		if (!inter.IsValid() || inter.Width() < 0 || inter.Height() < 0) return;
-		BBitmap bmp(BRect(0, 0, inter.Width(), inter.Height()), B_RGB32, true);
-		BView* ov = new BView(bmp.Bounds(), "frzBuf", B_FOLLOW_NONE, 0);
-		if (bmp.Lock()) {
-			bmp.AddChild(ov);
-			ov->SetOrigin(-inter.left, -inter.top);
-			ov->SetHighColor(255, 255, 255); ov->FillRect(inter);
-			for (int r = r1; r <= r2; r++) {
-				if (fRowHidden[r - 1]) continue;
-				for (int c = c1; c <= c2; c++) {
-					if (fColHidden[c - 1]) continue;
-					cell cc(c, r); CellStyle cs; if (fDoc) fDoc->GetCellStyle(cc, cs);
-					BRect cr = CellRect(cc).OffsetByCopy(xo, yo);
-					if (!cr.Intersects(inter)) continue;
-					ov->SetHighColor(cs.fLowColor); ov->FillRect(cr);
-					if (PrintGridEffective()) { ov->SetHighColor(220, 220, 220); ov->StrokeRect(cr); }
-					BString txt = FormattedCellText(cc);
-					if (txt.Length() > 0) {
-						ov->SetHighColor(cs.fHighColor); ov->SetLowColor(cs.fLowColor);
-						gFontSizeTable.SetFontID(ov, cs.fFont);
-						font_height fh; ov->GetFontHeight(&fh);
-						float lh = std::max((float)kRowHeight, fh.ascent + fh.descent + fh.leading);
-						float tx = cr.left + 3;
-						if (cs.fAlignment == eAlignCenter) tx = cr.left + (cr.Width() - ov->StringWidth(txt.String())) * 0.5f;
-						else if (cs.fAlignment == eAlignRight) tx = cr.right - ov->StringWidth(txt.String()) - 3;
-						BRegion rc(cr); ov->ConstrainClippingRegion(&rc);
-						ov->DrawString(txt.String(), BPoint(tx, cr.top + lh - 5));
-						ov->ConstrainClippingRegion(NULL);
-					}
-				}
-			}
-			ov->Sync(); bmp.RemoveChild(ov); bmp.Unlock();
-			DrawBitmap(&bmp, BPoint(inter.left, inter.top));
-		}
-		delete ov;
-	};
 	if (fFrozenRows > 0) {
-		BRect band(bounds.left, bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight),
-			bounds.right, bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + frozenH - 1);
-		drawFrozenOffscreen(band, firstCol, lastCol, 1, fFrozenRows, 0, bounds.top);
-		float fy = bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + frozenH - 1;
-		SetHighColor(45, 95, 180); SetPenSize(2.0f); StrokeLine(BPoint(bounds.left, fy), BPoint(bounds.right, fy)); SetPenSize(1.0f);
+		float y0 = bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
+		BRect band(bounds.left, y0, bounds.right, y0 + frozenH - 1);
+		DrawCellBand(band, firstCol, lastCol, 1, fFrozenRows, 0, bounds.top);
+		SetHighColor(45, 95, 180); SetPenSize(2.0f); StrokeLine(BPoint(bounds.left, y0 + frozenH - 1), BPoint(bounds.right, y0 + frozenH - 1)); SetPenSize(1.0f);
 	}
 	if (fFrozenCols > 0) {
-		BRect band(bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth), bounds.top,
-			bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + frozenW - 1, bounds.bottom);
-		drawFrozenOffscreen(band, 1, fFrozenCols, firstRow, lastRow, bounds.left, 0);
-		float fx = bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + frozenW - 1;
-		SetHighColor(45, 95, 180); SetPenSize(2.0f); StrokeLine(BPoint(fx, bounds.top), BPoint(fx, bounds.bottom)); SetPenSize(1.0f);
+		float x0 = bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
+		BRect band(x0, bounds.top, x0 + frozenW - 1, bounds.bottom);
+		DrawCellBand(band, 1, fFrozenCols, firstRow, lastRow, bounds.left, 0);
+		SetHighColor(45, 95, 180); SetPenSize(2.0f); StrokeLine(BPoint(x0 + frozenW - 1, bounds.top), BPoint(x0 + frozenW - 1, bounds.bottom)); SetPenSize(1.0f);
 	}
 	if (fFrozenRows > 0 && fFrozenCols > 0)
 	{
@@ -4666,48 +4622,6 @@ void SheetView::Draw(BRect updateRect)
 		SetPenSize(2.0f);
 		StrokeRect(dstRect);
 		SetPenSize(1.0f);
-	}
-	if (fDraggingRange)
-	{
-		fDraggingRange = false;
-		range src = fDragSourceRange, dst = fDragTargetRange;
-		bool copyMode = (modifiers() & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0;
-		if (fDoc && !(src.left == dst.left && src.top == dst.top))
-		{
-			range affected = UnionRange(src, dst);
-			if (GuardProtectedEdit(copyMode ? dst : affected))
-			{
-				SaveUndoState(copyMode ? dst : affected);
-				int nRows = src.bottom - src.top + 1, nCols = src.right - src.left + 1;
-				struct DragCell { bool hasF; std::string form; Value val; CellStyle style; std::string link; };
-				std::vector<std::vector<DragCell> > buf(nRows, std::vector<DragCell>(nCols));
-				for (int r = 0; r < nRows; r++) {
-					for (int c = 0; c < nCols; c++) {
-						cell sc(src.left + c, src.top + r);
-						buf[r][c].hasF = (fDoc->GetCellFormula(sc) != NULL);
-						if (buf[r][c].hasF) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); buf[r][c].form = std::string("=") + fb; }
-						else fDoc->GetValue(sc, buf[r][c].val);
-						fDoc->GetCellStyle(sc, buf[r][c].style);
-						buf[r][c].link = fDoc->GetHyperlink(sc);
-						if (!copyMode) { fDoc->DisposeCell(sc); fDoc->SetHyperlink(sc, ""); }
-					}
-				}
-				for (int r = 0; r < nRows; r++) {
-					for (int c = 0; c < nCols; c++) {
-						cell dc(dst.left + c, dst.top + r);
-						if (buf[r][c].hasF) { try { TryToParseString(buf[r][c].form.c_str(), dc, fDoc, true); } catch (...) {} }
-						else if (buf[r][c].val.fType == eNoData) fDoc->DisposeCell(dc);
-						else fDoc->NewCell(dc, buf[r][c].val, NULL);
-						fDoc->SetCellStyle(dc, buf[r][c].style);
-						if (!buf[r][c].link.empty()) fDoc->SetHyperlink(dc, buf[r][c].link);
-					}
-				}
-				RecalculateOwningWorkbook(affected);
-				SetSelection(dst.TopLeft()); ExtendSelection(dst.BotRight());
-				NotifySelectionChanged(); NotifyDocumentChanged();
-			}
-		}
-		Invalidate();
 	}
 	if (fAutoFilling)
 	{
@@ -7813,8 +7727,7 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 	v->SetHighColor(230, 230, 230); v->FillRect(b);
 	v->SetHighColor(0, 0, 0); v->SetLowColor(230, 230, 230);
 	float sy = Bounds().top;
-	int fr = RowAtY(Bounds().top), lr = std::min((int)kRowCount, RowAtY(Bounds().top + b.Height()) + 1);
-	for (int r = 1; r <= fFrozenRows; r++) { if (fRowHidden[r - 1]) continue; char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, (fRowOffsets[r - 1] + fRowHeights[r - 1]) - 5)); }
+	int fr = std::max(fFrozenRows + 1, RowAtY(Bounds().top + (fFrozenRows > 0 ? fRowOffsets[fFrozenRows] : 0))), lr = std::min((int)kRowCount, RowAtY(Bounds().top + b.Height()) + 1);
 	for (int r = fr; r <= lr; r++) {
 		if (fRowHidden[r - 1]) {
 			float hy = fRowOffsets[r - 1] - sy;
@@ -7826,7 +7739,13 @@ void SheetView::DrawExternalRowHeader(BView* v, BRect)
 		char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, (fRowOffsets[r - 1] + fRowHeights[r - 1]) - 5 - sy));
 	}
 	v->SetHighColor(195, 195, 195); v->StrokeLine(BPoint(b.right, 0), BPoint(b.right, b.bottom));
-	for (int r = 1; r <= fFrozenRows && r < kRowCount; r++) { if (fRowHidden[r - 1]) continue; float y = fRowOffsets[r]; v->StrokeLine(BPoint(0, y), BPoint(b.right, y)); }
+	if (fFrozenRows > 0) {
+		float fh = fRowOffsets[fFrozenRows];
+		v->SetHighColor(230, 230, 230); v->FillRect(BRect(0, 0, b.right - 1, fh));
+		v->SetHighColor(0, 0, 0);
+		for (int r = 1; r <= fFrozenRows; r++) { if (fRowHidden[r - 1]) continue; char n[16]; snprintf(n, sizeof(n), "%d", r); v->DrawString(n, BPoint(4, fRowOffsets[r] - 5)); }
+		v->SetHighColor(45, 95, 180); v->SetPenSize(2.0f); v->StrokeLine(BPoint(0, fh - 1), BPoint(b.right, fh - 1)); v->SetPenSize(1.0f);
+	}
 	for (int r = fr; r <= lr && r < kRowCount; r++) { if (fRowHidden[r - 1]) continue; float y = fRowOffsets[r] - sy; v->StrokeLine(BPoint(0, y), BPoint(b.right, y)); }
 	range sel = SelectionRange();
 	for (size_t i = 0; i < fRowGroups.size(); i++) {
