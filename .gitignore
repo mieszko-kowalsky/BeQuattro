@@ -74,3 +74,9 @@ Atomo123_icons.zip
 ui/locale/
 packaging/*.hpkg
 -.d
+
+# Compiled test binaries and temporary test roundtrip files
+ui/tests/test_*
+!ui/tests/*.cpp
+!ui/tests/*.xlsx
+ui/tests/roundtrip_*.ascd
