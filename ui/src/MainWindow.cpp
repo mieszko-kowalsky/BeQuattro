@@ -9678,12 +9678,15 @@ void MainWindow::MessageReceived(BMessage* message)
 			}
 			AscdPrintSettings settings; GetActivePrintSettings(&settings);
 
-			PdfSheetData pdf; pdf.title = fDocumentName; pdf.showGrid = settings.printGrid;
+			PdfSheetData pdf; pdf.title = fDocumentName; pdf.sheetName = SheetName(fActiveSheetIndex);
+			pdf.showGrid = settings.printGrid; pdf.headerText = settings.printHeaderText; pdf.footerText = settings.printFooterText;
 			float totW = 0.0f;
 			for (int c = b.left; c <= b.right; c++) { float w = fSheetView->ColumnWidth(c); pdf.colWidths.push_back(w); totW += w; }
 			pdf.landscape = gPrefs ? (gPrefs->GetPrefInt("printLandscape", 0) != 0) : (totW > 540.0f);
+			std::vector<int> mappedRows;
 			for (int r = b.top; r <= b.bottom; r++) {
 				if (fSheetView->IsRowHidden(r)) continue;
+				mappedRows.push_back(r);
 				pdf.rowHeights.push_back(22.0f);
 				std::vector<PdfCell> rowCells;
 				for (int c = b.left; c <= b.right; c++) {
@@ -9700,6 +9703,27 @@ void MainWindow::MessageReceived(BMessage* message)
 					rowCells.push_back(pc);
 				}
 				pdf.rows.push_back(rowCells);
+			}
+			if (settings.titleRowFirst >= 1 && settings.titleRowLast >= settings.titleRowFirst) {
+				for (size_t i = 0; i < mappedRows.size(); i++) {
+					if (mappedRows[i] >= settings.titleRowFirst && mappedRows[i] <= settings.titleRowLast) {
+						if (pdf.titleRowStart < 0) pdf.titleRowStart = (int)i;
+						pdf.titleRowEnd = (int)i;
+					}
+				}
+			}
+			const std::vector<range>& merges = fDoc->GetMergedRanges();
+			for (size_t m = 0; m < merges.size(); m++) {
+				const range& mr = merges[m];
+				if (mr.left < b.left || mr.top < b.top || mr.right > b.right || mr.bottom > b.bottom) continue;
+				int r0 = mr.top - b.top, c0 = mr.left - b.left;
+				if (r0 >= 0 && r0 < (int)pdf.rows.size() && c0 >= 0 && c0 < (int)pdf.rows[r0].size()) {
+					pdf.rows[r0][c0].rowSpan = mr.bottom - mr.top + 1;
+					pdf.rows[r0][c0].colSpan = mr.right - mr.left + 1;
+					for (int rr = r0; rr <= mr.bottom - b.top && rr < (int)pdf.rows.size(); rr++)
+						for (int cc2 = c0; cc2 <= mr.right - b.left && cc2 < (int)pdf.rows[rr].size(); cc2++)
+							if (rr != r0 || cc2 != c0) pdf.rows[rr][cc2].skip = true;
+				}
 			}
 			bool ok = ExportSheetToVectorPdf(dirP.Path(), pdf);
 			if (ok) {
