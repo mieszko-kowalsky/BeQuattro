@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	2067992669
+1	Russian	x-vnd.BeQuattro-BeQuatro	2396906014
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -279,7 +279,6 @@ Password errata: il foglio resta protetto.	MainWindow		Неверный паро
 Solo valori	PasteSpecialWindow		Только значения
 Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		Подбор параметра…
-Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Значки панели инструментов с hvif-store.art — спасибо!
 Elimina	MainWindow		Удалить
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Tabulazione (Tab)	CsvExportWindow		Tab
@@ -601,6 +600,7 @@ Una sola pagina	PageSetupWindow		На одну страницу
 Prima a destra, poi giù	PageSetupWindow		Поперёк, затем сверху вниз
 Cella o intervallo:	GoToWindow		Ячейка или диапазон:
 Personalizzato	CsvImportWindow		Custom
+Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Векторные значки: набор HVIF (hvif-store.art, MIT/DSL) и собственные значки BeQuattro (MIT).
 Tabella dati	WhatIfWindow		Таблица данных
 Orizzontale	PageSetupWindow		Горизонтально
 Formattazione condizionale…	MainWindow		Условное форматирование…

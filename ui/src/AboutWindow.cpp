@@ -264,7 +264,7 @@ AboutWindow::AboutWindow()
 	coffeeLink->SetClickMessage(new BMessage(kMsgOpenCoffeeLink));
 
 	BStringView* thanks = new BStringView("thanks",
-		B_TRANSLATE("Icone della barra strumenti da hvif-store.art \xE2\x80\x94 grazie!"));
+		B_TRANSLATE("Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT)."));
 	thanks->SetFont(&small);
 	thanks->SetHighColor(tint_color(ui_color(B_PANEL_TEXT_COLOR), 0.7));
 

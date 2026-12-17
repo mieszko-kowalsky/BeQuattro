@@ -1366,3 +1366,6 @@ che avrebbe implicazioni sulla licenza di Atomo123. Nessuna serviva per le toolb
 | 1308 | Two (2) | Arti | MIT |
 | 1309 | One (1) | Arti | MIT |
 | 1310 | Zero (0) | Arti | MIT |
+
+## Custom BeQuattro Procedural Vector Icons (v0.9.x)
+All additional menu, toolbar, border, filter, lock, and export icons drawn programmatically in `ui/src/IconCatalog.cpp` and `ui/src/MainWindow.cpp` were created from scratch for BeQuattro and are licensed under the MIT License.

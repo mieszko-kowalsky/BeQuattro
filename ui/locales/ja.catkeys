@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2067992669
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2396906014
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -279,7 +279,6 @@ Password errata: il foglio resta protetto.	MainWindow		パスワードが正し�
 Solo valori	PasteSpecialWindow		値のみ
 Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		ゴールシーク…
-Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		ツールバーアイコン: hvif-store.art — ありがとうございます!
 Elimina	MainWindow		削除
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Tabulazione (Tab)	CsvExportWindow		Tab
@@ -601,6 +600,7 @@ Una sola pagina	PageSetupWindow		1 ページに収める
 Prima a destra, poi giù	PageSetupWindow		左から右
 Cella o intervallo:	GoToWindow		セルまたは範囲:
 Personalizzato	CsvImportWindow		Custom
+Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Vector icons: HVIF set (hvif-store.art, MIT/DSL) and custom BeQuattro procedural icons (MIT).
 Tabella dati	WhatIfWindow		データ テーブル
 Orizzontale	PageSetupWindow		水平
 Formattazione condizionale…	MainWindow		条件付き書式…

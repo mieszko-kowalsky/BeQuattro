@@ -1,4 +1,4 @@
-1	Spanish	x-vnd.BeQuattro-BeQuatro	2067992669
+1	Spanish	x-vnd.BeQuattro-BeQuatro	2396906014
 Password	PasswordWindow		Contraseña
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
@@ -279,7 +279,6 @@ Password errata: il foglio resta protetto.	MainWindow		Contraseña incorrecta: l
 Solo valori	PasteSpecialWindow		Solo valores
 Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		Buscar objetivo…
-Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Iconos de la barra de herramientas de hvif-store.art — ¡gracias!
 Elimina	MainWindow		Eliminar
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Tabulazione (Tab)	CsvExportWindow		Tab
@@ -601,6 +600,7 @@ Una sola pagina	PageSetupWindow		Ajustar a una página
 Prima a destra, poi giù	PageSetupWindow		Hacia la derecha y luego hacia abajo
 Cella o intervallo:	GoToWindow		Celda o rango:
 Personalizzato	CsvImportWindow		Custom
+Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Iconos vectoriales: conjunto HVIF (hvif-store.art, MIT/DSL) e iconos propios de BeQuattro (MIT).
 Tabella dati	WhatIfWindow		Tabla de datos
 Orizzontale	PageSetupWindow		Horizontal
 Formattazione condizionale…	MainWindow		Formato condicional…

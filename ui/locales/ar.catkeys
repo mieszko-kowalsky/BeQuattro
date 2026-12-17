@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	2067992669
+1	Arabic	x-vnd.BeQuattro-BeQuatro	2396906014
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -279,7 +279,6 @@ Password errata: il foglio resta protetto.	MainWindow		كلمة مرور خاط�
 Solo valori	PasteSpecialWindow		القيم فقط
 Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		الوصول إلى الهدف…
-Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		أيقونات شريط الأدوات من hvif-store.art — شكرًا!
 Elimina	MainWindow		حذف
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Tabulazione (Tab)	CsvExportWindow		Tab
@@ -601,6 +600,7 @@ Una sola pagina	PageSetupWindow		ملاءمة في صفحة واحدة
 Prima a destra, poi giù	PageSetupWindow		لليمين ثم لأسفل
 Cella o intervallo:	GoToWindow		الخلية أو النطاق:
 Personalizzato	CsvImportWindow		Custom
+Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Vector icons: HVIF set (hvif-store.art, MIT/DSL) and custom BeQuattro procedural icons (MIT).
 Tabella dati	WhatIfWindow		جدول البيانات
 Orizzontale	PageSetupWindow		أفقي
 Formattazione condizionale…	MainWindow		التنسيق الشرطي…
