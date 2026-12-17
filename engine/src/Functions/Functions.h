@@ -269,6 +269,31 @@ enum {
 	kWEEKNUMFuncNr,
 	kFACTFuncNr,
 	kMROUNDFuncNr,
+	kSTDEVSFuncNr,
+	kSTDEVPFuncNr,
+	kVARSFuncNr,
+	kVARPFuncNr,
+	kGEOMEANFuncNr,
+	kHARMEANFuncNr,
+	kDEVSQFuncNr,
+	kAVEDEVFuncNr,
+	kPERCENTILFuncNr,
+	kQUARTILEFuncNr,
+	kCORRELFuncNr,
+	kSLOPEFuncNr,
+	kINTERCEPTFuncNr,
+	kRSQFuncNr,
+	kFORECASTFuncNr,
+	kNPERFuncNr,
+	kIPMTFuncNr,
+	kPPMTFuncNr,
+	kEFFECTFuncNr,
+	kNOMINALFuncNr,
+	kMIRRFuncNr,
+	kXNPVFuncNr,
+	kDAYSFuncNr,
+	kDAYS360FuncNr,
+	kYEARFRACFuncNr,
 	kFunctionCount
 };
 
@@ -423,5 +448,30 @@ void RANDBETWEENFunction(Value *stack, int argCnt, CContainer *cells);
 void WEEKNUMFunction(Value *stack, int argCnt, CContainer *cells);
 void FACTFunction(Value *stack, int argCnt, CContainer *cells);
 void MROUNDFunction(Value *stack, int argCnt, CContainer *cells);
+void STDEVSFunction(Value *stack, int argCnt, CContainer *cells);
+void STDEVPFunction(Value *stack, int argCnt, CContainer *cells);
+void VARSFunction(Value *stack, int argCnt, CContainer *cells);
+void VARPFunction(Value *stack, int argCnt, CContainer *cells);
+void GEOMEANFunction(Value *stack, int argCnt, CContainer *cells);
+void HARMEANFunction(Value *stack, int argCnt, CContainer *cells);
+void DEVSQFunction(Value *stack, int argCnt, CContainer *cells);
+void AVEDEVFunction(Value *stack, int argCnt, CContainer *cells);
+void PERCENTILEFunction(Value *stack, int argCnt, CContainer *cells);
+void QUARTILEFunction(Value *stack, int argCnt, CContainer *cells);
+void CORRELFunction(Value *stack, int argCnt, CContainer *cells);
+void SLOPEFunction(Value *stack, int argCnt, CContainer *cells);
+void INTERCEPTFunction(Value *stack, int argCnt, CContainer *cells);
+void RSQFunction(Value *stack, int argCnt, CContainer *cells);
+void FORECASTFunction(Value *stack, int argCnt, CContainer *cells);
+void NPERFunction(Value *stack, int argCnt, CContainer *cells);
+void IPMTFunction(Value *stack, int argCnt, CContainer *cells);
+void PPMTFunction(Value *stack, int argCnt, CContainer *cells);
+void EFFECTFunction(Value *stack, int argCnt, CContainer *cells);
+void NOMINALFunction(Value *stack, int argCnt, CContainer *cells);
+void MIRRFunction(Value *stack, int argCnt, CContainer *cells);
+void XNPVFunction(Value *stack, int argCnt, CContainer *cells);
+void DAYSFunction(Value *stack, int argCnt, CContainer *cells);
+void DAYS360Function(Value *stack, int argCnt, CContainer *cells);
+void YEARFRACFunction(Value *stack, int argCnt, CContainer *cells);
 
 #endif

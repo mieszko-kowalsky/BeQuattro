@@ -304,6 +304,15 @@ int GetFunctionNr(const char *name)
 	// grammaticale. La tabella registra solo il nome storico di Sum-It
 	// "LENGTH" (LENGTHFunction, Functions.text.cpp), mai collegato al
 	// nome Excel moderno e piu' corto -- stesso principio di LOG10 sopra.
+		if (MatchesFuncNameAlias(name, "STDEV.S")) return kSTDEVSFuncNr;
+	if (MatchesFuncNameAlias(name, "STDEV.P")) return kSTDEVPFuncNr;
+	if (MatchesFuncNameAlias(name, "VAR.S")) return kVARSFuncNr;
+	if (MatchesFuncNameAlias(name, "VAR.P")) return kVARPFuncNr;
+	if (MatchesFuncNameAlias(name, "PERCENTILE")) return kPERCENTILFuncNr;
+	if (MatchesFuncNameAlias(name, "PERCENTILE.INC")) return kPERCENTILFuncNr;
+	if (MatchesFuncNameAlias(name, "QUARTILE.INC")) return kQUARTILEFuncNr;
+	if (MatchesFuncNameAlias(name, "FORECAST.LINEAR")) return kFORECASTFuncNr;
+	if (MatchesFuncNameAlias(name, "ISOWEEKNUM")) return kWEEKNUMFuncNr;
 	if (MatchesFuncNameAlias(name, "COUNTBLANK"))
 		return kCOUNTBLANKFuncNr;
 	if (MatchesFuncNameAlias(name, "RANDBETWEEN"))

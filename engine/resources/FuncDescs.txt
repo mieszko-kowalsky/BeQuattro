@@ -149,3 +149,28 @@ Returns a random integer between the numbers you specify
 Returns the week number of a specific date
 Returns the factorial of a number
 Returns a number rounded to the desired multiple
+Estimates standard deviation based on a sample
+Calculates standard deviation based on the entire population
+Estimates variance based on a sample
+Calculates variance based on the entire population
+Returns the geometric mean of positive numbers
+Returns the harmonic mean of a data set
+Returns the sum of squares of deviations
+Returns the average of the absolute deviations from the mean
+Returns the k-th percentile of values in a range
+Returns the quartile of a data set
+Returns the correlation coefficient between two data sets
+Returns the slope of the linear regression line
+Returns the intercept of the linear regression line
+Returns the square of the Pearson correlation coefficient
+Predicts a future value along a linear trend
+Returns the number of periods for an investment
+Returns the interest payment for an investment for a given period
+Returns the payment on the principal for an investment
+Returns the effective annual interest rate
+Returns the annual nominal interest rate
+Returns the modified internal rate of return
+Returns the net present value for a schedule of cash flows
+Returns the number of days between two dates
+Calculates the number of days between two dates based on a 360-day year
+Returns the year fraction representing the number of whole days between dates

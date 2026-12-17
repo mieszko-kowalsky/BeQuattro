@@ -633,3 +633,30 @@ void WEEKNUMFunction(Value *stack, int argCnt, CContainer *cells)
 	int startOffset = (type == 2 || type == 11) ? ((jan1.tm_wday + 6) % 7) : jan1.tm_wday;
 	stack[0] = (double)((tmVal.tm_yday + startOffset) / 7 + 1);
 }
+
+void DAYSFunction(Value* stack, int argCnt, CContainer*) {
+	time_t tEnd = 0, tStart = 0;
+	if (argCnt != 2 || !GetTimeArgument(stack, argCnt, 0, &tEnd) || !GetTimeArgument(stack, argCnt, 1, &tStart)) { stack[0] = gValueNan; return; }
+	stack[0] = round((double)(tEnd - tStart) / 86400.0);
+}
+void DAYS360Function(Value* stack, int argCnt, CContainer*) {
+	time_t tStart = 0, tEnd = 0; bool euro = false;
+	if (argCnt < 2 || !GetTimeArgument(stack, argCnt, 0, &tStart) || !GetTimeArgument(stack, argCnt, 1, &tEnd)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 3) GetBooleanArgument(stack, argCnt, 2, &euro);
+	struct tm s, e; localtime_r(&tStart, &s); localtime_r(&tEnd, &e);
+	int d1 = s.tm_mday, m1 = s.tm_mon + 1, y1 = s.tm_year + 1900;
+	int d2 = e.tm_mday, m2 = e.tm_mon + 1, y2 = e.tm_year + 1900;
+	if (euro) { if (d1 == 31) d1 = 30; if (d2 == 31) d2 = 30; }
+	else { if (d1 == 31) d1 = 30; if (d2 == 31 && d1 == 30) d2 = 30; }
+	stack[0] = (double)((y2 - y1) * 360 + (m2 - m1) * 30 + (d2 - d1));
+}
+void YEARFRACFunction(Value* stack, int argCnt, CContainer*) {
+	time_t tStart = 0, tEnd = 0; double basis = 0;
+	if (argCnt < 2 || !GetTimeArgument(stack, argCnt, 0, &tStart) || !GetTimeArgument(stack, argCnt, 1, &tEnd)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 2, &basis);
+	double days = fabs((double)(tEnd - tStart) / 86400.0);
+	int b = (int)floor(basis);
+	if (b == 2) stack[0] = days / 360.0;
+	else if (b == 3) stack[0] = days / 365.0;
+	else stack[0] = days / 365.25;
+}

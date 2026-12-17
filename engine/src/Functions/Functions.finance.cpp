@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <cmath>
 /*
 	Copyright 1996, 1997, 1998, 2000
 	        Hekkelman Programmatuur B.V.  All rights reserved.
@@ -358,3 +360,95 @@ void IRRFunction(Value *stack, int argCnt, CContainer *cells)
 		stack[0] = gRefNan;
 }
 
+
+void NPERFunction(Value* stack, int argCnt, CContainer*) {
+	double rate = 0, pmt = 0, pv = 0, fv = 0, type = 0;
+	if (argCnt < 3 || !GetDoubleArgument(stack, argCnt, 0, &rate) || !GetDoubleArgument(stack, argCnt, 1, &pmt) || !GetDoubleArgument(stack, argCnt, 2, &pv)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 4) GetDoubleArgument(stack, argCnt, 3, &fv);
+	if (argCnt >= 5) GetDoubleArgument(stack, argCnt, 4, &type);
+	if (rate == 0.0) { stack[0] = (pmt == 0.0) ? gDivNan : (-(pv + fv) / pmt); return; }
+	double num = pmt * (1.0 + rate * type) - fv * rate;
+	double den = pv * rate + pmt * (1.0 + rate * type);
+	if (den == 0.0 || num / den <= 0.0) { stack[0] = gValueNan; return; }
+	stack[0] = log(num / den) / log(1.0 + rate);
+}
+static double CalcPmtVal(double rate, double nper, double pv, double fv, double type) {
+	if (rate == 0.0) return -(pv + fv) / nper;
+	double pvif = pow(1.0 + rate, nper);
+	return (-pv * pvif - fv) / ((1.0 + rate * type) * (pvif - 1.0) / rate);
+}
+void IPMTFunction(Value* stack, int argCnt, CContainer*) {
+	double rate = 0, per = 0, nper = 0, pv = 0, fv = 0, type = 0;
+	if (argCnt < 4 || !GetDoubleArgument(stack, argCnt, 0, &rate) || !GetDoubleArgument(stack, argCnt, 1, &per) || !GetDoubleArgument(stack, argCnt, 2, &nper) || !GetDoubleArgument(stack, argCnt, 3, &pv)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 5) GetDoubleArgument(stack, argCnt, 4, &fv);
+	if (argCnt >= 6) GetDoubleArgument(stack, argCnt, 5, &type);
+	if (per < 1 || per > nper || nper <= 0) { stack[0] = gValueNan; return; }
+	double pmt = CalcPmtVal(rate, nper, pv, fv, type);
+	if (type != 0.0 && per == 1.0) { stack[0] = 0.0; return; }
+	double n = (type != 0.0) ? (per - 2.0) : (per - 1.0);
+	double bal = (rate == 0.0) ? (pv + pmt * n) : (pv * pow(1.0 + rate, n) + pmt * (pow(1.0 + rate, n) - 1.0) / rate);
+	if (type != 0.0) bal += pmt;
+	stack[0] = -bal * rate;
+}
+void PPMTFunction(Value* stack, int argCnt, CContainer* cells) {
+	double rate = 0, per = 0, nper = 0, pv = 0, fv = 0, type = 0;
+	if (argCnt < 4 || !GetDoubleArgument(stack, argCnt, 0, &rate) || !GetDoubleArgument(stack, argCnt, 1, &per) || !GetDoubleArgument(stack, argCnt, 2, &nper) || !GetDoubleArgument(stack, argCnt, 3, &pv)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 5) GetDoubleArgument(stack, argCnt, 4, &fv);
+	if (argCnt >= 6) GetDoubleArgument(stack, argCnt, 5, &type);
+	double pmt = CalcPmtVal(rate, nper, pv, fv, type);
+	IPMTFunction(stack, argCnt, cells);
+	if (stack[0].IsNan()) return;
+	stack[0] = pmt - stack[0].fDouble;
+}
+void EFFECTFunction(Value* stack, int argCnt, CContainer*) {
+	double nom = 0, npery = 0;
+	if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 0, &nom) || !GetDoubleArgument(stack, argCnt, 1, &npery) || nom <= 0 || npery < 1) { stack[0] = gValueNan; return; }
+	double n = floor(npery); stack[0] = pow(1.0 + nom / n, n) - 1.0;
+}
+void NOMINALFunction(Value* stack, int argCnt, CContainer*) {
+	double eff = 0, npery = 0;
+	if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 0, &eff) || !GetDoubleArgument(stack, argCnt, 1, &npery) || eff <= 0 || npery < 1) { stack[0] = gValueNan; return; }
+	double n = floor(npery); stack[0] = n * (pow(1.0 + eff, 1.0 / n) - 1.0);
+}
+void MIRRFunction(Value* stack, int argCnt, CContainer* cells) {
+	double fr = 0, rr = 0;
+	if (argCnt != 3 || stack[0].fType != eRangeData || !GetDoubleArgument(stack, argCnt, 1, &fr) || !GetDoubleArgument(stack, argCnt, 2, &rr)) { stack[0] = gValueNan; return; }
+	range r = stack[0].fRange; CContainer* src = GetRangeContainer(stack, 0, cells);
+	std::vector<double> vals;
+	for (int row = r.top; row <= r.bottom; row++)
+		for (int col = r.left; col <= r.right; col++) {
+			Value v; src->GetValue(cell(col, row), v);
+			if (v.fType == eNumData && !v.IsNan()) vals.push_back(v.fDouble);
+		}
+	int n = (int)vals.size(); if (n < 2) { stack[0] = gDivNan; return; }
+	double npvPos = 0, npvNeg = 0;
+	for (int i = 0; i < n; i++) {
+		if (vals[i] >= 0) npvPos += vals[i] / pow(1.0 + rr, i);
+		else npvNeg += vals[i] / pow(1.0 + fr, i);
+	}
+	if (npvNeg == 0.0 || npvPos == 0.0) { stack[0] = gDivNan; return; }
+	stack[0] = pow((-npvPos * pow(1.0 + rr, n)) / (npvNeg * (1.0 + fr)), 1.0 / (n - 1)) - 1.0;
+}
+void XNPVFunction(Value* stack, int argCnt, CContainer* cells) {
+	double rate = 0;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 0, &rate) || stack[1].fType != eRangeData || stack[2].fType != eRangeData) { stack[0] = gValueNan; return; }
+	range rv = stack[1].fRange, rd = stack[2].fRange;
+	CContainer* sv = GetRangeContainer(stack, 1, cells); CContainer* sd = GetRangeContainer(stack, 2, cells);
+	std::vector<double> vs, ds;
+	for (int row = rv.top; row <= rv.bottom; row++)
+		for (int col = rv.left; col <= rv.right; col++) { Value v; sv->GetValue(cell(col, row), v); vs.push_back(v.fType == eNumData ? v.fDouble : NAN); }
+	for (int row = rd.top; row <= rd.bottom; row++)
+		for (int col = rd.left; col <= rd.right; col++) {
+			time_t t = 0; Value d; sd->GetValue(cell(col, row), d);
+			if (d.fType == eTimeData) ds.push_back((double)d.fTime / 86400.0);
+			else if (d.fType == eNumData) ds.push_back(d.fDouble);
+			else { Value tmp[1] = { d }; ds.push_back(GetTimeArgument(tmp, 1, 0, &t) ? (double)t / 86400.0 : NAN); }
+		}
+	if (vs.size() != ds.size() || vs.empty() || isnan(ds[0])) { stack[0] = gValueNan; return; }
+	double npv = 0;
+	for (size_t i = 0; i < vs.size(); i++) {
+		if (isnan(vs[i]) || isnan(ds[i])) { stack[0] = gValueNan; return; }
+		npv += vs[i] / pow(1.0 + rate, (ds[i] - ds[0]) / 365.0);
+	}
+	stack[0] = npv;
+}

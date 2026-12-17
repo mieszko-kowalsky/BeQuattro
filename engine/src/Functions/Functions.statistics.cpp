@@ -652,3 +652,136 @@ void SUBTOTALFunction(Value *stack, int argCnt, CContainer *cells)
 	}
 }
 
+
+static void CollectNumericArgs(Value* stack, int argCnt, CContainer* cells, std::vector<double>& out) {
+	for (int i = 0; i < argCnt; i++) {
+		if (stack[i].fType == eNumData && !stack[i].IsNan()) out.push_back(stack[i].fDouble);
+		else if (stack[i].fType == eRangeData) {
+			range r = stack[i].fRange; CContainer* src = GetRangeContainer(stack, i, cells);
+			for (int row = r.top; row <= r.bottom; row++)
+				for (int col = r.left; col <= r.right; col++) {
+					Value v; src->GetValue(cell(col, row), v);
+					if (v.fType == eNumData && !v.IsNan()) out.push_back(v.fDouble);
+				}
+		}
+	}
+}
+static void CollectPairRanges(Value* stack, int argCnt, CContainer* cells, int idxY, int idxX, std::vector<double>& ys, std::vector<double>& xs) {
+	if (argCnt <= std::max(idxY, idxX)) return;
+	auto readSeq = [&](int idx, std::vector<double>& dst) {
+		if (stack[idx].fType == eNumData && !stack[idx].IsNan()) dst.push_back(stack[idx].fDouble);
+		else if (stack[idx].fType == eRangeData) {
+			range r = stack[idx].fRange; CContainer* src = GetRangeContainer(stack, idx, cells);
+			for (int row = r.top; row <= r.bottom; row++)
+				for (int col = r.left; col <= r.right; col++) {
+					Value v; src->GetValue(cell(col, row), v);
+					dst.push_back((v.fType == eNumData && !v.IsNan()) ? v.fDouble : NAN);
+				}
+		}
+	};
+	std::vector<double> ry, rx; readSeq(idxY, ry); readSeq(idxX, rx);
+	size_t n = std::min(ry.size(), rx.size());
+	for (size_t i = 0; i < n; i++) if (!isnan(ry[i]) && !isnan(rx[i])) { ys.push_back(ry[i]); xs.push_back(rx[i]); }
+}
+void STDEVSFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.size() < 2) { stack[0] = gDivNan; return; }
+	double m = 0, s = 0; for (double x : v) m += x; m /= v.size();
+	for (double x : v) s += (x - m) * (x - m);
+	stack[0] = sqrt(s / (v.size() - 1));
+}
+void STDEVPFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.empty()) { stack[0] = gDivNan; return; }
+	double m = 0, s = 0; for (double x : v) m += x; m /= v.size();
+	for (double x : v) s += (x - m) * (x - m);
+	stack[0] = sqrt(s / v.size());
+}
+void VARSFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.size() < 2) { stack[0] = gDivNan; return; }
+	double m = 0, s = 0; for (double x : v) m += x; m /= v.size();
+	for (double x : v) s += (x - m) * (x - m);
+	stack[0] = s / (v.size() - 1);
+}
+void VARPFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.empty()) { stack[0] = gDivNan; return; }
+	double m = 0, s = 0; for (double x : v) m += x; m /= v.size();
+	for (double x : v) s += (x - m) * (x - m);
+	stack[0] = s / v.size();
+}
+void GEOMEANFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.empty()) { stack[0] = gValueNan; return; }
+	double lsum = 0; for (double x : v) { if (x <= 0) { stack[0] = gValueNan; return; } lsum += log(x); }
+	stack[0] = exp(lsum / v.size());
+}
+void HARMEANFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.empty()) { stack[0] = gValueNan; return; }
+	double rsum = 0; for (double x : v) { if (x <= 0) { stack[0] = gValueNan; return; } rsum += 1.0 / x; }
+	stack[0] = v.size() / rsum;
+}
+void DEVSQFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.empty()) { stack[0] = 0.0; return; }
+	double m = 0, s = 0; for (double x : v) m += x; m /= v.size();
+	for (double x : v) s += (x - m) * (x - m);
+	stack[0] = s;
+}
+void AVEDEVFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	if (v.empty()) { stack[0] = gValueNan; return; }
+	double m = 0, s = 0; for (double x : v) m += x; m /= v.size();
+	for (double x : v) s += fabs(x - m);
+	stack[0] = s / v.size();
+}
+void PERCENTILEFunction(Value* stack, int argCnt, CContainer* cells) {
+	double k = 0; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &k) || k < 0.0 || k > 1.0) { stack[0] = gValueNan; return; }
+	std::vector<double> v; CollectNumericArgs(stack, 1, cells, v);
+	if (v.empty()) { stack[0] = gValueNan; return; }
+	std::sort(v.begin(), v.end());
+	double idx = k * (v.size() - 1); size_t lo = (size_t)floor(idx), hi = (size_t)ceil(idx);
+	stack[0] = v[lo] + (idx - lo) * (v[hi] - v[lo]);
+}
+void QUARTILEFunction(Value* stack, int argCnt, CContainer* cells) {
+	double q = 0; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &q) || q < 0 || q > 4) { stack[0] = gValueNan; return; }
+	stack[1] = floor(q) * 0.25; PERCENTILEFunction(stack, 2, cells);
+}
+static bool CalcLinReg(const std::vector<double>& ys, const std::vector<double>& xs, double& slope, double& intercept, double& r) {
+	size_t n = ys.size(); if (n < 2) return false;
+	double mx = 0, my = 0; for (size_t i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
+	double sxx = 0, syy = 0, sxy = 0;
+	for (size_t i = 0; i < n; i++) { double dx = xs[i] - mx, dy = ys[i] - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }
+	if (sxx == 0.0) return false;
+	slope = sxy / sxx; intercept = my - slope * mx;
+	r = (syy == 0.0) ? 0.0 : (sxy / sqrt(sxx * syy));
+	return true;
+}
+void CORRELFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 0, 1, ys, xs);
+	double sl, ic, r; if (!CalcLinReg(ys, xs, sl, ic, r) || r == 0.0) { stack[0] = gDivNan; return; }
+	stack[0] = r;
+}
+void SLOPEFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 0, 1, ys, xs);
+	double sl, ic, r; if (!CalcLinReg(ys, xs, sl, ic, r)) { stack[0] = gDivNan; return; }
+	stack[0] = sl;
+}
+void INTERCEPTFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 0, 1, ys, xs);
+	double sl, ic, r; if (!CalcLinReg(ys, xs, sl, ic, r)) { stack[0] = gDivNan; return; }
+	stack[0] = ic;
+}
+void RSQFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 0, 1, ys, xs);
+	double sl, ic, r; if (!CalcLinReg(ys, xs, sl, ic, r) || r == 0.0) { stack[0] = gDivNan; return; }
+	stack[0] = r * r;
+}
+void FORECASTFunction(Value* stack, int argCnt, CContainer* cells) {
+	double x = 0; if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 0, &x)) { stack[0] = gValueNan; return; }
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 1, 2, ys, xs);
+	double sl, ic, r; if (!CalcLinReg(ys, xs, sl, ic, r)) { stack[0] = gDivNan; return; }
+	stack[0] = ic + sl * x;
+}

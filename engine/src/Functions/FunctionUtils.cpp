@@ -385,6 +385,31 @@ void SetupDefaultFuncs()
 	gFuncs[kWEEKNUMFuncNr] = WEEKNUMFunction;
 	gFuncs[kFACTFuncNr] = FACTFunction;
 	gFuncs[kMROUNDFuncNr] = MROUNDFunction;
+	gFuncs[kSTDEVSFuncNr] = STDEVSFunction;
+	gFuncs[kSTDEVPFuncNr] = STDEVPFunction;
+	gFuncs[kVARSFuncNr] = VARSFunction;
+	gFuncs[kVARPFuncNr] = VARPFunction;
+	gFuncs[kGEOMEANFuncNr] = GEOMEANFunction;
+	gFuncs[kHARMEANFuncNr] = HARMEANFunction;
+	gFuncs[kDEVSQFuncNr] = DEVSQFunction;
+	gFuncs[kAVEDEVFuncNr] = AVEDEVFunction;
+	gFuncs[kPERCENTILFuncNr] = PERCENTILEFunction;
+	gFuncs[kQUARTILEFuncNr] = QUARTILEFunction;
+	gFuncs[kCORRELFuncNr] = CORRELFunction;
+	gFuncs[kSLOPEFuncNr] = SLOPEFunction;
+	gFuncs[kINTERCEPTFuncNr] = INTERCEPTFunction;
+	gFuncs[kRSQFuncNr] = RSQFunction;
+	gFuncs[kFORECASTFuncNr] = FORECASTFunction;
+	gFuncs[kNPERFuncNr] = NPERFunction;
+	gFuncs[kIPMTFuncNr] = IPMTFunction;
+	gFuncs[kPPMTFuncNr] = PPMTFunction;
+	gFuncs[kEFFECTFuncNr] = EFFECTFunction;
+	gFuncs[kNOMINALFuncNr] = NOMINALFunction;
+	gFuncs[kMIRRFuncNr] = MIRRFunction;
+	gFuncs[kXNPVFuncNr] = XNPVFunction;
+	gFuncs[kDAYSFuncNr] = DAYSFunction;
+	gFuncs[kDAYS360FuncNr] = DAYS360Function;
+	gFuncs[kYEARFRACFuncNr] = YEARFRACFunction;
 } /* InitFunctions */
 
 void LoadPlugIns()
