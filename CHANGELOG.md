@@ -4,6 +4,33 @@ Detailed, per-release history of what shipped and the real bugs found
 along the way. This is a diary, not a plan — for current status and
 what's next, see `ROADMAP.md`.
 
+What shipped in v1.0.0, on top of v0.9.5:
+- Complete toolbar and menu iconography overhaul: added 30+ custom
+  procedural vector pictograms in `IconCatalog.cpp` and `MainWindow.cpp`
+  (AutoFilter funnel, cell/sheet protection locks, per-side cell
+  borders, CSV/PDF/HTML export, undo/redo arrows, format painter brush,
+  subtotals, grouping, and quick-function split menu) with updated
+  credits in `AboutWindow` and `docs/ICON_LICENSES.md`.
+- Multi-dimensional Pivot Tables & Drill-Down: added interactive range
+  selection buttons (`...`), automatic clamping to populated data
+  bounds, multi-measure list (`+`/`-`), new-sheet output with styled
+  headers, and double-click Drill-Down (`Szczegóły` / `Details`) to
+  inspect underlying source rows in a new sheet.
+- Conditional AutoFilter & Data Tools: added numeric and text condition
+  operators (`=`, `≠`, `>`, `≥`, `<`, `≤`, contains, does not contain,
+  begins with), single-instance toggle popup, sort-state badge with
+  row-order restore, context-menu toggle, and full Undo/Redo support.
+- Expanded Chart Gallery & Function Wizard: added Doughnut and Radar
+  chart types (with `.xlsx` import/export and smart X-axis label
+  thinning for large series) and dynamically populated the Function
+  Wizard (`fx`) with all 166 engine functions.
+- Multi-page Vector PDF Export, Interactive Page Breaks & Session
+  Restore: added repeating title rows, page headers/footers (`&P`, `&N`,
+  `&D`, `&F`, `&A`), merged cells in vector PDF export, mouse-draggable
+  column/row-snapped page break lines, Undo-stack-aware modification
+  indicator (`*`), and full session restore (files, active sheet, cursor
+  position, and zoom level).
+
 What shipped in v0.9.1, on top of v0.9.0:
 - The splash screen lasts five seconds in all: four on screen, then a
   one-second fade. The main window still appears under it after three.

@@ -135,7 +135,7 @@ int main()
 	Check(typeMenu != NULL, "ChartWindow espone un menu Tipo dopo EditChart");
 	if (typeMenu)
 	{
-		Check(typeMenu->CountItems() == 7, "il menu Tipo ha le 7 voci previste");
+		Check(typeMenu->CountItems() == 9, "il menu Tipo ha le 9 voci previste (inclusi Anello e Radar)");
 		for (int32 i = 0; i < typeMenu->CountItems(); i++)
 			Check(typeMenu->ItemAt(i) != NULL, "ogni voce del menu Tipo esiste (icona compresa)");
 	}
