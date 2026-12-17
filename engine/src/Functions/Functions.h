@@ -302,7 +302,7 @@ enum {
 	kPOISSONFuncNr, kBINOMDISTFuncNr, kWEIBULLFuncNr, kLOGNORMDFuncNr, kGAMMALNFuncNr,
 	kFISHERFuncNr, kFISHERINVFuncNr, kSTANDARDIFuncNr, kCONFIDENCFuncNr,
 	kHEX2DECFuncNr, kOCT2DECFuncNr, kDEC2OCTFuncNr, kBIN2HEXFuncNr, kHEX2BINFuncNr,
-	kCUMIPMTFuncNr, kCUMPRINCFuncNr, kERFFuncNr, kERFCFuncNr, kCHISQDISTFuncNr, kCHISQRTFuncNr, kTDISTFuncNr, kTDIST2TFuncNr, kTDISTRTFuncNr, kFDISTFuncNr, kFDISTRTFuncNr, kNEGBINOMFuncNr, kHYPGEOMFuncNr, kPCTEXCFuncNr, kQUARTEXCFuncNr, kPCTRANKFuncNr, kCOVARPFuncNr, kCOVARSFuncNr, kSKEWFuncNr, kKURTFuncNr, kTRIMMEANFuncNr, kRANKAVGFuncNr, kCSCFuncNr, kSECFuncNr, kCSCHFuncNr, kSECHFuncNr, kCOTHFuncNr, kACOTFuncNr, kACOTHFuncNr, kMULTINOMFuncNr, kSERIESSUMFuncNr, kSQRTPIFuncNr, kBASEFuncNr, kDECIMALFuncNr,
+	kCUMIPMTFuncNr, kCUMPRINCFuncNr, kERFFuncNr, kERFCFuncNr, kCHISQDISTFuncNr, kCHISQRTFuncNr, kTDISTFuncNr, kTDIST2TFuncNr, kTDISTRTFuncNr, kFDISTFuncNr, kFDISTRTFuncNr, kNEGBINOMFuncNr, kHYPGEOMFuncNr, kPCTEXCFuncNr, kQUARTEXCFuncNr, kPCTRANKFuncNr, kCOVARPFuncNr, kCOVARSFuncNr, kSKEWFuncNr, kKURTFuncNr, kTRIMMEANFuncNr, kRANKAVGFuncNr, kCSCFuncNr, kSECFuncNr, kCSCHFuncNr, kSECHFuncNr, kCOTHFuncNr, kACOTFuncNr, kACOTHFuncNr, kMULTINOMFuncNr, kSERIESSUMFuncNr, kSQRTPIFuncNr, kBASEFuncNr, kDECIMALFuncNr, kUNICHARFuncNr, kUNICODEFuncNr, kVALTOTXTFuncNr, kARRTOTXTFuncNr, kTFuncNr, kNFuncNr, kDOLLARFuncNr, kFIXEDFuncNr, kBAHTTEXTFuncNr, kSUMSQFuncNr, kSUMX2MY2FuncNr, kSUMX2PY2FuncNr, kSUMXMY2FuncNr, kROMANFuncNr, kARABICFuncNr, kCEILPRECFuncNr, kFLRPRECFuncNr, kBITANDFuncNr, kBITORFuncNr, kBITXORFuncNr, kBITLSHFTFuncNr, kBITRSHFTFuncNr, kDELTAFuncNr, kGESTEPFuncNr, kSLNFuncNr, kSYDFuncNr, kDDBFuncNr, kVDBFuncNr, kFVSCHEDFuncNr, kPDURATIONFuncNr, kRRIFuncNr, kDOLLARDEFuncNr, kDOLLARFRFuncNr, kDISCFuncNr, kINTRATEFuncNr,
 	kFunctionCount
 };
 
@@ -560,5 +560,40 @@ void SERIESSUMFunction(Value *stack, int argCnt, CContainer *cells);
 void SQRTPIFunction(Value *stack, int argCnt, CContainer *cells);
 void BASEFunction(Value *stack, int argCnt, CContainer *cells);
 void DECIMALFunction(Value *stack, int argCnt, CContainer *cells);
+void UNICHARFunction(Value *stack, int argCnt, CContainer *cells);
+void UNICODEFunction(Value *stack, int argCnt, CContainer *cells);
+void VALTOTXTFunction(Value *stack, int argCnt, CContainer *cells);
+void ARRTOTXTFunction(Value *stack, int argCnt, CContainer *cells);
+void TFunction(Value *stack, int argCnt, CContainer *cells);
+void NFunction(Value *stack, int argCnt, CContainer *cells);
+void DOLLARFunction(Value *stack, int argCnt, CContainer *cells);
+void FIXEDFunction(Value *stack, int argCnt, CContainer *cells);
+void BAHTTEXTFunction(Value *stack, int argCnt, CContainer *cells);
+void SUMSQFunction(Value *stack, int argCnt, CContainer *cells);
+void SUMX2MY2Function(Value *stack, int argCnt, CContainer *cells);
+void SUMX2PY2Function(Value *stack, int argCnt, CContainer *cells);
+void SUMXMY2Function(Value *stack, int argCnt, CContainer *cells);
+void ROMANFunction(Value *stack, int argCnt, CContainer *cells);
+void ARABICFunction(Value *stack, int argCnt, CContainer *cells);
+void CEILPRECFunction(Value *stack, int argCnt, CContainer *cells);
+void FLRPRECFunction(Value *stack, int argCnt, CContainer *cells);
+void BITANDFunction(Value *stack, int argCnt, CContainer *cells);
+void BITORFunction(Value *stack, int argCnt, CContainer *cells);
+void BITXORFunction(Value *stack, int argCnt, CContainer *cells);
+void BITLSHFTFunction(Value *stack, int argCnt, CContainer *cells);
+void BITRSHFTFunction(Value *stack, int argCnt, CContainer *cells);
+void DELTAFunction(Value *stack, int argCnt, CContainer *cells);
+void GESTEPFunction(Value *stack, int argCnt, CContainer *cells);
+void SLNFunction(Value *stack, int argCnt, CContainer *cells);
+void SYDFunction(Value *stack, int argCnt, CContainer *cells);
+void DDBFunction(Value *stack, int argCnt, CContainer *cells);
+void VDBFunction(Value *stack, int argCnt, CContainer *cells);
+void FVSCHEDFunction(Value *stack, int argCnt, CContainer *cells);
+void PDURATIONFunction(Value *stack, int argCnt, CContainer *cells);
+void RRIFunction(Value *stack, int argCnt, CContainer *cells);
+void DOLLARDEFunction(Value *stack, int argCnt, CContainer *cells);
+void DOLLARFRFunction(Value *stack, int argCnt, CContainer *cells);
+void DISCFunction(Value *stack, int argCnt, CContainer *cells);
+void INTRATEFunction(Value *stack, int argCnt, CContainer *cells);
 
 #endif

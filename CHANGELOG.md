@@ -4,6 +4,25 @@ Detailed, per-release history of what shipped and the real bugs found
 along the way. This is a diary, not a plan — for current status and
 what's next, see `ROADMAP.md`.
 
+What shipped in v1.2.0, on top of v1.1.0:
+- Expanded formula engine to 303 built-in functions (+65 new functions in
+  Packages D and E), all dynamically listed in the Function Wizard (`fx`):
+  - Probability & Advanced Statistics: `CHISQ.DIST`, `CHISQ.DIST.RT`,
+    `T.DIST`, `T.DIST.2T`, `T.DIST.RT`, `F.DIST`, `F.DIST.RT`,
+    `NEGBINOM.DIST`, `HYPGEOM.DIST`, `PERCENTILE.EXC`, `QUARTILE.EXC`,
+    `PERCENTRANK.INC`, `COVARIANCE.P`, `COVARIANCE.S`, `SKEW`, `KURT`,
+    `TRIMMEAN`, `RANK.AVG`, `RANK.EQ`, `MODE.SNGL`.
+  - Trigonometry, Series, Matrix & Bitwise: `CSC`, `SEC`, `CSCH`, `SECH`,
+    `COTH`, `ACOT`, `ACOTH`, `MULTINOMIAL`, `SERIESSUM`, `SQRTPI`, `BASE`,
+    `DECIMAL`, `SUMSQ`, `SUMX2MY2`, `SUMX2PY2`, `SUMXMY2`, `ROMAN`,
+    `ARABIC`, `CEILING.PRECISE`, `ISO.CEILING`, `FLOOR.PRECISE`, `BITAND`,
+    `BITOR`, `BITXOR`, `BITLSHIFT`, `BITRSHIFT`, `DELTA`, `GESTEP`.
+  - Text 365 & Conversion: `UNICHAR`, `UNICODE`, `VALUETOTEXT`,
+    `ARRAYTOTEXT`, `T`, `N`, `DOLLAR`, `FIXED`, `BAHTTEXT`.
+  - Depreciation & Securities Finance: `SLN`, `SYD`, `DDB`, `VDB`,
+    `FVSCHEDULE`, `PDURATION`, `RRI`, `DOLLARDE`, `DOLLARFR`, `DISC`,
+    `INTRATE`.
+
 What shipped in v1.1.0, on top of v1.0.0:
 - Expanded formula engine from 166 to 231 built-in functions across three
   new function packages, all exposed dynamically in the Function Wizard (`fx`):

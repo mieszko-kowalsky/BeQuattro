@@ -479,3 +479,82 @@ void CUMPRINCFunction(Value* stack, int argCnt, CContainer* cells) {
 	}
 	stack[0] = sum;
 }
+
+void SLNFunction(Value* stack, int argCnt, CContainer*) {
+	double cost, salv, life;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &cost) || !GetDoubleArgument(stack, argCnt, 2, &salv) || !GetDoubleArgument(stack, argCnt, 3, &life) || life == 0.0) { stack[0] = gDivNan; return; }
+	stack[0] = (cost - salv) / life;
+}
+void SYDFunction(Value* stack, int argCnt, CContainer*) {
+	double cost, salv, life, per;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &cost) || !GetDoubleArgument(stack, argCnt, 2, &salv) || !GetDoubleArgument(stack, argCnt, 3, &life) || !GetDoubleArgument(stack, argCnt, 4, &per) || life <= 0.0 || per < 1.0 || per > life) { stack[0] = gValueNan; return; }
+	stack[0] = ((cost - salv) * (life - per + 1.0) * 2.0) / (life * (life + 1.0));
+}
+static double CalcDdb(double cost, double salv, double life, double per, double factor) {
+	double val = cost, dep = 0.0;
+	for (int p = 1; p <= (int)ceil(per); p++) {
+		dep = std::min(val - salv, val * (factor / life));
+		if (dep < 0.0) dep = 0.0;
+		val -= dep;
+	}
+	return dep;
+}
+void DDBFunction(Value* stack, int argCnt, CContainer*) {
+	double cost, salv, life, per, factor = 2.0;
+	if (argCnt < 4 || !GetDoubleArgument(stack, argCnt, 1, &cost) || !GetDoubleArgument(stack, argCnt, 2, &salv) || !GetDoubleArgument(stack, argCnt, 3, &life) || !GetDoubleArgument(stack, argCnt, 4, &per)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 5) GetDoubleArgument(stack, argCnt, 5, &factor);
+	if (cost < 0 || salv < 0 || life <= 0 || per < 1 || per > life || factor <= 0) { stack[0] = gValueNan; return; }
+	stack[0] = CalcDdb(cost, salv, life, per, factor);
+}
+void VDBFunction(Value* stack, int argCnt, CContainer*) {
+	double cost, salv, life, sp, ep, factor = 2.0;
+	if (argCnt < 5 || !GetDoubleArgument(stack, argCnt, 1, &cost) || !GetDoubleArgument(stack, argCnt, 2, &salv) || !GetDoubleArgument(stack, argCnt, 3, &life) || !GetDoubleArgument(stack, argCnt, 4, &sp) || !GetDoubleArgument(stack, argCnt, 5, &ep)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 6) GetDoubleArgument(stack, argCnt, 6, &factor);
+	if (life <= 0 || sp < 0 || ep > life || sp > ep) { stack[0] = gValueNan; return; }
+	double tot = 0.0; for (int p = (int)floor(sp) + 1; p <= (int)ceil(ep); p++) tot += CalcDdb(cost, salv, life, p, factor);
+	stack[0] = tot;
+}
+void FVSCHEDFunction(Value* stack, int argCnt, CContainer* cells) {
+	double prin; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &prin)) { stack[0] = gValueNan; return; }
+	if (stack[1].fType == eNumData && !stack[1].IsNan()) { stack[0] = prin * (1.0 + stack[1].fDouble); return; }
+	if (stack[1].fType != eRangeData) { stack[0] = gValueNan; return; }
+	range r = stack[1].fRange; CContainer* src = GetRangeContainer(stack, 1, cells);
+	for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+		Value v; src->GetValue(cell(col, row), v); if (v.fType == eNumData && !v.IsNan()) prin *= (1.0 + v.fDouble);
+	}
+	stack[0] = prin;
+}
+void PDURATIONFunction(Value* stack, int argCnt, CContainer*) {
+	double rate, pv, fv;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &rate) || !GetDoubleArgument(stack, argCnt, 2, &pv) || !GetDoubleArgument(stack, argCnt, 3, &fv) || rate <= 0 || pv <= 0 || fv <= 0) { stack[0] = gValueNan; return; }
+	stack[0] = (log(fv) - log(pv)) / log(1.0 + rate);
+}
+void RRIFunction(Value* stack, int argCnt, CContainer*) {
+	double nper, pv, fv;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &nper) || !GetDoubleArgument(stack, argCnt, 2, &pv) || !GetDoubleArgument(stack, argCnt, 3, &fv) || nper <= 0 || pv <= 0 || fv < 0) { stack[0] = gValueNan; return; }
+	stack[0] = pow(fv / pv, 1.0 / nper) - 1.0;
+}
+void DOLLARDEFunction(Value* stack, int argCnt, CContainer*) {
+	double fd, frac; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &fd) || !GetDoubleArgument(stack, argCnt, 2, &frac) || frac < 1.0) { stack[0] = gValueNan; return; }
+	double f = floor(frac), dig = pow(10.0, ceil(log10(f))); double ip = trunc(fd), fp = fd - ip;
+	stack[0] = ip + (fp * dig) / f;
+}
+void DOLLARFRFunction(Value* stack, int argCnt, CContainer*) {
+	double dd, frac; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &dd) || !GetDoubleArgument(stack, argCnt, 2, &frac) || frac < 1.0) { stack[0] = gValueNan; return; }
+	double f = floor(frac), dig = pow(10.0, ceil(log10(f))); double ip = trunc(dd), fp = dd - ip;
+	stack[0] = ip + (fp * f) / dig;
+}
+void DISCFunction(Value* stack, int argCnt, CContainer*) {
+	time_t ts, tm; double pr, red, basis = 0;
+	if (argCnt < 4 || !GetTimeArgument(stack, argCnt, 1, &ts) || !GetTimeArgument(stack, argCnt, 2, &tm) || !GetDoubleArgument(stack, argCnt, 3, &pr) || !GetDoubleArgument(stack, argCnt, 4, &red) || pr <= 0 || red <= 0 || tm <= ts) { stack[0] = gValueNan; return; }
+	if (argCnt >= 5) GetDoubleArgument(stack, argCnt, 5, &basis);
+	double yr = ((int)floor(basis) == 3) ? 365.0 : 360.0; double d = (double)(tm - ts) / 86400.0;
+	stack[0] = ((red - pr) / red) * (yr / d);
+}
+void INTRATEFunction(Value* stack, int argCnt, CContainer*) {
+	time_t ts, tm; double inv, red, basis = 0;
+	if (argCnt < 4 || !GetTimeArgument(stack, argCnt, 1, &ts) || !GetTimeArgument(stack, argCnt, 2, &tm) || !GetDoubleArgument(stack, argCnt, 3, &inv) || !GetDoubleArgument(stack, argCnt, 4, &red) || inv <= 0 || red <= 0 || tm <= ts) { stack[0] = gValueNan; return; }
+	if (argCnt >= 5) GetDoubleArgument(stack, argCnt, 5, &basis);
+	double yr = ((int)floor(basis) == 3) ? 365.0 : 360.0; double d = (double)(tm - ts) / 86400.0;
+	stack[0] = ((red - inv) / inv) * (yr / d);
+}

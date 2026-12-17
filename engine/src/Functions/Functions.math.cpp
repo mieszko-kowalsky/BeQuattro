@@ -1334,3 +1334,81 @@ void DECIMALFunction(Value* stack, int argCnt, CContainer*) {
 	if (ep == txt || *ep != '\0') { stack[0] = gValueNan; return; }
 	stack[0] = (double)v;
 }
+
+void SUMSQFunction(Value* stack, int argCnt, CContainer* cells) {
+	double s = 0.0;
+	for (int i = 0; i < argCnt; i++) {
+		if (stack[i].fType == eNumData && !stack[i].IsNan()) s += stack[i].fDouble * stack[i].fDouble;
+		else if (stack[i].fType == eRangeData) {
+			range r = stack[i].fRange; CContainer* src = GetRangeContainer(stack, i, cells);
+			for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+				Value v; src->GetValue(cell(col, row), v); if (v.fType == eNumData && !v.IsNan()) s += v.fDouble * v.fDouble;
+			}
+		}
+	}
+	stack[0] = s;
+}
+static void SumPairOp(Value* stack, int argCnt, CContainer* cells, int mode) {
+	if (argCnt != 2) { stack[0] = gValueNan; return; }
+	auto readV = [&](int idx, std::vector<double>& out) {
+		if (stack[idx].fType == eNumData && !stack[idx].IsNan()) out.push_back(stack[idx].fDouble);
+		else if (stack[idx].fType == eRangeData) {
+			range r = stack[idx].fRange; CContainer* src = GetRangeContainer(stack, idx, cells);
+			for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+				Value v; src->GetValue(cell(col, row), v); out.push_back(v.fType == eNumData && !v.IsNan() ? v.fDouble : NAN);
+			}
+		}
+	};
+	std::vector<double> ax, ay; readV(0, ax); readV(1, ay);
+	if (ax.size() != ay.size() || ax.empty()) { stack[0] = gValueNan; return; }
+	double s = 0.0;
+	for (size_t i = 0; i < ax.size(); i++) {
+		if (isnan(ax[i]) || isnan(ay[i])) continue;
+		if (mode == 0) s += ax[i] * ax[i] - ay[i] * ay[i];
+		else if (mode == 1) s += ax[i] * ax[i] + ay[i] * ay[i];
+		else { double d = ax[i] - ay[i]; s += d * d; }
+	}
+	stack[0] = s;
+}
+void SUMX2MY2Function(Value* stack, int argCnt, CContainer* c) { SumPairOp(stack, argCnt, c, 0); }
+void SUMX2PY2Function(Value* stack, int argCnt, CContainer* c) { SumPairOp(stack, argCnt, c, 1); }
+void SUMXMY2Function(Value* stack, int argCnt, CContainer* c) { SumPairOp(stack, argCnt, c, 2); }
+void ROMANFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	int n = (int)trunc(x); if (n < 0 || n > 3999) { stack[0] = gValueNan; return; }
+	if (n == 0) { stack[0] = ""; return; }
+	static const int vals[] = {1000,900,500,400,100,90,50,40,10,9,5,4,1};
+	static const char* syms[] = {"M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"};
+	std::string out; for (int i = 0; i < 13; i++) while (n >= vals[i]) { out += syms[i]; n -= vals[i]; }
+	stack[0] = out.c_str();
+}
+void ARABICFunction(Value* stack, int argCnt, CContainer*) {
+	char txt[64]; if (argCnt != 1 || !GetTextArgument(stack, argCnt, 1, txt)) { stack[0] = gValueNan; return; }
+	auto rval = [](char c) -> int {
+		switch (toupper((unsigned char)c)) { case 'I': return 1; case 'V': return 5; case 'X': return 10; case 'L': return 50; case 'C': return 100; case 'D': return 500; case 'M': return 1000; default: return 0; }
+	};
+	int res = 0, len = (int)strlen(txt);
+	for (int i = 0; i < len; i++) {
+		int v1 = rval(txt[i]); if (v1 == 0) { stack[0] = gValueNan; return; }
+		int v2 = (i + 1 < len) ? rval(txt[i + 1]) : 0;
+		if (v1 < v2) { res += (v2 - v1); i++; } else res += v1;
+	}
+	stack[0] = (double)res;
+}
+void CEILPRECFunction(Value* stack, int argCnt, CContainer*) {
+	double x, sig = 1; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &sig);
+	sig = fabs(sig); stack[0] = (sig == 0.0) ? 0.0 : (ceil(x / sig) * sig);
+}
+void FLRPRECFunction(Value* stack, int argCnt, CContainer*) {
+	double x, sig = 1; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &sig);
+	sig = fabs(sig); stack[0] = (sig == 0.0) ? 0.0 : (floor(x / sig) * sig);
+}
+void BITANDFunction(Value* stack, int argCnt, CContainer*) { double a, b; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &a) || !GetDoubleArgument(stack, argCnt, 2, &b) || a < 0 || b < 0) { stack[0] = gValueNan; return; } stack[0] = (double)((uint64_t)trunc(a) & (uint64_t)trunc(b)); }
+void BITORFunction(Value* stack, int argCnt, CContainer*) { double a, b; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &a) || !GetDoubleArgument(stack, argCnt, 2, &b) || a < 0 || b < 0) { stack[0] = gValueNan; return; } stack[0] = (double)((uint64_t)trunc(a) | (uint64_t)trunc(b)); }
+void BITXORFunction(Value* stack, int argCnt, CContainer*) { double a, b; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &a) || !GetDoubleArgument(stack, argCnt, 2, &b) || a < 0 || b < 0) { stack[0] = gValueNan; return; } stack[0] = (double)((uint64_t)trunc(a) ^ (uint64_t)trunc(b)); }
+void BITLSHFTFunction(Value* stack, int argCnt, CContainer*) { double a, s; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &a) || !GetDoubleArgument(stack, argCnt, 2, &s) || a < 0) { stack[0] = gValueNan; return; } int sh = (int)trunc(s); stack[0] = (sh >= 0) ? (double)((uint64_t)trunc(a) << sh) : (double)((uint64_t)trunc(a) >> (-sh)); }
+void BITRSHFTFunction(Value* stack, int argCnt, CContainer*) { double a, s; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &a) || !GetDoubleArgument(stack, argCnt, 2, &s) || a < 0) { stack[0] = gValueNan; return; } int sh = (int)trunc(s); stack[0] = (sh >= 0) ? (double)((uint64_t)trunc(a) >> sh) : (double)((uint64_t)trunc(a) << (-sh)); }
+void DELTAFunction(Value* stack, int argCnt, CContainer*) { double a, b = 0; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &a)) { stack[0] = gValueNan; return; } if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &b); stack[0] = (a == b) ? 1.0 : 0.0; }
+void GESTEPFunction(Value* stack, int argCnt, CContainer*) { double a, s = 0; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &a)) { stack[0] = gValueNan; return; } if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &s); stack[0] = (a >= s) ? 1.0 : 0.0; }

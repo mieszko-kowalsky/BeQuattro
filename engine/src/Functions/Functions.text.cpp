@@ -697,3 +697,78 @@ void NUMBERVALFunction(Value* stack, int argCnt, CContainer*) {
 	while (pct-- > 0) v /= 100.0;
 	stack[0] = v;
 }
+
+void UNICHARFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x) || x < 1 || x > 0x10FFFF) { stack[0] = gValueNan; return; }
+	uint32 cp = (uint32)floor(x); char u8[8] = {0};
+	if (cp < 0x80) u8[0] = (char)cp;
+	else if (cp < 0x800) { u8[0] = 0xC0 | (cp >> 6); u8[1] = 0x80 | (cp & 0x3F); }
+	else if (cp < 0x10000) { u8[0] = 0xE0 | (cp >> 12); u8[1] = 0x80 | ((cp >> 6) & 0x3F); u8[2] = 0x80 | (cp & 0x3F); }
+	else { u8[0] = 0xF0 | (cp >> 18); u8[1] = 0x80 | ((cp >> 12) & 0x3F); u8[2] = 0x80 | ((cp >> 6) & 0x3F); u8[3] = 0x80 | (cp & 0x3F); }
+	stack[0] = u8;
+}
+void UNICODEFunction(Value* stack, int argCnt, CContainer*) {
+	char txt[256]; if (argCnt != 1 || !GetTextArgument(stack, argCnt, 1, txt) || !txt[0]) { stack[0] = gValueNan; return; }
+	const uint8* u = (const uint8*)txt; uint32 cp = 0;
+	if (u[0] < 0x80) cp = u[0];
+	else if ((u[0] & 0xE0) == 0xC0 && u[1]) cp = ((u[0] & 0x1F) << 6) | (u[1] & 0x3F);
+	else if ((u[0] & 0xF0) == 0xE0 && u[1] && u[2]) cp = ((u[0] & 0x0F) << 12) | ((u[1] & 0x3F) << 6) | (u[2] & 0x3F);
+	else if ((u[0] & 0xF8) == 0xF0 && u[1] && u[2] && u[3]) cp = ((u[0] & 0x07) << 18) | ((u[1] & 0x3F) << 12) | ((u[2] & 0x3F) << 6) | (u[3] & 0x3F);
+	else { stack[0] = gValueNan; return; }
+	stack[0] = (double)cp;
+}
+static std::string ValToStr(Value v, bool strict) {
+	if (v.fType == eTextData) return strict ? (std::string("\"") + v.fText + "\"") : std::string(v.fText);
+	if (v.fType == eBoolData) return v.fBool ? "TRUE" : "FALSE";
+	if (v.fType == eNumData && !v.IsNan()) { char b[64]; snprintf(b, sizeof(b), "%g", v.fDouble); return b; }
+	return "";
+}
+void VALTOTXTFunction(Value* stack, int argCnt, CContainer*) {
+	double fmt = 0; if (argCnt < 1) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &fmt);
+	stack[0] = ValToStr(stack[0], fmt != 0.0).c_str();
+}
+void ARRTOTXTFunction(Value* stack, int argCnt, CContainer* cells) {
+	double fmt = 0; if (argCnt < 1) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &fmt);
+	if (stack[0].fType != eRangeData) { stack[0] = ValToStr(stack[0], fmt != 0.0).c_str(); return; }
+	range r = stack[0].fRange; CContainer* src = GetRangeContainer(stack, 0, cells);
+	std::string out; bool strict = (fmt != 0.0);
+	for (int row = r.top; row <= r.bottom; row++) {
+		if (row > r.top) out += (strict ? "; " : ", ");
+		for (int col = r.left; col <= r.right; col++) {
+			if (col > r.left) out += ", ";
+			Value v; src->GetValue(cell(col, row), v); out += ValToStr(v, strict);
+		}
+	}
+	stack[0] = out.c_str();
+}
+void TFunction(Value* stack, int argCnt, CContainer*) {
+	if (argCnt != 1) { stack[0] = gValueNan; return; }
+	stack[0] = (stack[0].fType == eTextData) ? stack[0].fText : "";
+}
+void NFunction(Value* stack, int argCnt, CContainer*) {
+	if (argCnt != 1) { stack[0] = gValueNan; return; }
+	if (stack[0].fType == eNumData) return;
+	if (stack[0].fType == eBoolData) { stack[0] = stack[0].fBool ? 1.0 : 0.0; return; }
+	if (stack[0].fType == eTimeData) { stack[0] = (double)stack[0].fTime / 86400.0; return; }
+	stack[0] = 0.0;
+}
+void DOLLARFunction(Value* stack, int argCnt, CContainer*) {
+	double x, dec = 2; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &dec);
+	int d = std::max(0, std::min(10, (int)trunc(dec))); char b[64];
+	snprintf(b, sizeof(b), "%s$%.*f", x < 0 ? "-" : "", d, fabs(x)); stack[0] = b;
+}
+void FIXEDFunction(Value* stack, int argCnt, CContainer*) {
+	double x, dec = 2; bool noCom = false;
+	if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &dec);
+	if (argCnt >= 3) GetBooleanArgument(stack, argCnt, 3, &noCom);
+	int d = std::max(0, std::min(10, (int)trunc(dec))); char b[64];
+	snprintf(b, sizeof(b), "%.*f", d, x); stack[0] = b;
+}
+void BAHTTEXTFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	char b[64]; snprintf(b, sizeof(b), "%.2f Baht", x); stack[0] = b;
+}

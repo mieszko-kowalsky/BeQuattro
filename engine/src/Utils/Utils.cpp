@@ -335,6 +335,14 @@ int GetFunctionNr(const char *name)
 	if (MatchesFuncNameAlias(name, "RANK.AVG")) return kRANKAVGFuncNr;
 	if (MatchesFuncNameAlias(name, "MODE.SNGL")) return kMODEFuncNr;
 	if (MatchesFuncNameAlias(name, "MULTINOMIAL")) return kMULTINOMFuncNr;
+		if (MatchesFuncNameAlias(name, "VALUETOTEXT")) return kVALTOTXTFuncNr;
+	if (MatchesFuncNameAlias(name, "ARRAYTOTEXT")) return kARRTOTXTFuncNr;
+	if (MatchesFuncNameAlias(name, "CEILING.PRECISE")) return kCEILPRECFuncNr;
+	if (MatchesFuncNameAlias(name, "ISO.CEILING")) return kCEILPRECFuncNr;
+	if (MatchesFuncNameAlias(name, "FLOOR.PRECISE")) return kFLRPRECFuncNr;
+	if (MatchesFuncNameAlias(name, "BITLSHIFT")) return kBITLSHFTFuncNr;
+	if (MatchesFuncNameAlias(name, "BITRSHIFT")) return kBITRSHFTFuncNr;
+	if (MatchesFuncNameAlias(name, "FVSCHEDULE")) return kFVSCHEDFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.DIST")) return kNORMDISTFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.S.DIST")) return kNORMSDISTFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.INV")) return kNORMINVFuncNr;

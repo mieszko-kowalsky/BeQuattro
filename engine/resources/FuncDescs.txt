@@ -252,3 +252,38 @@ Returns the sum of a power series
 Returns the square root of (number * pi)
 Converts a number into a text representation with the given radix
 Converts a text representation of a number in a given base into a decimal number
+Returns the Unicode character referenced by the given numeric value
+Returns the number (code point) corresponding to the first character
+Returns text from any specified value
+Returns an array of text values from any specified range
+Converts its arguments to text
+Returns a value converted to a number
+Converts a number to text, using currency format
+Formats a number as text with a fixed number of decimals
+Converts a number to text
+Returns the sum of the squares of the arguments
+Returns the sum of the difference of squares of corresponding values
+Returns the sum of the sum of squares of corresponding values
+Returns the sum of squares of differences of corresponding values
+Converts an arabic numeral to roman, as text
+Converts a Roman numeral to Arabic, as a number
+Rounds a number up to the nearest integer or multiple
+Rounds a number down to the nearest integer or multiple
+Returns a bitwise 'And' of two numbers
+Returns a bitwise 'Or' of two numbers
+Returns a bitwise 'Exclusive Or' of two numbers
+Returns a value number shifted left by shift_amount bits
+Returns a value number shifted right by shift_amount bits
+Tests whether two values are equal
+Tests whether a number is greater than a threshold value
+Returns the straight-line depreciation of an asset for one period
+Returns the sum-of-years' digits depreciation of an asset
+Returns the depreciation of an asset using double-declining balance
+Returns depreciation using variable declining balance
+Returns the future value of an initial principal after compound interest rates
+Returns the number of periods required by an investment to reach a specified value
+Returns an equivalent interest rate for the growth of an investment
+Converts a dollar price expressed as a fraction into a decimal number
+Converts a dollar price expressed as a decimal number into a fraction
+Returns the discount rate for a security
+Returns the interest rate for a fully invested security
