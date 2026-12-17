@@ -1155,7 +1155,7 @@ const IconData kIconCurrency = { kIconCurrencyData, sizeof(kIconCurrencyData) };
 #include <View.h>
 #include <InterfaceDefs.h>
 
-static void DrawSheetSigma(BView* v) {
+void DrawSheetSigma(BView* v) {
 	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
 	v->FillRect(BRect(2, 2, 13, 3.8f)); v->FillRect(BRect(12, 2, 13.5f, 4.5f));
 	v->FillRect(BRect(2, 12.2f, 13, 14)); v->FillRect(BRect(12, 11.5f, 13.5f, 14));
@@ -1163,7 +1163,7 @@ static void DrawSheetSigma(BView* v) {
 	v->StrokeLine(BPoint(3, 3.2f), BPoint(8.5f, 8));
 	v->StrokeLine(BPoint(8.5f, 8), BPoint(3, 12.8f));
 }
-static void DrawSheetPivot(BView* v) {
+void DrawSheetPivot(BView* v) {
 	v->SetDrawingMode(B_OP_COPY);
 	v->SetHighColor(45, 115, 210);
 	v->FillRect(BRect(2, 2, 13, 4.8f)); v->FillRect(BRect(2, 2, 5.2f, 13));
@@ -1173,7 +1173,7 @@ static void DrawSheetPivot(BView* v) {
 	v->FillRect(BRect(5.5f, 2, 6.3f, 13.5f)); v->FillRect(BRect(9.2f, 5, 10, 13.5f));
 	v->FillRect(BRect(2, 5, 13.5f, 5.8f)); v->FillRect(BRect(2, 9, 13.5f, 9.8f));
 }
-static void DrawSheetInsertRow(BView* v) {
+void DrawSheetInsertRow(BView* v) {
 	v->SetDrawingMode(B_OP_COPY);
 	v->SetHighColor(40, 170, 85); v->FillRect(BRect(2, 6, 13.5f, 9.8f));
 	v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
@@ -1182,7 +1182,7 @@ static void DrawSheetInsertRow(BView* v) {
 	v->FillRect(BRect(2, 2, 2.8f, 13.8f)); v->FillRect(BRect(12.8f, 2, 13.6f, 13.8f));
 	v->FillRect(BRect(6, 2, 6.8f, 13.8f)); v->FillRect(BRect(9.6f, 2, 10.4f, 13.8f));
 }
-static void DrawSheetInsertCol(BView* v) {
+void DrawSheetInsertCol(BView* v) {
 	v->SetDrawingMode(B_OP_COPY);
 	v->SetHighColor(40, 170, 85); v->FillRect(BRect(6, 2, 9.8f, 13.5f));
 	v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
@@ -1191,7 +1191,7 @@ static void DrawSheetInsertCol(BView* v) {
 	v->FillRect(BRect(2, 2, 13.8f, 2.8f)); v->FillRect(BRect(2, 12.8f, 13.8f, 13.6f));
 	v->FillRect(BRect(2, 6, 13.8f, 6.8f)); v->FillRect(BRect(2, 9.6f, 13.8f, 10.4f));
 }
-static void DrawSheetMerge(BView* v) {
+void DrawSheetMerge(BView* v) {
 	v->SetDrawingMode(B_OP_COPY);
 	v->SetHighColor(215, 232, 252); v->FillRect(BRect(2.5f, 5.5f, 13, 10.2f));
 	v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
@@ -1203,7 +1203,7 @@ static void DrawSheetMerge(BView* v) {
 	BPoint lTri[3] = {BPoint(5.2f, 7.8f), BPoint(7.2f, 6.4f), BPoint(7.2f, 9.2f)}; v->FillPolygon(lTri, 3);
 	BPoint rTri[3] = {BPoint(10.5f, 7.8f), BPoint(8.5f, 6.4f), BPoint(8.5f, 9.2f)}; v->FillPolygon(rTri, 3);
 }
-static void DrawSheetComment(BView* v) {
+void DrawSheetComment(BView* v) {
 	v->SetDrawingMode(B_OP_COPY);
 	v->SetHighColor(250, 215, 65); v->FillRect(BRect(2, 2.5f, 13.5f, 11.2f));
 	BPoint tail[3] = {BPoint(4.5f, 11.2f), BPoint(4.5f, 14.2f), BPoint(8.2f, 11.2f)}; v->FillPolygon(tail, 3);
@@ -1212,7 +1212,7 @@ static void DrawSheetComment(BView* v) {
 	v->FillRect(BRect(2, 2.2f, 2.8f, 11.6f)); v->FillRect(BRect(13, 2.2f, 13.8f, 11.6f));
 	v->FillRect(BRect(4.2f, 5.2f, 11.5f, 6.1f)); v->FillRect(BRect(4.2f, 7.8f, 9.5f, 8.7f));
 }
-static void DrawSheetCondFormat(BView* v) {
+void DrawSheetCondFormat(BView* v) {
 	v->SetDrawingMode(B_OP_COPY);
 	v->SetHighColor(220, 65, 60); v->FillRect(BRect(2.5f, 2.5f, 13.2f, 5.2f));
 	v->SetHighColor(235, 180, 35); v->FillRect(BRect(2.5f, 6.6f, 10.5f, 9.3f));

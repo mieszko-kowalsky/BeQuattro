@@ -73,6 +73,30 @@ extern const IconData kIconValidate;
 extern const IconData kIconCondFormat;
 extern const IconData kIconAutoSum;
 extern const IconData kIconCurrency;
+extern const IconData kIconFillDown;
+extern const IconData kIconFillRight;
+extern const IconData kIconFillSeries;
+extern const IconData kIconSubtotals;
+extern const IconData kIconGroup;
+extern const IconData kIconUngroup;
+extern const IconData kIconDuplicates;
+extern const IconData kIconTextToCols;
+extern const IconData kIconFilter;
+extern const IconData kIconDeleteRow;
+extern const IconData kIconDeleteCol;
+extern const IconData kIconProtectSheet;
+extern const IconData kIconLockCell;
+extern const IconData kIconUnlockCell;
+extern const IconData kIconExportPdf;
+extern const IconData kIconExportHtml;
+extern const IconData kIconExportCsv;
+extern const IconData kIconPageBreak;
+extern const IconData kIconDate;
+extern const IconData kIconTime;
+extern const IconData kIconFunction;
+extern const IconData kIconWatch;
+extern const IconData kIconUnmerge;
+extern const IconData kIconGoalSeek;
 
 namespace IconCatalog {
 	// Renderizza "icon" in un BBitmap 16x16 B_RGBA32 di proprieta' del

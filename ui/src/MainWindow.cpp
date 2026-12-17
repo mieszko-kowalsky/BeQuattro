@@ -960,10 +960,11 @@ private: BButton* fB; bool fIn;
 };
 
 static void DrawFormatPainterIcon(BView* v) {
-	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
-	v->FillRect(BRect(3, 2, 13, 6));
-	v->FillRect(BRect(7, 6, 9, 9));
-	v->FillRect(BRect(6, 9, 10, 14));
+	v->SetDrawingMode(B_OP_COPY);
+	v->SetHighColor(235, 180, 40); v->FillRect(BRect(3, 2, 13, 6.5f));
+	v->SetHighColor(45, 125, 220); v->FillRect(BRect(3, 2, 13, 3.6f));
+	v->SetHighColor(145, 95, 45); v->FillRect(BRect(7.1f, 6.5f, 8.9f, 9.5f));
+	v->FillRect(BRect(6.3f, 9.5f, 9.7f, 14.5f));
 }
 static void DrawZeroOval(BView* v, float x, float y) {
 	v->FillRect(BRect(x, y, x + 3, y + 1)); v->FillRect(BRect(x, y + 5, x + 3, y + 6));
@@ -978,13 +979,13 @@ static void DrawIncDecIcon(BView* v) {
 	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
 	v->FillRect(BRect(1, 9, 2, 10));
 	DrawZeroOval(v, 4, 4); DrawZeroOval(v, 9, 4);
-	v->FillRect(BRect(12, 11, 14, 15)); BPoint tri[3] = {BPoint(14, 10), BPoint(16, 13), BPoint(14, 16)}; v->FillPolygon(tri, 3);
+	v->SetHighColor(40, 170, 85); v->FillRect(BRect(11.5f, 11, 13.5f, 14.5f)); BPoint tri[3] = {BPoint(13.5f, 9.8f), BPoint(16, 12.8f), BPoint(13.5f, 15.8f)}; v->FillPolygon(tri, 3);
 }
 static void DrawDecDecIcon(BView* v) {
 	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
 	v->FillRect(BRect(1, 9, 2, 10));
 	DrawZeroOval(v, 4, 4);
-	v->FillRect(BRect(11, 11, 14, 15)); BPoint tri[3] = {BPoint(11, 10), BPoint(8, 13), BPoint(11, 16)}; v->FillPolygon(tri, 3);
+	v->SetHighColor(215, 70, 55); v->FillRect(BRect(11, 11, 14, 14.5f)); BPoint tri[3] = {BPoint(11, 9.8f), BPoint(8, 12.8f), BPoint(11, 15.8f)}; v->FillPolygon(tri, 3);
 }
 
 static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* fontSizeField)
@@ -1330,12 +1331,12 @@ MainWindow::MainWindow()
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato Atomo (.ascd)"), new BMessage(kMsgSaveAsAscd), kIconSave));
 	fileMenu->AddItem(new SubIconMenuItem(saveAsMenu, IconCatalog::Render(kIconSave)));
 	fileMenu->AddSeparatorItem();
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta CSV" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCsvExport), kIconSave));
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta PDF" B_UTF8_ELLIPSIS), new BMessage(kMsgExportPdf), kIconPrint));
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta HTML" B_UTF8_ELLIPSIS), new BMessage(kMsgExportHtml), kIconSave));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta CSV" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCsvExport), kIconExportCsv));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta PDF" B_UTF8_ELLIPSIS), new BMessage(kMsgExportPdf), kIconExportPdf));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esporta HTML" B_UTF8_ELLIPSIS), new BMessage(kMsgExportHtml), kIconExportHtml));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Anteprima di stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPageSetup), kIconPrint));
-	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Mostra interruzioni di pagina"), new BMessage(kMsgTogglePageBreaks), kIconTable));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Mostra interruzioni di pagina"), new BMessage(kMsgTogglePageBreaks), kIconPageBreak));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Stampa" B_UTF8_ELLIPSIS), new BMessage(kMsgPrint), kIconPrint, 'P'));
 	fileMenu->AddSeparatorItem();
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Preferenze" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPreferences), kIconValidate));
@@ -1515,7 +1516,7 @@ MainWindow::MainWindow()
 	// AddMergedRange), non un campo per cella -- vedi MainWindow::
 	// MergeCells/UnmergeCells.
 	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Unisci celle"), new BMessage(kMsgMergeCells), kIconMerge));
-	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Dividi celle"), new BMessage(kMsgUnmergeCells), kIconMerge));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Dividi celle"), new BMessage(kMsgUnmergeCells), kIconUnmerge));
 	formatMenu->AddSeparatorItem();
 	// Formattazione condizionale VIVA (Fase 13): si applica a tutta la
 	// selezione, vedi MainWindow::ApplyConditionalFormatToSelection --
@@ -1539,30 +1540,30 @@ MainWindow::MainWindow()
 	// menu -- risolta a un livello diverso, prima che KeyDown veda un
 	// singolo byte ambiguo -- funziona in modo affidabile.
 	BMenu* dataMenu = new BMenu(B_TRANSLATE("Dati"));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi in basso"), new BMessage(kMsgFillDown), kIconInsertRow, 'D'));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi a destra"), new BMessage(kMsgFillRight), kIconInsertCol, 'R'));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi serie" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFillSeries), kIconAutoSum));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi in basso"), new BMessage(kMsgFillDown), kIconFillDown, 'D'));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi a destra"), new BMessage(kMsgFillRight), kIconFillRight, 'R'));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Riempi serie" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFillSeries), kIconFillSeries));
 	dataMenu->AddSeparatorItem();
 	// Ordina per righe intere, confrontando la colonna piu' a sinistra
 	// dell'intervallo selezionato (vedi SheetView::SortSelection).
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina crescente"), new BMessage(kMsgSortAscending), kIconSortAscending));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina decrescente"), new BMessage(kMsgSortDescending), kIconSortDescending));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ordina personalizzato" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMultiSort), kIconSortAscending));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Subtotali" B_UTF8_ELLIPSIS), new BMessage(kMsgShowSubtotals), kIconAutoSum));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Subtotali" B_UTF8_ELLIPSIS), new BMessage(kMsgShowSubtotals), kIconSubtotals));
 	dataMenu->AddSeparatorItem();
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Raggruppa righe"), new BMessage(kMsgGroupRows), kIconInsertRow));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Separa righe"), new BMessage(kMsgUngroupRows), kIconDelete));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Raggruppa colonne"), new BMessage(kMsgGroupCols), kIconInsertCol));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Separa colonne"), new BMessage(kMsgUngroupCols), kIconDelete));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Raggruppa righe"), new BMessage(kMsgGroupRows), kIconGroup));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Separa righe"), new BMessage(kMsgUngroupRows), kIconUngroup));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Raggruppa colonne"), new BMessage(kMsgGroupCols), kIconGroup));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Separa colonne"), new BMessage(kMsgUngroupCols), kIconUngroup));
 	dataMenu->AddSeparatorItem();
 	// Convalida dati (Fase 13, spostata qui da Formato -- vedi il
 	// commento li'): si applica a tutta la selezione, come il vero
 	// "Convalida dati" nella scheda Dati di Excel, non solo alla cella
 	// attiva -- vedi MainWindow::ApplyValidationToSelection.
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Convalida dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowValidationWindow), kIconValidate));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Rimuovi duplicati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowRemoveDuplicates), kIconDelete));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Testo in colonne" B_UTF8_ELLIPSIS), new BMessage(kMsgShowTextToColumns), kIconInsertCol));
-	fAutoFilterMenuItem = new IconMenuItem(B_TRANSLATE("Filtro automatico"), new BMessage(kMsgToggleAutoFilter), kIconFind);
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Rimuovi duplicati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowRemoveDuplicates), kIconDuplicates));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Testo in colonne" B_UTF8_ELLIPSIS), new BMessage(kMsgShowTextToColumns), kIconTextToCols));
+	fAutoFilterMenuItem = new IconMenuItem(B_TRANSLATE("Filtro automatico"), new BMessage(kMsgToggleAutoFilter), kIconFilter);
 	dataMenu->AddItem(fAutoFilterMenuItem);
 	{
 		BMenu* tableStyleMenu = new BMenu(B_TRANSLATE("Stile tabella"));
@@ -1579,7 +1580,7 @@ MainWindow::MainWindow()
 		BMenu* advMenu = new BMenu(B_TRANSLATE("Analisi e automazione"));
 		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Tabella dati" B_UTF8_ELLIPSIS), new BMessage(kMsgShowWhatIfWindow), kIconTable));
 		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Gestione scenari" B_UTF8_ELLIPSIS), new BMessage(kMsgShowScenarioWindow), kIconNamedRange));
-		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ricerca obiettivo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowGoalSeekWindow), kIconGoTo));
+		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ricerca obiettivo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowGoalSeekWindow), kIconGoalSeek));
 		advMenu->AddSeparatorItem();
 		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Esegui macro" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroWindow), kIconAutoSum));
 		advMenu->AddItem(new IconMenuItem(B_TRANSLATE("Editor macro VBA" B_UTF8_ELLIPSIS), new BMessage(kMsgShowMacroEditor), kIconComment));
@@ -1588,8 +1589,8 @@ MainWindow::MainWindow()
 	dataMenu->AddSeparatorItem();
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci riga"), new BMessage(kMsgInsertRows), kIconInsertRow));
 	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci colonna"), new BMessage(kMsgInsertColumns), kIconInsertCol));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina riga"), new BMessage(kMsgDeleteRows), kIconDelete));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina colonna"), new BMessage(kMsgDeleteColumns), kIconDelete));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina riga"), new BMessage(kMsgDeleteRows), kIconDeleteRow));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Elimina colonna"), new BMessage(kMsgDeleteColumns), kIconDeleteCol));
 	dataMenu->AddSeparatorItem();
 	{
 		BMenu* freezeSub = new BMenu(B_TRANSLATE("Blocca riquadri"));
@@ -1600,10 +1601,10 @@ MainWindow::MainWindow()
 		dataMenu->AddItem(new SubIconMenuItem(freezeSub, IconCatalog::Render(kIconFreeze)));
 	}
 	dataMenu->AddSeparatorItem();
-	fProtectMenuItem = new IconMenuItem(B_TRANSLATE("Proteggi foglio"), new BMessage(kMsgToggleProtectSheet), kIconValidate);
+	fProtectMenuItem = new IconMenuItem(B_TRANSLATE("Proteggi foglio"), new BMessage(kMsgToggleProtectSheet), kIconProtectSheet);
 	dataMenu->AddItem(fProtectMenuItem);
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Blocca celle selezionate"), new BMessage(kMsgLockSelection), kIconFreeze));
-	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Sblocca celle selezionate"), new BMessage(kMsgUnlockSelection), kIconFreeze));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Blocca celle selezionate"), new BMessage(kMsgLockSelection), kIconLockCell));
+	dataMenu->AddItem(new IconMenuItem(B_TRANSLATE("Sblocca celle selezionate"), new BMessage(kMsgUnlockSelection), kIconUnlockCell));
 	menuBar->AddItem(dataMenu);
 
 	// Formula auditing views (Path to full Excel parity, Tier 2):
@@ -1616,7 +1617,7 @@ MainWindow::MainWindow()
 	// impostato finche' l'utente non lo toglie, indipendentemente dal
 	// foglio attivo).
 	BMenu* formulaMenu = new BMenu(B_TRANSLATE("Formule"));
-	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci funzione (fx)" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFunctionWizard), kIconAutoSum));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Inserisci funzione (fx)" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFunctionWizard), kIconFunction));
 	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Somma automatica"), new BMessage(kMsgAutoSum), kIconAutoSum, 'T'));
 	formulaMenu->AddSeparatorItem();
 	fShowFormulasMenuItem = new IconMenuItem(B_TRANSLATE("Mostra formule"), new BMessage(kMsgToggleShowFormulas), kIconAutoSum, '`');
@@ -1634,8 +1635,8 @@ MainWindow::MainWindow()
 	formulaMenu->AddSeparatorItem();
 	// Finestra di controllo: vedi WatchWindow.h e il commento su
 	// fWatchWindow in MainWindow.h.
-	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Aggiungi alla finestra di controllo"), new BMessage(kMsgWatchAddSelection), kIconFind));
-	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Finestra di controllo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowWatchWindow), kIconFind));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Aggiungi alla finestra di controllo"), new BMessage(kMsgWatchAddSelection), kIconWatch));
+	formulaMenu->AddItem(new IconMenuItem(B_TRANSLATE("Finestra di controllo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowWatchWindow), kIconWatch));
 	menuBar->AddItem(formulaMenu);
 
 	// Grafico e tabella pivot leggono un intervallo di due colonne
@@ -1680,8 +1681,8 @@ MainWindow::MainWindow()
 	// Revisione, non presente qui, Inserisci resta il posto migliore.
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Commento cella" B_UTF8_ELLIPSIS), new BMessage(kMsgShowCommentWindow), kIconComment));
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Collegamento ipertestuale" B_UTF8_ELLIPSIS), new BMessage(kMsgShowHyperlinkWindow), kIconHyperlink));
-	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Data odierna"), new BMessage(kMsgInsertCurrentDate), kIconComment, ';'));
-	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ora corrente"), new BMessage(kMsgInsertCurrentTime), kIconComment, ';', B_SHIFT_KEY));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Data odierna"), new BMessage(kMsgInsertCurrentDate), kIconDate, ';'));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Ora corrente"), new BMessage(kMsgInsertCurrentTime), kIconTime, ';', B_SHIFT_KEY));
 	insertMenu->AddSeparatorItem();
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Intervalli con nome" B_UTF8_ELLIPSIS), new BMessage(kMsgShowNames), kIconNamedRange));
 	menuBar->AddItem(insertMenu);
