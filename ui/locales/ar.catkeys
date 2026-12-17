@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	2314176437
+1	Arabic	x-vnd.BeQuattro-BeQuatro	2067992669
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -53,8 +53,8 @@ Sottrai	PasteSpecialWindow		طرح
 Colori tema	NamedStyleWindow		ألوان السمة
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		يحتوي هذا الملف على ماكرو VBA. يمكن للماكرو تشغيل تعليمات برمجية بوصول كامل إلى المستند — فعّلها فقط إذا كنت تثق في مصدر هذا الملف.\n\nهل تريد تفعيلها لهذه الجلسة؟
 Stampa griglia	PageSetupWindow		طباعة خطوط الشبكة
-Collegamento ipertestuale	MainWindow		ارتباط تشعبي
 Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
+Collegamento ipertestuale	MainWindow		ارتباط تشعبي
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		لصق خاص…
@@ -75,6 +75,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Minimo:	ValidationWindow		الحد الأدنى:
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		ستُفقد التغييرات غير المحفوظة. هل تريد المتابعة؟
 E:	ConditionalFormatWindow		و:
+Altre funzioni rapide	MainWindow		More quick functions
 Separatore di elenco:	PreferencesWindow		فاصل القائمة:
 Tabella pivot	PivotWindow		جدول محوري
 Posizioni decimali:	FormatCellsWindow		Decimal places:
@@ -98,8 +99,8 @@ Data - Giorni	FillSeriesWindow		Date - Days
 Colore sfondo	MainWindow		لون التعبئة
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		تعبئة لليمين
-Esporta PDF	MainWindow		Export PDF
 Annulla	FillSeriesWindow		إلغاء
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		حذف الورقة
 Stampa…	PageSetupWindow		طباعة…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -354,6 +355,7 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		يمين
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق غير صالح: يلزم عمودان بالضبط (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
+Conteggio numeri	MainWindow		Count Numbers
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		أعمدة
 Formato file non riconosciuto da nessun translator installato.	MainWindow		تنسيق الملف غير معروف لدى أي محوّل مثبت.
@@ -469,6 +471,7 @@ OK	PasswordWindow		موافق
 Tutte	FunctionWizardWindow		All
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		نطاق غير صالح: يلزم عمود رقمي واحد على الأقل في كل صف سلسلة.
 Grafico non implementato	MainWindow		مخطط غير مدعوم
+Altre funzioni…	MainWindow		More Functions…
 Versione %u.%u.%u	AboutWindow		الإصدار %u.%u.%u
 Ricalcolo in corso...	MainWindow		جارٍ إعادة الحساب...
 Nuovo dalla selezione	NamedStyleWindow		جديد من التحديد
@@ -680,8 +683,8 @@ Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		أكبر من أو يساوي
 Convalida dati	SheetView		التحقق من صحة البيانات
-Media	MainWindow		المتوسط
 Sottile	MainWindow		رفيع
+Media	MainWindow		المتوسط
 Incolla	SheetView		لصق
 Colore sfondo…	FormatCellsWindow		Fill color…
 Sottolineato	FormatCellsWindow		Underline

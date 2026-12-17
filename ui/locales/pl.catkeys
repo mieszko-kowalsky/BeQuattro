@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2314176437
+1	Polish	x-vnd.BeQuattro-BeQuatro	2067992669
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -53,8 +53,8 @@ Sottrai	PasteSpecialWindow		Odejmij
 Colori tema	NamedStyleWindow		Kolory motywu
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		Ten plik zawiera makra VBA. Makra mogą wykonywać kod z pełnym dostępem do dokumentu: włącz je tylko wtedy, gdy ufasz źródłu pliku.\n\nCzy chcesz włączyć je w tej sesji?
 Stampa griglia	PageSetupWindow		Drukuj linie siatki
-Collegamento ipertestuale	MainWindow		Hiperłącze
 Valore finale (opzionale):	FillSeriesWindow		Wartość końcowa (opcjonalnie):
+Collegamento ipertestuale	MainWindow		Hiperłącze
 Virgola (,)	CsvExportWindow		Przecinek (,)
 Gli appunti non contengono testo.	MainWindow		Schowek nie zawiera tekstu.
 Incolla speciale…	MainWindow		Wklej specjalnie…
@@ -75,6 +75,7 @@ Commenti e collegamenti	MainWindow		Komentarze i linki
 Minimo:	ValidationWindow		Minimum:
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		Niezapisane zmiany zostaną utracone. Kontynuować?
 E:	ConditionalFormatWindow		Oraz:
+Altre funzioni rapide	MainWindow		Więcej szybkich funkcji
 Separatore di elenco:	PreferencesWindow		Separator listy:
 Tabella pivot	PivotWindow		Tabela przestawna
 Posizioni decimali:	FormatCellsWindow		Miejsca dziesiętne:
@@ -98,8 +99,8 @@ Data - Giorni	FillSeriesWindow		Data — Dni
 Colore sfondo	MainWindow		Kolor tła
 Formato file	CsvImportWindow		Format pliku i separatory
 Riempi a destra	MainWindow		Wypełnij w prawo
-Esporta PDF	MainWindow		Eksportuj PDF
 Annulla	FillSeriesWindow		Anuluj
+Esporta PDF	MainWindow		Eksportuj PDF
 Elimina foglio	SheetTabView		Usuń arkusz
 Stampa…	PageSetupWindow		Drukuj…
 Usa separatore migliaia	FormatCellsWindow		Użyj separatora tysięcy (1 000)
@@ -354,6 +355,7 @@ Incolla CSV da appunti…	MainWindow		Wklej CSV…
 Spessore:	FormatCellsWindow		Grubość:
 Destro	BorderWindow		Prawy
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Nieprawidłowy zakres: wymagane są dokładnie dwie kolumny (etykiety, wartości) z co najmniej jednym wierszem liczbowym, np. A1:B5.
+Conteggio numeri	MainWindow		Licznik liczb
 Carattere:	FormatCellsWindow		Czcionka:
 Barre	ChartWindow		Słupkowy
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Format pliku nie został rozpoznany przez żaden zainstalowany translator.
@@ -469,6 +471,7 @@ OK	PasswordWindow		OK
 Tutte	FunctionWizardWindow		Wszystkie
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Nieprawidłowy zakres: wymagana jest co najmniej jedna kolumna liczbowa w każdym wierszu serii.
 Grafico non implementato	MainWindow		Nieobsługiwany wykres
+Altre funzioni…	MainWindow		Więcej funkcji…
 Versione %u.%u.%u	AboutWindow		Wersja %u.%u.%u
 Ricalcolo in corso...	MainWindow		Przeliczanie...
 Nuovo dalla selezione	NamedStyleWindow		Nowy z zaznaczenia
@@ -680,8 +683,8 @@ Vivace	ChartWindow		Żywa
 Intervallo dati:	PivotWindow		Zakres danych:
 Maggiore o uguale a	ConditionalFormatWindow		Większe lub równe
 Convalida dati	SheetView		Sprawdzanie poprawności danych
-Media	MainWindow		Średnia
 Sottile	MainWindow		Cienkie
+Media	MainWindow		Średnia
 Incolla	SheetView		Wklej
 Colore sfondo…	FormatCellsWindow		Kolor tła…
 Sottolineato	FormatCellsWindow		Podkreślenie

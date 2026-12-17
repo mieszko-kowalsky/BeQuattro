@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2314176437
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2067992669
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -53,8 +53,8 @@ Sottrai	PasteSpecialWindow		減算
 Colori tema	NamedStyleWindow		テーマの色
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		このファイルにはVBAマクロが含まれています。マクロはドキュメントへの完全なアクセス権を持つコードを実行できます。ファイルの入手元を信頼できる場合のみ有効にしてください。\n\nこのセッションでマクロを有効にしますか?
 Stampa griglia	PageSetupWindow		枠線を印刷
-Collegamento ipertestuale	MainWindow		ハイパーリンク
 Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
+Collegamento ipertestuale	MainWindow		ハイパーリンク
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		形式を選択して貼り付け…
@@ -75,6 +75,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Minimo:	ValidationWindow		最小値:
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		保存されていない変更は失われます。続けますか？
 E:	ConditionalFormatWindow		かつ:
+Altre funzioni rapide	MainWindow		More quick functions
 Separatore di elenco:	PreferencesWindow		リスト区切り記号:
 Tabella pivot	PivotWindow		ピボットテーブル
 Posizioni decimali:	FormatCellsWindow		Decimal places:
@@ -98,8 +99,8 @@ Data - Giorni	FillSeriesWindow		Date - Days
 Colore sfondo	MainWindow		塗りつぶしの色
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		右方向へコピー
-Esporta PDF	MainWindow		Export PDF
 Annulla	FillSeriesWindow		キャンセル
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		シートの削除
 Stampa…	PageSetupWindow		印刷…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -354,6 +355,7 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		範囲が正しくありません。ちょうど 2 列 (ラベル、値) と、数値の行が 1 行以上必要です (例: A1:B5)。
+Conteggio numeri	MainWindow		Count Numbers
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		棒
 Formato file non riconosciuto da nessun translator installato.	MainWindow		インストールされているトランスレーターでは認識できないファイル形式です。
@@ -469,6 +471,7 @@ OK	PasswordWindow		OK
 Tutte	FunctionWizardWindow		All
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		範囲が正しくありません。各系列の行に数値の列が 1 列以上必要です。
 Grafico non implementato	MainWindow		未対応のグラフ
+Altre funzioni…	MainWindow		More Functions…
 Versione %u.%u.%u	AboutWindow		バージョン %u.%u.%u
 Ricalcolo in corso...	MainWindow		再計算しています...
 Nuovo dalla selezione	NamedStyleWindow		選択範囲から新規作成
@@ -680,8 +683,8 @@ Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		次の値以上
 Convalida dati	SheetView		データの入力規則
-Media	MainWindow		平均
 Sottile	MainWindow		細線
+Media	MainWindow		平均
 Incolla	SheetView		貼り付け
 Colore sfondo…	FormatCellsWindow		Fill color…
 Sottolineato	FormatCellsWindow		Underline

@@ -327,6 +327,8 @@ static const uint32 kMsgSetFontSize = 'sfsz';
 static const uint32 kMsgToggleWrapText = 'twrp';
 static const uint32 kMsgMergeCells = 'mrgc';
 static const uint32 kMsgAutoSum = 'asum';
+static const uint32 kMsgAutoSumDrop = 'asmd';
+static const uint32 kMsgAutoFunc = 'afnc';
 static const uint32 kMsgShowFunctionWizard = 'shfw';
 static cell sWizardTargetCell(1, 1);
 static const uint32 kMsgShowCommentWindow = 'shcw';
@@ -654,8 +656,13 @@ static const ToolbarButtonDef kRulesToolbarButtons[] = {
 // (stesso messaggio del menu Formato). Calcolatrice per somma, finanza
 // per valuta. Percentuale resta solo a menu: nessun candidato nel
 // catalogo senza disegno a mano.
+static void DrawDropArrowIcon(BView* v) {
+	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
+	BPoint t[3] = {BPoint(4.5f, 6.5f), BPoint(11.5f, 6.5f), BPoint(8.0f, 11.0f)}; v->FillPolygon(t, 3);
+}
 static const ToolbarButtonDef kNumberToolbarButtons[] = {
 	{ "toolAutoSum", B_TRANSLATE_MARK("Somma automatica"), kMsgAutoSum, &kIconAutoSum },
+	{ "toolAutoSumDrop", B_TRANSLATE_MARK("Altre funzioni rapide"), kMsgAutoSumDrop, NULL, NULL, 0, NULL, DrawDropArrowIcon },
 	{ "toolCurrency", B_TRANSLATE_MARK("Valuta"), kMsgSetFormat, &kIconCurrency, "format", eCurrency },
 };
 
@@ -1050,6 +1057,7 @@ static BView* BuildToolbar(BHandler* target, BView* fontFamilyField, BView* font
 				|| def.message == kMsgToggleWrapText || def.message == kMsgSetFormat)
 				button->SetBehavior(BButton::B_TOGGLE_BEHAVIOR);
 
+			if (def.message == kMsgAutoSumDrop) button->SetExplicitMaxSize(BSize(16, B_SIZE_UNSET));
 			if (def.icon != NULL)
 			{
 				BBitmap* icon = IconCatalog::Render(*def.icon, 24);
@@ -5672,43 +5680,37 @@ void MainWindow::UnmergeCells()
 	MarkModified();
 }
 
-void MainWindow::AutoSum()
+void MainWindow::AutoSum() { AutoFunction("SUM"); }
+
+void MainWindow::AutoFunction(const char* funcName)
 {
-	if (!fDoc)
-		return;
-
-	cell sel = fSheetView->Selection();
-	if (!fSheetView->GuardProtectedEdit(range(sel.h, sel.v, sel.h, sel.v)))
-		return;
-
-	// Ricalcola PRIMA di scansionare: i valori appena digitati (o
-	// importati) potrebbero non essere ancora calcolati, e GetCellResult
-	// su una cella sporca non restituirebbe il numero vero -- la
-	// scansione troverebbe zeri celle numeriche anche con la colonna
-	// piena (bug trovato dal test, non a occhio).
-	RecalculateActiveWorkbook();
-
+	if (!fDoc || !funcName || !funcName[0]) return;
+	range selRng = fSheetView->SelectionRange();
+	cell target = fSheetView->Selection();
 	range sumRange;
-	if (!FindAutoSumRange(fDoc, sel, &sumRange))
-		return; // nessun numero adiacente: niente da sommare
-
-	char colL[8], colR[8];
-	ColumnName(sumRange.left, colL);
-	ColumnName(sumRange.right, colR);
-	BString formula;
-	formula << "=SUM(" << colL << sumRange.top << ":" << colR << sumRange.bottom << ")";
-
-	fSheetView->SaveUndoState(sel);
-	try
-	{
-		TryToParseString(formula.String(), sel, fDoc, true);
-	}
-	catch (...)
-	{
-	}
-	RecalculateActiveWorkbook(&sel);
-	fSheetView->Invalidate();
-	MarkModified();
+	RecalculateActiveWorkbook();
+	if (selRng.left != selRng.right || selRng.top != selRng.bottom) {
+		range db(0, 0, -1, -1); fDoc->GetBounds(db);
+		if (db.left >= 1 && db.top >= 1 && db.right >= db.left && db.bottom >= db.top) {
+			if (selRng.right > db.right) selRng.right = db.right;
+			if (selRng.top < db.top) selRng.top = db.top;
+			if (selRng.left < db.left) selRng.left = db.left;
+			int lastColRow = selRng.top;
+			for (int c = selRng.left; c <= selRng.right; c++)
+				for (int r = std::min((int)db.bottom, (int)selRng.bottom); r >= selRng.top; r--)
+					if (fSheetView->FormattedCellText(cell(c, r)).Length() > 0) { lastColRow = std::max(lastColRow, r); break; }
+			if (selRng.bottom > lastColRow) selRng.bottom = lastColRow;
+		}
+		sumRange = selRng;
+		target = cell(selRng.left, std::min((int)kRowCount, selRng.bottom + 1));
+		fSheetView->SetSelection(target);
+	} else if (!FindAutoSumRange(fDoc, target, &sumRange)) return;
+	if (!fSheetView->GuardProtectedEdit(range(target.h, target.v, target.h, target.v))) return;
+	char colL[8], colR[8]; ColumnName(sumRange.left, colL); ColumnName(sumRange.right, colR);
+	BString formula; formula << "=" << funcName << "(" << colL << sumRange.top << ":" << colR << sumRange.bottom << ")";
+	fSheetView->SaveUndoState(target);
+	try { TryToParseString(formula.String(), target, fDoc, true); } catch (...) {}
+	RecalculateActiveWorkbook(&target); fSheetView->Invalidate(); SelectionChanged(target); DocumentChanged();
 }
 
 // Un numero e' cio' che GetCellResult mostra e strtod mangia tutto
@@ -9997,8 +9999,22 @@ void MainWindow::MessageReceived(BMessage* message)
 			if (fSheetView) {
 				sWizardTargetCell = fSheetView->Selection();
 				range sr = fSheetView->SelectionRange();
-				if (sr.left != sr.right || sr.top != sr.bottom)
+				if (sr.left != sr.right || sr.top != sr.bottom) {
+					if (fDoc) {
+						range db(0, 0, -1, -1); fDoc->GetBounds(db);
+						if (db.left >= 1 && db.top >= 1 && db.right >= db.left && db.bottom >= db.top) {
+							if (sr.right > db.right) sr.right = db.right;
+							if (sr.left < db.left) sr.left = db.left;
+							int lastColRow = sr.top;
+							for (int c = sr.left; c <= sr.right; c++)
+								for (int r = std::min((int)db.bottom, (int)sr.bottom); r >= sr.top; r--)
+									if (fSheetView->FormattedCellText(cell(c, r)).Length() > 0) { lastColRow = std::max(lastColRow, r); break; }
+							if (sr.bottom > lastColRow) sr.bottom = lastColRow;
+						}
+					}
+					sWizardTargetCell = cell(sr.left, std::min((int)kRowCount, sr.bottom + 1));
 					FormatRangeRef(sr, defRng, sizeof(defRng));
+				}
 				else if (fDoc && FindAutoSumRange(fDoc, sWizardTargetCell, &sr))
 					FormatRangeRef(sr, defRng, sizeof(defRng));
 			}
@@ -10017,6 +10033,7 @@ void MainWindow::MessageReceived(BMessage* message)
 		{
 			BString f;
 			if (message->FindString("formula", &f) == B_OK && fSheetView) {
+				fSheetView->CancelRangePicker();
 				fSheetView->SetSelection(sWizardTargetCell);
 				fSheetView->StartEditing(sWizardTargetCell, f.String());
 			}
@@ -10025,6 +10042,32 @@ void MainWindow::MessageReceived(BMessage* message)
 		case kMsgAutoSum:
 			AutoSum();
 			break;
+		case kMsgAutoFunc:
+		{
+			BString fn;
+			if (message->FindString("func", &fn) == B_OK) AutoFunction(fn.String());
+			break;
+		}
+		case kMsgAutoSumDrop:
+		{
+			BPopUpMenu* m = new BPopUpMenu("autoFuncMenu", false, false);
+			const struct { const char* lbl; const char* fn; } items[] = {
+				{ B_TRANSLATE("Somma"), "SUM" }, { B_TRANSLATE("Media"), "AVERAGE" },
+				{ B_TRANSLATE("Conteggio numeri"), "COUNT" }, { B_TRANSLATE("Minimo"), "MIN" },
+				{ B_TRANSLATE("Massimo"), "MAX" }
+			};
+			for (int i = 0; i < 5; i++) {
+				BMessage* im = new BMessage(kMsgAutoFunc); im->AddString("func", items[i].fn);
+				m->AddItem(new IconMenuItem(items[i].lbl, im, kIconAutoSum));
+			}
+			m->AddSeparatorItem();
+			m->AddItem(new IconMenuItem(B_TRANSLATE("Altre funzioni" B_UTF8_ELLIPSIS), new BMessage(kMsgShowFunctionWizard), kIconFunction));
+			m->SetTargetForItems(this);
+			BPoint pt(100, 100);
+			if (BView* btn = FindView("toolAutoSum")) { BRect bf = btn->ConvertToScreen(btn->Bounds()); pt = BPoint(bf.left, bf.bottom + 2); }
+			m->Go(pt, true, true, true);
+			break;
+		}
 
 		case kMsgShowChart:
 			ShowChartWindow();

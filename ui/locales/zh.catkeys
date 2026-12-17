@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2314176437
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2067992669
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -53,8 +53,8 @@ Sottrai	PasteSpecialWindow		减
 Colori tema	NamedStyleWindow		主题颜色
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		此文件包含 VBA 宏。宏可以运行对文档具有完全访问权限的代码——只有在您信任此文件来源时才启用它们。\n\n是否为本次会话启用宏？
 Stampa griglia	PageSetupWindow		打印网格线
-Collegamento ipertestuale	MainWindow		超链接
 Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
+Collegamento ipertestuale	MainWindow		超链接
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		选择性粘贴…
@@ -75,6 +75,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Minimo:	ValidationWindow		最小值：
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		未保存的更改将丢失。是否继续？
 E:	ConditionalFormatWindow		且：
+Altre funzioni rapide	MainWindow		More quick functions
 Separatore di elenco:	PreferencesWindow		列表分隔符：
 Tabella pivot	PivotWindow		数据透视表
 Posizioni decimali:	FormatCellsWindow		Decimal places:
@@ -98,8 +99,8 @@ Data - Giorni	FillSeriesWindow		Date - Days
 Colore sfondo	MainWindow		背景颜色
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		向右填充
-Esporta PDF	MainWindow		Export PDF
 Annulla	FillSeriesWindow		取消
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		删除工作表
 Stampa…	PageSetupWindow		打印…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -354,6 +355,7 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		右
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		区域无效：需要正好两列（标签、数值），且至少有一行数值，例如 A1:B5。
+Conteggio numeri	MainWindow		Count Numbers
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		柱形图
 Formato file non riconosciuto da nessun translator installato.	MainWindow		没有已安装的转换器能识别此文件格式。
@@ -469,6 +471,7 @@ OK	PasswordWindow		确定
 Tutte	FunctionWizardWindow		All
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		区域无效：每个系列行中至少需要一列数值。
 Grafico non implementato	MainWindow		未实现的图表
+Altre funzioni…	MainWindow		More Functions…
 Versione %u.%u.%u	AboutWindow		版本 %u.%u.%u
 Ricalcolo in corso...	MainWindow		正在重新计算…
 Nuovo dalla selezione	NamedStyleWindow		根据所选内容新建
@@ -680,8 +683,8 @@ Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		大于或等于
 Convalida dati	SheetView		数据验证
-Media	MainWindow		平均值
 Sottile	MainWindow		细
+Media	MainWindow		平均值
 Incolla	SheetView		粘贴
 Colore sfondo…	FormatCellsWindow		Fill color…
 Sottolineato	FormatCellsWindow		Underline

@@ -369,6 +369,7 @@ public:
 	// essa, altrimenti a sinistra -- come Excel. Niente se non c'e'
 	// nessun numero adiacente.
 	void AutoSum();
+	void AutoFunction(const char* funcName);
 	// Trova l'intervallo da sommare per AutoSum (stessa regola sopra):
 	// true + intervallo in "out" se c'e' almeno un numero adiacente,
 	// false altrimenti. Statico e senza UI apposta per essere

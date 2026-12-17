@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuatro	2314176437
+1	Portuguese	x-vnd.BeQuattro-BeQuatro	2067992669
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
@@ -53,8 +53,8 @@ Sottrai	PasteSpecialWindow		Subtrair
 Colori tema	NamedStyleWindow		Cores do tema
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		Este arquivo contém macros VBA. As macros podem executar código com acesso total ao documento: ative-as somente se confiar na origem deste arquivo.\n\nDeseja ativá-las para esta sessão?
 Stampa griglia	PageSetupWindow		Imprimir grelha
-Collegamento ipertestuale	MainWindow		Hiperligação
 Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
+Collegamento ipertestuale	MainWindow		Hiperligação
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		Colar especial…
@@ -75,6 +75,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Minimo:	ValidationWindow		Mínimo:
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		As alterações não guardadas serão perdidas. Continuar?
 E:	ConditionalFormatWindow		E:
+Altre funzioni rapide	MainWindow		More quick functions
 Separatore di elenco:	PreferencesWindow		Separador de lista:
 Tabella pivot	PivotWindow		Tabela dinâmica
 Posizioni decimali:	FormatCellsWindow		Decimal places:
@@ -98,8 +99,8 @@ Data - Giorni	FillSeriesWindow		Date - Days
 Colore sfondo	MainWindow		Cor de fundo
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		Preencher à direita
-Esporta PDF	MainWindow		Export PDF
 Annulla	FillSeriesWindow		Cancelar
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		Eliminar folha
 Stampa…	PageSetupWindow		Imprimir…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -354,6 +355,7 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		Direito
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Intervalo inválido: são necessárias exatamente duas colunas (etiquetas, valores) com pelo menos uma linha numérica, por ex. A1:B5.
+Conteggio numeri	MainWindow		Count Numbers
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		Barras
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Formato de ficheiro não reconhecido por nenhum tradutor instalado.
@@ -469,6 +471,7 @@ OK	PasswordWindow		OK
 Tutte	FunctionWizardWindow		All
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Intervalo inválido: é necessária pelo menos uma coluna numérica em cada linha de série.
 Grafico non implementato	MainWindow		Gráfico não implementado
+Altre funzioni…	MainWindow		More Functions…
 Versione %u.%u.%u	AboutWindow		Versão %u.%u.%u
 Ricalcolo in corso...	MainWindow		A recalcular...
 Nuovo dalla selezione	NamedStyleWindow		Novo a partir da seleção
@@ -680,8 +683,8 @@ Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		Maior ou igual a
 Convalida dati	SheetView		Validação de dados
-Media	MainWindow		Média
 Sottile	MainWindow		Fino
+Media	MainWindow		Média
 Incolla	SheetView		Colar
 Colore sfondo…	FormatCellsWindow		Fill color…
 Sottolineato	FormatCellsWindow		Underline

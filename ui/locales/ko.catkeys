@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	2314176437
+1	Korean	x-vnd.BeQuattro-BeQuatro	2067992669
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -53,8 +53,8 @@ Sottrai	PasteSpecialWindow		빼기
 Colori tema	NamedStyleWindow		테마 색
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		이 파일에는 VBA 매크로가 포함되어 있습니다. 매크로는 문서에 대한 전체 액세스 권한으로 코드를 실행할 수 있습니다. 파일의 출처를 신뢰하는 경우에만 활성화하세요.\n\n이번 세션에서 매크로를 활성화하시겠습니까?
 Stampa griglia	PageSetupWindow		눈금선 인쇄
-Collegamento ipertestuale	MainWindow		하이퍼링크
 Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
+Collegamento ipertestuale	MainWindow		하이퍼링크
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		선택하여 붙여넣기…
@@ -75,6 +75,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Minimo:	ValidationWindow		최소값:
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		저장하지 않은 변경 사항은 사라집니다. 계속하시겠습니까?
 E:	ConditionalFormatWindow		끝:
+Altre funzioni rapide	MainWindow		More quick functions
 Separatore di elenco:	PreferencesWindow		목록 구분 기호:
 Tabella pivot	PivotWindow		피벗 테이블
 Posizioni decimali:	FormatCellsWindow		Decimal places:
@@ -98,8 +99,8 @@ Data - Giorni	FillSeriesWindow		Date - Days
 Colore sfondo	MainWindow		채우기 색
 Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		오른쪽으로 채우기
-Esporta PDF	MainWindow		Export PDF
 Annulla	FillSeriesWindow		취소
+Esporta PDF	MainWindow		Export PDF
 Elimina foglio	SheetTabView		시트 삭제
 Stampa…	PageSetupWindow		인쇄…
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
@@ -354,6 +355,7 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		오른쪽
 Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		범위가 올바르지 않습니다. 정확히 두 열(레이블, 값)과 숫자 행이 하나 이상 필요합니다(예: A1:B5).
+Conteggio numeri	MainWindow		Count Numbers
 Carattere:	FormatCellsWindow		Font:
 Barre	ChartWindow		막대형
 Formato file non riconosciuto da nessun translator installato.	MainWindow		설치된 변환기 중 이 파일 형식을 인식하는 것이 없습니다.
@@ -469,6 +471,7 @@ OK	PasswordWindow		확인
 Tutte	FunctionWizardWindow		All
 Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		범위가 올바르지 않습니다. 각 계열 행에 숫자 열이 하나 이상 있어야 합니다.
 Grafico non implementato	MainWindow		지원하지 않는 차트
+Altre funzioni…	MainWindow		More Functions…
 Versione %u.%u.%u	AboutWindow		버전 %u.%u.%u
 Ricalcolo in corso...	MainWindow		다시 계산하는 중...
 Nuovo dalla selezione	NamedStyleWindow		선택 영역에서 새로 만들기
@@ -680,8 +683,8 @@ Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		다음 값보다 크거나 같음
 Convalida dati	SheetView		데이터 유효성 검사
-Media	MainWindow		평균
 Sottile	MainWindow		가는 선
+Media	MainWindow		평균
 Incolla	SheetView		붙여넣기
 Colore sfondo…	FormatCellsWindow		Fill color…
 Sottolineato	FormatCellsWindow		Underline
