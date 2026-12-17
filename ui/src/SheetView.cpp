@@ -5823,8 +5823,11 @@ void SheetView::MouseDown(BPoint where)
 		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
 	}
 
-	if (clicks >= 2)
+	if (clicks >= 2) {
+		if (MainWindow* mw = dynamic_cast<MainWindow*>(Window()))
+			if (mw->TryPivotDrillDown(c)) return;
 		StartEditing(c);
+	}
 }
 
 void SheetView::MouseUp(BPoint where)

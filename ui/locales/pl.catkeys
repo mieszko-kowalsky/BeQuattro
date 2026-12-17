@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2396906014
+1	Polish	x-vnd.BeQuattro-BeQuatro	2918371444
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -457,6 +457,7 @@ Tabella pivot	MainWindow		Tabela przestawna
 Allinea in alto	MainWindow		Wyrównaj do góry
 Salva	MainWindow		Zapisz
 Maiuscole/minuscole	FindWindow		Uwzględniaj wielkość liter
+Dettagli 	MainWindow		Szczegóły 
 Sottolineato	NamedStyleWindow		Podkreślenie
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		Nowy

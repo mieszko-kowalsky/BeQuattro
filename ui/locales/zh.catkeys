@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2396906014
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2918371444
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -457,6 +457,7 @@ Tabella pivot	MainWindow		数据透视表
 Allinea in alto	MainWindow		顶端对齐
 Salva	MainWindow		保存
 Maiuscole/minuscole	FindWindow		Match case
+Dettagli 	MainWindow		Details 
 Sottolineato	NamedStyleWindow		下划线
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		新建

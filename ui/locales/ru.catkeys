@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	2396906014
+1	Russian	x-vnd.BeQuattro-BeQuatro	2918371444
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -457,6 +457,7 @@ Tabella pivot	MainWindow		Сводная таблица
 Allinea in alto	MainWindow		По верхнему краю
 Salva	MainWindow		Сохранить
 Maiuscole/minuscole	FindWindow		Match case
+Dettagli 	MainWindow		Details 
 Sottolineato	NamedStyleWindow		Подчёркнутый
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		Создать

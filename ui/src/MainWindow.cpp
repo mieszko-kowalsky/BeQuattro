@@ -7368,11 +7368,107 @@ void MainWindow::HandleChartUpdate(int chartIndex, const char* rangeText, ChartT
 
 // Come sopra: legge/scrive fDoc sul thread di MainWindow, poi
 // aggiorna direttamente la griglia (stesso thread, sicuro).
+struct PivotDrillMeta {
+	int targetSheet;
+	int sourceSheet;
+	range sourceRange;
+	range destRange;
+	std::vector<int> rowKeyCols;
+	int columnFieldCol;
+	int measureCount;
+};
+static std::vector<PivotDrillMeta> sPivotDrills;
+
+static void RegisterPivotDrill(int targetSheet, int sourceSheet, range srcRange, range dstRange,
+	int colFieldCol, const std::vector<int32>& measureCols) {
+	PivotDrillMeta m;
+	m.targetSheet = targetSheet; m.sourceSheet = sourceSheet;
+	m.sourceRange = srcRange; m.destRange = dstRange;
+	m.columnFieldCol = colFieldCol;
+	m.measureCount = measureCols.empty() ? 1 : (int)measureCols.size();
+	for (int c = srcRange.left; c <= srcRange.right; c++) {
+		if (c == colFieldCol) continue;
+		bool isM = false;
+		if (measureCols.empty()) { if (c == srcRange.right) isM = true; }
+		else { for (size_t i = 0; i < measureCols.size(); i++) if (measureCols[i] == c) isM = true; }
+		if (!isM) m.rowKeyCols.push_back(c);
+	}
+	sPivotDrills.push_back(m);
+}
+
+bool MainWindow::TryPivotDrillDown(cell c) {
+	if (!fDoc || !fSheetView) return false;
+	for (int i = (int)sPivotDrills.size() - 1; i >= 0; i--) {
+		const PivotDrillMeta& m = sPivotDrills[i];
+		if (m.targetSheet != fActiveSheetIndex) continue;
+		if (m.sourceSheet < 0 || m.sourceSheet >= (int)fSheets.size()) continue;
+		int hdrRows = (m.columnFieldCol != -1 || m.measureCount > 1) ? 2 : 1;
+		int keyColsN = (int)m.rowKeyCols.size();
+		if (c.v < m.destRange.top + hdrRows || c.v > m.destRange.bottom) continue;
+		if (c.h < m.destRange.left + keyColsN || c.h > m.destRange.right) continue;
+
+		std::vector<BString> targetRowKeys(keyColsN);
+		for (int k = 0; k < keyColsN; k++)
+			targetRowKeys[k] = fSheetView->FormattedCellText(cell(m.destRange.left + k, c.v));
+
+		bool checkColKey = (m.columnFieldCol != -1);
+		BString targetColKey;
+		if (checkColKey) {
+			int relC = c.h - (m.destRange.left + keyColsN);
+			int grpStart = m.destRange.left + keyColsN + (relC / m.measureCount) * m.measureCount;
+			targetColKey = fSheetView->FormattedCellText(cell(grpStart, m.destRange.top));
+		}
+
+		CContainer* sDoc = fSheets[m.sourceSheet].doc;
+		if (!sDoc) continue;
+		BString dName = UniqueSheetName(B_TRANSLATE("Dettagli "));
+		NewSheet();
+		RenameSheet(fActiveSheetIndex, dName.String());
+		CContainer* dDoc = fDoc;
+
+		font_family ff; font_style fs; be_plain_font->GetFamilyAndStyle(&ff, &fs);
+		int hdrFont = (int)gFontSizeTable.GetFontID(ff, "Bold", be_plain_font->Size(), rgb_color{255,255,255,255});
+		int outCol = 1;
+		for (int sc = m.sourceRange.left; sc <= m.sourceRange.right; sc++, outCol++) {
+			sDoc->CopyCell(dDoc, cell(sc, m.sourceRange.top), cell(outCol, 1));
+			CellStyle cs; dDoc->GetCellStyle(cell(outCol, 1), cs);
+			cs.fFont = hdrFont; cs.fLowColor = rgb_color{26,95,180,255};
+			cs.fTBorderColor = cs.fBBorderColor = cs.fLBorderColor = cs.fRBorderColor = 1;
+			cs.fBorderColor = rgb_color{185,198,215,255};
+			dDoc->SetCellStyle(cell(outCol, 1), cs);
+		}
+
+		int outRow = 2;
+		for (int sr = m.sourceRange.top + 1; sr <= m.sourceRange.bottom; sr++) {
+			bool match = true;
+			for (int k = 0; k < keyColsN; k++) {
+				char kb[512]; sDoc->GetCellResult(cell(m.rowKeyCols[k], sr), kb, sizeof(kb), true);
+				if (targetRowKeys[k] != kb) { match = false; break; }
+			}
+			if (match && checkColKey) {
+				char cb[512]; sDoc->GetCellResult(cell(m.columnFieldCol, sr), cb, sizeof(cb), true);
+				if (targetColKey != cb) match = false;
+			}
+			if (!match) continue;
+			outCol = 1;
+			for (int sc = m.sourceRange.left; sc <= m.sourceRange.right; sc++, outCol++)
+				sDoc->CopyCell(dDoc, cell(sc, sr), cell(outCol, outRow));
+			outRow++;
+		}
+		RecalculateActiveWorkbook();
+		fSheetView->AutoFitSelectedColumns();
+		fSheetView->Invalidate();
+		return true;
+	}
+	return false;
+}
+
 bool MainWindow::HandlePivotRequest(const char* sourceText, const char* destText,
 	int32 agg, int32 columnFieldCol, const std::vector<int32>& measureCols,
 	const std::vector<int32>& measureAggs, const std::vector<BString>& measureLabels, bool createNewSheet)
 {
 	CContainer* srcDoc = fDoc;
+	int srcSheetIdx = fActiveSheetIndex;
 	if (!fDoc)
 		return false;
 
@@ -7442,6 +7538,7 @@ bool MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 		pivot.aggFunc = (PivotAggFunc)agg;
 		pivot.cachedRows = rows;
 		fDoc->AddPivotTable(pivot);
+		RegisterPivotDrill(fActiveSheetIndex, srcSheetIdx, source, destRange, -1, measureCols);
 
 		fSheetView->Invalidate();
 		MarkModified();
@@ -7509,6 +7606,7 @@ bool MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 	pivot.columnValues = columnValues;
 	pivot.cachedRows2D = rows2D;
 	fDoc->AddPivotTable(pivot);
+	RegisterPivotDrill(fActiveSheetIndex, srcSheetIdx, source, destRange, columnFieldCol, measureCols);
 
 	fSheetView->Invalidate();
 	MarkModified();

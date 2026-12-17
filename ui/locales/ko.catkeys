@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	2396906014
+1	Korean	x-vnd.BeQuattro-BeQuatro	2918371444
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -457,6 +457,7 @@ Tabella pivot	MainWindow		피벗 테이블
 Allinea in alto	MainWindow		위쪽 맞춤
 Salva	MainWindow		저장
 Maiuscole/minuscole	FindWindow		Match case
+Dettagli 	MainWindow		Details 
 Sottolineato	NamedStyleWindow		밑줄
 Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		새로 만들기

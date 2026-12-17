@@ -690,6 +690,7 @@ public:
 		const std::vector<int32>& measureAggs = std::vector<int32>(),
 		const std::vector<BString>& measureLabels = std::vector<BString>(), bool createNewSheet = false);
 	void RefreshAllPivotTables();
+	bool TryPivotDrillDown(cell c);
 
 	// Analizza SOLO l'intervallo (nessuna scrittura), per popolare i
 	// controlli dinamici di PivotWindow (campo Colonne/misure) PRIMA che
