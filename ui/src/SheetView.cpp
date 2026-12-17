@@ -486,6 +486,7 @@ SheetView::SheetView(CContainer* doc)
 	fExportingImageIndex(-1),
 	fHasAutoFilter(false),
 	fAutoFilterWinCol(-1),
+	fSavedUndoDepth(0),
 	fAutoFilterSortCol(-1),
 	fAutoFilterSortAsc(true),
 	fHasPreSortSnap(false),
@@ -970,6 +971,7 @@ void SheetView::SaveAutoFilterUndoState()
 	snap.afSortAscBefore = fAutoFilterSortAsc;
 	snap.afRowHiddenBefore = fRowHidden;
 	fUndoStack.push_back(snap);
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 	NotifyDocumentChanged();
 }
@@ -983,8 +985,36 @@ void SheetView::SaveGroupUndoState()
 	snap.rowHiddenBefore = fRowHidden;
 	snap.colHiddenBefore = fColHidden;
 	fUndoStack.push_back(snap);
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 	NotifyDocumentChanged();
+}
+
+bool SheetView::CanGroupSelectedRows() const {
+	range sel = SelectionRange();
+	if (sel.bottom <= sel.top) return false;
+	for (size_t i = 0; i < fRowGroups.size(); i++)
+		if (fRowGroups[i].bottom >= sel.top && fRowGroups[i].top <= sel.bottom) return false;
+	return true;
+}
+bool SheetView::CanUngroupSelectedRows() const {
+	range sel = SelectionRange();
+	for (size_t i = 0; i < fRowGroups.size(); i++)
+		if (fRowGroups[i].bottom >= sel.top && fRowGroups[i].top <= sel.bottom) return true;
+	return false;
+}
+bool SheetView::CanGroupSelectedCols() const {
+	range sel = SelectionRange();
+	if (sel.right <= sel.left) return false;
+	for (size_t i = 0; i < fColGroups.size(); i++)
+		if (fColGroups[i].right >= sel.left && fColGroups[i].left <= sel.right) return false;
+	return true;
+}
+bool SheetView::CanUngroupSelectedCols() const {
+	range sel = SelectionRange();
+	for (size_t i = 0; i < fColGroups.size(); i++)
+		if (fColGroups[i].right >= sel.left && fColGroups[i].left <= sel.right) return true;
+	return false;
 }
 
 void SheetView::GroupSelectedColumns()
@@ -1472,8 +1502,10 @@ void SheetView::ShowColumnHeaderContextMenu(int clickedCol, BPoint screenAnchor)
 	menu.AddSeparatorItem();
 	menu.AddItem(hideCol); menu.AddItem(unhideCol);
 	menu.AddSeparatorItem();
-	BMenuItem* grpCol = new CtxIconItem(B_TRANSLATE("Raggruppa colonne"), NULL, kIconInsertCol);
-	BMenuItem* ugrpCol = new CtxIconItem(B_TRANSLATE("Separa colonne"), NULL, kIconDelete);
+	BMenuItem* grpCol = new CtxIconItem(B_TRANSLATE("Raggruppa colonne"), NULL, kIconGroup);
+	grpCol->SetEnabled(CanGroupSelectedCols());
+	BMenuItem* ugrpCol = new CtxIconItem(B_TRANSLATE("Separa colonne"), NULL, kIconUngroup);
+	ugrpCol->SetEnabled(CanUngroupSelectedCols());
 	menu.AddItem(grpCol); menu.AddItem(ugrpCol);
 	menu.AddSeparatorItem();
 	BMenuItem* frzFirstCol = new CtxIconItem(B_TRANSLATE("Blocca prima colonna"), NULL, kIconFreeze);
@@ -1517,8 +1549,10 @@ void SheetView::ShowRowHeaderContextMenu(int clickedRow, BPoint screenAnchor)
 	BMenuItem* hideRow = new CtxIconItem(B_TRANSLATE("Nascondi righe"), NULL, kIconDelete);
 	BMenuItem* unhideRow = new CtxIconItem(B_TRANSLATE("Mostra righe nascoste"), NULL, kIconInsertRow);
 	unhideRow->SetEnabled(anyHidden);
-	BMenuItem* grpRow = new CtxIconItem(B_TRANSLATE("Raggruppa righe"), NULL, kIconInsertRow);
-	BMenuItem* ugrpRow = new CtxIconItem(B_TRANSLATE("Separa righe"), NULL, kIconDelete);
+	BMenuItem* grpRow = new CtxIconItem(B_TRANSLATE("Raggruppa righe"), NULL, kIconGroup);
+	grpRow->SetEnabled(CanGroupSelectedRows());
+	BMenuItem* ugrpRow = new CtxIconItem(B_TRANSLATE("Separa righe"), NULL, kIconUngroup);
+	ugrpRow->SetEnabled(CanUngroupSelectedRows());
 	menu.AddItem(insAbove); menu.AddItem(insBelow); menu.AddItem(delRow);
 	menu.AddSeparatorItem();
 	menu.AddItem(hideRow); menu.AddItem(unhideRow);
@@ -1717,7 +1751,9 @@ void SheetView::SetDocument(CContainer* doc)
 	fSelectedImageIndex = -1;
 	fSelectedSlicerIndex = -1;
 	fUndoStack.clear();
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
+	fSavedUndoDepth = 0;
 	Invalidate();
 	NotifySelectionChanged();
 }
@@ -2487,6 +2523,7 @@ void SheetView::DeleteSelectedImage()
 		return;
 
 	fUndoStack.push_back(CaptureImageDeleteSnapshot(fSelectedImageIndex));
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 
 	BRect dirty = ImageFrame((*fImages)[fSelectedImageIndex]);
@@ -2571,6 +2608,7 @@ void SheetView::DeleteSelectedChart()
 		return;
 
 	fUndoStack.push_back(CaptureChartDeleteSnapshot(fSelectedChartIndex));
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 
 	BRect dirty = (*fCharts)[fSelectedChartIndex].frame;
@@ -2609,6 +2647,7 @@ void SheetView::DeleteSelectedSlicer()
 		return;
 
 	fUndoStack.push_back(CaptureSlicerDeleteSnapshot(fSelectedSlicerIndex));
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 
 	BRect dirty = (*fSlicers)[fSelectedSlicerIndex].frame;
@@ -2793,6 +2832,7 @@ void SheetView::SaveUndoState(range affected)
 	// Una nuova modifica rende irraggiungibile la storia dei "ripeti"
 	// precedenti (come in Excel/LibreOffice Calc: annullare, poi
 	// modificare qualcosa di diverso, invalida il "ripeti" rimasto).
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 
@@ -2807,6 +2847,7 @@ void SheetView::SaveValidationUndoState(range affected)
 		return;
 
 	fUndoStack.push_back(CaptureValidationSnapshot(affected));
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 
@@ -2816,6 +2857,7 @@ void SheetView::SaveCondFormatUndoState()
 		return;
 
 	fUndoStack.push_back(CaptureCondFormatSnapshot());
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 
@@ -2825,6 +2867,7 @@ void SheetView::SaveMergeUndoState()
 		return;
 
 	fUndoStack.push_back(CaptureMergeSnapshot());
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 
@@ -3193,6 +3236,7 @@ void SheetView::SaveImageUndoState(int imageIndex, float beforeOffsetX, float be
 	snap.imageHeight = beforeHeight;
 	fUndoStack.push_back(snap);
 	// Vedi il motivo nell'omonimo SaveUndoState(range) sopra.
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 
@@ -3207,6 +3251,7 @@ void SheetView::SaveChartUndoState(int chartIndex, BRect beforeFrame)
 	snap.chartIndex = chartIndex;
 	snap.chartFrameBefore = beforeFrame;
 	fUndoStack.push_back(snap);
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 
@@ -3224,6 +3269,7 @@ void SheetView::SaveChartEditUndoState(int chartIndex, const ChartObject& before
 	snap.editedChartIndex = chartIndex;
 	snap.chartBefore = before;
 	fUndoStack.push_back(snap);
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 
@@ -3237,6 +3283,7 @@ void SheetView::SaveSlicerUndoState(int slicerIndex, BRect beforeFrame)
 	snap.slicerIndex = slicerIndex;
 	snap.slicerFrameBefore = beforeFrame;
 	fUndoStack.push_back(snap);
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
 	fRedoStack.clear();
 }
 

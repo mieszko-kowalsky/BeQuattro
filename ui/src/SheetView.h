@@ -240,6 +240,8 @@ public:
 	void SaveGroupUndoState();
 	void SaveAutoFilterUndoState();
 	bool CanUndo() const { return !fUndoStack.empty(); }
+	void MarkUndoClean() { fSavedUndoDepth = (int)fUndoStack.size(); }
+	bool IsAtSavedState() const { return fSavedUndoDepth >= 0 && (int)fUndoStack.size() == fSavedUndoDepth; }
 	bool CanRedo() const { return !fRedoStack.empty(); }
 	void Undo();
 	void Redo();
@@ -608,6 +610,10 @@ public:
 	void ClearAutoFilter();
 	void GroupSelectedRows();
 	void UngroupSelectedRows();
+	bool CanGroupSelectedRows() const;
+	bool CanUngroupSelectedRows() const;
+	bool CanGroupSelectedCols() const;
+	bool CanUngroupSelectedCols() const;
 	void HideSelectedColumns();
 	void UnhideColumnsAroundSelection();
 	void HideSelectedRows();
@@ -1365,6 +1371,7 @@ private:
 	std::map<int, std::pair<int32, BString> > fFilterCondState;
 	BMessenger fAutoFilterWin;
 	int fAutoFilterWinCol;
+	int fSavedUndoDepth;
 	int fAutoFilterSortCol;
 	bool fAutoFilterSortAsc;
 	bool fHasPreSortSnap;

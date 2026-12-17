@@ -1958,9 +1958,13 @@ void MainWindow::MarkModified()
 	}
 }
 
+struct WbUndoCell { int sheet; cell c; bool hasForm; std::string form; Value val; };
+static std::vector<std::vector<WbUndoCell> > sWorkbookUndoStack;
+
 void MainWindow::DocumentChanged()
 {
-	MarkModified();
+	if (fSheetView && fSheetView->IsAtSavedState() && sWorkbookUndoStack.empty()) { if (fModified) { fModified = false; UpdateTitle(); } }
+	else MarkModified();
 	if (fSheetView) UpdateFontFields(fSheetView->Selection());
 	RefreshWatchWindow();
 }
@@ -1979,8 +1983,6 @@ bool MainWindow::ConfirmDiscardChanges()
 	return alert->Go() == 1;
 }
 
-struct WbUndoCell { int sheet; cell c; bool hasForm; std::string form; Value val; };
-static std::vector<std::vector<WbUndoCell> > sWorkbookUndoStack;
 
 void MainWindow::ResetWorkbook(const char* name)
 {
@@ -2543,6 +2545,12 @@ void MainWindow::MenusBeginning()
 		if (BMenuItem* mi = mb->FindItem(kMsgPaste)) mi->SetEnabled(hasClip);
 		if (BMenuItem* mi = mb->FindItem(kMsgShowPasteSpecial)) mi->SetEnabled(hasClip);
 		if (BMenuItem* mi = mb->FindItem(kMsgPasteCsvClipboard)) mi->SetEnabled(hasClip);
+		if (fSheetView) {
+			if (BMenuItem* mi = mb->FindItem(kMsgGroupRows)) mi->SetEnabled(fSheetView->CanGroupSelectedRows());
+			if (BMenuItem* mi = mb->FindItem(kMsgUngroupRows)) mi->SetEnabled(fSheetView->CanUngroupSelectedRows());
+			if (BMenuItem* mi = mb->FindItem(kMsgGroupCols)) mi->SetEnabled(fSheetView->CanGroupSelectedCols());
+			if (BMenuItem* mi = mb->FindItem(kMsgUngroupCols)) mi->SetEnabled(fSheetView->CanUngroupSelectedCols());
+		}
 	}
 	BWindow::MenusBeginning();
 }
@@ -3591,7 +3599,7 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 		BNodeInfo nodeInfo(&file);
 		if (nodeInfo.InitCheck() == B_OK)
 			nodeInfo.SetType("application/vnd.oasis.opendocument.spreadsheet");
-		fDocumentName = name; fFileDirRef = dir; fFileWasEncrypted = false; fModified = false;
+		fDocumentName = name; fFileDirRef = dir; fFileWasEncrypted = false; fModified = false; if (fSheetView) fSheetView->MarkUndoClean();
 		UpdateTitle(); StartOrUpdateAutoSaveRunner();
 		return;
 	}
@@ -3651,6 +3659,7 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 		fFileDirRef = dir;
 		fFileWasEncrypted = false;
 		fModified = false;
+		if (fSheetView) fSheetView->MarkUndoClean();
 		UpdateTitle();
 		StartOrUpdateAutoSaveRunner();
 		return;
@@ -3760,6 +3769,7 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 	fFileDirRef = dir;
 	fFileWasEncrypted = false;
 	fModified = false;
+	if (fSheetView) fSheetView->MarkUndoClean();
 	UpdateTitle();
 	StartOrUpdateAutoSaveRunner();
 }
