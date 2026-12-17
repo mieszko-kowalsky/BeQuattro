@@ -64,7 +64,9 @@ enum ChartType {
 	// distinto da eBarChart sopra, che e' in realta' il "Column" di
 	// Excel (barre verticali). Appeso in coda, mai in mezzo, stesso
 	// principio di eAreaChart sopra.
-	eHBarChart = 6
+	eHBarChart = 6,
+	eDoughnutChart = 7,
+	eRadarChart = 8
 };
 
 // Tipo di linea di tendenza per una serie (Fase 7): 0 e' il valore di
@@ -314,6 +316,9 @@ void ComputePieLayout(const std::vector<ChartSeries>& data,
 	std::vector<PieSlice>& out);
 
 void DrawPieChart(BView* view, BRect frame, const std::vector<ChartSeries>& data,
+	const BString& title = BString(), bool doughnut = false);
+struct MultiChartData;
+void DrawRadarChart(BView* view, BRect frame, const MultiChartData& data,
 	const BString& title = BString());
 
 // Grafico ad area (Fase 35): la stessa spezzata di DrawLineChart (vedi

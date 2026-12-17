@@ -1,3 +1,4 @@
+#include <ScrollView.h>
 /*
 	ChartWindow.cpp
 
@@ -202,6 +203,16 @@ static void DrawHBarChartTypeIcon(BView* view)
 // protected virtual. fIcon e' di proprieta' di questa classe (copiato
 // nel costruttore, cosi' il chiamante puo' cancellare il proprio BBitmap
 // subito dopo come fa ovunque altrove in questo file).
+static void DrawDoughnutChartTypeIcon(BView* view) {
+	view->SetHighColor(ui_color(B_PANEL_TEXT_COLOR)); view->FillEllipse(BPoint(8, 8), 6, 6);
+	view->SetHighColor(ui_color(B_PANEL_BACKGROUND_COLOR)); view->FillEllipse(BPoint(8, 8), 2.8f, 2.8f);
+}
+static void DrawRadarChartTypeIcon(BView* view) {
+	view->SetHighColor(ui_color(B_PANEL_TEXT_COLOR)); view->SetPenSize(1.2f);
+	BPoint p[5] = { BPoint(8,2), BPoint(14,6), BPoint(12,13), BPoint(4,13), BPoint(2,6) };
+	for (int i = 0; i < 5; i++) view->StrokeLine(p[i], p[(i+1)%5]);
+}
+
 class ChartTypeMenuItem : public BMenuItem {
 public:
 	ChartTypeMenuItem(const char* label, BMessage* message, const BBitmap* icon)
@@ -336,17 +347,18 @@ ChartWindow::ChartWindow(BMessenger target)
 	// testuale, come nella galleria grafici di Excel.
 	BPopUpMenu* typeMenu = new BPopUpMenu("typeMenu");
 	{
-		const char* labels[7] = {
+		const char* labels[9] = {
 			B_TRANSLATE("Barre"), B_TRANSLATE("Linee"), B_TRANSLATE("Torta"),
 			B_TRANSLATE("Area"), B_TRANSLATE("Dispersione (XY)"),
-			B_TRANSLATE("Combinato (barre+linee)"), B_TRANSLATE("Barre orizzontali")
+			B_TRANSLATE("Combinato (barre+linee)"), B_TRANSLATE("Barre orizzontali"),
+			B_TRANSLATE("Anello"), B_TRANSLATE("Radar")
 		};
-		void (*drawIcon[7])(BView*) = {
+		void (*drawIcon[9])(BView*) = {
 			DrawBarChartTypeIcon, DrawLineChartTypeIcon, DrawPieChartTypeIcon,
 			DrawAreaChartTypeIcon, DrawScatterChartTypeIcon, DrawComboChartTypeIcon,
-			DrawHBarChartTypeIcon
+			DrawHBarChartTypeIcon, DrawDoughnutChartTypeIcon, DrawRadarChartTypeIcon
 		};
-		for (int i = 0; i < 7; i++)
+		for (int i = 0; i < 9; i++)
 		{
 			BBitmap* icon = IconCatalog::RenderCustom(drawIcon[i]);
 			typeMenu->AddItem(new ChartTypeMenuItem(labels[i],
@@ -396,11 +408,14 @@ ChartWindow::ChartWindow(BMessenger target)
 	// resto della finestra.
 	fSeriesCheckboxRow = new BView("seriesCheckboxes", 0);
 	fSeriesCheckboxRow->SetLayout(new BGroupLayout(B_HORIZONTAL, 8));
+	BScrollView* seriesScroll = new BScrollView("seriesScroll", fSeriesCheckboxRow, 0, true, false);
+	seriesScroll->SetExplicitMinSize(BSize(380, 44));
+	seriesScroll->SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, 44));
 
 	BLayoutBuilder::Group<>(fSeriesCheckboxBox, B_VERTICAL, 4)
 		.SetInsets(8, fSeriesCheckboxBox->TopBorderOffset() + 6, 8, 6)
 		.Add(seriesHint)
-		.Add(fSeriesCheckboxRow);
+		.Add(seriesScroll);
 	// Nascosto finche' non arriva un grafico a serie multiple (vedi
 	// ClearSeriesCheckboxes/RebuildSeriesCheckboxes): un riquadro con
 	// titolo ma senza nemmeno una checkbox sarebbe fuorviante quanto la
@@ -442,7 +457,6 @@ ChartWindow::ChartWindow(BMessenger target)
 			.AddGlue()
 			.Add(fInsertButton)
 		.End();
-	RequestDraw();
 }
 
 BMenu* ChartWindow::TypeMenu() const
@@ -465,6 +479,8 @@ ChartType ChartWindow::SelectedType() const
 		case 4: return eScatterChart;
 		case 5: return eComboChart;
 		case 6: return eHBarChart;
+		case 7: return eDoughnutChart;
+		case 8: return eRadarChart;
 		default: return eBarChart;
 	}
 }
@@ -534,6 +550,8 @@ void ChartWindow::LoadForEdit(int chartIndex, const char* rangeText, const char*
 		case eScatterChart: index = 4; break;
 		case eComboChart: index = 5; break;
 		case eHBarChart: index = 6; break;
+		case eDoughnutChart: index = 7; break;
+		case eRadarChart: index = 8; break;
 		default: index = 0; break;
 	}
 	BMenuItem* item = fTypeField->Menu()->ItemAt(index);
@@ -672,7 +690,7 @@ void ChartWindow::RebuildSeriesCheckboxes(MultiChartData* data)
 	data->showValues.resize(data->seriesNames.size());
 	fSeriesColorOverrides.assign(data->seriesNames.size(), rgb_color{0, 0, 0, 0});
 	fSeriesOptions.assign(data->seriesNames.size(), ChartSeriesOptions());
-	for (size_t s = 0; s < data->seriesNames.size(); s++)
+	for (size_t s = 0; s < data->seriesNames.size() && s < 16; s++)
 	{
 		bool checked = true;
 		std::map<std::string, bool>::iterator it =
@@ -841,7 +859,7 @@ void ChartWindow::MessageReceived(BMessage* message)
 			// Riquadretto colore (Fase colori): mai per la torta, che
 			// mantiene sempre la sua tavolozza per fetta -- vedi il
 			// commento su ChartObject::seriesColors in Chart.h.
-			if (SelectedType() == ePieChart)
+			if (SelectedType() == ePieChart || SelectedType() == eDoughnutChart)
 			{
 				if (!fChartColorSwatch->IsHidden())
 					fChartColorSwatch->Hide();

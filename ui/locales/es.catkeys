@@ -1,4 +1,4 @@
-1	Spanish	x-vnd.BeQuattro-BeQuatro	2918371444
+1	Spanish	x-vnd.BeQuattro-BeQuatro	3905563579
 Password	PasswordWindow		Contraseña
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
@@ -267,6 +267,7 @@ Apri file di esempio	MainWindow		Abrir archivo de ejemplo
 Corsivo	MainWindow		Cursiva
 Numero	MainWindow		Número
 Sistema	PreferencesWindow		Sistema
+Radar	ChartWindow		Radar
 Finisce con	ConditionalFormatWindow		Termina con
 Valore iniziale:	FillSeriesWindow		Start value:
 Tutto	SheetView		All
@@ -383,6 +384,7 @@ Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		Porcentaje
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		Este documento no contiene macros de VBA.
+Anello	ChartWindow		Doughnut
 Pronto	MainWindow		Listo
 Rimuovi commento	SheetView		Quitar comentario
 Pagina	PageSetupWindow		Página

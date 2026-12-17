@@ -4338,6 +4338,21 @@ void MainWindow::ShowFindWindow()
 	fFindWindow->Activate();
 }
 
+static range ClampChartRangeToData(CContainer* doc, SheetView* view, range r) {
+	if (!doc) return r;
+	range db(0, 0, -1, -1); doc->GetBounds(db);
+	if (db.left >= 1 && db.top >= 1 && db.right >= db.left && db.bottom >= db.top) {
+		if (r.right > db.right) r.right = db.right;
+		if (r.left < db.left) r.left = db.left;
+		int lastR = r.top;
+		for (int c = r.left; c <= r.right; c++)
+			for (int row = std::min((int)db.bottom, (int)r.bottom); row >= r.top; row--)
+				if (view && view->FormattedCellText(cell(c, row)).Length() > 0) { lastR = std::max(lastR, row); break; }
+		if (r.bottom > lastR) r.bottom = lastR;
+	}
+	return r;
+}
+
 void MainWindow::ShowChartWindow()
 {
 	if (!fChartWindow)
@@ -4376,6 +4391,7 @@ void MainWindow::ShowChartWindow()
 	range sel = fSheetView->SelectionRange();
 	if (sel.left != sel.right || sel.top != sel.bottom)
 	{
+		sel = ClampChartRangeToData(fDoc, fSheetView, sel);
 		char rangeText[32];
 		FormatRangeRef(sel, rangeText, sizeof(rangeText));
 		if (fChartWindow->Lock())
@@ -7057,6 +7073,7 @@ void MainWindow::HandleChartRequest(const char* rangeText, ChartType type, bool 
 	// forma normale di un grafico a barre/linee) -- ENTRAMBE le
 	// colonne sono numeriche qui, non un'etichetta piu' un valore,
 	// vedi BuildScatterSeries/ScatterPoint in Chart.h.
+	r = ClampChartRangeToData(fDoc, fSheetView, r);
 	if (type == eScatterChart)
 	{
 		std::vector<ScatterPoint> points;
@@ -7095,7 +7112,7 @@ void MainWindow::HandleChartRequest(const char* rangeText, ChartType type, bool 
 	if (rowOriented)
 	{
 		std::vector<int16> valueRows;
-		for (int row = r.top + 1; row <= r.bottom; row++)
+		for (int row = r.top + 1; row <= r.bottom && valueRows.size() < 20; row++)
 			valueRows.push_back((int16)row);
 
 		MultiChartData multi;
@@ -7200,10 +7217,11 @@ void MainWindow::HandleChartInsert(const char* rangeText, const char* destText,
 	// commento in HandleChartRequest) -- calcolate qui, PRIMA della
 	// validazione sotto, cosi' sia la validazione sia l'eventuale
 	// ChartObject usano esattamente lo stesso elenco.
+	dataRange = ClampChartRangeToData(fDoc, fSheetView, dataRange);
 	std::vector<int16> valueRows;
 	if (rowOriented)
 	{
-		for (int row = dataRange.top + 1; row <= dataRange.bottom; row++)
+		for (int row = dataRange.top + 1; row <= dataRange.bottom && valueRows.size() < 20; row++)
 			valueRows.push_back((int16)row);
 	}
 
@@ -7298,7 +7316,7 @@ void MainWindow::HandleChartUpdate(int chartIndex, const char* rangeText, ChartT
 	std::vector<int16> valueRows;
 	if (rowOriented)
 	{
-		for (int row = dataRange.top + 1; row <= dataRange.bottom; row++)
+		for (int row = dataRange.top + 1; row <= dataRange.bottom && valueRows.size() < 20; row++)
 			valueRows.push_back((int16)row);
 	}
 
@@ -8474,6 +8492,8 @@ std::vector<BBitmap*> MainWindow::GeneratePrintPreviewPages(const AscdPrintSetti
 							DrawComboChart(v, f, multi, obj.title);
 						else if (obj.type == eHBarChart)
 							DrawGroupedHBarChart(v, f, multi, obj.title);
+						else if (obj.type == eRadarChart)
+							DrawRadarChart(v, f, multi, obj.title);
 						else
 							DrawGroupedBarChart(v, f, multi, obj.title);
 					});
@@ -8482,7 +8502,7 @@ std::vector<BBitmap*> MainWindow::GeneratePrintPreviewPages(const AscdPrintSetti
 			}
 
 			int columnCount = obj.dataRange.right - obj.dataRange.left + 1;
-			if (columnCount > 2 && obj.type != ePieChart)
+			if (columnCount > 2 && obj.type != ePieChart && obj.type != eDoughnutChart)
 			{
 				MultiChartData multi;
 				if (BuildMultiChartSeries(doc, obj.dataRange, multi))
@@ -9717,6 +9737,7 @@ void MainWindow::MessageReceived(BMessage* message)
 									else if (obj.type == eAreaChart) DrawMultiAreaChart(v, f, multi, obj.title);
 									else if (obj.type == eComboChart) DrawComboChart(v, f, multi, obj.title);
 									else if (obj.type == eHBarChart) DrawGroupedHBarChart(v, f, multi, obj.title);
+									else if (obj.type == eRadarChart) DrawRadarChart(v, f, multi, obj.title);
 									else DrawGroupedBarChart(v, f, multi, obj.title);
 								});
 							}
@@ -11677,6 +11698,17 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case 'chpk':
+		{
+			BString rStr; range r;
+			if (message->FindString("range", &rStr) == B_OK && fDoc && ParseRangeRef(rStr.String(), r)) {
+				r = ClampChartRangeToData(fDoc, fSheetView, r);
+				char cl[64]; FormatRangeRef(r, cl, sizeof(cl));
+				BMessage fwd(kMsgRangePicked); fwd.AddString("range", cl);
+				if (fChartWindow) BMessenger(fChartWindow).SendMessage(&fwd);
+			}
+			break;
+		}
 		case kMsgChartRangePickRequest:
 		{
 			// ChartWindow non tocca mai SheetView direttamente (vedi il
@@ -11689,7 +11721,7 @@ void MainWindow::MessageReceived(BMessage* message)
 			BMessenger replyTo;
 			message->FindMessenger("replyTo", &replyTo);
 			if (start && replyTo.IsValid())
-				fSheetView->StartRangePicker(replyTo, kMsgRangePicked);
+				fSheetView->StartRangePicker(BMessenger(this), 'chpk');
 			else
 				fSheetView->CancelRangePicker();
 			break;

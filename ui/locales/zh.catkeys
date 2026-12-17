@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2918371444
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	3905563579
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -267,6 +267,7 @@ Apri file di esempio	MainWindow		打开示例文件
 Corsivo	MainWindow		斜体
 Numero	MainWindow		数字
 Sistema	PreferencesWindow		系统
+Radar	ChartWindow		Radar
 Finisce con	ConditionalFormatWindow		结尾为
 Valore iniziale:	FillSeriesWindow		Start value:
 Tutto	SheetView		All
@@ -383,6 +384,7 @@ Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		百分比
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		此文档不包含 VBA 宏。
+Anello	ChartWindow		Doughnut
 Pronto	MainWindow		就绪
 Rimuovi commento	SheetView		删除批注
 Pagina	PageSetupWindow		页

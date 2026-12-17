@@ -124,7 +124,7 @@ void ChartView::Draw(BRect updateRect)
 		return;
 	}
 
-	if (fType == ePieChart)
+	if (fType == ePieChart || fType == eDoughnutChart)
 	{
 		// La torta non supporta piu' serie (vedi il commento su
 		// MultiChartData in Chart.h): si disegna con la sola prima
@@ -144,7 +144,7 @@ void ChartView::Draw(BRect updateRect)
 			}
 		}
 		DrawChartAntialiased(this, Bounds(), [&](BView* v, BRect f) {
-			DrawPieChart(v, f, single, fTitle);
+			DrawPieChart(v, f, single, fTitle, fType == eDoughnutChart);
 		});
 		return;
 	}
@@ -158,6 +158,8 @@ void ChartView::Draw(BRect updateRect)
 			DrawComboChart(v, f, fMultiData, fTitle);
 		else if (fType == eHBarChart)
 			DrawGroupedHBarChart(v, f, fMultiData, fTitle);
+		else if (fType == eRadarChart)
+			DrawRadarChart(v, f, fMultiData, fTitle);
 		else
 			DrawGroupedBarChart(v, f, fMultiData, fTitle);
 	});

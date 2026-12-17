@@ -4986,7 +4986,7 @@ void SheetView::Draw(BRect updateRect)
 			int seriesCount = obj.rowOriented ? (int)obj.valueRows.size()
 				: (!obj.valueColumns.empty()
 					? (int)obj.valueColumns.size() : (obj.dataRange.right - obj.dataRange.left));
-			if (seriesCount > 0 && obj.type != ePieChart
+			if (seriesCount > 0 && obj.type != ePieChart && obj.type != eDoughnutChart
 				&& (obj.rowOriented || seriesCount > 1))
 			{
 				MultiChartData multi;
@@ -5006,6 +5006,8 @@ void SheetView::Draw(BRect updateRect)
 							DrawComboChart(v, f, multi, obj.title);
 						else if (obj.type == eHBarChart)
 							DrawGroupedHBarChart(v, f, multi, obj.title);
+						else if (obj.type == eRadarChart)
+							DrawRadarChart(v, f, multi, obj.title);
 						else
 							DrawGroupedBarChart(v, f, multi, obj.title);
 					});

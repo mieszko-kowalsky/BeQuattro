@@ -630,11 +630,12 @@ void DrawBarChart(BView* view, BRect frame, const std::vector<ChartSeries>& data
 	// slotWidth qui e' la stessa identica formula di ComputeBarLayout
 	// (non esposta al chiamante), riusata solo per il centraggio.
 	float slotWidth = plotArea.Width() / data.size();
-	for (size_t i = 0; i < bars.size() && i < data.size(); i++)
+	int labelStep = std::max(1, (int)ceilf(38.0f / std::max(1.0f, slotWidth)));
+	for (size_t i = 0; i < bars.size() && i < data.size(); i += labelStep)
 	{
 		float centerX = bars[i].bar.left + bars[i].bar.Width() / 2;
 		DrawWrappedLabel(view, data[i].label.String(), BPoint(centerX, categoryLabelY),
-			slotWidth - 2, kCategoryLabelMaxLines, true);
+			std::max(34.0f, slotWidth * labelStep - 2), kCategoryLabelMaxLines, true);
 	}
 }
 
@@ -763,11 +764,12 @@ void DrawLineChart(BView* view, BRect frame, const std::vector<ChartSeries>& dat
 	// righe se serve (vedi DrawWrappedLabel), invece di un unico
 	// DrawString a sinistra che sconfinava fuori dallo slot.
 	float slotWidth = plotArea.Width() / data.size();
-	for (size_t i = 0; i < points.size() && i < data.size(); i++)
+	int labelStep = std::max(1, (int)ceilf(38.0f / std::max(1.0f, slotWidth)));
+	for (size_t i = 0; i < points.size() && i < data.size(); i += labelStep)
 	{
 		float centerX = plotArea.left + i * slotWidth + slotWidth / 2;
 		DrawWrappedLabel(view, data[i].label.String(), BPoint(centerX, categoryLabelY),
-			slotWidth - 2, kCategoryLabelMaxLines, true);
+			std::max(34.0f, slotWidth * labelStep - 2), kCategoryLabelMaxLines, true);
 	}
 }
 
@@ -873,11 +875,12 @@ void DrawAreaChart(BView* view, BRect frame, const std::vector<ChartSeries>& dat
 	view->StrokeLine(BPoint(plotArea.left, zeroY), BPoint(plotArea.right, zeroY));
 
 	float slotWidth = plotArea.Width() / data.size();
-	for (size_t i = 0; i < points.size() && i < data.size(); i++)
+	int labelStep = std::max(1, (int)ceilf(38.0f / std::max(1.0f, slotWidth)));
+	for (size_t i = 0; i < points.size() && i < data.size(); i += labelStep)
 	{
 		float centerX = plotArea.left + i * slotWidth + slotWidth / 2;
 		DrawWrappedLabel(view, data[i].label.String(), BPoint(centerX, categoryLabelY),
-			slotWidth - 2, kCategoryLabelMaxLines, true);
+			std::max(34.0f, slotWidth * labelStep - 2), kCategoryLabelMaxLines, true);
 	}
 }
 
@@ -1237,7 +1240,7 @@ void ComputePieLayout(const std::vector<ChartSeries>& data, std::vector<PieSlice
 }
 
 void DrawPieChart(BView* view, BRect frame, const std::vector<ChartSeries>& data,
-	const BString& title)
+	const BString& title, bool doughnut)
 {
 	view->SetHighColor(255, 255, 255);
 	view->FillRect(frame);
@@ -1284,6 +1287,13 @@ void DrawPieChart(BView* view, BRect frame, const std::vector<ChartSeries>& data
 		view->FillArc(center, radius, radius, slices[i].startAngle, slices[i].sweepAngle);
 	}
 
+	if (doughnut && radius > 12.0f) {
+		float holeR = radius * 0.52f;
+		view->SetHighColor(255, 255, 255);
+		view->FillEllipse(center, holeR, holeR);
+		view->SetHighColor(0, 0, 0);
+		StrokePieOutline(view, center, holeR);
+	}
 	view->SetHighColor(0, 0, 0);
 	StrokePieOutline(view, center, radius);
 	DrawChartFrame(view, frame);
@@ -2481,6 +2491,83 @@ void DrawComboChart(BView* view, BRect frame, const MultiChartData& data, const 
 	DrawMultiSeriesFooter(view, frame, plotArea, data, minValue, maxValue, categoryLabelY);
 }
 
+void DrawRadarChart(BView* view, BRect frame, const MultiChartData& data, const BString& title)
+{
+	view->SetHighColor(255, 255, 255);
+	view->FillRect(frame);
+	DrawChartTitle(view, frame, title);
+	size_t catCount = data.categories.size();
+	if (catCount < 3 || data.seriesNames.empty()) {
+		view->SetHighColor(120, 120, 120);
+		view->DrawString(B_TRANSLATE("Nessun dato da mostrare."), frame.LeftTop() + BPoint(10, 20));
+		return;
+	}
+	bool hasLegend = data.seriesNames.size() > 1;
+	float legendW = hasLegend ? 110.0f : 0.0f;
+	BRect area = frame; area.InsetBy(14, 14);
+	if (!title.IsEmpty()) area.top += 18;
+	area.right -= legendW;
+	float radius = std::max(24.0f, std::min(area.Width(), area.Height()) * 0.5f - 22.0f);
+	BPoint center(area.left + area.Width() * 0.5f, area.top + area.Height() * 0.5f);
+
+	double maxVal = 0.0;
+	for (size_t s = 0; s < data.values.size(); s++)
+		for (size_t c = 0; c < data.values[s].size(); c++)
+			if (data.values[s][c] > maxVal) maxVal = data.values[s][c];
+	if (maxVal <= 0.0) maxVal = 1.0;
+
+	const int kRings = 4;
+	view->SetHighColor(220, 224, 230);
+	for (int r = 1; r <= kRings; r++) {
+		float rr = radius * r / kRings;
+		for (size_t c = 0; c < catCount; c++) {
+			float a0 = -M_PI * 0.5f + (float)c * 2.0f * M_PI / catCount;
+			float a1 = -M_PI * 0.5f + (float)((c + 1) % catCount) * 2.0f * M_PI / catCount;
+			view->StrokeLine(BPoint(center.x + rr * cosf(a0), center.y + rr * sinf(a0)),
+				BPoint(center.x + rr * cosf(a1), center.y + rr * sinf(a1)));
+		}
+	}
+	for (size_t c = 0; c < catCount; c++) {
+		float ang = -M_PI * 0.5f + (float)c * 2.0f * M_PI / catCount;
+		BPoint tip(center.x + radius * cosf(ang), center.y + radius * sinf(ang));
+		view->SetHighColor(205, 210, 218);
+		view->StrokeLine(center, tip);
+		view->SetHighColor(50, 55, 65);
+		BString lbl = data.categories[c];
+		float lw = view->StringWidth(lbl.String());
+		float lx = center.x + (radius + 8.0f) * cosf(ang) - lw * 0.5f;
+		float ly = center.y + (radius + 10.0f) * sinf(ang) + 4.0f;
+		view->DrawString(lbl.String(), BPoint(lx, ly));
+	}
+	for (size_t s = 0; s < data.values.size(); s++) {
+		std::vector<BPoint> poly(catCount);
+		for (size_t c = 0; c < catCount; c++) {
+			double v = std::max(0.0, data.values[s][c]);
+			float rr = radius * (float)(v / maxVal);
+			float ang = -M_PI * 0.5f + (float)c * 2.0f * M_PI / catCount;
+			poly[c].Set(center.x + rr * cosf(ang), center.y + rr * sinf(ang));
+		}
+		rgb_color col = SeriesColor(data.seriesColors, s);
+		view->SetDrawingMode(B_OP_ALPHA); view->SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
+		view->SetHighColor(col.red, col.green, col.blue, 60);
+		view->FillPolygon(&poly[0], (int32)catCount);
+		view->SetDrawingMode(B_OP_COPY);
+		view->SetHighColor(col); view->SetPenSize(1.6f);
+		for (size_t c = 0; c < catCount; c++) view->StrokeLine(poly[c], poly[(c + 1) % catCount]);
+		view->SetPenSize(1.0f);
+		for (size_t c = 0; c < catCount; c++) view->FillEllipse(poly[c], 2.5f, 2.5f);
+	}
+	if (hasLegend) {
+		float lx = area.right + 12.0f, ly = area.top + 8.0f;
+		for (size_t s = 0; s < data.seriesNames.size(); s++) {
+			DrawLegendSwatch(view, BRect(lx, ly - 8, lx + 10, ly + 2), SeriesColor(data.seriesColors, s));
+			float used = DrawWrappedLabel(view, data.seriesNames[s].String(), BPoint(lx + 16, ly), legendW - 22.0f, 2, false);
+			ly += std::max(16.0f, used + 4.0f);
+		}
+	}
+	DrawChartFrame(view, frame);
+}
+
 void DrawChart(BView* view, BRect frame, const std::vector<ChartSeries>& data,
 	ChartType type, const BString& title, const std::vector<rgb_color>& seriesColors)
 {
@@ -2493,8 +2580,17 @@ void DrawChart(BView* view, BRect frame, const std::vector<ChartSeries>& data,
 			DrawLineChart(view, frame, data, title, seriesColors);
 			return;
 		case ePieChart:
-			DrawPieChart(view, frame, data, title);
+			DrawPieChart(view, frame, data, title, false);
 			return;
+		case eDoughnutChart:
+			DrawPieChart(view, frame, data, title, true);
+			return;
+		case eRadarChart: {
+			MultiChartData md; md.seriesNames.push_back(""); md.values.resize(1); md.seriesColors = seriesColors;
+			for (size_t i = 0; i < data.size(); i++) { md.categories.push_back(data[i].label); md.values[0].push_back(data[i].value); }
+			DrawRadarChart(view, frame, md, title);
+			return;
+		}
 		case eHBarChart:
 			DrawHBarChart(view, frame, data, title, seriesColors);
 			return;

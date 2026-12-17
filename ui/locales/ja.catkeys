@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2918371444
+1	Japanese	x-vnd.BeQuattro-BeQuatro	3905563579
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -267,6 +267,7 @@ Apri file di esempio	MainWindow		サンプルファイルを開く
 Corsivo	MainWindow		斜体
 Numero	MainWindow		数値
 Sistema	PreferencesWindow		システム
+Radar	ChartWindow		Radar
 Finisce con	ConditionalFormatWindow		次の文字列で終わる
 Valore iniziale:	FillSeriesWindow		Start value:
 Tutto	SheetView		All
@@ -383,6 +384,7 @@ Formattazione	SheetView		Formatting
 Percentuale	ConditionalFormatWindow		パーセンテージ
 Testo	FunctionWizardWindow		Text
 Questo documento non contiene macro VBA.	MainWindow		このドキュメントにはVBAマクロがありません。
+Anello	ChartWindow		Doughnut
 Pronto	MainWindow		準備完了
 Rimuovi commento	SheetView		コメントの削除
 Pagina	PageSetupWindow		ページ
