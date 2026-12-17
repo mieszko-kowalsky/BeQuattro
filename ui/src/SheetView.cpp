@@ -445,6 +445,7 @@ SheetView::SheetView(CContainer* doc)
 	fShowPageBreaks(false),
 	fPageBreakW(0),
 	fPageBreakH(0),
+	fDragPageBreakAxis(0),
 	fShowPrecedents(false),
 	fShowDependents(false),
 	fDoc(doc),
@@ -703,6 +704,24 @@ void SheetView::SetColumnWidths(const std::vector<std::pair<int, float> >& width
 	UpdateCanvasSize();
 	Invalidate();
 	if (fColHeaderView) fColHeaderView->Invalidate();
+}
+
+void SheetView::SetPageBreaks(bool show, float pageW, float pageH)
+{
+	fShowPageBreaks = show;
+	if (show && pageW > 20.0f && !fColOffsets.empty()) {
+		int c = ColumnAtX(pageW);
+		float l = fColOffsets[c - 1], r = fColOffsets[c];
+		pageW = (fabs(pageW - l) < fabs(pageW - r) && l >= 40.0f) ? l : r;
+	}
+	if (show && pageH > 20.0f && !fRowOffsets.empty()) {
+		int row = RowAtY(pageH);
+		float t = fRowOffsets[row - 1], b = fRowOffsets[row];
+		pageH = (fabs(pageH - t) < fabs(pageH - b) && t >= 24.0f) ? t : b;
+	}
+	fPageBreakW = pageW;
+	fPageBreakH = pageH;
+	Invalidate();
 }
 
 void SheetView::SetShowGrid(bool show)
@@ -4726,12 +4745,15 @@ void SheetView::Draw(BRect updateRect)
 	{
 		float x0 = (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
 		float y0 = (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
-		SetHighColor(35, 115, 215);
-		SetPenSize(1.5f);
-		for (float px = x0 + fPageBreakW; px < Bounds().right; px += fPageBreakW)
-			StrokeLine(BPoint(px, Bounds().top), BPoint(px, Bounds().bottom), B_MIXED_COLORS);
-		for (float py = y0 + fPageBreakH; py < Bounds().bottom; py += fPageBreakH)
-			StrokeLine(BPoint(Bounds().left, py), BPoint(Bounds().right, py), B_MIXED_COLORS);
+		SetHighColor(30, 110, 220);
+		SetLowColor(255, 255, 255);
+		SetPenSize(2.0f);
+		for (float px = x0 + fPageBreakW; px <= updateRect.right + 2.0f; px += fPageBreakW)
+			if (px >= updateRect.left - 2.0f)
+				StrokeLine(BPoint(px, updateRect.top), BPoint(px, updateRect.bottom), B_MIXED_COLORS);
+		for (float py = y0 + fPageBreakH; py <= updateRect.bottom + 2.0f; py += fPageBreakH)
+			if (py >= updateRect.top - 2.0f)
+				StrokeLine(BPoint(updateRect.left, py), BPoint(updateRect.right, py), B_MIXED_COLORS);
 		SetPenSize(1.0f);
 	}
 	FillRect(FillHandleRect());
@@ -5654,6 +5676,16 @@ void SheetView::MouseDown(BPoint where)
 		}
 	}
 
+	if (fShowPageBreaks && fPageBreakW > 20.0f && fPageBreakH > 20.0f) {
+		float x0 = (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
+		float y0 = (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
+		if (fabs(where.x - (x0 + fPageBreakW)) <= 5.0f) {
+			fDragPageBreakAxis = 1; SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS); return;
+		}
+		if (fabs(where.y - (y0 + fPageBreakH)) <= 5.0f) {
+			fDragPageBreakAxis = 2; SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS); return;
+		}
+	}
 	// Riempimento automatico (Fase 29): la maniglia in basso a destra
 	// della selezione e' un bersaglio piccolo e specifico, quindi va
 	// controllata PRIMA della selezione normale sotto -- stessa
@@ -5910,6 +5942,15 @@ void SheetView::MouseUp(BPoint where)
 		}
 		Invalidate(); if (fRowHeaderView) fRowHeaderView->Invalidate();
 	}
+	if (fDragPageBreakAxis != 0) {
+		int axis = fDragPageBreakAxis; fDragPageBreakAxis = 0;
+		if (Window()) {
+			BMessage m('pbsc');
+			double pct = (axis == 1) ? (539.0 / std::max(40.0f, fPageBreakW) * 100.0) : (786.0 / std::max(24.0f, fPageBreakH) * 100.0);
+			m.AddDouble("scalePercent", std::max(10.0, std::min(400.0, round(pct))));
+			Window()->PostMessage(&m);
+		}
+	}
 	fDraggingColHeader = false;
 	fDraggingRowHeader = false;
 	fMousePointDragging = false;
@@ -6152,6 +6193,22 @@ void SheetView::MouseUp(BPoint where)
 
 void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessage)
 {
+	if (fDragPageBreakAxis == 1) {
+		float x0 = (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
+		int col = ColumnAtX(std::max(40.0f, where.x - x0));
+		float leftO = fColOffsets[col - 1], rightO = fColOffsets[col];
+		float snapped = (fabs((where.x - x0) - leftO) < fabs((where.x - x0) - rightO) && col > 1) ? leftO : rightO;
+		if (snapped >= 40.0f && fabs(snapped - fPageBreakW) > 0.5f) { fPageBreakW = snapped; Invalidate(); }
+		return;
+	}
+	if (fDragPageBreakAxis == 2) {
+		float y0 = (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight);
+		int row = RowAtY(std::max(24.0f, where.y - y0));
+		float topO = fRowOffsets[row - 1], botO = fRowOffsets[row];
+		float snapped = (fabs((where.y - y0) - topO) < fabs((where.y - y0) - botO) && row > 1) ? topO : botO;
+		if (snapped >= 24.0f && fabs(snapped - fPageBreakH) > 0.5f) { fPageBreakH = snapped; Invalidate(); }
+		return;
+	}
 	if (fReorderingCol > 0) {
 		float x = where.x - (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth);
 		int tc = ColumnAtX(x);
@@ -6404,6 +6461,10 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 		else if (where.x >= bounds.left && where.x < bounds.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth)
 			&& where.y >= bounds.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight)
 			&& RowBoundaryAt(where.y - (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight)) > 0)
+			hoverCursor = 2;
+		else if (fShowPageBreaks && fPageBreakW > 20.0f && fabs(where.x - ((fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fPageBreakW)) <= 5.0f)
+			hoverCursor = 1;
+		else if (fShowPageBreaks && fPageBreakH > 20.0f && fabs(where.y - ((fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + fPageBreakH)) <= 5.0f)
 			hoverCursor = 2;
 		else if (SelectionBorderContains(where))
 			hoverCursor = 3;

@@ -9817,13 +9817,25 @@ void MainWindow::MessageReceived(BMessage* message)
 			else fSheetView->CancelRangePicker();
 			break;
 		}
+		case 'pbsc':
+		{
+			double pct = 100.0;
+			if (message->FindDouble("scalePercent", &pct) == B_OK && fActiveSheetIndex >= 0 && fActiveSheetIndex < (int)fSheets.size()) {
+				AscdPrintSettings st; GetActivePrintSettings(&st);
+				st.scaleMode = 1; st.scalePercent = pct;
+				HandlePageSetupRequest(st);
+			}
+			break;
+		}
 		case kMsgTogglePageBreaks:
 		{
 			if (!fSheetView) break;
 			bool next = !fSheetView->ShowPageBreaks();
 			if (next) {
 				PrintJobLayout lay = ComputePrintJobLayoutForActiveSheet(595.0f, 842.0f, 72, 72);
-				fSheetView->SetPageBreaks(true, lay.pageWidth > 20 ? lay.pageWidth : 520.0f, lay.pageHeight > 20 ? lay.pageHeight : 760.0f);
+				float pw = (lay.pageWidth > 20 && lay.pageWidth < 800.0f) ? lay.pageWidth : 539.0f;
+				float ph = (lay.pageHeight > 20 && lay.pageHeight < 1000.0f) ? lay.pageHeight : 786.0f;
+				fSheetView->SetPageBreaks(true, pw, ph);
 			} else {
 				fSheetView->SetPageBreaks(false);
 			}
