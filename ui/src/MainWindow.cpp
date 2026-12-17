@@ -3579,6 +3579,8 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 	{
 		fSheets[fActiveSheetIndex].charts = fCharts;
 		fSheets[fActiveSheetIndex].colWidths = fSheetView->CustomColumnWidths();
+		fSheets[fActiveSheetIndex].rowHeights = fSheetView->CustomRowHeights();
+		fSheets[fActiveSheetIndex].hiddenRows = fSheetView->HiddenRows();
 		status_t err = SaveODSBook(fSheets, &file);
 		if (err != B_OK) {
 			(new BAlert(B_TRANSLATE("Errore"), B_TRANSLATE("Scrittura del file fallita."), B_TRANSLATE("OK")))->Go();

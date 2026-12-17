@@ -1,4 +1,4 @@
-# BeQuattro (v0.9.5 — Haiku Native Spreadsheet, Fork of Atomo123)
+# BeQuattro (v0.9.6 — Haiku Native Spreadsheet, Fork of Atomo123)
 
 # Atomo123
 
