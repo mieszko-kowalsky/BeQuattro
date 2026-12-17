@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	3999141382
+1	Korean	x-vnd.BeQuattro-BeQuatro	3527938457
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -311,10 +311,8 @@ Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
-Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		데이터 범위(범주 열 하나 이상, 그다음 값 열):
 Offrimi un caffe' ☕	AboutWindow		커피 한 잔 사주기 ☕
 Trova	MainWindow		찾기
-Misure	PivotWindow		측정값
 Cosa incollare:	PasteSpecialWindow		붙여넣을 항목:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -358,6 +356,7 @@ Colonne:	PageSetupWindow		반복할 열:
 Versione	AboutWindow		버전
 Traduzione del file in corso...	MainWindow		파일을 변환하는 중...
 Sostituisci tutto	MainWindow		모두 바꾸기
+Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		아이콘 집합(3단계)
 Salva	MacroEditorWindow		Save
@@ -428,6 +427,7 @@ Annulla	SubtotalsWindow		취소
 Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		취소
+Tabella pivot 	MainWindow		Pivot Table 
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		피벗
@@ -607,8 +607,8 @@ Sopra/sotto la media	ConditionalFormatWindow		평균 초과/미만
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		시트 이름 바꾸기…
-Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		시트 이름 바꾸기
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Opzioni serie	ChartSeriesOptionsWindow		계열 옵션
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Raggruppa righe	SheetView		Group Rows
@@ -662,10 +662,12 @@ Colore sfondo…	MainWindow		채우기 색…
 Spesso	BorderWindow		굵은 선
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
+Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		표 안의 셀을 선택하세요.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s을(를) %.6g(결과: %.6g)로 만드는 %s의 값을 찾았습니다.
 Area	ChartWindow		영역형
 Vivace	ChartWindow		Vivid
+Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		다음 값보다 크거나 같음
 Convalida dati	SheetView		데이터 유효성 검사
 Media	MainWindow		평균
@@ -713,6 +715,7 @@ Non contiene testo	ConditionalFormatWindow		텍스트 포함 안 함
 Allinea a sinistra	MainWindow		왼쪽 맞춤
 Centra verticalmente	MainWindow		세로 가운데 맞춤
 Nascondi colonne	SheetView		Hide Columns
+(ultima colonna)	PivotWindow		(last column)
 Rinomina	RenameSheetWindow		이름 바꾸기
 Massimo	PreferencesWindow		최대값
 Somma	Pivot		합계
@@ -735,8 +738,8 @@ Commento cella	MainWindow		셀 메모
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
 Dividi	DataToolsWindows		Split
-Massimo	PivotWindow		최대
 Nome del foglio:	RenameSheetWindow		시트 이름:
+Massimo	PivotWindow		최대
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		글꼴 색
 Riapri i file recenti all'avvio	PreferencesWindow		시작 시 최근 파일 다시 열기

@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	3999141382
+1	Japanese	x-vnd.BeQuattro-BeQuatro	3527938457
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -311,10 +311,8 @@ Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
-Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		データ範囲 (1 つ以上の分類列、その後に値の列):
 Offrimi un caffe' ☕	AboutWindow		コーヒーをおごる ☕
 Trova	MainWindow		検索
-Misure	PivotWindow		メジャー
 Cosa incollare:	PasteSpecialWindow		貼り付ける内容:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -358,6 +356,7 @@ Colonne:	PageSetupWindow		タイトル列:
 Versione	AboutWindow		バージョン
 Traduzione del file in corso...	MainWindow		ファイルを変換しています...
 Sostituisci tutto	MainWindow		すべて置換
+Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		アイコンセット (3 段階)
 Salva	MacroEditorWindow		Save
@@ -428,6 +427,7 @@ Annulla	SubtotalsWindow		キャンセル
 Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		キャンセル
+Tabella pivot 	MainWindow		Pivot Table 
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		ピボット
@@ -607,8 +607,8 @@ Sopra/sotto la media	ConditionalFormatWindow		平均より上/下
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		シート名の変更…
-Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		シート名の変更
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Opzioni serie	ChartSeriesOptionsWindow		系列のオプション
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Raggruppa righe	SheetView		Group Rows
@@ -662,10 +662,12 @@ Colore sfondo…	MainWindow		塗りつぶしの色…
 Spesso	BorderWindow		太線
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
+Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		テーブル内のセルを選択してください。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s を %.6g にする %s の値が見つかりました (結果: %.6g)。
 Area	ChartWindow		面
 Vivace	ChartWindow		Vivid
+Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		次の値以上
 Convalida dati	SheetView		データの入力規則
 Media	MainWindow		平均
@@ -713,6 +715,7 @@ Non contiene testo	ConditionalFormatWindow		文字列を含まない
 Allinea a sinistra	MainWindow		左揃え
 Centra verticalmente	MainWindow		上下中央揃え
 Nascondi colonne	SheetView		Hide Columns
+(ultima colonna)	PivotWindow		(last column)
 Rinomina	RenameSheetWindow		名前の変更
 Massimo	PreferencesWindow		最大値
 Somma	Pivot		合計
@@ -735,8 +738,8 @@ Commento cella	MainWindow		セルのコメント
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
 Dividi	DataToolsWindows		Split
-Massimo	PivotWindow		最大
 Nome del foglio:	RenameSheetWindow		シート名:
+Massimo	PivotWindow		最大
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		フォントの色
 Riapri i file recenti all'avvio	PreferencesWindow		起動時に最近使ったファイルを再度開く

@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuattro-BeQuatro	3999141382
+1	French	x-vnd.BeQuattro-BeQuatro	3527938457
 Password	PasswordWindow		Mot de passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
@@ -311,10 +311,8 @@ Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
-Intervallo dati (una o piu' colonne di categoria, poi il valore):	PivotWindow		Plage de données (une ou plusieurs colonnes de catégorie, puis la valeur) :
 Offrimi un caffe' ☕	AboutWindow		Offrez-moi un café ☕
 Trova	MainWindow		Rechercher
-Misure	PivotWindow		Mesures
 Cosa incollare:	PasteSpecialWindow		Que coller :
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -358,6 +356,7 @@ Colonne:	PageSetupWindow		Colonnes :
 Versione	AboutWindow		Version
 Traduzione del file in corso...	MainWindow		Conversion du fichier...
 Sostituisci tutto	MainWindow		Remplacer tout
+Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		Jeu d'icônes (3 niveaux)
 Salva	MacroEditorWindow		Save
@@ -428,6 +427,7 @@ Annulla	SubtotalsWindow		Annuler
 Solo intervallo selezionato	CsvExportWindow		Selected range only
 Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		Annuler
+Tabella pivot 	MainWindow		Pivot Table 
 Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		image.png
 Pivot	MainWindow		Tableau croisé
@@ -607,8 +607,8 @@ Sopra/sotto la media	ConditionalFormatWindow		Au-dessus/en dessous de la moyenne
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
 Esporta HTML	MainWindow		Export HTML
 Rinomina foglio…	SheetTabView		Renommer la feuille…
-Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		Renommer la feuille
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Opzioni serie	ChartSeriesOptionsWindow		Options de série
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Raggruppa righe	SheetView		Group Rows
@@ -662,10 +662,12 @@ Colore sfondo…	MainWindow		Couleur d'arrière-plan…
 Spesso	BorderWindow		Épais
 Opzioni	CsvImportWindow		Import Options
 Infine per:	MultiSortWindow		Finally by:
+Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Sélectionnez une cellule à l'intérieur d'un tableau structuré.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Une valeur a été trouvée pour %s qui amène %s à %.6g (obtenu : %.6g).
 Area	ChartWindow		Aires
 Vivace	ChartWindow		Vivid
+Intervallo dati:	PivotWindow		Data range:
 Maggiore o uguale a	ConditionalFormatWindow		Supérieur ou égal à
 Convalida dati	SheetView		Validation des données
 Media	MainWindow		Moyenne
@@ -713,6 +715,7 @@ Non contiene testo	ConditionalFormatWindow		Ne contient pas de texte
 Allinea a sinistra	MainWindow		Aligner à gauche
 Centra verticalmente	MainWindow		Centrer verticalement
 Nascondi colonne	SheetView		Hide Columns
+(ultima colonna)	PivotWindow		(last column)
 Rinomina	RenameSheetWindow		Renommer
 Massimo	PreferencesWindow		Maximum
 Somma	Pivot		Somme
@@ -735,8 +738,8 @@ Commento cella	MainWindow		Commentaire de cellule
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
 Formato celle…	SheetView		Format Cells…
 Dividi	DataToolsWindows		Split
-Massimo	PivotWindow		Maximum
 Nome del foglio:	RenameSheetWindow		Nom de la feuille :
+Massimo	PivotWindow		Maximum
 Raggruppa colonne	MainWindow		Group Columns
 Colore testo	MainWindow		Couleur du texte
 Riapri i file recenti all'avvio	PreferencesWindow		Rouvrir les fichiers récents au démarrage

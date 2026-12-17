@@ -683,11 +683,11 @@ public:
 	// vecchio percorso 1D (vedi PivotIsMultiDimensional in Pivot.h) --
 	// un chiamante che ignora questi parametri (come ogni test/chiamata
 	// gia' esistente prima di questa estensione) si comporta com'era.
-	void HandlePivotRequest(const char* sourceText, const char* destText, int32 agg,
+	bool HandlePivotRequest(const char* sourceText, const char* destText, int32 agg,
 		int32 columnFieldCol = -1,
 		const std::vector<int32>& measureCols = std::vector<int32>(),
 		const std::vector<int32>& measureAggs = std::vector<int32>(),
-		const std::vector<BString>& measureLabels = std::vector<BString>());
+		const std::vector<BString>& measureLabels = std::vector<BString>(), bool createNewSheet = false);
 	void RefreshAllPivotTables();
 
 	// Analizza SOLO l'intervallo (nessuna scrittura), per popolare i

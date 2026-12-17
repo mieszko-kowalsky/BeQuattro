@@ -1,26 +1,15 @@
-/*
-	PivotWindow.cpp
-
-	Vedi PivotWindow.h.
-
-	Copyright (c) 2026 Andrea Bernardi. Licenza MIT (vedi LICENSE alla
-	radice del repository).
-*/
-
 #include "PivotWindow.h"
 #include "Pivot.h"
-
-#include <map>
-
-#include <Box.h>
 #include <Button.h>
 #include <Catalog.h>
 #include <CheckBox.h>
-#include <GroupLayout.h>
 #include <LayoutBuilder.h>
+#include <ListItem.h>
+#include <ListView.h>
 #include <MenuField.h>
 #include <MenuItem.h>
 #include <PopUpMenu.h>
+#include <ScrollView.h>
 #include <TextControl.h>
 
 #undef B_TRANSLATION_CONTEXT
@@ -29,9 +18,6 @@
 static const uint32 kMsgCreateLocal = 'pvlc';
 static const uint32 kMsgDetectLocal = 'pvdl';
 
-// Stessi 5 elementi/ordine di fAggField, riusato per il menu di
-// aggregazione di ogni riga di misura -- l'ordine DEVE combaciare con la
-// mappatura indice->PivotAggFunc in AggFuncFromMenuField sotto.
 static BPopUpMenu* NewAggMenu(const char* name)
 {
 	BPopUpMenu* menu = new BPopUpMenu(name);
@@ -47,10 +33,8 @@ static BPopUpMenu* NewAggMenu(const char* name)
 static PivotAggFunc AggFuncFromMenuField(BMenuField* field)
 {
 	BMenuItem* marked = field->Menu()->FindMarked();
-	if (!marked)
-		return ePivotSum;
-	switch (field->Menu()->IndexOf(marked))
-	{
+	if (!marked) return ePivotSum;
+	switch (field->Menu()->IndexOf(marked)) {
 		case 1: return ePivotCount;
 		case 2: return ePivotAverage;
 		case 3: return ePivotMin;
@@ -60,257 +44,143 @@ static PivotAggFunc AggFuncFromMenuField(BMenuField* field)
 }
 
 PivotWindow::PivotWindow(BMessenger target)
-	:
-	BWindow(BRect(180, 180, 560, 420), B_TRANSLATE("Tabella pivot"),
-		B_FLOATING_WINDOW_LOOK, B_FLOATING_APP_WINDOW_FEEL,
+	: BWindow(BRect(180, 140, 580, 460), B_TRANSLATE("Tabella pivot"),
+		B_FLOATING_WINDOW_LOOK, B_NORMAL_WINDOW_FEEL,
 		B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS),
 	fTarget(target)
 {
-	// Stesso messaggio su Invio + pulsante dedicato di fRangeField in
-	// ChartWindow: digitare l'intervallo e premere Invio (o "Rileva
-	// colonne") rileva subito le colonne disponibili per il campo
-	// Colonne/le misure sotto.
-	fSourceField = new BTextControl("source",
-		B_TRANSLATE("Intervallo dati (una o piu' colonne di categoria, poi il valore):"),
-		"A1:B10", new BMessage(kMsgDetectLocal));
+	fSourceField = new BTextControl("source", B_TRANSLATE("Intervallo dati:"), "A1:B10", new BMessage(kMsgDetectLocal));
 	fSourceField->SetTarget(this);
+	BButton* pickSrcBtn = new BButton("pickSrc", "...", new BMessage('pksr'));
+	pickSrcBtn->SetExplicitMinSize(BSize(30, B_SIZE_UNSET)); pickSrcBtn->SetExplicitMaxSize(BSize(30, B_SIZE_UNSET));
 
-	fDestField = new BTextControl("dest", B_TRANSLATE("Cella di destinazione:"), "D1", NULL);
+	fNewSheetCheck = new BCheckBox("newSheet", B_TRANSLATE("Inserisci in un nuovo foglio"), new BMessage('pvns'));
+	fNewSheetCheck->SetValue(B_CONTROL_ON);
+	fDestField = new BTextControl("dest", B_TRANSLATE("Cella di destinazione:"), "A1", NULL);
+	fDestField->SetEnabled(false);
+	BButton* pickDstBtn = new BButton("pickDst", "...", new BMessage('pkds'));
+	pickDstBtn->SetExplicitMinSize(BSize(30, B_SIZE_UNSET)); pickDstBtn->SetExplicitMaxSize(BSize(30, B_SIZE_UNSET));
 
-	fAggField = new BMenuField("aggField", B_TRANSLATE("Aggregazione:"), NewAggMenu("agg"));
-
-	fDetectButton = new BButton("detect", B_TRANSLATE("Rileva colonne"),
-		new BMessage(kMsgDetectLocal));
-	fDetectButton->SetTarget(this);
-
-	// Riquadro "Campo Colonne" (Fase 2D): scelta ESCLUSIVA fra "(nessuna)"
-	// (percorso 1D di sempre) e una colonna rilevata -- popolato solo
-	// dopo il primo "Rileva colonne"/Invio, vedi RebuildColumnPickers.
 	BPopUpMenu* columnFieldMenu = new BPopUpMenu("columnField");
 	columnFieldMenu->AddItem(new BMenuItem(B_TRANSLATE("(nessuna)"), NULL));
 	columnFieldMenu->ItemAt(0)->SetMarked(true);
-	fColumnFieldMenu = new BMenuField("columnFieldField", B_TRANSLATE("Campo Colonne:"),
-		columnFieldMenu);
+	fColumnFieldMenu = new BMenuField("columnFieldField", B_TRANSLATE("Campo Colonne:"), columnFieldMenu);
 
-	// Riquadro "Misure" (Fase 2D): una riga checkbox+aggregazione per
-	// ogni colonna rilevata -- stesso pattern di fSeriesCheckboxBox/
-	// fSeriesCheckboxRow in ChartWindow.cpp, ma ogni "riga" qui e' una
-	// coppia di controlli invece di una sola checkbox.
-	fMeasureBox = new BBox("measureBox");
-	fMeasureBox->SetLabel(B_TRANSLATE("Misure"));
+	BPopUpMenu* valFieldMenu = new BPopUpMenu("valField");
+	valFieldMenu->AddItem(new BMenuItem(B_TRANSLATE("(ultima colonna)"), NULL));
+	valFieldMenu->ItemAt(0)->SetMarked(true);
+	fValField = new BMenuField("valField", B_TRANSLATE("Misure:"), valFieldMenu);
 
-	fMeasureRows = new BView("measureRows", 0);
-	fMeasureRows->SetLayout(new BGroupLayout(B_VERTICAL, 4));
+	fAggField = new BMenuField("aggField", B_TRANSLATE("Aggregazione:"), NewAggMenu("agg"));
+	BButton* addMeasureBtn = new BButton("addM", "+", new BMessage('pvam')); addMeasureBtn->SetTarget(this);
+	addMeasureBtn->SetExplicitMinSize(BSize(30, B_SIZE_UNSET)); addMeasureBtn->SetExplicitMaxSize(BSize(30, B_SIZE_UNSET));
+	BButton* remMeasureBtn = new BButton("remM", "-", new BMessage('pvrm')); remMeasureBtn->SetTarget(this);
+	remMeasureBtn->SetExplicitMinSize(BSize(30, B_SIZE_UNSET)); remMeasureBtn->SetExplicitMaxSize(BSize(30, B_SIZE_UNSET));
 
-	BLayoutBuilder::Group<>(fMeasureBox, B_VERTICAL, 4)
-		.SetInsets(8, fMeasureBox->TopBorderOffset() + 6, 8, 6)
-		.Add(fMeasureRows);
-	// Nascosto finche' "Rileva colonne" non trova almeno una colonna,
-	// stesso principio di fSeriesCheckboxBox in ChartWindow.
-	fMeasureBox->Hide();
+	fMeasureList = new BListView("measureList");
+	BScrollView* listScroll = new BScrollView("mListScroll", fMeasureList, 0, false, true);
+	listScroll->SetExplicitMinSize(BSize(340, 98));
+	listScroll->SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, 98));
 
+	fDetectButton = new BButton("detect", B_TRANSLATE("Rileva colonne"), new BMessage(kMsgDetectLocal));
+	fDetectButton->SetTarget(this);
 	BButton* createButton = new BButton("create", B_TRANSLATE("Crea"), new BMessage(kMsgCreateLocal));
-	createButton->SetTarget(this);
+	createButton->SetTarget(this); createButton->MakeDefault(true);
+
+	BLayoutItem* srcItem = fSourceField->CreateTextViewLayoutItem();
+	BLayoutItem* dstItem = fDestField->CreateTextViewLayoutItem();
+	BLayoutItem* colItem = fColumnFieldMenu->CreateMenuBarLayoutItem();
+	BLayoutItem* valItem = fValField->CreateMenuBarLayoutItem();
+	BLayoutItem* aggItem = fAggField->CreateMenuBarLayoutItem();
+	srcItem->SetExplicitMinSize(BSize(166, B_SIZE_UNSET)); srcItem->SetExplicitMaxSize(BSize(166, B_SIZE_UNSET));
+	dstItem->SetExplicitMinSize(BSize(166, B_SIZE_UNSET)); dstItem->SetExplicitMaxSize(BSize(166, B_SIZE_UNSET));
+	colItem->SetExplicitMinSize(BSize(200, B_SIZE_UNSET)); colItem->SetExplicitMaxSize(BSize(200, B_SIZE_UNSET));
+	valItem->SetExplicitMinSize(BSize(200, B_SIZE_UNSET)); valItem->SetExplicitMaxSize(BSize(200, B_SIZE_UNSET));
+	aggItem->SetExplicitMinSize(BSize(132, B_SIZE_UNSET)); aggItem->SetExplicitMaxSize(BSize(132, B_SIZE_UNSET));
 
 	BLayoutBuilder::Group<>(this, B_VERTICAL, 8)
-		.SetInsets(8, 8, 8, 8)
-		.Add(fSourceField)
-		.AddGroup(B_HORIZONTAL)
-			.Add(fDetectButton)
-			.AddGlue()
+		.SetInsets(12)
+		.AddGrid(6, 6)
+			.Add(fSourceField->CreateLabelLayoutItem(), 0, 0)
+			.AddGroup(B_HORIZONTAL, 4, 1, 0).Add(srcItem).Add(pickSrcBtn).End()
+			.Add(fNewSheetCheck, 0, 1, 2, 1)
+			.Add(fDestField->CreateLabelLayoutItem(), 0, 2)
+			.AddGroup(B_HORIZONTAL, 4, 1, 2).Add(dstItem).Add(pickDstBtn).End()
+			.Add(fColumnFieldMenu->CreateLabelLayoutItem(), 0, 3).Add(colItem, 1, 3)
+			.Add(fValField->CreateLabelLayoutItem(), 0, 4).Add(valItem, 1, 4)
+			.Add(fAggField->CreateLabelLayoutItem(), 0, 5)
+			.AddGroup(B_HORIZONTAL, 4, 1, 5).Add(aggItem).Add(addMeasureBtn).Add(remMeasureBtn).End()
 		.End()
-		.Add(fDestField)
-		.Add(fAggField)
-		.Add(fColumnFieldMenu)
-		.Add(fMeasureBox)
-		.AddGroup(B_HORIZONTAL)
-			.AddGlue()
-			.Add(createButton)
-		.End();
+		.Add(listScroll)
+		.AddGroup(B_HORIZONTAL, 8).Add(fDetectButton).AddGlue().Add(createButton).End();
 }
 
-void PivotWindow::RequestDetectColumns()
+void PivotWindow::SetInitialRanges(const char* sourceRange, const char* destCell)
 {
-	BMessage request(kMsgPivotDetectColumns);
-	request.AddString("source", fSourceField->Text());
-	fTarget.SendMessage(&request);
+	if (sourceRange && sourceRange[0]) fSourceField->SetText(sourceRange);
+	if (destCell && destCell[0]) fDestField->SetText(fNewSheetCheck->Value() ? "A1" : destCell);
+	fAddedMeasures.clear(); RefreshMeasureList();
+	RequestDetectColumns();
 }
-
+void PivotWindow::RequestDetectColumns() { BMessage r(kMsgPivotDetectColumns); r.AddString("source", fSourceField->Text()); fTarget.SendMessage(&r); }
 void PivotWindow::ClearColumnPickers()
 {
-	while (fMeasureRows->CountChildren() > 0)
-	{
-		BView* child = fMeasureRows->ChildAt(0);
-		fMeasureRows->RemoveChild(child);
-		delete child;
-	}
-	fMeasureCheckboxes.clear();
-	fMeasureAggFields.clear();
-	fMeasureCols.clear();
-	if (!fMeasureBox->IsHidden())
-		fMeasureBox->Hide();
-
 	BMenu* menu = fColumnFieldMenu->Menu();
-	for (int32 i = menu->CountItems() - 1; i >= 1; i--)
-		delete menu->RemoveItem(i);
+	for (int32 i = menu->CountItems() - 1; i >= 1; i--) delete menu->RemoveItem(i);
+	BMenu* vm = fValField->Menu();
+	for (int32 i = vm->CountItems() - 1; i >= 1; i--) delete vm->RemoveItem(i);
 }
-
 void PivotWindow::RebuildColumnPickers(BMessage* colInfo)
 {
-	// Preserva lo stato scelto in precedenza per colonna assoluta (non
-	// per posizione: un nuovo "Rileva colonne" dopo aver modificato
-	// l'intervallo puo' cambiare quali colonne esistono) -- stesso
-	// principio di preservazione per nome di RebuildSeriesCheckboxes in
-	// ChartWindow.cpp.
-	std::map<int32, bool> previousChecked;
-	std::map<int32, int32> previousAggIndex;
-	for (size_t i = 0; i < fMeasureCheckboxes.size(); i++)
-	{
-		previousChecked[fMeasureCols[i]] = fMeasureCheckboxes[i]->Value() != 0;
-		BMenuItem* marked = fMeasureAggFields[i]->Menu()->FindMarked();
-		if (marked)
-			previousAggIndex[fMeasureCols[i]] = fMeasureAggFields[i]->Menu()->IndexOf(marked);
-	}
-	int32 previousColumnField = -1;
-	BMenuItem* markedColField = fColumnFieldMenu->Menu()->FindMarked();
-	if (markedColField && markedColField->Message())
-		markedColField->Message()->FindInt32("col", &previousColumnField);
-
 	ClearColumnPickers();
-
-	int32 col;
-	BString label;
-	std::vector<int32> cols;
-	std::vector<BString> labels;
-	for (int32 i = 0; colInfo->FindInt32("col", i, &col) == B_OK
-			&& colInfo->FindString("label", i, &label) == B_OK; i++)
-	{
-		cols.push_back(col);
-		labels.push_back(label);
-
-		BMessage* itemMsg = new BMessage();
-		itemMsg->AddInt32("col", col);
-		BMenuItem* item = new BMenuItem(label.String(), itemMsg);
-		fColumnFieldMenu->Menu()->AddItem(item);
-		if (col == previousColumnField)
-			item->SetMarked(true);
+	int32 col; BString label; int32 count = 0;
+	for (int32 i = 0; colInfo->FindInt32("col", i, &col) == B_OK && colInfo->FindString("label", i, &label) == B_OK; i++) {
+		BMessage* im1 = new BMessage(); im1->AddInt32("col", col);
+		fColumnFieldMenu->Menu()->AddItem(new BMenuItem(label.String(), im1));
+		BMessage* im2 = new BMessage(); im2->AddInt32("col", col);
+		BMenuItem* vi = new BMenuItem(label.String(), im2);
+		fValField->Menu()->AddItem(vi); vi->SetMarked(true); count++;
 	}
-	if (previousColumnField == -1 || cols.empty())
-		fColumnFieldMenu->Menu()->ItemAt(0)->SetMarked(true);
-
-	for (size_t i = 0; i < cols.size(); i++)
-	{
-		// Default quando non c'e' stato precedente: solo l'ULTIMA
-		// colonna rilevata spuntata come misura -- riproduce esattamente
-		// il vecchio comportamento implicito a una sola misura (ultima
-		// colonna dell'intervallo) quando l'utente non tocca altro.
-		bool checked = (i + 1 == cols.size());
-		// Aggregazione di default = quella gia' scelta in fAggField
-		// (l'aggregazione della misura implicita nel vecchio percorso
-		// 1D), non sempre "Somma": un utente che ha gia' cambiato
-		// fAggField prima di rilevare le colonne non deve vedersi
-		// tornare silenziosamente a Somma per l'unica misura di default.
-		int32 aggIndex = 0;
-		BMenuItem* markedAgg = fAggField->Menu()->FindMarked();
-		if (markedAgg)
-			aggIndex = fAggField->Menu()->IndexOf(markedAgg);
-		std::map<int32, bool>::iterator cit = previousChecked.find(cols[i]);
-		if (cit != previousChecked.end())
-			checked = cit->second;
-		std::map<int32, int32>::iterator ait = previousAggIndex.find(cols[i]);
-		if (ait != previousAggIndex.end())
-			aggIndex = ait->second;
-
-		BView* row = new BView("measureRow", 0);
-		row->SetLayout(new BGroupLayout(B_HORIZONTAL, 8));
-
-		BCheckBox* cb = new BCheckBox("measureCheck", labels[i].String(), NULL);
-		cb->SetValue(checked ? B_CONTROL_ON : B_CONTROL_OFF);
-
-		BMenuField* aggField = new BMenuField("measureAgg", NULL, NewAggMenu("measureAgg"));
-		if (aggIndex >= 0 && aggIndex < aggField->Menu()->CountItems())
-			aggField->Menu()->ItemAt(aggIndex)->SetMarked(true);
-
-		BLayoutBuilder::Group<>(row, B_HORIZONTAL, 8)
-			.Add(cb)
-			.Add(aggField);
-		fMeasureRows->AddChild(row);
-
-		fMeasureCheckboxes.push_back(cb);
-		fMeasureAggFields.push_back(aggField);
-		fMeasureCols.push_back(cols[i]);
-	}
-
-	if (!cols.empty() && fMeasureBox->IsHidden())
-		fMeasureBox->Show();
+	fColumnFieldMenu->Menu()->ItemAt(0)->SetMarked(true);
+	if (count == 0) fValField->Menu()->ItemAt(0)->SetMarked(true);
 }
-
+void PivotWindow::RefreshMeasureList()
+{
+	while (BListItem* it = fMeasureList->RemoveItem((int32)0)) delete it;
+	for (size_t i = 0; i < fAddedMeasures.size(); i++) {
+		BString row(fAddedMeasures[i].label); row << " (" << fAddedMeasures[i].aggName << ")";
+		fMeasureList->AddItem(new BStringItem(row.String())); fMeasureList->Invalidate();
+	}
+}
 void PivotWindow::MessageReceived(BMessage* message)
 {
-	if (message->what == kMsgDetectLocal)
-	{
-		RequestDetectColumns();
+	if (message->what == 'pvns') { bool ns = fNewSheetCheck->Value() != 0; fDestField->SetEnabled(!ns); if (ns) fDestField->SetText("A1"); return; }
+	if (message->what == 'pksr') { BMessage r(kMsgPivotPickSourceReq); r.AddMessenger("replyTo", BMessenger(this)); fTarget.SendMessage(&r); Hide(); return; }
+	if (message->what == 'pkds') { BMessage r(kMsgPivotPickDestReq); r.AddMessenger("replyTo", BMessenger(this)); fTarget.SendMessage(&r); Hide(); return; }
+	if (message->what == kMsgPivotPickedSource) { BString r; if (message->FindString("range", &r) == B_OK && r.Length() > 0) fSourceField->SetText(r.String()); if (IsHidden()) Show(); Activate(); fAddedMeasures.clear(); RefreshMeasureList(); RequestDetectColumns(); return; }
+	if (message->what == kMsgPivotPickedDest) { BString r; if (message->FindString("range", &r) == B_OK && r.Length() > 0) { int32 c = r.FindFirst(':'); if (c > 0) r.Truncate(c); fDestField->SetText(r.String()); } if (IsHidden()) Show(); Activate(); return; }
+	if (message->what == 'pvam') {
+		int32 vc = -1; BString vl;
+		if (BMenuItem* m = fValField->Menu()->FindMarked()) if (m->Message() && m->Message()->FindInt32("col", &vc) == B_OK) vl = m->Label();
+		if (vc != -1) { AddedMeasure am; am.col = vc; am.agg = (int32)AggFuncFromMenuField(fAggField); am.label = vl; if (BMenuItem* amIt = fAggField->Menu()->FindMarked()) am.aggName = amIt->Label(); fAddedMeasures.push_back(am); RefreshMeasureList(); }
 		return;
 	}
-
-	if (message->what == kMsgPivotColumnsInfo)
-	{
-		RebuildColumnPickers(message);
-		return;
-	}
-
-	if (message->what == kMsgCreateLocal)
-	{
-		BMessage request(kMsgPivotRequest);
-		request.AddString("source", fSourceField->Text());
-		request.AddString("dest", fDestField->Text());
-		request.AddInt32("agg", (int32)AggFuncFromMenuField(fAggField));
-
-		int32 columnFieldCol = -1;
-		BMenuItem* markedColField = fColumnFieldMenu->Menu()->FindMarked();
-		if (markedColField && markedColField->Message())
-			markedColField->Message()->FindInt32("col", &columnFieldCol);
-
-		std::vector<int32> measureCols;
-		std::vector<int32> measureAggs;
-		std::vector<BString> measureLabels;
-		for (size_t i = 0; i < fMeasureCheckboxes.size(); i++)
-		{
-			if (fMeasureCheckboxes[i]->Value() == 0)
-				continue;
-			measureCols.push_back(fMeasureCols[i]);
-			measureAggs.push_back((int32)AggFuncFromMenuField(fMeasureAggFields[i]));
-			measureLabels.push_back(fMeasureCheckboxes[i]->Label());
+	if (message->what == 'pvrm') { int32 sel = fMeasureList->CurrentSelection(); if (sel >= 0 && sel < (int32)fAddedMeasures.size()) { fAddedMeasures.erase(fAddedMeasures.begin() + sel); RefreshMeasureList(); } return; }
+	if (message->what == kMsgDetectLocal) { RequestDetectColumns(); return; }
+	if (message->what == kMsgPivotColumnsInfo) { RebuildColumnPickers(message); return; }
+	if (message->what == kMsgCreateLocal) {
+		BMessage request(kMsgPivotRequest); request.AddString("source", fSourceField->Text()); request.AddBool("newSheet", fNewSheetCheck->Value() != 0); request.AddString("dest", fNewSheetCheck->Value() ? "A1" : fDestField->Text());
+		int32 agg = (int32)AggFuncFromMenuField(fAggField); request.AddInt32("agg", agg);
+		int32 colFieldCol = -1; if (BMenuItem* m = fColumnFieldMenu->Menu()->FindMarked()) if (m->Message()) m->Message()->FindInt32("col", &colFieldCol);
+		if (!fAddedMeasures.empty()) {
+			request.AddInt32("columnField", colFieldCol);
+			for (size_t i = 0; i < fAddedMeasures.size(); i++) { request.AddInt32("measureCol", fAddedMeasures[i].col); request.AddInt32("measureAgg", fAddedMeasures[i].agg); BString lbl(fAddedMeasures[i].label); lbl << " (" << fAddedMeasures[i].aggName << ")"; request.AddString("measureLabel", lbl); }
+		} else {
+			int32 valFieldCol = -1; BString valLabel; if (BMenuItem* m = fValField->Menu()->FindMarked()) if (m->Message() && m->Message()->FindInt32("col", &valFieldCol) == B_OK) valLabel = m->Label();
+			if (colFieldCol != -1 || valFieldCol != -1) { request.AddInt32("columnField", colFieldCol); if (valFieldCol != -1) { request.AddInt32("measureCol", valFieldCol); request.AddInt32("measureAgg", agg); request.AddString("measureLabel", valLabel); } }
 		}
-
-		// Nulla di nuovo toccato (nessun campo Colonne, nessuna misura
-		// esplicita spuntata): manda esattamente il vecchio messaggio 1D
-		// -- MainWindow::HandlePivotRequest tratta l'assenza di questi
-		// campi come il percorso di sempre, ma evitare del tutto di
-		// aggiungerli qui riproduce byte per byte il comportamento
-		// precedente a questa estensione per un utente che ignora la UI
-		// nuova.
-		if (columnFieldCol != -1 || !measureCols.empty())
-		{
-			request.AddInt32("columnField", columnFieldCol);
-			for (size_t i = 0; i < measureCols.size(); i++)
-			{
-				request.AddInt32("measureCol", measureCols[i]);
-				request.AddInt32("measureAgg", measureAggs[i]);
-				request.AddString("measureLabel", measureLabels[i]);
-			}
-		}
-
-		fTarget.SendMessage(&request);
-		return;
+		fTarget.SendMessage(&request); Hide(); return;
 	}
-
 	BWindow::MessageReceived(message);
 }
-
-bool PivotWindow::QuitRequested()
-{
-	// Stessa regola di FindWindow: resta nascosta e riusabile.
-	Hide();
-	return false;
-}
+bool PivotWindow::QuitRequested() { Hide(); return false; }

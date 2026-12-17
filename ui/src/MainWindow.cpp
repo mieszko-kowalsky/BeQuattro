@@ -4404,9 +4404,16 @@ void MainWindow::ShowPivotWindow()
 {
 	if (!fPivotWindow)
 		fPivotWindow = new PivotWindow(BMessenger(this));
-
-	if (fPivotWindow->IsHidden())
-		fPivotWindow->Show();
+	if (fSheetView && fDoc) {
+		range sel = fSheetView->SelectionRange();
+		range db(0,0,-1,-1); fDoc->GetBounds(db);
+		if (sel.left == sel.right && sel.top == sel.bottom && db.right > db.left && db.bottom > db.top) sel = db;
+		char sBuf[64], dBuf[32]; FormatRangeRef(sel, sBuf, sizeof(sBuf));
+		int destCol = std::min((int)kColCount, std::max((int)db.right + 2, (int)sel.right + 2));
+		FormatRangeRef(range(destCol, 1, destCol, 1), dBuf, sizeof(dBuf));
+		if (fPivotWindow->Lock()) { fPivotWindow->SetInitialRanges(sBuf, dBuf); fPivotWindow->Unlock(); }
+	}
+	if (fPivotWindow->IsHidden()) fPivotWindow->Show();
 	fPivotWindow->Activate();
 }
 
@@ -7349,12 +7356,13 @@ void MainWindow::HandleChartUpdate(int chartIndex, const char* rangeText, ChartT
 
 // Come sopra: legge/scrive fDoc sul thread di MainWindow, poi
 // aggiorna direttamente la griglia (stesso thread, sicuro).
-void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText,
+bool MainWindow::HandlePivotRequest(const char* sourceText, const char* destText,
 	int32 agg, int32 columnFieldCol, const std::vector<int32>& measureCols,
-	const std::vector<int32>& measureAggs, const std::vector<BString>& measureLabels)
+	const std::vector<int32>& measureAggs, const std::vector<BString>& measureLabels, bool createNewSheet)
 {
+	CContainer* srcDoc = fDoc;
 	if (!fDoc)
-		return;
+		return false;
 
 	range source;
 	cell dest;
@@ -7363,9 +7371,11 @@ void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 		BAlert* alert = new BAlert(B_TRANSLATE("Tabella pivot"),
 			B_TRANSLATE("Intervallo dati o cella di destinazione non validi."), B_TRANSLATE("OK"));
 		alert->Go();
-		return;
+		return false;
 	}
 
+	range sdb(0,0,-1,-1); srcDoc->GetBounds(sdb);
+	if (sdb.right >= 1 && sdb.bottom >= 1) { if (source.bottom > sdb.bottom) source.bottom = sdb.bottom; if (source.right > sdb.right) source.right = sdb.right; }
 	// columnFieldCol==-1 e measureCols vuoto = percorso 1D di sempre,
 	// ESATTAMENTE il codice gia' esistente prima dell'estensione pivot
 	// 2D (vedi PivotIsMultiDimensional in Pivot.h) -- nessun cambio di
@@ -7373,13 +7383,13 @@ void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 	if (columnFieldCol == -1 && measureCols.empty())
 	{
 		std::vector<PivotRow> rows;
-		if (!BuildPivotTable(fDoc, source, rows))
+		if (!BuildPivotTable(srcDoc, source, rows))
 		{
 			BAlert* alert = new BAlert(B_TRANSLATE("Tabella pivot"),
 				B_TRANSLATE("Nessun dato valido nell'intervallo (servono almeno due colonne: "
 					"una o piu' di categoria testuale, poi il valore numerico)."), B_TRANSLATE("OK"));
 			alert->Go();
-			return;
+			return false;
 		}
 
 		// La destinazione (intestazioni + una riga per gruppo, larga
@@ -7389,14 +7399,14 @@ void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 		// riga li corromperebbe mentre li si sta ancora leggendo.
 		int destWidth = (int)rows[0].categories.size();
 		range destRange(dest.h, dest.v, dest.h + destWidth, dest.v + (int)rows.size());
-		if (destRange.left <= source.right && destRange.right >= source.left
+		if (!createNewSheet && destRange.left <= source.right && destRange.right >= source.left
 			&& destRange.top <= source.bottom && destRange.bottom >= source.top)
 		{
 			BAlert* alert = new BAlert(B_TRANSLATE("Tabella pivot"),
 				B_TRANSLATE("La cella di destinazione si sovrappone all'intervallo dati: "
 					"scegline una fuori dai dati sorgente."), B_TRANSLATE("OK"));
 			alert->Go();
-			return;
+			return false;
 		}
 
 		// Trovato durante l'audit: mancava SaveUndoState, a differenza di
@@ -7405,6 +7415,7 @@ void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 		// dallo scope di UndoSnapshot per motivi architetturali, vedi
 		// MainWindow::MergeCells), qui i dati scritti sono celle normali,
 		// perfettamente nello scope di CaptureSnapshot/ApplySnapshot.
+		if (createNewSheet) { BString pName = UniqueSheetName(B_TRANSLATE("Tabella pivot ")); NewSheet(); RenameSheet(fActiveSheetIndex, pName.String()); dest.Set(1, 1); destRange.Set(1, 1, 1 + (destRange.right - destRange.left), 1 + (destRange.bottom - destRange.top)); }
 		fSheetView->SaveUndoState(destRange);
 		WritePivotTable(fDoc, dest, rows, (PivotAggFunc)agg);
 
@@ -7422,7 +7433,7 @@ void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 
 		fSheetView->Invalidate();
 		MarkModified();
-		return;
+		return true;
 	}
 
 	// Percorso 2D: campo Colonne e/o 2+ misure esplicite. measureCols
@@ -7452,28 +7463,29 @@ void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 
 	std::vector<BString> columnValues;
 	std::vector<PivotRow2D> rows2D;
-	if (!BuildPivotTable2D(fDoc, source, columnFieldCol, measures, &columnValues, &rows2D))
+	if (!BuildPivotTable2D(srcDoc, source, columnFieldCol, measures, &columnValues, &rows2D))
 	{
 		BAlert* alert = new BAlert(B_TRANSLATE("Tabella pivot"),
 			B_TRANSLATE("Nessun dato valido nell'intervallo per la combinazione di campo "
 				"Colonne/misure scelta."), B_TRANSLATE("OK"));
 		alert->Go();
-		return;
+		return false;
 	}
 
 	int numRowKeyCols = (int)rows2D[0].categories.size();
 	range destRange = PivotTable2DDestRange(dest, numRowKeyCols, columnValues, measures,
 		rows2D.size());
-	if (destRange.left <= source.right && destRange.right >= source.left
+	if (!createNewSheet && destRange.left <= source.right && destRange.right >= source.left
 		&& destRange.top <= source.bottom && destRange.bottom >= source.top)
 	{
 		BAlert* alert = new BAlert(B_TRANSLATE("Tabella pivot"),
 			B_TRANSLATE("La cella di destinazione si sovrappone all'intervallo dati: "
 				"scegline una fuori dai dati sorgente."), B_TRANSLATE("OK"));
 		alert->Go();
-		return;
+		return false;
 	}
 
+	if (createNewSheet) { BString pName = UniqueSheetName(B_TRANSLATE("Tabella pivot ")); NewSheet(); RenameSheet(fActiveSheetIndex, pName.String()); dest.Set(1, 1); destRange.Set(1, 1, 1 + (destRange.right - destRange.left), 1 + (destRange.bottom - destRange.top)); }
 	fSheetView->SaveUndoState(destRange);
 	WritePivotTable2D(fDoc, dest, columnValues, measures, rows2D);
 
@@ -7489,6 +7501,7 @@ void MainWindow::HandlePivotRequest(const char* sourceText, const char* destText
 	fSheetView->Invalidate();
 	MarkModified();
 
+	return true;
 	// Niente BAlert di conferma sul successo, in nessuno dei due
 	// percorsi: un BAlert::Go() senza argomenti e' MODALE, blocca il
 	// thread chiamante aspettando un clic -- scoperto per davvero
@@ -11573,6 +11586,31 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case kMsgPivotPickedSource:
+		{
+			BString rStr; range r;
+			if (message->FindString("range", &rStr) == B_OK && fDoc && ParseRangeRef(rStr.String(), r)) {
+				range db(0,0,-1,-1); fDoc->GetBounds(db);
+				if (db.right >= 1 && db.bottom >= 1) {
+					if (r.bottom > db.bottom) r.bottom = db.bottom;
+					if (r.right > db.right) r.right = db.right;
+				}
+				char cl[64]; FormatRangeRef(r, cl, sizeof(cl));
+				BMessage fwd(kMsgPivotPickedSource); fwd.AddString("range", cl);
+				if (fPivotWindow) BMessenger(fPivotWindow).SendMessage(&fwd);
+			}
+			break;
+		}
+		case kMsgPivotPickSourceReq:
+		{
+			BMessenger r; if (message->FindMessenger("replyTo", &r) == B_OK && r.IsValid() && fSheetView) fSheetView->StartRangePicker(BMessenger(this), kMsgPivotPickedSource);
+			break;
+		}
+		case kMsgPivotPickDestReq:
+		{
+			BMessenger r; if (message->FindMessenger("replyTo", &r) == B_OK && r.IsValid() && fSheetView) fSheetView->StartRangePicker(r, kMsgPivotPickedDest);
+			break;
+		}
 		case kMsgPivotRequest:
 		{
 			BString sourceText, destText;
@@ -11601,8 +11639,35 @@ void MainWindow::MessageReceived(BMessage* message)
 				for (int32 i = 0; message->FindString("measureLabel", i, &ml) == B_OK; i++)
 					measureLabels.push_back(ml);
 
-				HandlePivotRequest(sourceText.String(), destText.String(), agg,
-					columnFieldCol, measureCols, measureAggs, measureLabels);
+				bool useNewSheet = false;
+				message->FindBool("newSheet", &useNewSheet);
+				if (HandlePivotRequest(sourceText.String(), destText.String(), agg,
+					columnFieldCol, measureCols, measureAggs, measureLabels, useNewSheet) && fDoc && fSheetView) {
+					range pb(0,0,-1,-1); fDoc->GetBounds(pb);
+					if (pb.left >= 1 && pb.top >= 1 && pb.right >= pb.left && pb.bottom >= pb.top) {
+						font_family ff; font_style fs; be_plain_font->GetFamilyAndStyle(&ff, &fs);
+						int hdrFont = (int)gFontSizeTable.GetFontID(ff, "Bold", be_plain_font->Size(), rgb_color{255,255,255,255});
+						int subFont = (int)gFontSizeTable.GetFontID(ff, "Bold", be_plain_font->Size(), rgb_color{16,32,56,255});
+						int hdrRows = (columnFieldCol != -1 || !measureCols.empty()) ? 2 : 1;
+						for (int r = pb.top; r <= pb.bottom; r++) {
+							for (int c = pb.left; c <= pb.right; c++) {
+								cell cc(c, r); CellStyle cs; fDoc->GetCellStyle(cc, cs);
+								cs.fTBorderColor = cs.fBBorderColor = cs.fLBorderColor = cs.fRBorderColor = 1;
+								cs.fBorderColor = rgb_color{185,198,215,255};
+								if (r < pb.top + hdrRows) {
+									cs.fFont = (r == pb.top && hdrRows == 2) ? hdrFont : subFont;
+									cs.fLowColor = (r == pb.top && hdrRows == 2) ? rgb_color{26,95,180,255} : rgb_color{218,230,246,255};
+									cs.fAlignment = eAlignCenter;
+								} else if (c == pb.left) {
+									cs.fFont = subFont; cs.fLowColor = rgb_color{244,247,252,255};
+								}
+								fDoc->SetCellStyle(cc, cs);
+							}
+						}
+						fSheetView->AutoFitSelectedColumns();
+						fSheetView->Invalidate();
+					}
+				}
 			}
 			break;
 		}

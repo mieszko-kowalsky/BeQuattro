@@ -252,12 +252,9 @@ bool BuildPivotTable2D(CContainer* doc, const range& source, int columnFieldCol,
 		{
 			Value cv;
 			doc->GetValue(cell(rowKeyCols[k], row), cv);
-			if (cv.fType != eTextData)
-			{
-				validRowKey = false;
-				break;
-			}
-			rowKey.push_back(BString((const char*)cv));
+			char kb[512]; doc->GetCellResult(cell(rowKeyCols[k], row), kb, sizeof(kb), true);
+			if (kb[0] == '\0') { validRowKey = false; break; }
+			rowKey.push_back(BString(kb));
 		}
 		if (!validRowKey)
 			continue;
