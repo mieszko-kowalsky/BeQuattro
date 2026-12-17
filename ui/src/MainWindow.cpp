@@ -8832,6 +8832,15 @@ void MainWindow::MessageReceived(BMessage* message)
 				SwitchToSheet(index);
 			break;
 		}
+		case 'swdt':
+		{
+			int32 delta = 0;
+			if (message->FindInt32("delta", &delta) == B_OK && !fSheets.empty()) {
+				int next = (fActiveSheetIndex + (int)delta + (int)fSheets.size()) % (int)fSheets.size();
+				SwitchToSheet(next);
+			}
+			break;
+		}
 
 		case kMsgNewSheet:
 			NewSheet();

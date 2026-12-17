@@ -549,10 +549,16 @@ public:
 		if (!fView || !fView->IsFocus()) return B_DISPATCH_MESSAGE;
 		int32 ch = 0, mods = 0;
 		if (msg->FindInt32("raw_char", &ch) == B_OK && msg->FindInt32("modifiers", &mods) == B_OK) {
-			if ((mods & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0
-				&& (ch == B_UP_ARROW || ch == B_DOWN_ARROW || ch == B_LEFT_ARROW || ch == B_RIGHT_ARROW)) {
-				if (fView->HandleKey((char)ch, true, (mods & B_SHIFT_KEY) != 0))
+			if ((mods & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0) {
+				if (ch == B_UP_ARROW || ch == B_DOWN_ARROW || ch == B_LEFT_ARROW || ch == B_RIGHT_ARROW
+					|| ch == B_HOME || ch == B_END) {
+					if (fView->HandleKey((char)ch, true, (mods & B_SHIFT_KEY) != 0))
+						return B_SKIP_MESSAGE;
+				} else if ((ch == B_PAGE_UP || ch == B_PAGE_DOWN) && fView->Window()) {
+					BMessage sw('swdt'); sw.AddInt32("delta", ch == B_PAGE_DOWN ? 1 : -1);
+					fView->Window()->PostMessage(&sw);
 					return B_SKIP_MESSAGE;
+				}
 			}
 		}
 		return B_DISPATCH_MESSAGE;
