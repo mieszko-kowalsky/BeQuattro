@@ -151,13 +151,20 @@ App::~App()
 
 bool App::QuitRequested()
 {
+	int savedSlots = 0;
 	for (int32 i = 0; i < CountWindows(); i++) {
 		MainWindow* mw = dynamic_cast<MainWindow*>(WindowAt(i));
 		if (mw && mw->Lock()) {
 			bool ok = mw->QuitRequested();
+			if (ok && mw->ScriptedGetFilePath().Length() > 0)
+				mw->SaveSessionState(savedSlots++);
 			mw->Unlock();
 			if (!ok) return false;
 		}
+	}
+	if (gPrefs) {
+		gPrefs->SetPrefInt("sessionCount", savedSlots);
+		try { gPrefs->WritePrefFile(); } catch (...) {}
 	}
 	while (CountWindows() > 0) {
 		BWindow* win = WindowAt(0);
@@ -283,28 +290,37 @@ void App::ShowMainWindowIfNeeded()
 
 int App::RestoreSession()
 {
-	// Stesso formato di MainWindow (chiavi "recentFileN", la piu'
-	// recente per prima, vedi MainWindow.h): qui serve solo la lettura,
-	// la scrittura resta tutta li'. Il tetto 15 e' kMaxRecentFilesLimit
-	// di MainWindow, duplicato per non esporre un dettaglio privato.
-	if (!gPrefs)
-		return 0;
+	if (!gPrefs) return 0;
+	int cnt = gPrefs->GetPrefInt("sessionCount", -1);
+	if (cnt == 0) return 0;
+	int limit = (cnt > 0) ? std::min(cnt, 15) : 1;
 	int opened = 0;
 	MainWindow* reusable = NULL;
-	for (int i = 0; i < 15; i++)
-	{
-		char key[32];
-		snprintf(key, sizeof(key), "recentFile%d", i);
-		BString path(gPrefs->GetPrefString(key, ""));
-		if (path.Length() == 0)
-			continue;
+	for (int i = 0; i < limit; i++) {
+		char kPath[32], kSh[32], kCol[32], kRow[32], kZoom[32];
+		snprintf(kPath, sizeof(kPath), cnt > 0 ? "sessionFile%d" : "recentFile%d", i);
+		BString path(gPrefs->GetPrefString(kPath, ""));
+		if (path.Length() == 0) continue;
 		BEntry entry(path.String(), true);
-		if (!entry.Exists())
-			continue;
+		if (!entry.Exists()) continue;
 		entry_ref ref;
-		if (entry.GetRef(&ref) != B_OK)
-			continue;
-		OpenOneRef(ref, &reusable);
+		if (entry.GetRef(&ref) != B_OK) continue;
+		MainWindow* win = reusable ? reusable : new MainWindow();
+		if (reusable) reusable = NULL; else win->Show();
+		if (cnt > 0) {
+			snprintf(kSh, sizeof(kSh), "sessionSheet%d", i);
+			snprintf(kCol, sizeof(kCol), "sessionSelCol%d", i);
+			snprintf(kRow, sizeof(kRow), "sessionSelRow%d", i);
+			snprintf(kZoom, sizeof(kZoom), "sessionZoom%d", i);
+			BMessage stMsg('rsvw');
+			stMsg.AddInt32("sheet", gPrefs->GetPrefInt(kSh, 0));
+			stMsg.AddInt32("selCol", gPrefs->GetPrefInt(kCol, 1));
+			stMsg.AddInt32("selRow", gPrefs->GetPrefInt(kRow, 1));
+			stMsg.AddInt32("zoom", gPrefs->GetPrefInt(kZoom, 100));
+			win->PostMessage(&stMsg);
+		}
+		BMessage oneRef(B_REFS_RECEIVED); oneRef.AddRef("refs", &ref);
+		win->PostMessage(&oneRef);
 		opened++;
 	}
 	return opened;

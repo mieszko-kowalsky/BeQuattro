@@ -102,6 +102,7 @@ public:
 	BString ScriptedGetSelection() const;
 	status_t ScriptedSetSelection(const char* text);
 	BString ScriptedGetFilePath() const;
+	void SaveSessionState(int slot) const;
 	status_t ScriptedSetFilePath(const char* path);
 	BString ScriptedGetCellColor() const;
 	status_t ScriptedSetCellColor(const char* text);
@@ -951,6 +952,9 @@ private:
 	// contemporaneamente finirebbero comunque per litigare su QUALE
 	// risultato applicare per ultimo.
 	bool fOpeningFile;
+	int fPendingSessionSheet;
+	cell fPendingSessionSel;
+	int fPendingSessionZoom;
 	PasteSpecialWindow* fPasteSpecialWindow;
 	GoToWindow* fGoToWindow;
 	RenameSheetWindow* fRenameSheetWindow;

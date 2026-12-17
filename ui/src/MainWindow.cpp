@@ -1903,6 +1903,9 @@ MainWindow::MainWindow()
 	fBorderWindow = NULL;
 	fPageSetupWindow = NULL;
 	fOpeningFile = false;
+	fPendingSessionSheet = -1;
+	fPendingSessionSel = cell(1, 1);
+	fPendingSessionZoom = 100;
 
 	UpdateTitle();
 }
@@ -3141,6 +3144,18 @@ void MainWindow::OpenFile(const entry_ref& ref)
 	// dialogo mostrato QUI, dopo che il file e' gia' aperto con
 	// successo -- stesso principio del dialogo sui grafici appena
 	// sopra. Un file senza macro non mostra nulla.
+	if (fPendingSessionSheet >= 0 && fPendingSessionSheet < (int)fSheets.size()) {
+		SwitchToSheet(fPendingSessionSheet);
+		fPendingSessionSheet = -1;
+	}
+	if (fPendingSessionSel.h > 1 || fPendingSessionSel.v > 1) {
+		fSheetView->SetSelection(fPendingSessionSel);
+		fPendingSessionSel = cell(1, 1);
+	}
+	if (fPendingSessionZoom != 100) {
+		if (BSlider* s = dynamic_cast<BSlider*>(FindView("zoomSlider"))) { s->SetValue(fPendingSessionZoom); PostMessage('zoom'); }
+		fPendingSessionZoom = 100;
+	}
 	const std::vector<unsigned char>* vbaProject = WorkbookVbaProject();
 	if (vbaProject && !vbaProject->empty())
 		PromptEnableMacros();
@@ -9216,6 +9231,16 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case 'rsvw':
+		{
+			int32 sh = -1, sc = 1, sr = 1, zm = 100;
+			message->FindInt32("sheet", &sh); message->FindInt32("selCol", &sc);
+			message->FindInt32("selRow", &sr); message->FindInt32("zoom", &zm);
+			fPendingSessionSheet = (int)sh;
+			fPendingSessionSel = cell((int)sc, (int)sr);
+			fPendingSessionZoom = (int)zm;
+			break;
+		}
 		case B_REFS_RECEIVED:
 		{
 			// Trascinare uno o piu' file direttamente su questa finestra
@@ -12927,10 +12952,35 @@ void MainWindow::Show()
 		200000, 1);
 }
 
+void MainWindow::SaveSessionState(int slot) const
+{
+	if (!gPrefs) return;
+	BString path = ScriptedGetFilePath();
+	char kPath[32], kSh[32], kCol[32], kRow[32], kZoom[32];
+	snprintf(kPath, sizeof(kPath), "sessionFile%d", slot);
+	snprintf(kSh, sizeof(kSh), "sessionSheet%d", slot);
+	snprintf(kCol, sizeof(kCol), "sessionSelCol%d", slot);
+	snprintf(kRow, sizeof(kRow), "sessionSelRow%d", slot);
+	snprintf(kZoom, sizeof(kZoom), "sessionZoom%d", slot);
+	gPrefs->SetPrefString(kPath, path.String());
+	gPrefs->SetPrefInt(kSh, fActiveSheetIndex);
+	cell sel = fSheetView ? fSheetView->Selection() : cell(1, 1);
+	gPrefs->SetPrefInt(kCol, sel.h);
+	gPrefs->SetPrefInt(kRow, sel.v);
+	int zPct = 100;
+	if (BSlider* s = dynamic_cast<BSlider*>(const_cast<MainWindow*>(this)->FindView("zoomSlider"))) zPct = (int)s->Value();
+	gPrefs->SetPrefInt(kZoom, zPct);
+}
+
 bool MainWindow::QuitRequested()
 {
 	if (!ConfirmDiscardChanges())
 		return false;
+	if (gPrefs) {
+		SaveSessionState(0);
+		if (ScriptedGetFilePath().Length() > 0) gPrefs->SetPrefInt("sessionCount", 1);
+		try { gPrefs->WritePrefFile(); } catch (...) {}
+	}
 
 	// Senza B_QUIT_ON_WINDOW_CLOSE (rimosso dal costruttore, vedi sopra)
 	// chiudere questa finestra non chiude piu' l'app da solo: tocca a
