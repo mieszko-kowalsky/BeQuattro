@@ -269,7 +269,7 @@ test-xlsx-perf-profile: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_xlsx_perf_profile $(RSRC)
 	./tests/test_xlsx_perf_profile
@@ -285,7 +285,7 @@ test-borders: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_borders
 
@@ -301,7 +301,7 @@ test-currency-format: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_currency_format
 
@@ -317,7 +317,7 @@ test-overflow: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_overflow
 
@@ -400,7 +400,7 @@ test-named-styles: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_named_styles
 
@@ -458,7 +458,7 @@ test-scroll: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_scroll
 
@@ -473,7 +473,7 @@ test-editing: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_editing
 
@@ -490,7 +490,7 @@ test-real-input-edit: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_real_input_edit
 
@@ -506,7 +506,7 @@ test-point-mode: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_point_mode $(RSRC)
 	./tests/test_point_mode
@@ -522,7 +522,7 @@ test-autocomplete: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_autocomplete $(RSRC)
 	./tests/test_autocomplete
@@ -539,7 +539,7 @@ test-navigation: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_navigation
 
@@ -554,7 +554,7 @@ test-selection: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_selection
 
@@ -570,7 +570,7 @@ test-image-alpha: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_image_alpha
 
@@ -584,7 +584,7 @@ test-fill: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_fill
 
@@ -598,7 +598,7 @@ test-sort: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_sort
 
@@ -612,7 +612,7 @@ test-undo: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_undo
 
@@ -627,7 +627,7 @@ test-clear-keeps-style: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_clear_keeps_style
 
@@ -642,7 +642,7 @@ test-paste-range: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_paste_range
 
@@ -658,7 +658,7 @@ test-recalc-seeding: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_recalc_seeding
 
@@ -672,7 +672,7 @@ test-insert-delete: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_insert_delete
 
@@ -687,7 +687,7 @@ test-unsaved-changes: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_unsaved_changes
 
@@ -701,7 +701,7 @@ test-resize: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_resize
 
@@ -715,7 +715,7 @@ test-autofilter: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_autofilter
 
@@ -730,7 +730,7 @@ test-chart-drag: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_chart_drag
 
@@ -744,7 +744,7 @@ test-chart-resize: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_chart_resize
 
@@ -759,7 +759,7 @@ test-slicer: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_slicer
 
@@ -773,7 +773,7 @@ test-image-drag: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_image_drag
 
@@ -787,7 +787,7 @@ test-image-resize: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_image_resize
 
@@ -801,7 +801,7 @@ test-image-delete: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_image_delete
 
@@ -815,7 +815,7 @@ test-chart-delete: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_chart_delete
 
@@ -834,7 +834,7 @@ test-image-export-drag: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_image_export_drag
 
@@ -849,7 +849,7 @@ test-image-autoscroll: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_image_autoscroll
 
@@ -865,7 +865,7 @@ test-merge-click: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_merge_click
 
@@ -881,7 +881,7 @@ test-multisheet: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_multisheet
 
@@ -899,7 +899,7 @@ test-open-async: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_open_async
 
@@ -917,7 +917,7 @@ test-recalc-dirty-cells: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_recalc_dirty_cells $(RSRC)
 	./tests/test_recalc_dirty_cells
@@ -934,7 +934,7 @@ test-recent-files: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_recent_files
 
@@ -952,7 +952,7 @@ test-xsheet-formulas: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_xsheet_formulas
 
@@ -993,7 +993,7 @@ test-open-encrypted: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_open_encrypted $(RSRC)
 	./tests/test_open_encrypted
@@ -1006,7 +1006,7 @@ test-xlsx-named-functions-dynamic: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_xlsx_named_functions_dynamic $(RSRC)
 	./tests/test_xlsx_named_functions_dynamic
@@ -1049,7 +1049,7 @@ test-multiwindow: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		src/SplashWindow.o src/AtomGLView.o src/AtomTheme.o src/TextTexture.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_multiwindow
@@ -1068,7 +1068,7 @@ test-argv-open: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		src/SplashWindow.o src/AtomGLView.o src/AtomTheme.o src/TextTexture.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_argv_open
@@ -1084,7 +1084,7 @@ test-paste-special: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_paste_special
 
@@ -1100,7 +1100,7 @@ test-preferences: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_preferences
 
@@ -1116,7 +1116,7 @@ test-print-settings: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_print_settings
 
@@ -1136,7 +1136,7 @@ test-export-formats: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_export_formats $(RSRC)
 	./tests/test_export_formats
@@ -1152,7 +1152,7 @@ test-plain-save: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_plain_save $(RSRC)
 	./tests/test_plain_save
@@ -1168,7 +1168,7 @@ test-autosave: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_autosave $(RSRC)
 	./tests/test_autosave
@@ -1185,7 +1185,7 @@ test-chart-export-xlsx: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_chart_export_xlsx $(RSRC)
 	./tests/test_chart_export_xlsx
@@ -1198,7 +1198,7 @@ test-style-export-xlsx: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_style_export_xlsx $(RSRC)
 	./tests/test_style_export_xlsx
@@ -1220,7 +1220,7 @@ test-xlsm-macro-preservation: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS) -lz
 	xres -o tests/test_xlsm_macro_preservation $(RSRC)
 	./tests/test_xlsm_macro_preservation
@@ -1240,7 +1240,7 @@ test-cell-protection: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS) -lz
 	xres -o tests/test_cell_protection $(RSRC)
 	./tests/test_cell_protection
@@ -1257,7 +1257,7 @@ test-format: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_format
 
@@ -1273,7 +1273,7 @@ test-format-toolbar: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_format_toolbar
 
@@ -1288,7 +1288,7 @@ test-font-toolbar: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_font_toolbar
 
@@ -1305,7 +1305,7 @@ test-scripting: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_scripting
 
@@ -1321,7 +1321,7 @@ test-toolbar-phase13: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_toolbar_phase13
 
@@ -1338,7 +1338,7 @@ test-freeze: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_freeze
 
@@ -1354,7 +1354,7 @@ test-formula-display: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_formula_display
 
@@ -1371,7 +1371,7 @@ test-formula-auditing: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_formula_auditing $(RSRC)
 	./tests/test_formula_auditing
@@ -1386,7 +1386,7 @@ test-selection-stats: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_selection_stats
 
@@ -1401,7 +1401,7 @@ test-scrollbars-visible: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_scrollbars_visible
 
@@ -1417,7 +1417,7 @@ test-comments: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_comments
 
@@ -1436,7 +1436,7 @@ test-autosum: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_autosum $(RSRC)
 
@@ -1451,7 +1451,7 @@ test-whatif: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_whatif $(RSRC)
 	./tests/test_whatif
@@ -1467,7 +1467,7 @@ test-goal-seek: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_goal_seek $(RSRC)
 	./tests/test_goal_seek
@@ -1483,7 +1483,7 @@ test-circular-reference: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_circular_reference $(RSRC)
 	./tests/test_circular_reference
@@ -1501,7 +1501,7 @@ test-dependency-graph-build: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_dependency_graph_build $(RSRC)
 	./tests/test_dependency_graph_build
@@ -1518,7 +1518,7 @@ test-dependency-graph-recalc: $(OBJECTS) $(ENGINE_DIR)/libengine.a $(RSRC)
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	xres -o tests/test_dependency_graph_recalc $(RSRC)
 	./tests/test_dependency_graph_recalc
@@ -1534,7 +1534,7 @@ test-hyperlinks: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_hyperlinks
 
@@ -1549,7 +1549,7 @@ test-validation: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_validation
 
@@ -1565,7 +1565,7 @@ test-condformat: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_condformat
 
@@ -1582,7 +1582,7 @@ test-pivot-refresh: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_pivot_refresh
 
@@ -1598,7 +1598,7 @@ test-sheet-management: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_sheet_management
 
@@ -1614,7 +1614,7 @@ test-find-replace: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_find_replace
 
@@ -1630,7 +1630,7 @@ test-insert-chart: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_insert_chart
 
@@ -1645,7 +1645,7 @@ test-edit-chart: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_edit_chart
 
@@ -1659,7 +1659,7 @@ test-chart-row-orientation: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_chart_row_orientation
 
@@ -1673,7 +1673,7 @@ test-chart-series-colors: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_chart_series_colors
 
@@ -1691,7 +1691,7 @@ test-chart-trendlines: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_chart_trendlines
 
@@ -1705,7 +1705,7 @@ test-chart-range-picker: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_chart_range_picker
 
@@ -1719,7 +1719,7 @@ test-scenario-manager: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_scenario_manager
 
@@ -1734,7 +1734,7 @@ test-goto: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_goto
 
@@ -1752,7 +1752,7 @@ test-names: $(OBJECTS) $(ENGINE_DIR)/libengine.a
 		src/ChartWindow.o src/ChartSeriesOptionsWindow.o src/ChartView.o src/Chart.o \
 		src/PivotWindow.o src/Pivot.o src/RangeRef.o src/PrintLayout.o src/IconCatalog.o src/IconData.o src/AutoFill.o src/FileTypeIcons.o src/FooterProgressBar.o \
 		src/NameWindow.o src/ScenarioWindow.o src/NamedStyleWindow.o src/WatchWindow.o src/PasteSpecialWindow.o src/GoToWindow.o src/RenameSheetWindow.o src/CommentWindow.o src/HyperlinkWindow.o src/ValidationWindow.o src/WhatIfWindow.o src/GoalSeekWindow.o src/ConditionalFormatWindow.o src/PasswordWindow.o src/ColorWindow.o \
-		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o \
+		src/PreferencesWindow.o src/AboutWindow.o src/ClickableStringView.o src/BorderWindow.o src/PageSetupWindow.o src/PrintPreviewView.o src/FormatCellsWindow.o src/AutoFilterWindow.o src/PdfExport.o src/HtmlExport.o src/OdsBookIO.o src/SheetHeaders.o src/FunctionWizardWindow.o src/FillSeriesWindow.o src/CsvImportWindow.o src/CsvExportWindow.o src/SubtotalsWindow.o src/MultiSortWindow.o src/DataToolsWindows.o src/MacroListWindow.o src/MacroEditorWindow.o src/MiniZip.o \
 		$(INCLUDES) $(CXXFLAGS) $(LIBS)
 	./tests/test_names
 
