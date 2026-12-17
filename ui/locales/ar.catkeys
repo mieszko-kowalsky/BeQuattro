@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	3527938457
+1	Arabic	x-vnd.BeQuattro-BeQuatro	2430724036
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -7,6 +7,7 @@ Salva	HyperlinkWindow		حفظ
 (nessuno)	MainWindow		(بلا)
 Anteprima di stampa…	MainWindow		Print Preview…
 Tutti i bordi	FormatCellsWindow		All borders
+Contiene	AutoFilterWindow		Contains
 Deseleziona tutto	DataToolsWindows		Clear all
 Esegui macro…	MainWindow		تشغيل الماكرو…
 Conteggio numerico	PreferencesWindow		العدد الرقمي
@@ -125,6 +126,7 @@ Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		اختر ماكرو لتشغيله:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		الاسم (لـ \"جديد من التحديد\"):
 Spessore:	BorderWindow		السماكة:
+Diverso da (≠)	AutoFilterWindow		Not equal (≠)
 Mostra valori per serie	ChartWindow		إظهار القيم لكل سلسلة
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		أول/آخر N من القيم
@@ -143,6 +145,7 @@ Tra	ConditionalFormatWindow		بين
 Bordo destro	MainWindow		الحد الأيمن
 Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		تتداخل خلية الوجهة مع نطاق البيانات: اختر خلية خارج بيانات المصدر.
+Inizia con	AutoFilterWindow		Begins with
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		الحد الأيسر
@@ -307,12 +310,14 @@ di	PageSetupWindow		من
 Applica alla selezione	ConditionalFormatWindow		تطبيق على التحديد
 Barre orizzontali	ChartWindow		أعمدة أفقية
 Nuovo foglio	MainWindow		ورقة جديدة
+Maggiore o uguale (≥)	AutoFilterWindow		Greater or equal (≥)
 Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Offrimi un caffe' ☕	AboutWindow		اشترِ لي قهوة ☕
 Trova	MainWindow		بحث
+Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		ماذا تريد لصقه:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -408,6 +413,7 @@ Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
 Cambiando la cella:	GoalSeekWindow		بتغيير الخلية:
 Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
+(Filtro per condizione)	AutoFilterWindow		(Condition filter)
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ليست إحدى القيم المسموح بها:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		قم بإلغاء تحديد سلسلة لإخفاء تسمياتها الرقمية فقط في المخطط؛ تظل السلسلة نفسها مرئية.
 Normale	NamedStyleWindow		Normal
@@ -474,6 +480,7 @@ Elimina	ScenarioWindow		حذف
 Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Impossibile aprire il file selezionato.	MainWindow		تعذر فتح الملف المحدد.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		قد لا تكون عملية الوصول إلى الهدف قد وجدت حلًا لـ %s. أقرب قيمة تم الحصول عليها: %.6g (الهدف: %.6g). لم يتم تعديل %s.
+Non contiene	AutoFilterWindow		Does not contain
 Colore testo…	MainWindow		لون الخط…
 Impossibile avviare il caricamento del file.	MainWindow		تعذر بدء تحميل الملف.
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		الخلايا المتغيرة (نطاق متجاور واحد فقط):
@@ -519,6 +526,7 @@ Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		عرض صفحة واحدة
 Cella di destinazione:	PivotWindow		خلية الوجهة:
 Righe:	PageSetupWindow		الصفوف:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Ricerca obiettivo	MainWindow		الوصول إلى الهدف
 Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		تبعثر (XY)
@@ -527,6 +535,7 @@ Convalida dati	ValidationWindow		التحقق من صحة البيانات
 Vai a	GoToWindow		الانتقال إلى
 Trova successivo	FindWindow		بحث عن التالي
 Intestazione:	PageSetupWindow		الرأس:
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		تم استبدال %d خلية.
 Formattazione condizionale	MainWindow		التنسيق الشرطي
 Esporta…	CsvExportWindow		Export…
@@ -665,6 +674,7 @@ Infine per:	MultiSortWindow		Finally by:
 Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		حدد خلية داخل جدول منظم.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		تم العثور على قيمة لـ %s تؤدي بـ %s إلى %.6g (تم الحصول على: %.6g).
+Minore di (<)	AutoFilterWindow		Less than (<)
 Area	ChartWindow		منطقة
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:

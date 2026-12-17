@@ -1,4 +1,4 @@
-1	Portuguese	x-vnd.BeQuattro-BeQuatro	3527938457
+1	Portuguese	x-vnd.BeQuattro-BeQuatro	2430724036
 Password	PasswordWindow		Palavra-passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Cabeçalho/rodapé
@@ -7,6 +7,7 @@ Salva	HyperlinkWindow		Guardar
 (nessuno)	MainWindow		(nenhum)
 Anteprima di stampa…	MainWindow		Print Preview…
 Tutti i bordi	FormatCellsWindow		All borders
+Contiene	AutoFilterWindow		Contains
 Deseleziona tutto	DataToolsWindows		Clear all
 Esegui macro…	MainWindow		Executar macro…
 Conteggio numerico	PreferencesWindow		Contagem numérica
@@ -125,6 +126,7 @@ Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		Escolha uma macro para executar:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Nome (para \"Novo a partir da seleção\"):
 Spessore:	BorderWindow		Espessura:
+Diverso da (≠)	AutoFilterWindow		Not equal (≠)
 Mostra valori per serie	ChartWindow		Mostrar valores por série
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		Primeiros/últimos N valores
@@ -143,6 +145,7 @@ Tra	ConditionalFormatWindow		Entre
 Bordo destro	MainWindow		Contorno direito
 Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		A célula de destino sobrepõe-se ao intervalo de dados: escolha uma fora dos dados de origem.
+Inizia con	AutoFilterWindow		Begins with
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Contorno esquerdo
@@ -307,12 +310,14 @@ di	PageSetupWindow		de
 Applica alla selezione	ConditionalFormatWindow		Aplicar à seleção
 Barre orizzontali	ChartWindow		Barras horizontais
 Nuovo foglio	MainWindow		Nova folha
+Maggiore o uguale (≥)	AutoFilterWindow		Greater or equal (≥)
 Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Offrimi un caffe' ☕	AboutWindow		Ofereça-me um café ☕
 Trova	MainWindow		Localizar
+Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		O que colar:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -408,6 +413,7 @@ Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P página, &N total de páginas, &D data
 Cambiando la cella:	GoalSeekWindow		Alterando a célula:
 Contiene errori	ConditionalFormatWindow		Contém erros
+(Filtro per condizione)	AutoFilterWindow		(Condition filter)
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" não é um dos valores permitidos:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Anule a seleção de uma série para ocultar apenas as suas etiquetas numéricas no gráfico; a série continua visível.
 Normale	NamedStyleWindow		Normal
@@ -474,6 +480,7 @@ Elimina	ScenarioWindow		Eliminar
 Combinato (barre+linee)	ChartWindow		Combinado (barras+linhas)
 Impossibile aprire il file selezionato.	MainWindow		Não foi possível abrir o ficheiro selecionado.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		A funcionalidade Atingir meta pode não ter encontrado uma solução para %s. Valor mais próximo obtido: %.6g (meta: %.6g). %s não foi alterada.
+Non contiene	AutoFilterWindow		Does not contain
 Colore testo…	MainWindow		Cor do texto…
 Impossibile avviare il caricamento del file.	MainWindow		Não foi possível iniciar o carregamento do ficheiro.
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Células variáveis (apenas um intervalo contíguo):
@@ -519,6 +526,7 @@ Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		Ajustar à largura da página
 Cella di destinazione:	PivotWindow		Célula de destino:
 Righe:	PageSetupWindow		Linhas:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Ricerca obiettivo	MainWindow		Atingir meta
 Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		Dispersão (XY)
@@ -527,6 +535,7 @@ Convalida dati	ValidationWindow		Validação de dados
 Vai a	GoToWindow		Ir para
 Trova successivo	FindWindow		Localizar seguinte
 Intestazione:	PageSetupWindow		Cabeçalho:
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		%d célula(s) substituída(s).
 Formattazione condizionale	MainWindow		Formatação condicional
 Esporta…	CsvExportWindow		Export…
@@ -665,6 +674,7 @@ Infine per:	MultiSortWindow		Finally by:
 Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Selecione uma célula dentro de uma tabela estruturada.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Encontrado um valor para %s que leva %s a %.6g (obtido: %.6g).
+Minore di (<)	AutoFilterWindow		Less than (<)
 Area	ChartWindow		Área
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:

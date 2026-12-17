@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	3527938457
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2430724036
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -7,6 +7,7 @@ Salva	HyperlinkWindow		保存
 (nessuno)	MainWindow		(なし)
 Anteprima di stampa…	MainWindow		Print Preview…
 Tutti i bordi	FormatCellsWindow		All borders
+Contiene	AutoFilterWindow		Contains
 Deseleziona tutto	DataToolsWindows		Clear all
 Esegui macro…	MainWindow		マクロの実行…
 Conteggio numerico	PreferencesWindow		数値の個数
@@ -125,6 +126,7 @@ Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		実行するマクロを選択してください:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		名前 (\"選択範囲から新規作成\" 用):
 Spessore:	BorderWindow		太さ:
+Diverso da (≠)	AutoFilterWindow		Not equal (≠)
 Mostra valori per serie	ChartWindow		系列ごとに値を表示
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		上位/下位の N 個の値
@@ -143,6 +145,7 @@ Tra	ConditionalFormatWindow		次の値の間
 Bordo destro	MainWindow		右罫線
 Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		出力先のセルがデータ範囲と重なっています。元のデータ範囲外のセルを選択してください。
+Inizia con	AutoFilterWindow		Begins with
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		左罫線
@@ -307,12 +310,14 @@ di	PageSetupWindow		/
 Applica alla selezione	ConditionalFormatWindow		選択範囲に適用
 Barre orizzontali	ChartWindow		横棒
 Nuovo foglio	MainWindow		新しいシート
+Maggiore o uguale (≥)	AutoFilterWindow		Greater or equal (≥)
 Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Offrimi un caffe' ☕	AboutWindow		コーヒーをおごる ☕
 Trova	MainWindow		検索
+Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		貼り付ける内容:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -408,6 +413,7 @@ Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P ページ番号、&N 総ページ数、&D 日付
 Cambiando la cella:	GoalSeekWindow		変化させるセル:
 Contiene errori	ConditionalFormatWindow		エラーを含む
+(Filtro per condizione)	AutoFilterWindow		(Condition filter)
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" は許可された値ではありません。許可された値:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		系列の選択を解除すると、グラフ上でその系列の数値ラベルだけが非表示になります。系列自体は表示されたままです。
 Normale	NamedStyleWindow		Normal
@@ -474,6 +480,7 @@ Elimina	ScenarioWindow		削除
 Combinato (barre+linee)	ChartWindow		組み合わせ (棒+折れ線)
 Impossibile aprire il file selezionato.	MainWindow		選択したファイルを開けませんでした。
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		ゴールシークは %s の解を見つけられなかった可能性があります。得られた最も近い値: %.6g (目標値: %.6g)。%s は変更されていません。
+Non contiene	AutoFilterWindow		Does not contain
 Colore testo…	MainWindow		フォントの色…
 Impossibile avviare il caricamento del file.	MainWindow		ファイルの読み込みを開始できませんでした。
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		変化させるセル (連続した 1 つの範囲のみ):
@@ -519,6 +526,7 @@ Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		ページの幅に合わせる
 Cella di destinazione:	PivotWindow		出力先のセル:
 Righe:	PageSetupWindow		タイトル行:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Ricerca obiettivo	MainWindow		ゴールシーク
 Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		散布図 (XY)
@@ -527,6 +535,7 @@ Convalida dati	ValidationWindow		データの入力規則
 Vai a	GoToWindow		ジャンプ
 Trova successivo	FindWindow		次を検索
 Intestazione:	PageSetupWindow		ヘッダー:
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		%d 個のセルを置換しました。
 Formattazione condizionale	MainWindow		条件付き書式
 Esporta…	CsvExportWindow		Export…
@@ -665,6 +674,7 @@ Infine per:	MultiSortWindow		Finally by:
 Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		テーブル内のセルを選択してください。
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s を %.6g にする %s の値が見つかりました (結果: %.6g)。
+Minore di (<)	AutoFilterWindow		Less than (<)
 Area	ChartWindow		面
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:

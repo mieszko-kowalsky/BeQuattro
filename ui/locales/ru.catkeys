@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	3527938457
+1	Russian	x-vnd.BeQuattro-BeQuatro	2430724036
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -7,6 +7,7 @@ Salva	HyperlinkWindow		Сохранить
 (nessuno)	MainWindow		(нет)
 Anteprima di stampa…	MainWindow		Print Preview…
 Tutti i bordi	FormatCellsWindow		All borders
+Contiene	AutoFilterWindow		Contains
 Deseleziona tutto	DataToolsWindows		Clear all
 Esegui macro…	MainWindow		Выполнить макрос…
 Conteggio numerico	PreferencesWindow		Количество чисел
@@ -125,6 +126,7 @@ Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		Выберите макрос для выполнения:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Имя (для \"Создать из выделения\"):
 Spessore:	BorderWindow		Толщина:
+Diverso da (≠)	AutoFilterWindow		Not equal (≠)
 Mostra valori per serie	ChartWindow		Показывать значения по рядам
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		Первые/последние N значений
@@ -143,6 +145,7 @@ Tra	ConditionalFormatWindow		Между
 Bordo destro	MainWindow		Правая граница
 Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		Целевая ячейка пересекается с диапазоном данных: выберите ячейку вне исходных данных.
+Inizia con	AutoFilterWindow		Begins with
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Левая граница
@@ -307,12 +310,14 @@ di	PageSetupWindow		из
 Applica alla selezione	ConditionalFormatWindow		Применить к выделению
 Barre orizzontali	ChartWindow		Линейчатая
 Nuovo foglio	MainWindow		Новый лист
+Maggiore o uguale (≥)	AutoFilterWindow		Greater or equal (≥)
 Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Offrimi un caffe' ☕	AboutWindow		Угостить меня кофе ☕
 Trova	MainWindow		Найти
+Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		Что вставить:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -408,6 +413,7 @@ Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P страница, &N всего страниц, &D дата
 Cambiando la cella:	GoalSeekWindow		Изменяя значение ячейки:
 Contiene errori	ConditionalFormatWindow		Содержит ошибки
+(Filtro per condizione)	AutoFilterWindow		(Condition filter)
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		«%s» не входит в число допустимых значений:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Снимите выделение с ряда, чтобы скрыть только его числовые подписи на диаграмме; сам ряд останется видимым.
 Normale	NamedStyleWindow		Normal
@@ -474,6 +480,7 @@ Elimina	ScenarioWindow		Удалить
 Combinato (barre+linee)	ChartWindow		Комбинированная (гистограмма+график)
 Impossibile aprire il file selezionato.	MainWindow		Не удалось открыть выбранный файл.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Подбор параметра не смог найти точное решение для %s. Получено наиболее близкое значение: %.6g (цель: %.6g). %s не была изменена.
+Non contiene	AutoFilterWindow		Does not contain
 Colore testo…	MainWindow		Цвет текста…
 Impossibile avviare il caricamento del file.	MainWindow		Не удалось начать загрузку файла.
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Изменяемые ячейки (только один смежный диапазон):
@@ -519,6 +526,7 @@ Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		По ширине страницы
 Cella di destinazione:	PivotWindow		Целевая ячейка:
 Righe:	PageSetupWindow		Строки:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Ricerca obiettivo	MainWindow		Подбор параметра
 Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		Точечная (XY)
@@ -527,6 +535,7 @@ Convalida dati	ValidationWindow		Проверка данных
 Vai a	GoToWindow		Перейти
 Trova successivo	FindWindow		Найти далее
 Intestazione:	PageSetupWindow		Верхний колонтитул:
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		Заменено ячеек: %d.
 Formattazione condizionale	MainWindow		Условное форматирование
 Esporta…	CsvExportWindow		Export…
@@ -665,6 +674,7 @@ Infine per:	MultiSortWindow		Finally by:
 Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		Выберите ячейку внутри структурированной таблицы.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Найдено значение для %s, которое приводит %s к %.6g (получено: %.6g).
+Minore di (<)	AutoFilterWindow		Less than (<)
 Area	ChartWindow		С областями
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:

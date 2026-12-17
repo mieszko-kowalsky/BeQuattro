@@ -485,6 +485,7 @@ SheetView::SheetView(CContainer* doc)
 	fPendingExportImageIndex(-1),
 	fExportingImageIndex(-1),
 	fHasAutoFilter(false),
+	fAutoFilterWinCol(-1),
 	fEditor(NULL),
 	fEditingCell(1, 1),
 	fPointMode(false),
@@ -909,8 +910,7 @@ void SheetView::SetAutoFilter(range headerRange)
 {
 	fHasAutoFilter = true;
 	fAutoFilterRange = headerRange;
-	fFilterHiddenValues.clear();
-	Invalidate();
+	fFilterHiddenValues.clear(); fFilterCondState.clear(); Invalidate(); if (fColHeaderView) fColHeaderView->Invalidate();
 }
 
 void SheetView::HideSelectedColumns()
@@ -1139,8 +1139,7 @@ void SheetView::SetColumnValueHidden(int col, const BString& value, bool hidden)
 
 void SheetView::ClearColumnFilters()
 {
-	fFilterHiddenValues.clear();
-	RecomputeAutoFilterVisibility();
+	fFilterHiddenValues.clear(); fFilterCondState.clear(); RecomputeAutoFilterVisibility();
 }
 
 // Ripassa ogni riga dei dati filtrati e decide se va nascosta in base
@@ -1181,6 +1180,8 @@ void SheetView::RecomputeAutoFilterVisibility()
 	RebuildRowOffsets();
 	UpdateCanvasSize();
 	Invalidate();
+	if (fColHeaderView) fColHeaderView->Invalidate();
+	if (fRowHeaderView) fRowHeaderView->Invalidate();
 	}
 
 void SheetView::ShowAutoFilterMenu(int col, BPoint screenAnchor)
@@ -1207,8 +1208,18 @@ void SheetView::ShowAutoFilterMenu(int col, BPoint screenAnchor)
 	}
 
 	ConvertToScreen(&screenAnchor);
-	AutoFilterWindow* win = new AutoFilterWindow(BMessenger(this), col, values, visFlags, counts);
-	win->MoveTo(screenAnchor.x - 10, screenAnchor.y + 8);
+	int sOp = fFilterCondState.count(col) ? fFilterCondState[col].first : 0;
+	const char* sVal = fFilterCondState.count(col) ? fFilterCondState[col].second.String() : "";
+	bool wasSameOpen = fAutoFilterWin.IsValid() && fAutoFilterWinCol == col;
+	if (fAutoFilterWin.IsValid()) { fAutoFilterWin.SendMessage(B_QUIT_REQUESTED); fAutoFilterWin = BMessenger(); fAutoFilterWinCol = -1; }
+	if (wasSameOpen) return;
+	AutoFilterWindow* win = new AutoFilterWindow(BMessenger(this), col, values, visFlags, counts, sOp, sVal);
+	fAutoFilterWin = BMessenger(win);
+	fAutoFilterWinCol = col;
+	BRect scr = Window() ? Window()->Frame() : BRect(0, 0, 1024, 768);
+	float wx = std::max(scr.left + 8.0f, std::min(screenAnchor.x - 10.0f, scr.right - 275.0f));
+	float wy = std::max(scr.top + 24.0f, std::min(screenAnchor.y + 8.0f, scr.bottom - 390.0f));
+	win->MoveTo(wx, wy);
 	win->Show();
 }
 
@@ -4204,8 +4215,13 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 		for (int col = col1; col <= col2; col++)
 		{
 			bool colFiltered = fFilterHiddenValues.count(col) > 0 && !fFilterHiddenValues.at(col).empty();
-			SetHighColor(colFiltered ? rgb_color{20, 100, 220, 255} : rgb_color{90, 90, 90, 255});
 			BRect r = AutoFilterArrowRect(col).OffsetByCopy(xOrigin, yOrigin);
+			BRect btn = r.InsetByCopy(-2.0f, -2.0f);
+			SetHighColor(colFiltered ? rgb_color{225, 238, 255, 255} : rgb_color{242, 244, 248, 255});
+			FillRect(btn);
+			SetHighColor(colFiltered ? rgb_color{45, 115, 215, 255} : rgb_color{185, 192, 204, 255});
+			StrokeRect(btn);
+			SetHighColor(colFiltered ? rgb_color{20, 100, 220, 255} : rgb_color{70, 75, 85, 255});
 			FillTriangle(BPoint(r.left, r.top), BPoint(r.right, r.top),
 				BPoint((r.left + r.right) / 2, r.bottom));
 		}
@@ -6564,6 +6580,8 @@ void SheetView::MessageReceived(BMessage* message)
 		{
 			int32 col = -1;
 			if (message->FindInt32("col", &col) == B_OK) {
+				int32 cop = 0; BString cval; message->FindInt32("condOp", &cop); message->FindString("condVal", &cval);
+				if (cop > 0) fFilterCondState[col] = std::make_pair(cop, cval); else fFilterCondState.erase(col);
 				std::vector<BString>& hv = fFilterHiddenValues[col];
 				hv.clear();
 				BString s;

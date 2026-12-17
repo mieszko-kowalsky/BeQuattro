@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	3527938457
+1	Korean	x-vnd.BeQuattro-BeQuatro	2430724036
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -7,6 +7,7 @@ Salva	HyperlinkWindow		저장
 (nessuno)	MainWindow		(없음)
 Anteprima di stampa…	MainWindow		Print Preview…
 Tutti i bordi	FormatCellsWindow		All borders
+Contiene	AutoFilterWindow		Contains
 Deseleziona tutto	DataToolsWindows		Clear all
 Esegui macro…	MainWindow		매크로 실행…
 Conteggio numerico	PreferencesWindow		숫자 셀 수
@@ -125,6 +126,7 @@ Finanziarie	FunctionWizardWindow		Financial
 Scegli una macro da eseguire:	MacroListWindow		실행할 매크로를 선택하세요:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		이름(\"선택 영역에서 새로 만들기\"용):
 Spessore:	BorderWindow		두께:
+Diverso da (≠)	AutoFilterWindow		Not equal (≠)
 Mostra valori per serie	ChartWindow		계열별 값 표시
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
 Primi/ultimi N valori	ConditionalFormatWindow		상위/하위 N개 값
@@ -143,6 +145,7 @@ Tra	ConditionalFormatWindow		해당 범위 내
 Bordo destro	MainWindow		오른쪽 테두리
 Trova tutto	FindWindow		Find All
 La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		대상 셀이 데이터 범위와 겹칩니다. 원본 데이터 밖의 셀을 선택하세요.
+Inizia con	AutoFilterWindow		Begins with
 Oceano	ChartWindow		Ocean
 Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		왼쪽 테두리
@@ -307,12 +310,14 @@ di	PageSetupWindow		/
 Applica alla selezione	ConditionalFormatWindow		선택 영역에 적용
 Barre orizzontali	ChartWindow		가로 막대형
 Nuovo foglio	MainWindow		새 시트
+Maggiore o uguale (≥)	AutoFilterWindow		Greater or equal (≥)
 Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
 Offrimi un caffe' ☕	AboutWindow		커피 한 잔 사주기 ☕
 Trova	MainWindow		찾기
+Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		붙여넣을 항목:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
 Tavolozza:	ChartWindow		Palette:
@@ -408,6 +413,7 @@ Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P 페이지 번호, &N 전체 페이지 수, &D 날짜
 Cambiando la cella:	GoalSeekWindow		값을 바꿀 셀:
 Contiene errori	ConditionalFormatWindow		오류 포함
+(Filtro per condizione)	AutoFilterWindow		(Condition filter)
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\"은(는) 허용된 값이 아닙니다. 허용된 값:\n%s
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		계열을 선택 해제하면 차트에서 해당 계열의 값 레이블만 숨겨지며, 계열 자체는 계속 표시됩니다.
 Normale	NamedStyleWindow		Normal
@@ -474,6 +480,7 @@ Elimina	ScenarioWindow		삭제
 Combinato (barre+linee)	ChartWindow		콤보(막대형+꺾은선형)
 Impossibile aprire il file selezionato.	MainWindow		선택한 파일을 열 수 없습니다.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		목표값 찾기가 %s에 대한 해를 찾지 못했을 수 있습니다. 가장 근접한 값: %.6g(목표값: %.6g). %s은(는) 변경되지 않았습니다.
+Non contiene	AutoFilterWindow		Does not contain
 Colore testo…	MainWindow		글꼴 색…
 Impossibile avviare il caricamento del file.	MainWindow		파일 불러오기를 시작할 수 없습니다.
 Celle variabili (un solo intervallo contiguo):	ScenarioWindow		변경 셀(연속된 범위 하나):
@@ -519,6 +526,7 @@ Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		페이지 너비에 맞추기
 Cella di destinazione:	PivotWindow		대상 셀:
 Righe:	PageSetupWindow		반복할 행:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Ricerca obiettivo	MainWindow		목표값 찾기
 Duplica foglio	SheetTabView		Duplicate Sheet
 Dispersione (XY)	ChartWindow		분산형(XY)
@@ -527,6 +535,7 @@ Convalida dati	ValidationWindow		데이터 유효성 검사
 Vai a	GoToWindow		이동
 Trova successivo	FindWindow		다음 찾기
 Intestazione:	PageSetupWindow		머리글:
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		셀 %d개를 바꿨습니다.
 Formattazione condizionale	MainWindow		조건부 서식
 Esporta…	CsvExportWindow		Export…
@@ -665,6 +674,7 @@ Infine per:	MultiSortWindow		Finally by:
 Misure:	PivotWindow		Measures (values):
 Seleziona una cella dentro una tabella strutturata.	MainWindow		표 안의 셀을 선택하세요.
 Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		%s을(를) %.6g(결과: %.6g)로 만드는 %s의 값을 찾았습니다.
+Minore di (<)	AutoFilterWindow		Less than (<)
 Area	ChartWindow		영역형
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:

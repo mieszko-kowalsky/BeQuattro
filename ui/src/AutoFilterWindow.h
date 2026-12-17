@@ -12,22 +12,27 @@ static const uint32 kMsgAutoFilterClearAll = 'afca';
 
 class BCheckBox;
 class BListView;
+class BMenuField;
 class BTextControl;
 
 class AutoFilterWindow : public BWindow {
 public:
 	AutoFilterWindow(BMessenger target, int col, const std::vector<BString>& values,
-		const std::vector<bool>& visibleFlags, const std::vector<int>& counts = std::vector<int>());
+		const std::vector<bool>& visibleFlags, const std::vector<int>& counts = std::vector<int>(),
+		int savedOp = 0, const char* savedVal = "");
 	virtual void MessageReceived(BMessage* msg);
 	virtual bool QuitRequested();
 private:
 	void RebuildList();
+	void ApplyConditionFilter();
 	BMessenger fTarget;
 	int fCol;
 	std::vector<BString> fAllValues;
 	std::vector<int> fCounts;
 	std::vector<bool> fChecked;
-	BTextControl* fSearchField;
+	BMenuField* fCondOpField;
+	BTextControl* fFilterInput;
+	int32 fCondOp;
 	BCheckBox* fSelectAllBox;
 	BListView* fListView;
 };

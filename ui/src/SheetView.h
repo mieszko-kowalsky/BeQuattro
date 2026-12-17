@@ -1353,6 +1353,9 @@ private:
 	bool fHasAutoFilter;
 	range fAutoFilterRange;
 	std::map<int, std::vector<BString> > fFilterHiddenValues;
+	std::map<int, std::pair<int32, BString> > fFilterCondState;
+	BMessenger fAutoFilterWin;
+	int fAutoFilterWinCol;
 	
 	// Ultima riga con contenuto in una qualunque colonna dell'intervallo
 	// di colonne di fAutoFilterRange, cercata a partire da GetBounds()
