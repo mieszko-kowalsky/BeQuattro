@@ -238,6 +238,7 @@ public:
 	// SaveCondFormatUndoState sopra.
 	void SaveMergeUndoState();
 	void SaveGroupUndoState();
+	void SaveAutoFilterUndoState();
 	bool CanUndo() const { return !fUndoStack.empty(); }
 	bool CanRedo() const { return !fRedoStack.empty(); }
 	void Undo();
@@ -1153,6 +1154,14 @@ private:
 		// intervallo.
 		bool isMergeSnapshot = false;
 		bool isGroupSnapshot = false;
+		bool isAutoFilterSnapshot = false;
+		bool afHasBefore = false;
+		range afRangeBefore;
+		std::map<int, std::vector<BString> > afHiddenBefore;
+		std::map<int, std::pair<int32, BString> > afCondBefore;
+		int afSortColBefore = -1;
+		bool afSortAscBefore = true;
+		std::vector<bool> afRowHiddenBefore;
 		std::vector<RowGroup> rowGroupsBefore;
 		std::vector<ColGroup> colGroupsBefore;
 		std::vector<bool> rowHiddenBefore;
@@ -1356,6 +1365,10 @@ private:
 	std::map<int, std::pair<int32, BString> > fFilterCondState;
 	BMessenger fAutoFilterWin;
 	int fAutoFilterWinCol;
+	int fAutoFilterSortCol;
+	bool fAutoFilterSortAsc;
+	bool fHasPreSortSnap;
+	UndoSnapshot fPreSortSnap;
 	
 	// Ultima riga con contenuto in una qualunque colonna dell'intervallo
 	// di colonne di fAutoFilterRange, cercata a partire da GetBounds()

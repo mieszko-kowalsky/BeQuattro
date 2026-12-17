@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2430724036
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2314176437
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -770,6 +770,7 @@ Esporta CSV	CsvExportWindow		Export CSV
 (Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		コピー
 Tutto (come Incolla)	PasteSpecialWindow		すべて (貼り付けと同じ)
+Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		フッター:
 Valori in centimetri	PageSetupWindow		単位: センチメートル
 Blocca riga superiore	MainWindow		Freeze Top Row

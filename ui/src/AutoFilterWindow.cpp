@@ -60,13 +60,17 @@ static bool ParseFilterNum(const BString& s, double& out) {
 }
 
 AutoFilterWindow::AutoFilterWindow(BMessenger target, int col, const std::vector<BString>& values,
-	const std::vector<bool>& visibleFlags, const std::vector<int>& counts, int savedOp, const char* savedVal)
+	const std::vector<bool>& visibleFlags, const std::vector<int>& counts, int savedOp, const char* savedVal, int savedSortDir)
 	: BWindow(BRect(200, 180, 470, 560), "", B_BORDERED_WINDOW_LOOK, B_FLOATING_APP_WINDOW_FEEL,
 		B_NOT_RESIZABLE | B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS),
 	fTarget(target), fCol(col), fAllValues(values), fCounts(counts), fChecked(visibleFlags), fCondOp(savedOp)
 {
-	BButton* sortAsc = new BButton("sa", B_TRANSLATE("Ordina A → Z"), new BMessage('afsa'));
-	BButton* sortDesc = new BButton("sd", B_TRANSLATE("Ordina Z → A"), new BMessage('afsd'));
+	BString ascLbl(savedSortDir == 1 ? "[✓] " : ""); ascLbl << B_TRANSLATE("Ordina A → Z");
+	BString descLbl(savedSortDir == -1 ? "[✓] " : ""); descLbl << B_TRANSLATE("Ordina Z → A");
+	BButton* sortAsc = new BButton("sa", ascLbl.String(), new BMessage('afsa'));
+	BButton* sortDesc = new BButton("sd", descLbl.String(), new BMessage('afsd'));
+	if (savedSortDir == 1) { sortAsc->SetBehavior(BButton::B_TOGGLE_BEHAVIOR); sortAsc->SetValue(B_CONTROL_ON); }
+	if (savedSortDir == -1) { sortDesc->SetBehavior(BButton::B_TOGGLE_BEHAVIOR); sortDesc->SetValue(B_CONTROL_ON); }
 	BButton* clrAll = new BButton("ca", B_TRANSLATE("Cancella filtri"), new BMessage('afcl'));
 	sortAsc->SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, B_SIZE_UNSET));
 	sortDesc->SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, B_SIZE_UNSET));

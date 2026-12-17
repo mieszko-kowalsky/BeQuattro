@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	2430724036
+1	Korean	x-vnd.BeQuattro-BeQuatro	2314176437
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -770,6 +770,7 @@ Esporta CSV	CsvExportWindow		Export CSV
 (Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		복사
 Tutto (come Incolla)	PasteSpecialWindow		모두(붙여넣기와 동일)
+Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		바닥글:
 Valori in centimetri	PageSetupWindow		센티미터 단위
 Blocca riga superiore	MainWindow		Freeze Top Row

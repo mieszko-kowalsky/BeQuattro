@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2430724036
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2314176437
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -770,6 +770,7 @@ Esporta CSV	CsvExportWindow		Export CSV
 (Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		复制
 Tutto (come Incolla)	PasteSpecialWindow		全部（等同于粘贴）
+Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		页脚：
 Valori in centimetri	PageSetupWindow		数值以厘米为单位
 Blocca riga superiore	MainWindow		Freeze Top Row

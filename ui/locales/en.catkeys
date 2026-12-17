@@ -1,4 +1,4 @@
-1	English	x-vnd.BeQuattro-BeQuatro	2430724036
+1	English	x-vnd.BeQuattro-BeQuatro	2314176437
 Password	PasswordWindow		Password
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Header/footer
@@ -770,6 +770,7 @@ Esporta CSV	CsvExportWindow		Export CSV
 (Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		Copy
 Tutto (come Incolla)	PasteSpecialWindow		All (like Paste)
+Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		Footer:
 Valori in centimetri	PageSetupWindow		Values in centimeters
 Blocca riga superiore	MainWindow		Freeze Top Row

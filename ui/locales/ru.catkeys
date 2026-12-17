@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	2430724036
+1	Russian	x-vnd.BeQuattro-BeQuatro	2314176437
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -770,6 +770,7 @@ Esporta CSV	CsvExportWindow		Export CSV
 (Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		Копировать
 Tutto (come Incolla)	PasteSpecialWindow		Всё (как обычная вставка)
+Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		Нижний колонтитул:
 Valori in centimetri	PageSetupWindow		Значения в сантиметрах
 Blocca riga superiore	MainWindow		Freeze Top Row

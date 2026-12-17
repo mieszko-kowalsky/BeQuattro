@@ -19,7 +19,7 @@ class AutoFilterWindow : public BWindow {
 public:
 	AutoFilterWindow(BMessenger target, int col, const std::vector<BString>& values,
 		const std::vector<bool>& visibleFlags, const std::vector<int>& counts = std::vector<int>(),
-		int savedOp = 0, const char* savedVal = "");
+		int savedOp = 0, const char* savedVal = "", int savedSortDir = 0);
 	virtual void MessageReceived(BMessage* msg);
 	virtual bool QuitRequested();
 private:

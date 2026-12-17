@@ -486,6 +486,9 @@ SheetView::SheetView(CContainer* doc)
 	fExportingImageIndex(-1),
 	fHasAutoFilter(false),
 	fAutoFilterWinCol(-1),
+	fAutoFilterSortCol(-1),
+	fAutoFilterSortAsc(true),
+	fHasPreSortSnap(false),
 	fEditor(NULL),
 	fEditingCell(1, 1),
 	fPointMode(false),
@@ -910,7 +913,11 @@ void SheetView::SetAutoFilter(range headerRange)
 {
 	fHasAutoFilter = true;
 	fAutoFilterRange = headerRange;
-	fFilterHiddenValues.clear(); fFilterCondState.clear(); Invalidate(); if (fColHeaderView) fColHeaderView->Invalidate();
+	if (fHasPreSortSnap && fAutoFilterSortCol != -1) {
+		ApplySnapshot(fPreSortSnap);
+		fHasPreSortSnap = false;
+	}
+	fFilterHiddenValues.clear(); fFilterCondState.clear(); fAutoFilterSortCol = -1; Invalidate(); if (fColHeaderView) fColHeaderView->Invalidate();
 }
 
 void SheetView::HideSelectedColumns()
@@ -949,6 +956,22 @@ void SheetView::UnhideRowsAroundSelection()
 	if (!anyLocal) std::fill(fRowHidden.begin(), fRowHidden.end(), false);
 	RebuildRowOffsets(); UpdateCanvasSize(); Invalidate();
 	if (fRowHeaderView) fRowHeaderView->Invalidate();
+}
+
+void SheetView::SaveAutoFilterUndoState()
+{
+	UndoSnapshot snap;
+	snap.isAutoFilterSnapshot = true;
+	snap.afHasBefore = fHasAutoFilter;
+	snap.afRangeBefore = fAutoFilterRange;
+	snap.afHiddenBefore = fFilterHiddenValues;
+	snap.afCondBefore = fFilterCondState;
+	snap.afSortColBefore = fAutoFilterSortCol;
+	snap.afSortAscBefore = fAutoFilterSortAsc;
+	snap.afRowHiddenBefore = fRowHidden;
+	fUndoStack.push_back(snap);
+	fRedoStack.clear();
+	NotifyDocumentChanged();
 }
 
 void SheetView::SaveGroupUndoState()
@@ -1139,7 +1162,11 @@ void SheetView::SetColumnValueHidden(int col, const BString& value, bool hidden)
 
 void SheetView::ClearColumnFilters()
 {
-	fFilterHiddenValues.clear(); fFilterCondState.clear(); RecomputeAutoFilterVisibility();
+	if (fHasPreSortSnap && fAutoFilterSortCol != -1) {
+		ApplySnapshot(fPreSortSnap);
+		fHasPreSortSnap = false;
+	}
+	fFilterHiddenValues.clear(); fFilterCondState.clear(); fAutoFilterSortCol = -1; RecomputeAutoFilterVisibility();
 }
 
 // Ripassa ogni riga dei dati filtrati e decide se va nascosta in base
@@ -1213,7 +1240,8 @@ void SheetView::ShowAutoFilterMenu(int col, BPoint screenAnchor)
 	bool wasSameOpen = fAutoFilterWin.IsValid() && fAutoFilterWinCol == col;
 	if (fAutoFilterWin.IsValid()) { fAutoFilterWin.SendMessage(B_QUIT_REQUESTED); fAutoFilterWin = BMessenger(); fAutoFilterWinCol = -1; }
 	if (wasSameOpen) return;
-	AutoFilterWindow* win = new AutoFilterWindow(BMessenger(this), col, values, visFlags, counts, sOp, sVal);
+	int sDir = (fAutoFilterSortCol == col) ? (fAutoFilterSortAsc ? 1 : -1) : 0;
+	AutoFilterWindow* win = new AutoFilterWindow(BMessenger(this), col, values, visFlags, counts, sOp, sVal, sDir);
 	fAutoFilterWin = BMessenger(win);
 	fAutoFilterWinCol = col;
 	BRect scr = Window() ? Window()->Frame() : BRect(0, 0, 1024, 768);
@@ -1369,6 +1397,9 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 	// posto invece di duplicarne la logica.
 	BMenuItem* fmtDlgItem = new CtxIconItem(B_TRANSLATE("Formato celle" B_UTF8_ELLIPSIS), NULL, kIconHighlight);
 	menu.AddItem(fmtDlgItem);
+	BMenuItem* afCtxItem = new CtxIconItem(B_TRANSLATE("Filtro automatico"), NULL, kIconFilter);
+	afCtxItem->SetMarked(fHasAutoFilter);
+	menu.AddItem(afCtxItem);
 	menu.AddSeparatorItem();
 
 	BMenuItem* commentItem = new CtxIconItem(hasComment
@@ -1411,6 +1442,8 @@ void SheetView::ShowCellContextMenu(cell target, BPoint screenAnchor)
 		SortSelection(false);
 	else if (chosen == fmtDlgItem)
 		win->PostMessage('shfc');
+	else if (chosen == afCtxItem)
+		win->PostMessage('tgaf');
 	else if (chosen == commentItem)
 		win->ShowCommentWindow(target.v, target.h);
 	else if (chosen == removeCommentItem)
@@ -2676,6 +2709,20 @@ void SheetView::ApplySnapshot(const UndoSnapshot& snap)
 	// Istantanea di celle unite/divise: stesso principio esatto di
 	// isCondFormatSnapshot sopra, ma su fMergedRanges -- nessun modo di
 	// "aggiornare" un elenco esistente, va sostituito per intero.
+	if (snap.isAutoFilterSnapshot)
+	{
+		fHasAutoFilter = snap.afHasBefore;
+		fAutoFilterRange = snap.afRangeBefore;
+		fFilterHiddenValues = snap.afHiddenBefore;
+		fFilterCondState = snap.afCondBefore;
+		fAutoFilterSortCol = snap.afSortColBefore;
+		fAutoFilterSortAsc = snap.afSortAscBefore;
+		fRowHidden = snap.afRowHiddenBefore;
+		RebuildRowOffsets(); UpdateCanvasSize(); FixupScrollBars();
+		if (fColHeaderView) fColHeaderView->Invalidate();
+		if (fRowHeaderView) fRowHeaderView->Invalidate();
+		return;
+	}
 	if (snap.isGroupSnapshot)
 	{
 		fRowGroups = snap.rowGroupsBefore; fColGroups = snap.colGroupsBefore;
@@ -2927,6 +2974,30 @@ void SheetView::Undo()
 		return;
 	}
 	// Celle unite/divise: stesso scambio simmetrico dei due rami sopra.
+	if (toRestore.isAutoFilterSnapshot)
+	{
+		UndoSnapshot cur; cur.isAutoFilterSnapshot = true;
+		cur.afHasBefore = fHasAutoFilter; cur.afRangeBefore = fAutoFilterRange;
+		cur.afHiddenBefore = fFilterHiddenValues; cur.afCondBefore = fFilterCondState;
+		cur.afSortColBefore = fAutoFilterSortCol; cur.afSortAscBefore = fAutoFilterSortAsc;
+		cur.afRowHiddenBefore = fRowHidden;
+		fRedoStack.push_back(cur);
+		ApplySnapshot(toRestore);
+		Invalidate(); NotifyDocumentChanged();
+		return;
+	}
+	if (toRestore.isAutoFilterSnapshot)
+	{
+		UndoSnapshot cur; cur.isAutoFilterSnapshot = true;
+		cur.afHasBefore = fHasAutoFilter; cur.afRangeBefore = fAutoFilterRange;
+		cur.afHiddenBefore = fFilterHiddenValues; cur.afCondBefore = fFilterCondState;
+		cur.afSortColBefore = fAutoFilterSortCol; cur.afSortAscBefore = fAutoFilterSortAsc;
+		cur.afRowHiddenBefore = fRowHidden;
+		fUndoStack.push_back(cur);
+		ApplySnapshot(toRestore);
+		Invalidate(); NotifyDocumentChanged();
+		return;
+	}
 	if (toRestore.isGroupSnapshot)
 	{
 		UndoSnapshot cur; cur.isGroupSnapshot = true;
@@ -4214,7 +4285,7 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 		int col2 = std::min(lastCol, (int)fAutoFilterRange.right);
 		for (int col = col1; col <= col2; col++)
 		{
-			bool colFiltered = fFilterHiddenValues.count(col) > 0 && !fFilterHiddenValues.at(col).empty();
+			bool colFiltered = (fFilterHiddenValues.count(col) > 0 && !fFilterHiddenValues.at(col).empty()) || (fAutoFilterSortCol == col);
 			BRect r = AutoFilterArrowRect(col).OffsetByCopy(xOrigin, yOrigin);
 			BRect btn = r.InsetByCopy(-2.0f, -2.0f);
 			SetHighColor(colFiltered ? rgb_color{225, 238, 255, 255} : rgb_color{242, 244, 248, 255});
@@ -6580,6 +6651,7 @@ void SheetView::MessageReceived(BMessage* message)
 		{
 			int32 col = -1;
 			if (message->FindInt32("col", &col) == B_OK) {
+				SaveAutoFilterUndoState();
 				int32 cop = 0; BString cval; message->FindInt32("condOp", &cop); message->FindString("condVal", &cval);
 				if (cop > 0) fFilterCondState[col] = std::make_pair(cop, cval); else fFilterCondState.erase(col);
 				std::vector<BString>& hv = fFilterHiddenValues[col];
@@ -6592,6 +6664,7 @@ void SheetView::MessageReceived(BMessage* message)
 			break;
 		}
 		case kMsgAutoFilterClearAll:
+			SaveAutoFilterUndoState();
 			ClearColumnFilters();
 			break;
 		case kMsgAutoFilterSort:
@@ -6601,6 +6674,19 @@ void SheetView::MessageReceived(BMessage* message)
 				message->FindBool("asc", &asc);
 				int bottom = AutoFilterDataBottom();
 				if (bottom > fAutoFilterRange.top + 1) {
+					if (fAutoFilterSortCol == col && fAutoFilterSortAsc == asc) {
+						SaveAutoFilterUndoState();
+						if (fHasPreSortSnap) { ApplySnapshot(fPreSortSnap); fHasPreSortSnap = false; }
+						fAutoFilterSortCol = -1;
+						RecomputeAutoFilterVisibility(); Invalidate(); NotifyDocumentChanged();
+						break;
+					}
+					SaveAutoFilterUndoState();
+					if (!fHasPreSortSnap) {
+						fPreSortSnap = CaptureSnapshot(range(fAutoFilterRange.left, fAutoFilterRange.top + 1, fAutoFilterRange.right, bottom));
+						fHasPreSortSnap = true;
+					}
+					fAutoFilterSortCol = col; fAutoFilterSortAsc = asc;
 					// Sortowanie calego zakresu tabeli wedlug wybranej kolumny "col"
 					SaveUndoState(range(fAutoFilterRange.left, fAutoFilterRange.top + 1, fAutoFilterRange.right, bottom));
 					int nRows = bottom - fAutoFilterRange.top;

@@ -1,4 +1,4 @@
-1	German	x-vnd.BeQuattro-BeQuatro	2430724036
+1	German	x-vnd.BeQuattro-BeQuatro	2314176437
 Password	PasswordWindow		Passwort
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Kopf-/Fußzeile
@@ -770,6 +770,7 @@ Esporta CSV	CsvExportWindow		Export CSV
 (Nessuna)	MultiSortWindow		(None)
 Copia	MainWindow		Kopieren
 Tutto (come Incolla)	PasteSpecialWindow		Alles (wie Einfügen)
+Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		Fußzeile:
 Valori in centimetri	PageSetupWindow		Werte in Zentimetern
 Blocca riga superiore	MainWindow		Freeze Top Row

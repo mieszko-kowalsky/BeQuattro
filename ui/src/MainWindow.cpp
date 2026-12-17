@@ -10166,6 +10166,7 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 
 		case kMsgToggleAutoFilter:
+			fSheetView->SaveAutoFilterUndoState();
 			if (fSheetView->HasAutoFilter())
 				fSheetView->ClearAutoFilter();
 			else

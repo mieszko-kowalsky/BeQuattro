@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2430724036
+1	Polish	x-vnd.BeQuattro-BeQuatro	2314176437
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -770,6 +770,7 @@ Esporta CSV	CsvExportWindow		Eksportuj CSV
 (Nessuna)	MultiSortWindow		(Brak)
 Copia	MainWindow		Kopiuj
 Tutto (come Incolla)	PasteSpecialWindow		Wszystko (jak Wklej)
+Filtro automatico	SheetView		Autofiltr
 Piè di pagina:	PageSetupWindow		Stopka:
 Valori in centimetri	PageSetupWindow		Wartości w centymetrach
 Blocca riga superiore	MainWindow		Zablokuj górny wiersz
