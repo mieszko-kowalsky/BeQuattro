@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	1393137965
+1	Arabic	x-vnd.BeQuattro-BeQuatro	3999141382
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
@@ -159,6 +159,7 @@ Non tra	ConditionalFormatWindow		ليس بين
 Rimuovi frecce	MainWindow		إزالة الأسهم
 Gestione scenari…	MainWindow		إدارة السيناريوهات…
 Apri	HyperlinkWindow		فتح
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
 Accent4	NamedStyleWindow		Accent 4
 Massimo:	ValidationWindow		الحد الأقصى:
 Rinomina foglio	MainWindow		إعادة تسمية الورقة

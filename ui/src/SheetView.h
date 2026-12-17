@@ -325,6 +325,7 @@ public:
 	// modifica dal vivo).
 	float ColumnWidth(int col) const;
 	void SetSingleColumnWidth(int col, float width);
+	void AutoFitSelectedColumns();
 
 	// Speculari a SetColumnWidths/CustomColumnWidths sopra, sull'altro
 	// asse (Fase 10: persistenza dell'altezza di riga, prima un limite

@@ -1,4 +1,4 @@
-1	Russian	x-vnd.BeQuattro-BeQuatro	1393137965
+1	Russian	x-vnd.BeQuattro-BeQuatro	3999141382
 Password	PasswordWindow		Пароль
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		Верхний/нижний колонтитул
@@ -159,6 +159,7 @@ Non tra	ConditionalFormatWindow		Не между
 Rimuovi frecce	MainWindow		Удалить стрелки
 Gestione scenari…	MainWindow		Диспетчер сценариев…
 Apri	HyperlinkWindow		Открыть
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
 Accent4	NamedStyleWindow		Accent 4
 Massimo:	ValidationWindow		Максимум:
 Rinomina foglio	MainWindow		Переименовать лист

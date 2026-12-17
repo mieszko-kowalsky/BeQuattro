@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuattro-BeQuatro	1393137965
+1	French	x-vnd.BeQuattro-BeQuatro	3999141382
 Password	PasswordWindow		Mot de passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
@@ -159,6 +159,7 @@ Non tra	ConditionalFormatWindow		Pas entre
 Rimuovi frecce	MainWindow		Supprimer les flèches
 Gestione scenari…	MainWindow		Gestionnaire de scénarios…
 Apri	HyperlinkWindow		Ouvrir
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
 Accent4	NamedStyleWindow		Accent 4
 Massimo:	ValidationWindow		Maximum :
 Rinomina foglio	MainWindow		Renommer la feuille

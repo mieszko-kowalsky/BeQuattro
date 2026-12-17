@@ -558,6 +558,14 @@ public:
 					BMessage sw('swdt'); sw.AddInt32("delta", ch == B_PAGE_DOWN ? 1 : -1);
 					fView->Window()->PostMessage(&sw);
 					return B_SKIP_MESSAGE;
+				} else if (ch == '+' || ch == '=' || ch == '-') {
+					range sr = fView->SelectionRange();
+					bool fullCol = (sr.top == 1 && sr.bottom >= kRowCount && sr.right < kColCount);
+					bool fullRow = (sr.left == 1 && sr.right >= kColCount && sr.bottom < kRowCount);
+					bool colMode = fullCol || (!fullRow && ((mods & B_SHIFT_KEY) != 0));
+					if (ch == '-') { if (colMode) fView->DeleteColumns(); else fView->DeleteRows(); }
+					else { if (colMode) fView->InsertColumns(); else fView->InsertRows(); }
+					return B_SKIP_MESSAGE;
 				}
 			}
 		}
@@ -1661,6 +1669,9 @@ void SheetView::SetDocument(CContainer* doc)
 	// il contenuto di celle senza relazione.
 	fDraggingRange = false;
 	fDragTargetRange = range(0, 0, -1, -1);
+	fSelectedChartIndex = -1;
+	fSelectedImageIndex = -1;
+	fSelectedSlicerIndex = -1;
 	fUndoStack.clear();
 	fRedoStack.clear();
 	Invalidate();
@@ -2055,7 +2066,9 @@ void SheetView::InsertRows()
 	range overflow(1, kRowCount - count + 1, kColCount, kRowCount);
 	CCellIterator overflowIter(fDoc, &overflow);
 	cell dummy;
-	if (overflowIter.NextExisting(dummy))
+	bool hasContent = false;
+	while (overflowIter.NextExisting(dummy)) { Value dv; fDoc->GetValue(dummy, dv); if (dv.fType != eNoData || fDoc->GetCellFormula(dummy) != NULL) { hasContent = true; break; } }
+	if (hasContent)
 	{
 		BAlert* alert = new BAlert(B_TRANSLATE("Inserisci riga"),
 			B_TRANSLATE("Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite."),
@@ -2123,7 +2136,9 @@ void SheetView::InsertColumns()
 	range overflow(kColCount - count + 1, 1, kColCount, kRowCount);
 	CCellIterator overflowIter(fDoc, &overflow);
 	cell dummy;
-	if (overflowIter.NextExisting(dummy))
+	bool hasContent = false;
+	while (overflowIter.NextExisting(dummy)) { Value dv; fDoc->GetValue(dummy, dv); if (dv.fType != eNoData || fDoc->GetCellFormula(dummy) != NULL) { hasContent = true; break; } }
+	if (hasContent)
 	{
 		BAlert* alert = new BAlert(B_TRANSLATE("Inserisci colonna"),
 			B_TRANSLATE("Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite."),
@@ -8044,5 +8059,24 @@ void SheetView::HandleExternalFrozenLeftMouseDown(BView*, BPoint w)
 		float cw = roundf(fColWidths[c - 1] * fZoom);
 		if (w.x >= x && w.x < x + cw) { SetSelection(cell(c, row)); MakeFocus(true); return; }
 		x += cw;
+	}
+}
+
+void SheetView::AutoFitSelectedColumns()
+{
+	if (!fDoc) return;
+	range sel = SelectionRange(), db(0, 0, -1, -1);
+	fDoc->GetBounds(db);
+	if (db.left < 1 || db.top < 1 || db.right < db.left || db.bottom < db.top) return;
+	int c1 = sel.left, c2 = sel.right;
+	if (c1 == c2 && sel.top == sel.bottom) { c1 = db.left; c2 = db.right; }
+	c1 = std::max(1, c1); c2 = std::min((int)kColCount, std::min((int)db.right, c2));
+	for (int c = c1; c <= c2; c++) {
+		float best = 44.0f;
+		for (int r = db.top; r <= db.bottom; r++) {
+			BString txt = FormattedCellText(cell(c, r));
+			if (txt.Length() > 0) best = std::max(best, std::min(360.0f, be_bold_font->StringWidth(txt.String()) + 16.0f));
+		}
+		SetSingleColumnWidth(c, best);
 	}
 }

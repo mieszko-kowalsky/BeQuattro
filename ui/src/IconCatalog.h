@@ -97,6 +97,9 @@ extern const IconData kIconFunction;
 extern const IconData kIconWatch;
 extern const IconData kIconUnmerge;
 extern const IconData kIconGoalSeek;
+extern const IconData kIconAutoFitCol;
+extern const IconData kIconBorderTop, kIconBorderLeft, kIconBorderBottom, kIconBorderRight;
+extern const IconData kIconBorderThin, kIconBorderMedium, kIconBorderThick;
 
 namespace IconCatalog {
 	// Renderizza "icon" in un BBitmap 16x16 B_RGBA32 di proprieta' del

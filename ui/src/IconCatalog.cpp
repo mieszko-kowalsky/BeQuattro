@@ -190,6 +190,32 @@ static void DrawPasteClipboardIcon(BView* v) {
 	v->SetHighColor(115, 130, 150); v->FillRect(BRect(5.5f, 1.5f, 10.5f, 4.0f));
 	v->SetHighColor(45, 115, 210); v->FillRect(BRect(5.8f, 7.2f, 10.2f, 8.3f)); v->FillRect(BRect(5.8f, 9.8f, 10.2f, 10.9f));
 }
+static void DrawAutoFitColIcon(BView* v) {
+	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR));
+	v->FillRect(BRect(1.5f, 2, 2.8f, 14)); v->FillRect(BRect(13.2f, 2, 14.5f, 14));
+	v->SetHighColor(45, 120, 215); v->FillRect(BRect(4.5f, 7.2f, 11.5f, 8.8f));
+	BPoint l[3] = {BPoint(3.0f, 8), BPoint(6.2f, 5.2f), BPoint(6.2f, 10.8f)}; v->FillPolygon(l, 3);
+	BPoint r[3] = {BPoint(13.0f, 8), BPoint(9.8f, 5.2f), BPoint(9.8f, 10.8f)}; v->FillPolygon(r, 3);
+}
+const IconData kIconAutoFitCol = { NULL, 0, DrawAutoFitColIcon };
+static void DrawBrdEdge(BView* v, int side) {
+	v->SetDrawingMode(B_OP_COPY); v->SetHighColor(175, 185, 200);
+	v->StrokeRect(BRect(2.5f, 2.5f, 13.5f, 13.5f));
+	v->SetHighColor(35, 115, 215);
+	if (side == 0) v->FillRect(BRect(2, 2, 14, 4.2f));
+	else if (side == 1) v->FillRect(BRect(2, 2, 4.2f, 14));
+	else if (side == 2) v->FillRect(BRect(2, 11.8f, 14, 14));
+	else v->FillRect(BRect(11.8f, 2, 14, 14));
+}
+static void DrawBrdTop(BView* v) { DrawBrdEdge(v, 0); }
+static void DrawBrdLeft(BView* v) { DrawBrdEdge(v, 1); }
+static void DrawBrdBottom(BView* v) { DrawBrdEdge(v, 2); }
+static void DrawBrdRight(BView* v) { DrawBrdEdge(v, 3); }
+static void DrawBrdThin(BView* v) { v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR)); v->FillRect(BRect(2, 7.5f, 14, 8.5f)); }
+static void DrawBrdMedium(BView* v) { v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR)); v->FillRect(BRect(2, 6.8f, 14, 9.2f)); }
+static void DrawBrdThick(BView* v) { v->SetDrawingMode(B_OP_COPY); v->SetHighColor(ui_color(B_PANEL_TEXT_COLOR)); v->FillRect(BRect(2, 6.0f, 14, 10.0f)); }
+const IconData kIconBorderTop = { NULL, 0, DrawBrdTop }, kIconBorderLeft = { NULL, 0, DrawBrdLeft }, kIconBorderBottom = { NULL, 0, DrawBrdBottom }, kIconBorderRight = { NULL, 0, DrawBrdRight };
+const IconData kIconBorderThin = { NULL, 0, DrawBrdThin }, kIconBorderMedium = { NULL, 0, DrawBrdMedium }, kIconBorderThick = { NULL, 0, DrawBrdThick };
 BBitmap* IconCatalog::Render(const IconData& icon, int size)
 {
 	if (&icon == &kIconAutoSum) return RenderCustom(DrawSheetSigma, size);

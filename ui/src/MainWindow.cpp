@@ -283,6 +283,7 @@ static const uint32 kMsgInsertRows = 'ainr';
 static const uint32 kMsgInsertColumns = 'ainc';
 static const uint32 kMsgDeleteRows = 'adlr';
 static const uint32 kMsgDeleteColumns = 'adlc';
+static const uint32 kMsgAutoFitCols = 'afcl';
 static const uint32 kMsgPrint = 'aprt';
 static const uint32 kMsgShowCsvExport = 'shcx';
 static const uint32 kMsgExportPdf = 'expf';
@@ -1446,6 +1447,7 @@ MainWindow::MainWindow()
 	// collaterale in piu' -- fa anche crescere l'altezza delle righe
 	// coinvolte se serve, vedi MainWindow::ToggleWrapText.
 	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("A capo automatico"), new BMessage(kMsgToggleWrapText), kIconWrapText));
+	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Adatta larghezza colonne"), new BMessage(kMsgAutoFitCols), kIconAutoFitCol));
 	formatMenu->AddSeparatorItem();
 	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Colore testo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowTextColor), kIconTextColor));
 	formatMenu->AddItem(new IconMenuItem(B_TRANSLATE("Colore sfondo" B_UTF8_ELLIPSIS), new BMessage(kMsgShowBgColor), kIconHighlight));
@@ -1473,17 +1475,17 @@ MainWindow::MainWindow()
 		// fBBorderColor/fRBorderColor).
 		BMessage* topBorderMsg = new BMessage(kMsgToggleBorder);
 		topBorderMsg->AddInt32("side", 0);
-		borderMenu->AddItem(new BMenuItem(B_TRANSLATE("Bordo superiore"), topBorderMsg));
+		borderMenu->AddItem(new IconMenuItem(B_TRANSLATE("Bordo superiore"), topBorderMsg, kIconBorderTop));
 		BMessage* leftBorderMsg = new BMessage(kMsgToggleBorder);
 		leftBorderMsg->AddInt32("side", 1);
-		borderMenu->AddItem(new BMenuItem(B_TRANSLATE("Bordo sinistro"), leftBorderMsg));
+		borderMenu->AddItem(new IconMenuItem(B_TRANSLATE("Bordo sinistro"), leftBorderMsg, kIconBorderLeft));
 		BMessage* bottomBorderMsg = new BMessage(kMsgToggleBorder);
 		bottomBorderMsg->AddInt32("side", 2);
-		borderMenu->AddItem(new BMenuItem(B_TRANSLATE("Bordo inferiore"), bottomBorderMsg));
+		borderMenu->AddItem(new IconMenuItem(B_TRANSLATE("Bordo inferiore"), bottomBorderMsg, kIconBorderBottom));
 		BMessage* rightBorderMsg = new BMessage(kMsgToggleBorder);
 		rightBorderMsg->AddInt32("side", 3);
-		borderMenu->AddItem(new BMenuItem(B_TRANSLATE("Bordo destro"), rightBorderMsg));
-		borderMenu->AddItem(new BMenuItem(B_TRANSLATE("Nessun bordo"), new BMessage(kMsgClearBorders)));
+		borderMenu->AddItem(new IconMenuItem(B_TRANSLATE("Bordo destro"), rightBorderMsg, kIconBorderRight));
+		borderMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nessun bordo"), new BMessage(kMsgClearBorders), kIconDelete));
 		// Spessore del bordo (Fase 13): cambia lo spessore dei lati GIA'
 		// presenti sulla selezione, non ne attiva di nuovi -- vedi
 		// MainWindow::SetBorderThickness. Corrispondenza posizionale con
@@ -1491,14 +1493,14 @@ MainWindow::MainWindow()
 		BMenu* borderThicknessMenu = new BMenu(B_TRANSLATE("Spessore bordo"));
 		BMessage* thinMsg = new BMessage(kMsgSetBorderThickness);
 		thinMsg->AddInt32("thickness", 1);
-		borderThicknessMenu->AddItem(new BMenuItem(B_TRANSLATE("Sottile"), thinMsg));
+		borderThicknessMenu->AddItem(new IconMenuItem(B_TRANSLATE("Sottile"), thinMsg, kIconBorderThin));
 		BMessage* mediumMsg = new BMessage(kMsgSetBorderThickness);
 		mediumMsg->AddInt32("thickness", 2);
-		borderThicknessMenu->AddItem(new BMenuItem(B_TRANSLATE("Medio"), mediumMsg));
+		borderThicknessMenu->AddItem(new IconMenuItem(B_TRANSLATE("Medio"), mediumMsg, kIconBorderMedium));
 		BMessage* thickMsg = new BMessage(kMsgSetBorderThickness);
 		thickMsg->AddInt32("thickness", 3);
-		borderThicknessMenu->AddItem(new BMenuItem(B_TRANSLATE("Spesso"), thickMsg));
-		borderMenu->AddItem(borderThicknessMenu);
+		borderThicknessMenu->AddItem(new IconMenuItem(B_TRANSLATE("Spesso"), thickMsg, kIconBorderThick));
+		borderMenu->AddItem(new SubIconMenuItem(borderThicknessMenu, IconCatalog::Render(kIconBorderColor)));
 		formatMenu->AddItem(new SubIconMenuItem(borderMenu, IconCatalog::Render(kIconBorderColor)));
 	}
 	// Gestione stili (Tier 4, Fase C -- "Named cell styles + live theme
@@ -9514,6 +9516,9 @@ void MainWindow::MessageReceived(BMessage* message)
 
 		case kMsgDeleteColumns:
 			fSheetView->DeleteColumns();
+			break;
+		case kMsgAutoFitCols:
+			if (fSheetView) fSheetView->AutoFitSelectedColumns();
 			break;
 
 		case kMsgExportHtml:

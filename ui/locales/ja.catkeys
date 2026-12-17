@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	1393137965
+1	Japanese	x-vnd.BeQuattro-BeQuatro	3999141382
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		ヘッダー/フッター
@@ -159,6 +159,7 @@ Non tra	ConditionalFormatWindow		次の値の間ではない
 Rimuovi frecce	MainWindow		トレース矢印の削除
 Gestione scenari…	MainWindow		シナリオの管理…
 Apri	HyperlinkWindow		開く
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
 Accent4	NamedStyleWindow		Accent 4
 Massimo:	ValidationWindow		最大値:
 Rinomina foglio	MainWindow		シート名の変更

@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	1393137965
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	3999141382
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -159,6 +159,7 @@ Non tra	ConditionalFormatWindow		未介于
 Rimuovi frecce	MainWindow		删除箭头
 Gestione scenari…	MainWindow		方案管理器…
 Apri	HyperlinkWindow		打开
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
 Accent4	NamedStyleWindow		Accent 4
 Massimo:	ValidationWindow		最大值：
 Rinomina foglio	MainWindow		重命名工作表

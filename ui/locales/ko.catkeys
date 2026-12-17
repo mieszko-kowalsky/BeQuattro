@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	1393137965
+1	Korean	x-vnd.BeQuattro-BeQuatro	3999141382
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -159,6 +159,7 @@ Non tra	ConditionalFormatWindow		해당 범위 외
 Rimuovi frecce	MainWindow		연결선 제거
 Gestione scenari…	MainWindow		시나리오 관리…
 Apri	HyperlinkWindow		열기
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
 Accent4	NamedStyleWindow		Accent 4
 Massimo:	ValidationWindow		최대값:
 Rinomina foglio	MainWindow		시트 이름 바꾸기

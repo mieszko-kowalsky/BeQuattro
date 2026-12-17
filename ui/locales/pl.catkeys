@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	1393137965
+1	Polish	x-vnd.BeQuattro-BeQuatro	3999141382
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Intestazione/piè di pagina	PageSetupWindow		Nagłówek i stopka
@@ -159,6 +159,7 @@ Non tra	ConditionalFormatWindow		Spoza przedziału
 Rimuovi frecce	MainWindow		Usuń strzałki
 Gestione scenari…	MainWindow		Menedżer scenariuszy…
 Apri	HyperlinkWindow		Otwórz
+Adatta larghezza colonne	MainWindow		Dopasuj szerokość kolumn
 Accent4	NamedStyleWindow		Akcent 4
 Massimo:	ValidationWindow		Maksimum:
 Rinomina foglio	MainWindow		Zmień nazwę arkusza
