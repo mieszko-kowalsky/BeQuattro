@@ -644,3 +644,56 @@ void EXACTFunction(Value *stack, int argCnt, CContainer *cells)
 		stack[0] = gValueNan;
 }
 
+
+void TEXTBEFORFunction(Value* stack, int argCnt, CContainer*) {
+	char txt[4096], delim[512]; double inst = 1;
+	if (argCnt < 2 || !GetTextArgument(stack, argCnt, 1, txt) || !GetTextArgument(stack, argCnt, 2, delim)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 3, &inst);
+	int n = (int)trunc(inst); if (n == 0 || delim[0] == 0) { stack[0] = gValueNan; return; }
+	std::string s(txt), d(delim);
+	size_t pos = std::string::npos;
+	if (n > 0) {
+		size_t cur = 0;
+		for (int i = 0; i < n; i++) { pos = s.find(d, cur); if (pos == std::string::npos) break; cur = pos + d.size(); }
+	} else {
+		size_t cur = s.size();
+		for (int i = 0; i < -n; i++) { pos = s.rfind(d, cur); if (pos == std::string::npos) break; if (pos == 0 && i + 1 < -n) { pos = std::string::npos; break; } cur = pos - 1; }
+	}
+	if (pos == std::string::npos) { stack[0] = gValueNan; return; }
+	stack[0] = s.substr(0, pos).c_str();
+}
+void TEXTAFTERFunction(Value* stack, int argCnt, CContainer*) {
+	char txt[4096], delim[512]; double inst = 1;
+	if (argCnt < 2 || !GetTextArgument(stack, argCnt, 1, txt) || !GetTextArgument(stack, argCnt, 2, delim)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 3, &inst);
+	int n = (int)trunc(inst); if (n == 0 || delim[0] == 0) { stack[0] = gValueNan; return; }
+	std::string s(txt), d(delim);
+	size_t pos = std::string::npos;
+	if (n > 0) {
+		size_t cur = 0;
+		for (int i = 0; i < n; i++) { pos = s.find(d, cur); if (pos == std::string::npos) break; cur = pos + d.size(); }
+	} else {
+		size_t cur = s.size();
+		for (int i = 0; i < -n; i++) { pos = s.rfind(d, cur); if (pos == std::string::npos) break; if (pos == 0 && i + 1 < -n) { pos = std::string::npos; break; } cur = pos - 1; }
+	}
+	if (pos == std::string::npos) { stack[0] = gValueNan; return; }
+	stack[0] = s.substr(pos + d.size()).c_str();
+}
+void NUMBERVALFunction(Value* stack, int argCnt, CContainer*) {
+	char txt[512], dec[16] = ".", grp[16] = ",";
+	if (argCnt < 1 || !GetTextArgument(stack, argCnt, 1, txt)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetTextArgument(stack, argCnt, 2, dec);
+	if (argCnt >= 3) GetTextArgument(stack, argCnt, 3, grp);
+	std::string s(txt), clean;
+	for (char c : s) {
+		if (c == ' ' || c == '\t' || (grp[0] && c == grp[0])) continue;
+		if (dec[0] && c == dec[0]) clean.push_back('.');
+		else clean.push_back(c);
+	}
+	int pct = 0; while (!clean.empty() && clean.back() == '%') { pct++; clean.pop_back(); }
+	if (clean.empty()) { stack[0] = gValueNan; return; }
+	char* ep = NULL; double v = strtod(clean.c_str(), &ep);
+	if (ep == clean.c_str() || *ep != '\0') { stack[0] = gValueNan; return; }
+	while (pct-- > 0) v /= 100.0;
+	stack[0] = v;
+}

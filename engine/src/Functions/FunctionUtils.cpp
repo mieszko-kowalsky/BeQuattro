@@ -410,6 +410,18 @@ void SetupDefaultFuncs()
 	gFuncs[kDAYSFuncNr] = DAYSFunction;
 	gFuncs[kDAYS360FuncNr] = DAYS360Function;
 	gFuncs[kYEARFRACFuncNr] = YEARFRACFunction;
+	gFuncs[kDEGREESFuncNr] = DEGREESFunction; gFuncs[kRADIANSFuncNr] = RADIANSFunction;
+	gFuncs[kEVENFuncNr] = EVENFunction; gFuncs[kODDFuncNr] = ODDFunction;
+	gFuncs[kGCDFuncNr] = GCDFunction; gFuncs[kLCMFuncNr] = LCMFunction;
+	gFuncs[kCOMBINFuncNr] = COMBINFunction; gFuncs[kPERMUTFuncNr] = PERMUTFunction;
+	gFuncs[kTRUNCFuncNr] = TRUNCFunction; gFuncs[kQUOTIENTFuncNr] = QUOTIENTFunction;
+	gFuncs[kSINHFuncNr] = SINHFunction; gFuncs[kCOSHFuncNr] = COSHFunction; gFuncs[kTANHFuncNr] = TANHFunction;
+	gFuncs[kASINHFuncNr] = ASINHFunction; gFuncs[kACOSHFuncNr] = ACOSHFunction; gFuncs[kATANHFuncNr] = ATANHFunction;
+	gFuncs[kTEXTBEFORFuncNr] = TEXTBEFORFunction; gFuncs[kTEXTAFTERFuncNr] = TEXTAFTERFunction;
+	gFuncs[kNUMBERVALFuncNr] = NUMBERVALFunction;
+	gFuncs[kISEVENFuncNr] = ISEVENFunction; gFuncs[kISODDFuncNr] = ISODDFunction;
+	gFuncs[kISLOGICALFuncNr] = ISLOGICALFunction; gFuncs[kISNONTEXTFuncNr] = ISNONTEXTFunction;
+	gFuncs[kBIN2DECFuncNr] = BIN2DECFunction; gFuncs[kDEC2BINFuncNr] = DEC2BINFunction;
 } /* InitFunctions */
 
 void LoadPlugIns()

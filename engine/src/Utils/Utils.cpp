@@ -312,6 +312,8 @@ int GetFunctionNr(const char *name)
 	if (MatchesFuncNameAlias(name, "PERCENTILE.INC")) return kPERCENTILFuncNr;
 	if (MatchesFuncNameAlias(name, "QUARTILE.INC")) return kQUARTILEFuncNr;
 	if (MatchesFuncNameAlias(name, "FORECAST.LINEAR")) return kFORECASTFuncNr;
+	if (MatchesFuncNameAlias(name, "TEXTBEFORE")) return kTEXTBEFORFuncNr;
+	if (MatchesFuncNameAlias(name, "NUMBERVALUE")) return kNUMBERVALFuncNr;
 	if (MatchesFuncNameAlias(name, "ISOWEEKNUM")) return kWEEKNUMFuncNr;
 	if (MatchesFuncNameAlias(name, "COUNTBLANK"))
 		return kCOUNTBLANKFuncNr;

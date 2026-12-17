@@ -1106,3 +1106,122 @@ void MROUNDFunction(Value *stack, int argCnt, CContainer *cells)
 	if ((num > 0 && mult < 0) || (num < 0 && mult > 0)) { stack[0] = gValueNan; return; }
 	stack[0] = round(num / mult) * mult;
 }
+
+void DEGREESFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	stack[0] = x * 180.0 / M_PI;
+}
+void RADIANSFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	stack[0] = x * M_PI / 180.0;
+}
+void EVENFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (x == 0.0) { stack[0] = 0.0; return; }
+	double s = (x >= 0) ? 1.0 : -1.0; double a = ceil(fabs(x));
+	if (fmod(a, 2.0) != 0.0) a += 1.0;
+	stack[0] = s * a;
+}
+void ODDFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (x == 0.0) { stack[0] = 1.0; return; }
+	double s = (x >= 0) ? 1.0 : -1.0; double a = ceil(fabs(x));
+	if (fmod(a, 2.0) == 0.0) a += 1.0;
+	stack[0] = s * a;
+}
+static long long GcdPair(long long a, long long b) { a = llabs(a); b = llabs(b); while (b) { long long t = b; b = a % b; a = t; } return a; }
+void GCDFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 1) { stack[0] = gValueNan; return; }
+	long long res = 0; bool any = false;
+	for (int i = 0; i < argCnt; i++) {
+		if (stack[i].fType == eNumData && !stack[i].IsNan()) { if (stack[i].fDouble < 0) { stack[0] = gValueNan; return; } res = any ? GcdPair(res, (long long)floor(stack[i].fDouble)) : (long long)floor(stack[i].fDouble); any = true; }
+		else if (stack[i].fType == eRangeData) {
+			range r = stack[i].fRange; CContainer* src = GetRangeContainer(stack, i, cells);
+			for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+				Value v; src->GetValue(cell(col, row), v);
+				if (v.fType == eNumData && !v.IsNan()) { if (v.fDouble < 0) { stack[0] = gValueNan; return; } res = any ? GcdPair(res, (long long)floor(v.fDouble)) : (long long)floor(v.fDouble); any = true; }
+			}
+		}
+	}
+	stack[0] = any ? (double)res : gValueNan;
+}
+void LCMFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 1) { stack[0] = gValueNan; return; }
+	long long res = 1; bool any = false;
+	auto step = [&](double d) -> bool {
+		if (d < 0) return false;
+		long long k = (long long)floor(d);
+		if (!any) { res = k; any = true; return true; }
+		if (res == 0 || k == 0) { res = 0; return true; }
+		res = (res / GcdPair(res, k)) * k; return true;
+	};
+	for (int i = 0; i < argCnt; i++) {
+		if (stack[i].fType == eNumData && !stack[i].IsNan()) { if (!step(stack[i].fDouble)) { stack[0] = gValueNan; return; } }
+		else if (stack[i].fType == eRangeData) {
+			range r = stack[i].fRange; CContainer* src = GetRangeContainer(stack, i, cells);
+			for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+				Value v; src->GetValue(cell(col, row), v);
+				if (v.fType == eNumData && !v.IsNan() && !step(v.fDouble)) { stack[0] = gValueNan; return; }
+			}
+		}
+	}
+	stack[0] = any ? (double)res : gValueNan;
+}
+void COMBINFunction(Value* stack, int argCnt, CContainer*) {
+	double n, k; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &n) || !GetDoubleArgument(stack, argCnt, 2, &k)) { stack[0] = gValueNan; return; }
+	int ni = (int)floor(n), ki = (int)floor(k);
+	if (ni < 0 || ki < 0 || ki > ni) { stack[0] = gValueNan; return; }
+	if (ki > ni - ki) ki = ni - ki;
+	double res = 1.0; for (int i = 1; i <= ki; i++) res = res * (ni - ki + i) / i;
+	stack[0] = round(res);
+}
+void PERMUTFunction(Value* stack, int argCnt, CContainer*) {
+	double n, k; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &n) || !GetDoubleArgument(stack, argCnt, 2, &k)) { stack[0] = gValueNan; return; }
+	int ni = (int)floor(n), ki = (int)floor(k);
+	if (ni < 0 || ki < 0 || ki > ni) { stack[0] = gValueNan; return; }
+	double res = 1.0; for (int i = 0; i < ki; i++) res *= (ni - i);
+	stack[0] = res;
+}
+void TRUNCFunction(Value* stack, int argCnt, CContainer*) {
+	double x, d = 0; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &d);
+	double p = pow(10.0, floor(d)); stack[0] = trunc(x * p) / p;
+}
+void QUOTIENTFunction(Value* stack, int argCnt, CContainer*) {
+	double num, den; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &num) || !GetDoubleArgument(stack, argCnt, 2, &den)) { stack[0] = gValueNan; return; }
+	if (den == 0.0) { stack[0] = gDivNan; return; }
+	stack[0] = trunc(num / den);
+}
+void SINHFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x)) ? sinh(x) : gValueNan; }
+void COSHFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x)) ? cosh(x) : gValueNan; }
+void TANHFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x)) ? tanh(x) : gValueNan; }
+void ASINHFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x)) ? asinh(x) : gValueNan; }
+void ACOSHFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x) && x >= 1.0) ? acosh(x) : gValueNan; }
+void ATANHFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x) && x > -1.0 && x < 1.0) ? atanh(x) : gValueNan; }
+void BIN2DECFunction(Value* stack, int argCnt, CContainer*) {
+	char buf[64]; if (argCnt != 1 || !GetTextArgument(stack, argCnt, 1, buf)) { stack[0] = gValueNan; return; }
+	size_t len = strlen(buf); if (len == 0 || len > 10) { stack[0] = gValueNan; return; }
+	long val = 0;
+	for (size_t i = 0; i < len; i++) {
+		if (buf[i] != '0' && buf[i] != '1') { stack[0] = gValueNan; return; }
+		val = (val << 1) | (buf[i] - '0');
+	}
+	if (len == 10 && buf[0] == '1') val -= 1024;
+	stack[0] = (double)val;
+}
+void DEC2BINFunction(Value* stack, int argCnt, CContainer*) {
+	double x, places = 0; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &places);
+	long v = (long)trunc(x); if (v < -512 || v > 511) { stack[0] = gValueNan; return; }
+	unsigned int u = (v < 0) ? (unsigned int)(1024 + v) : (unsigned int)v;
+	char out[16]; int pos = 0;
+	if (v < 0) { for (int b = 9; b >= 0; b--) out[pos++] = ((u >> b) & 1) ? '1' : '0'; out[pos] = 0; }
+	else {
+		char tmp[16]; int t = 0; if (u == 0) tmp[t++] = '0'; else while (u > 0) { tmp[t++] = (u & 1) ? '1' : '0'; u >>= 1; }
+		int pl = (int)floor(places); if (pl > 0 && pl < t) { stack[0] = gValueNan; return; }
+		while (pos < pl - t) out[pos++] = '0';
+		while (t > 0) out[pos++] = tmp[--t];
+		out[pos] = 0;
+	}
+	stack[0] = out;
+}

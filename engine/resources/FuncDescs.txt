@@ -174,3 +174,28 @@ Returns the net present value for a schedule of cash flows
 Returns the number of days between two dates
 Calculates the number of days between two dates based on a 360-day year
 Returns the year fraction representing the number of whole days between dates
+Converts radians into degrees
+Converts degrees into radians
+Rounds a number up to the nearest even integer
+Rounds a number up to the nearest odd integer
+Returns the greatest common divisor
+Returns the least common multiple
+Returns the number of combinations for a given number of objects
+Returns the number of permutations for a given number of objects
+Truncates a number to an integer
+Returns the integer portion of a division
+Returns the hyperbolic sine of a number
+Returns the hyperbolic cosine of a number
+Returns the hyperbolic tangent of a number
+Returns the inverse hyperbolic sine of a number
+Returns the inverse hyperbolic cosine of a number
+Returns the inverse hyperbolic tangent of a number
+Returns text that occurs before a given character or string
+Returns text that occurs after a given character or string
+Converts text to number in a locale-independent manner
+Returns TRUE if the number is even
+Returns TRUE if the number is odd
+Returns TRUE if the value is a logical value
+Returns TRUE if the value is not text
+Converts a binary number to decimal
+Converts a decimal number to binary

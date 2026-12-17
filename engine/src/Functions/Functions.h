@@ -294,6 +294,10 @@ enum {
 	kDAYSFuncNr,
 	kDAYS360FuncNr,
 	kYEARFRACFuncNr,
+	kDEGREESFuncNr, kRADIANSFuncNr, kEVENFuncNr, kODDFuncNr, kGCDFuncNr, kLCMFuncNr,
+	kCOMBINFuncNr, kPERMUTFuncNr, kTRUNCFuncNr, kQUOTIENTFuncNr, kSINHFuncNr, kCOSHFuncNr, kTANHFuncNr,
+	kASINHFuncNr, kACOSHFuncNr, kATANHFuncNr, kTEXTBEFORFuncNr, kTEXTAFTERFuncNr, kNUMBERVALFuncNr,
+	kISEVENFuncNr, kISODDFuncNr, kISLOGICALFuncNr, kISNONTEXTFuncNr, kBIN2DECFuncNr, kDEC2BINFuncNr,
 	kFunctionCount
 };
 
@@ -473,5 +477,30 @@ void XNPVFunction(Value *stack, int argCnt, CContainer *cells);
 void DAYSFunction(Value *stack, int argCnt, CContainer *cells);
 void DAYS360Function(Value *stack, int argCnt, CContainer *cells);
 void YEARFRACFunction(Value *stack, int argCnt, CContainer *cells);
+void DEGREESFunction(Value *stack, int argCnt, CContainer *cells);
+void RADIANSFunction(Value *stack, int argCnt, CContainer *cells);
+void EVENFunction(Value *stack, int argCnt, CContainer *cells);
+void ODDFunction(Value *stack, int argCnt, CContainer *cells);
+void GCDFunction(Value *stack, int argCnt, CContainer *cells);
+void LCMFunction(Value *stack, int argCnt, CContainer *cells);
+void COMBINFunction(Value *stack, int argCnt, CContainer *cells);
+void PERMUTFunction(Value *stack, int argCnt, CContainer *cells);
+void TRUNCFunction(Value *stack, int argCnt, CContainer *cells);
+void QUOTIENTFunction(Value *stack, int argCnt, CContainer *cells);
+void SINHFunction(Value *stack, int argCnt, CContainer *cells);
+void COSHFunction(Value *stack, int argCnt, CContainer *cells);
+void TANHFunction(Value *stack, int argCnt, CContainer *cells);
+void ASINHFunction(Value *stack, int argCnt, CContainer *cells);
+void ACOSHFunction(Value *stack, int argCnt, CContainer *cells);
+void ATANHFunction(Value *stack, int argCnt, CContainer *cells);
+void TEXTBEFORFunction(Value *stack, int argCnt, CContainer *cells);
+void TEXTAFTERFunction(Value *stack, int argCnt, CContainer *cells);
+void NUMBERVALFunction(Value *stack, int argCnt, CContainer *cells);
+void ISEVENFunction(Value *stack, int argCnt, CContainer *cells);
+void ISODDFunction(Value *stack, int argCnt, CContainer *cells);
+void ISLOGICALFunction(Value *stack, int argCnt, CContainer *cells);
+void ISNONTEXTFunction(Value *stack, int argCnt, CContainer *cells);
+void BIN2DECFunction(Value *stack, int argCnt, CContainer *cells);
+void DEC2BINFunction(Value *stack, int argCnt, CContainer *cells);
 
 #endif

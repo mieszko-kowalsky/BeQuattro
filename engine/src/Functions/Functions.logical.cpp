@@ -228,3 +228,20 @@ void ISFORMULAFunction(Value *stack, int argCnt, CContainer *cells)
 		stack[0] = gRefNan;
 }
 
+
+void ISEVENFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	stack[0] = (bool)(fmod(trunc(fabs(x)), 2.0) == 0.0);
+}
+void ISODDFunction(Value* stack, int argCnt, CContainer*) {
+	double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	stack[0] = (bool)(fmod(trunc(fabs(x)), 2.0) != 0.0);
+}
+void ISLOGICALFunction(Value* stack, int argCnt, CContainer*) {
+	if (argCnt != 1) { stack[0] = gValueNan; return; }
+	stack[0] = (bool)(stack[0].fType == eBoolData);
+}
+void ISNONTEXTFunction(Value* stack, int argCnt, CContainer*) {
+	if (argCnt != 1) { stack[0] = gValueNan; return; }
+	stack[0] = (bool)(stack[0].fType != eTextData);
+}
