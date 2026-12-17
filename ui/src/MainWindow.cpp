@@ -83,6 +83,7 @@
 #include <Alert.h>
 #include <Application.h>
 #include <Bitmap.h>
+#include <BitmapStream.h>
 #include <Button.h>
 #include <Catalog.h>
 #include <Clipboard.h>
@@ -1324,6 +1325,7 @@ MainWindow::MainWindow()
 	// "Salva con nome" mostra sempre il pannello per scelta, non ha
 	// bisogno di una scorciatoia da tastiera dedicata.
 	BMenu* saveAsMenu = new BMenu(B_TRANSLATE("Salva con nome" B_UTF8_ELLIPSIS));
+	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("OpenDocument (.ods)"), new BMessage(kMsgSaveAsOds), kIconSave));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Excel (.xlsx)"), new BMessage(kMsgSaveAsXlsx), kIconSave));
 	saveAsMenu->AddItem(new IconMenuItem(B_TRANSLATE("Formato Atomo (.ascd)"), new BMessage(kMsgSaveAsAscd), kIconSave));
 	fileMenu->AddItem(new SubIconMenuItem(saveAsMenu, IconCatalog::Render(kIconSave)));
@@ -9552,6 +9554,56 @@ void MainWindow::MessageReceived(BMessage* message)
 					for (int rr = r0; rr <= mr.bottom - b.top; rr++)
 						for (int cc2 = c0; cc2 <= mr.right - b.left; cc2++)
 							if (rr != r0 || cc2 != c0) hs.rows[rr][cc2].skip = true;
+				}
+				const std::vector<ChartObject>& shCharts = ((int)s == fActiveSheetIndex) ? fCharts : fSheets[s].charts;
+				for (size_t ci = 0; ci < shCharts.size(); ci++) {
+					const ChartObject& obj = shCharts[ci];
+					float cw = std::max(320.0f, obj.frame.Width()), ch = std::max(200.0f, obj.frame.Height());
+					BBitmap* bmp = new BBitmap(BRect(0, 0, cw - 1, ch - 1), B_RGB32, true);
+					if (bmp->Lock()) {
+						BView* cv = new BView(bmp->Bounds(), "htmlChart", B_FOLLOW_NONE, B_WILL_DRAW);
+						bmp->AddChild(cv);
+						cv->SetHighColor(255, 255, 255); cv->FillRect(cv->Bounds());
+						BRect cr(0, 0, cw - 1, ch - 1);
+						if (obj.type == eScatterChart) {
+							std::vector<ScatterPoint> pts; BuildScatterSeries(sDoc, obj.dataRange, pts);
+							DrawChartAntialiased(cv, cr, [&](BView* v, BRect f) { DrawScatterChart(v, f, pts, obj.title, obj.seriesColors); });
+						} else if (obj.rowOriented) {
+							MultiChartData multi;
+							if (BuildMultiChartSeriesRows(sDoc, obj.dataRange, multi, obj.valueRows)) {
+								multi.seriesColors = obj.seriesColors; multi.seriesOptions = obj.seriesOptions;
+								DrawChartAntialiased(cv, cr, [&](BView* v, BRect f) {
+									if (obj.type == eLineChart) DrawMultiLineChart(v, f, multi, obj.title);
+									else if (obj.type == eAreaChart) DrawMultiAreaChart(v, f, multi, obj.title);
+									else if (obj.type == eComboChart) DrawComboChart(v, f, multi, obj.title);
+									else if (obj.type == eHBarChart) DrawGroupedHBarChart(v, f, multi, obj.title);
+									else DrawGroupedBarChart(v, f, multi, obj.title);
+								});
+							}
+						} else if (obj.dataRange.right - obj.dataRange.left > 1 && obj.type != ePieChart) {
+							MultiChartData multi;
+							if (BuildMultiChartSeries(sDoc, obj.dataRange, multi)) {
+								multi.seriesColors = obj.seriesColors; multi.seriesOptions = obj.seriesOptions;
+								DrawChartAntialiased(cv, cr, [&](BView* v, BRect f) {
+									if (obj.type == eLineChart) DrawMultiLineChart(v, f, multi, obj.title);
+									else if (obj.type == eAreaChart) DrawMultiAreaChart(v, f, multi, obj.title);
+									else if (obj.type == eComboChart) DrawComboChart(v, f, multi, obj.title);
+									else DrawGroupedBarChart(v, f, multi, obj.title);
+								});
+							}
+						} else {
+							std::vector<ChartSeries> ser; BuildChartSeries(sDoc, obj.dataRange, ser);
+							DrawChartAntialiased(cv, cr, [&](BView* v, BRect f) { DrawChart(v, f, ser, obj.type, obj.title, obj.seriesColors); });
+						}
+						cv->Sync(); bmp->RemoveChild(cv); delete cv; bmp->Unlock();
+						BBitmapStream bStrm(bmp); BMallocIO pngOut;
+						if (BTranslatorRoster::Default()->Translate(&bStrm, NULL, NULL, &pngOut, B_PNG_FORMAT) == B_OK && pngOut.BufferLength() > 0) {
+							std::string b64 = Base64Encode((const uint8*)pngOut.Buffer(), pngOut.BufferLength());
+							HtmlChartImg hci; hci.title = obj.title; hci.pngBase64 = b64.c_str();
+							hs.charts.push_back(hci);
+						}
+						BBitmap* detached = NULL; bStrm.DetachBitmap(&detached); delete detached;
+					} else delete bmp;
 				}
 				htmlSheets.push_back(hs);
 			}

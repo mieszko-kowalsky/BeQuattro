@@ -29,6 +29,8 @@ bool ExportWorkbookToHtml(const char* path, const BString& docTitle, const std::
 		"table{border-collapse:collapse;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);}\n"
 		"td{padding:4px 7px;font-size:13px;white-space:pre-wrap;vertical-align:middle;}\n"
 		"table.grid td{border:1px solid #dcdcdc;}\n"
+		".charts{margin-top:18px;display:flex;flex-wrap:wrap;gap:16px;}\n"
+		".chart-card{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);}\n"
 		"</style>\n</head>\n<body>\n", title.String());
 
 	if (sheets.size() > 1) {
@@ -76,7 +78,17 @@ bool ExportWorkbookToHtml(const char* path, const BString& docTitle, const std::
 			}
 			fprintf(f, "</tr>\n");
 		}
-		fprintf(f, "</table>\n</div>\n");
+		fprintf(f, "</table>\n");
+		if (!sh.charts.empty()) {
+			fprintf(f, "<div class=\"charts\">\n");
+			for (size_t ci = 0; ci < sh.charts.size(); ci++) {
+				BString ct = EscapeHtml(sh.charts[ci].title);
+				fprintf(f, "<div class=\"chart-card\"><img alt=\"%s\" src=\"data:image/png;base64,%s\"/></div>\n",
+					ct.String(), sh.charts[ci].pngBase64.String());
+			}
+			fprintf(f, "</div>\n");
+		}
+		fprintf(f, "</div>\n");
 	}
 	if (sheets.size() > 1) {
 		fprintf(f, "<script>function showSh(n){document.querySelectorAll('.pane').forEach((e,i)=>e.style.display=i===n?'block':'none');"

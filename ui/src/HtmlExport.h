@@ -22,11 +22,17 @@ struct HtmlCell {
 		align(1), tBrd(0), bBrd(0), lBrd(0), rBrd(0), brdCol{0,0,0,255}, rowSpan(1), colSpan(1), skip(false) {}
 };
 
+struct HtmlChartImg {
+	BString title;
+	BString pngBase64;
+};
+
 struct HtmlSheet {
 	BString name;
 	bool showGrid;
 	std::vector<float> colWidths;
 	std::vector<std::vector<HtmlCell> > rows;
+	std::vector<HtmlChartImg> charts;
 };
 
 bool ExportWorkbookToHtml(const char* path, const BString& docTitle, const std::vector<HtmlSheet>& sheets);
