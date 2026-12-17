@@ -18,6 +18,7 @@ class BTextControl;
 class FunctionWizardWindow : public BWindow {
 public:
 	FunctionWizardWindow(BMessenger target, const char* defaultRange = NULL);
+	virtual void Show();
 	virtual void MessageReceived(BMessage* message);
 	virtual bool QuitRequested();
 private:

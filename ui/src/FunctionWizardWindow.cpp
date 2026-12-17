@@ -1,3 +1,7 @@
+#include <ScrollBar.h>
+#include "Utils.h"
+#include "FunctionUtils.h"
+#include <algorithm>
 #include <vector>
 #include "FunctionWizardWindow.h"
 #include <Button.h>
@@ -77,11 +81,134 @@ static const FuncCatalogEntry kFuncCatalog[] = {
 	{"ISBLANK", 8, "ISBLANK(value)", "A1", "Sprawdza, czy komórka jest pusta."}
 };
 
+
+struct FullFuncEntry {
+	BString name;
+	int cat;
+	BString sig;
+	BString argsDefault;
+	BString desc;
+};
+
+static std::vector<FullFuncEntry> sFullCatalog;
+
+static int GuessFuncCategory(const BString& n) {
+	if (n.StartsWith("IS") || n == "TYPE" || n == "N" || n == "NA" || n == "ERROR.TYPE" || n == "CELL" || n == "INFO") return 8;
+	if (n.StartsWith("FIN") || n == "PMT" || n == "FV" || n == "PV" || n == "NPV" || n == "IRR" || n == "XIRR" || n == "XNPV"
+		|| n == "RATE" || n == "NPER" || n == "IPMT" || n == "PPMT" || n == "SLN" || n == "SYD" || n == "DB" || n == "DDB" || n == "EFFECT" || n == "NOMINAL") return 7;
+	if (n.FindFirst("LOOKUP") >= 0 || n == "INDEX" || n == "MATCH" || n == "XMATCH" || n == "CHOOSE" || n == "OFFSET"
+		|| n == "INDIRECT" || n == "ROW" || n == "ROWS" || n == "COLUMN" || n == "COLUMNS" || n == "ADDRESS" || n == "TRANSPOSE" || n == "FILTER" || n == "UNIQUE" || n == "SORT") return 6;
+	if (n.FindFirst("DATE") >= 0 || n.FindFirst("TIME") >= 0 || n.FindFirst("DAY") >= 0 || n.FindFirst("MONTH") >= 0
+		|| n.FindFirst("YEAR") >= 0 || n.FindFirst("WEEK") >= 0 || n == "TODAY" || n == "NOW" || n == "HOUR" || n == "MINUTE" || n == "SECOND" || n == "EOMONTH" || n == "EDATE") return 5;
+	if (n.FindFirst("TEXT") >= 0 || n.FindFirst("CHAR") >= 0 || n.FindFirst("CODE") >= 0 || n == "LEFT" || n == "RIGHT"
+		|| n == "MID" || n == "LEN" || n == "TRIM" || n == "CLEAN" || n == "LOWER" || n == "UPPER" || n == "PROPER"
+		|| n == "CONCAT" || n == "CONCATENATE" || n == "FIND" || n == "SEARCH" || n == "REPLACE" || n == "SUBSTITUTE" || n == "REPT" || n == "VALUE" || n == "EXACT") return 4;
+	if (n == "IF" || n == "IFS" || n == "IFERROR" || n == "IFNA" || n == "AND" || n == "OR" || n == "NOT" || n == "XOR" || n == "TRUE" || n == "FALSE" || n == "SWITCH") return 3;
+	if (n.FindFirst("AVERAGE") >= 0 || n.FindFirst("COUNT") >= 0 || n.FindFirst("STDEV") >= 0 || n.FindFirst("VAR") >= 0
+		|| n.FindFirst("NORM") >= 0 || n.FindFirst("DIST") >= 0 || n.FindFirst("INV") >= 0 || n.FindFirst("PROB") >= 0
+		|| n.FindFirst("TEST") >= 0 || n.FindFirst("RANK") >= 0 || n.FindFirst("PERCENT") >= 0 || n.FindFirst("QUARTILE") >= 0
+		|| n == "MIN" || n == "MAX" || n == "MINIFS" || n == "MAXIFS" || n == "MEDIAN" || n == "MODE" || n == "LARGE" || n == "SMALL"
+		|| n == "CORREL" || n == "COVAR" || n == "SLOPE" || n == "INTERCEPT" || n == "RSQ" || n == "FORECAST" || n == "TREND" || n == "GEOMEAN" || n == "HARMEAN") return 2;
+	return 1;
+}
+
+static const char* kAllEngineFuncNames[] = {
+	"ABS", "ACOS", "ADDRESS", "AND", "ANNUITY", "ASC", "ASIN", "ATAN",
+	"ATAN2", "AVERAGE", "AVERAGEIF", "AVERAGEIFS", "AVG", "CEILING", "CEILING.MATH", "CELL",
+	"CHAR", "CHOOSE", "CHR", "CODE", "COLUMN", "COLUMNS", "COMPOUND", "CONCAT",
+	"CONCATENATE", "COS", "COT", "COUNT", "COUNTA", "COUNTBLANK", "COUNTIF", "COUNTIFS",
+	"DATE", "DATEDIF", "DAY", "DB", "DEC2HEX", "DOCUMENT", "DOW", "EDATE",
+	"EOMONTH", "ERR", "ERROR", "EXACT", "EXP", "FACT", "FALSE", "FILTER",
+	"FIND", "FLOOR", "FRAC", "FV", "HINDEX", "HLOOKUP", "HOUR", "HYPERLINK",
+	"IF", "IFERR", "IFERROR", "IFNA", "IFS", "INDEX", "INDIRECT", "INT",
+	"IRR", "ISBLANK", "ISERROR", "ISFORMULA", "ISNA", "ISNULL", "ISNUM", "ISNUMBER",
+	"ISTEXT", "LARGE", "LEFT", "LEN", "LENGTH", "LN", "LOG", "LOG10",
+	"LOWER", "MATCH", "MAX", "MAXIFS", "MEDIAN", "MID", "MIN", "MINIFS",
+	"MINUTE", "MOD", "MODE", "MONTH", "MROUND", "NA", "NCOLS", "NETWORKDAYS",
+	"NOT", "NOW", "NPV", "NROWS", "NUM2C", "NUMPAGES", "OFFSET", "OR",
+	"PAGE", "PI", "PMT", "POWER", "PROPER", "PV", "RAND", "RANDBETWEEN",
+	"RANDOM", "RANK", "RATE", "REPLACE", "REPT", "RIGHT", "ROUND", "ROUNDDOWN",
+	"ROUNDUP", "ROW", "ROWS", "SEARCH", "SECOND", "SEQUENCE", "SIGN", "SIN",
+	"SL", "SLN", "SMALL", "SORT", "SORTBY", "SOYD", "SQRT", "STDDEV",
+	"STDEV", "SUBSTITUTE", "SUBTOTAL", "SUM", "SUMIF", "SUMIFS", "SUMPRODUCT", "SWITCH",
+	"TAN", "TEXT", "TEXTJOIN", "TIME", "TIME2C", "TODAY", "TRIM", "TRUE",
+	"UNIQUE", "UPPER", "VALUE", "VAR", "VARIANCE", "VINDEX", "VLOOKUP", "WEEKDAY",
+	"WEEKNUM", "WORKDAY", "XLOOKUP", "XMATCH", "XOR", "YEAR",
+};
+
+static void EnsureFullCatalog() {
+	if (!sFullCatalog.empty()) return;
+	EnsureFunctionsInitialized();
+	for (size_t i = 0; i < sizeof(kFuncCatalog)/sizeof(kFuncCatalog[0]); i++) {
+		FullFuncEntry e;
+		e.name = kFuncCatalog[i].name;
+		e.cat = kFuncCatalog[i].cat;
+		e.sig = kFuncCatalog[i].sig;
+		e.argsDefault = kFuncCatalog[i].argsDefault;
+		e.desc = kFuncCatalog[i].desc;
+		sFullCatalog.push_back(e);
+	}
+	for (size_t i = 0; i < sizeof(kAllEngineFuncNames)/sizeof(kAllEngineFuncNames[0]); i++) {
+		const char* raw = kAllEngineFuncNames[i];
+		bool exists = false;
+		for (size_t k = 0; k < sFullCatalog.size(); k++) {
+			if (sFullCatalog[k].name.ICompare(raw) == 0) { exists = true; break; }
+		}
+		if (exists) continue;
+		FullFuncEntry e;
+		e.name = raw;
+		e.cat = GuessFuncCategory(e.name);
+		e.sig << raw << "(...)";
+		e.argsDefault = (e.cat == 1 || e.cat == 2) ? "A1:A10" : "";
+		int nr = GetFunctionNr(raw);
+		const char* gd = (nr >= 0 && gFuncDescriptions) ? gFuncDescriptions[nr] : NULL;
+		e.desc = (gd && gd[0]) ? gd : raw;
+		sFullCatalog.push_back(e);
+	}
+	const struct { const char* nm; int cat; const char* sig; const char* def; const char* desc; } kAliases[] = {
+		{"CEILING.MATH", 1, "CEILING.MATH(number; [significance])", "A1", "Zaokrągla liczbę w górę do najbliższej liczby całkowitej lub wielokrotności."},
+		{"CONCATENATE", 4, "CONCATENATE(text1; text2; ...)", "A1; B1", "Łączy kilka ciągów tekstowych w jeden ciąg."},
+		{"CHAR", 4, "CHAR(number)", "65", "Zwraca znak odpowiadający podanemu numerowi kodu."},
+		{"CODE", 4, "CODE(text)", "\"A\"", "Zwraca kod numeryczny pierwszego znaku w ciągu tekstowym."},
+		{"RAND", 1, "RAND()", "", "Zwraca losową liczbę rzeczywistą z przedziału od 0 do 1."},
+		{"VAR", 2, "VAR(number1; number2; ...)", "A1:A10", "Szacuje wariancję na podstawie próbki."},
+		{"MINIFS", 2, "MINIFS(min_range; criteria_range1; criteria1; ...)", "C1:C10; A1:A10; \"A\"", "Zwraca najmniejszą wartość spełniającą wiele kryteriów."},
+		{"MAXIFS", 2, "MAXIFS(max_range; criteria_range1; criteria1; ...)", "C1:C10; A1:A10; \"A\"", "Zwraca największą wartość spełniającą wiele kryteriów."},
+		{"XMATCH", 6, "XMATCH(lookup_value; lookup_array; [match_mode])", "A1; B1:B10", "Zwraca względną pozycję elementu w tablicy lub zakresie."},
+		{"SEQUENCE", 6, "SEQUENCE(rows; [columns]; [start]; [step])", "5; 1; 1; 1", "Generuje dynamiczną sekwencję kolejnych liczb."}
+	};
+	for (size_t a = 0; a < sizeof(kAliases)/sizeof(kAliases[0]); a++) {
+		bool ex = false;
+		for (size_t k = 0; k < sFullCatalog.size(); k++) if (sFullCatalog[k].name.ICompare(kAliases[a].nm) == 0) { ex = true; break; }
+		if (!ex) { FullFuncEntry e; e.name = kAliases[a].nm; e.cat = kAliases[a].cat; e.sig = kAliases[a].sig; e.argsDefault = kAliases[a].def; e.desc = kAliases[a].desc; sFullCatalog.push_back(e); }
+	}
+	std::sort(sFullCatalog.begin(), sFullCatalog.end(), [](const FullFuncEntry& a, const FullFuncEntry& b) {
+		return a.name.ICompare(b.name) < 0;
+	});
+}
+
 static std::vector<BString> sRecentFuncs;
+
+class FullScrollListView : public BListView {
+public:
+	FullScrollListView(const char* name) : BListView(name) {}
+	void SyncScrollRange() {
+		if (BScrollBar* sb = ScrollBar(B_VERTICAL)) {
+			float total = CountItems() > 0 ? ItemFrame(CountItems() - 1).bottom : 0.0f;
+			float vis = Bounds().Height();
+			if (vis > 1.0f) {
+				sb->SetRange(0.0f, std::max(0.0f, total - vis));
+				sb->SetProportion(total > 0.0f ? std::min(1.0f, vis / total) : 1.0f);
+			}
+		}
+	}
+	virtual void AttachedToWindow() { BListView::AttachedToWindow(); SyncScrollRange(); }
+	virtual void FrameResized(float w, float h) { BListView::FrameResized(w, h); SyncScrollRange(); }
+};
 
 class FuncItem : public BStringItem {
 public:
-	FuncItem(int idx) : BStringItem(kFuncCatalog[idx].name), fIdx(idx) {}
+	FuncItem(int idx) : BStringItem(sFullCatalog[idx].name.String()), fIdx(idx) {}
 	int fIdx;
 };
 
@@ -106,7 +233,7 @@ FunctionWizardWindow::FunctionWizardWindow(BMessenger target, const char* defaul
 	catMenu->ItemAt(0)->SetMarked(true);
 	fCategoryField = new BMenuField("catField", B_TRANSLATE("Categoria:"), catMenu);
 
-	fFuncList = new BListView("funcList");
+	fFuncList = new FullScrollListView("funcList");
 	fFuncList->SetSelectionMessage(new BMessage(kMsgFuncSelected));
 	fFuncList->SetInvocationMessage(new BMessage(kMsgInsertClicked));
 	BScrollView* scroll = new BScrollView("funcScroll", fFuncList, 0, false, true);
@@ -140,6 +267,8 @@ FunctionWizardWindow::FunctionWizardWindow(BMessenger target, const char* defaul
 		.AddGroup(B_HORIZONTAL, 4).Add(fArgsBox).Add(fPickBtn).End()
 		.AddGroup(B_HORIZONTAL, 6).AddGlue().Add(insertBtn).End();
 
+	EnsureFullCatalog();
+	BString wt(Title()); wt << " (" << (int32)sFullCatalog.size() << ")"; SetTitle(wt.String());
 	RebuildList();
 }
 
@@ -147,17 +276,19 @@ void FunctionWizardWindow::RebuildList() {
 	fFuncList->MakeEmpty();
 	int cat = fCategoryField->Menu()->IndexOf(fCategoryField->Menu()->FindMarked());
 	BString q(fSearchBox->Text());
-	for (size_t i = 0; i < sizeof(kFuncCatalog)/sizeof(kFuncCatalog[0]); i++) {
+	for (size_t i = 0; i < sFullCatalog.size(); i++) {
 		if (cat == 9) {
 			bool isRec = false;
-			for (size_t r = 0; r < sRecentFuncs.size(); r++) if (sRecentFuncs[r] == kFuncCatalog[i].name) isRec = true;
+			for (size_t r = 0; r < sRecentFuncs.size(); r++) if (sRecentFuncs[r] == sFullCatalog[i].name) isRec = true;
 			if (!isRec) continue;
-		} else if (cat > 0 && kFuncCatalog[i].cat != cat) continue;
-		if (q.Length() > 0 && BString(kFuncCatalog[i].name).IFindFirst(q) < 0 && BString(kFuncCatalog[i].desc).IFindFirst(q) < 0)
+		} else if (cat > 0 && sFullCatalog[i].cat != cat) continue;
+		if (q.Length() > 0 && BString(sFullCatalog[i].name).IFindFirst(q) < 0 && BString(sFullCatalog[i].desc).IFindFirst(q) < 0)
 			continue;
 		fFuncList->AddItem(new FuncItem((int)i));
 	}
 	if (fFuncList->CountItems() > 0) fFuncList->Select(0);
+	fFuncList->Invalidate();
+	static_cast<FullScrollListView*>(fFuncList)->SyncScrollRange();
 	UpdateSelectionDetails();
 }
 
@@ -165,9 +296,9 @@ void FunctionWizardWindow::UpdateSelectionDetails() {
 	int32 sel = fFuncList->CurrentSelection();
 	if (sel < 0) { fSignatureView->SetText(""); fDescView->SetText(""); fArgsBox->SetText(""); return; }
 	int idx = ((FuncItem*)fFuncList->ItemAt(sel))->fIdx;
-	fSignatureView->SetText(kFuncCatalog[idx].sig);
-	fDescView->SetText(kFuncCatalog[idx].desc);
-	BString args(kFuncCatalog[idx].argsDefault);
+	fSignatureView->SetText(sFullCatalog[idx].sig);
+	fDescView->SetText(sFullCatalog[idx].desc);
+	BString args(sFullCatalog[idx].argsDefault);
 	if (fDefaultRange.Length() > 0)
 		args.ReplaceAll("A1:A10", fDefaultRange.String());
 	fArgsBox->SetText(args.String());
@@ -179,6 +310,11 @@ bool FunctionWizardWindow::QuitRequested() {
 		fPicking = false;
 	}
 	Hide(); return false;
+}
+
+void FunctionWizardWindow::Show() {
+	BWindow::Show();
+	if (Lock()) { RebuildList(); Unlock(); }
 }
 
 void FunctionWizardWindow::MessageReceived(BMessage* msg) {
@@ -207,7 +343,7 @@ void FunctionWizardWindow::MessageReceived(BMessage* msg) {
 			int32 sel = fFuncList->CurrentSelection();
 			if (sel < 0) break;
 			int idx = ((FuncItem*)fFuncList->ItemAt(sel))->fIdx;
-			BString fn(kFuncCatalog[idx].name);
+			BString fn(sFullCatalog[idx].name);
 			for (size_t r = 0; r < sRecentFuncs.size(); r++) if (sRecentFuncs[r] == fn) { sRecentFuncs.erase(sRecentFuncs.begin() + r); break; }
 			sRecentFuncs.insert(sRecentFuncs.begin(), fn);
 			if (sRecentFuncs.size() > 12) sRecentFuncs.resize(12);
