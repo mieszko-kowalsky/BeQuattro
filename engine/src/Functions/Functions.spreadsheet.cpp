@@ -1928,3 +1928,154 @@ void VLOOKUPFunction(Value *stack, int argCnt, CContainer *cells)
 	if (!handled)
 		stack[0] = gRefNan;
 }
+
+static void EmitSpill2D(Value* stack, CContainer* cells, int funcNr, int outRows, int outCols, const std::vector<Value>& vals) {
+	if (vals.empty() || outRows <= 0 || outCols <= 0) { stack[0] = gValueNan; return; }
+	stack[0] = vals[0];
+	if (vals.size() <= 1 || !cells) return;
+	cell owner = cells->CalculatingCell();
+	if (IsWholeFunctionCall(cells->GetCellFormula(owner), funcNr))
+		cells->ApplySpill(owner, outRows, outCols, vals);
+}
+static std::vector<std::vector<Value> > ReadRange2D(Value* stack, int argIdx, CContainer* cells) {
+	std::vector<std::vector<Value> > t;
+	if (stack[argIdx].fType == eRangeData && range(stack[argIdx].fRange).IsValid()) {
+		range r = stack[argIdx].fRange; CContainer* src = GetRangeContainer(stack, argIdx + 1, cells);
+		int rows = r.bottom - r.top + 1, cols = r.right - r.left + 1;
+		t.assign(rows, std::vector<Value>(cols));
+		for (int rr = 0; rr < rows; rr++) for (int cc = 0; cc < cols; cc++) src->GetValue(cell(r.left + cc, r.top + rr), t[rr][cc]);
+	} else {
+		t.assign(1, std::vector<Value>(1, stack[argIdx]));
+	}
+	return t;
+}
+void TOCOLFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 1) { stack[0] = gValueNan; return; }
+	double ign = 0; if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &ign);
+	auto t = ReadRange2D(stack, 0, cells); std::vector<Value> out;
+	for (auto& row : t) for (auto& v : row) {
+		if ((int)ign == 1 && v.fType == eNoData) continue;
+		if ((int)ign == 2 && v.fType == eNumData && v.IsNan()) continue;
+		if ((int)ign == 3 && (v.fType == eNoData || (v.fType == eNumData && v.IsNan()))) continue;
+		out.push_back(v);
+	}
+	EmitSpill2D(stack, cells, kTOCOLFuncNr, (int)out.size(), 1, out);
+}
+void TOROWFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 1) { stack[0] = gValueNan; return; }
+	double ign = 0; if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &ign);
+	auto t = ReadRange2D(stack, 0, cells); std::vector<Value> out;
+	for (auto& row : t) for (auto& v : row) {
+		if ((int)ign == 1 && v.fType == eNoData) continue;
+		if ((int)ign == 2 && v.fType == eNumData && v.IsNan()) continue;
+		if ((int)ign == 3 && (v.fType == eNoData || (v.fType == eNumData && v.IsNan()))) continue;
+		out.push_back(v);
+	}
+	EmitSpill2D(stack, cells, kTOROWFuncNr, 1, (int)out.size(), out);
+}
+void CHOOSECOLFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 2) { stack[0] = gValueNan; return; }
+	auto t = ReadRange2D(stack, 0, cells); int R = (int)t.size(), C = (int)t[0].size();
+	std::vector<int> cols;
+	for (int i = 2; i <= argCnt; i++) {
+		double d; if (!GetDoubleArgument(stack, argCnt, i, &d)) { stack[0] = gValueNan; return; }
+		int idx = (int)trunc(d); if (idx < 0) idx = C + 1 + idx;
+		if (idx < 1 || idx > C) { stack[0] = gValueNan; return; }
+		cols.push_back(idx - 1);
+	}
+	std::vector<Value> out; out.reserve(R * cols.size());
+	for (int r = 0; r < R; r++) for (int c : cols) out.push_back(t[r][c]);
+	EmitSpill2D(stack, cells, kCHOOSECOLFuncNr, R, (int)cols.size(), out);
+}
+void CHOOSEROWFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 2) { stack[0] = gValueNan; return; }
+	auto t = ReadRange2D(stack, 0, cells); int R = (int)t.size(), C = (int)t[0].size();
+	std::vector<int> rows;
+	for (int i = 2; i <= argCnt; i++) {
+		double d; if (!GetDoubleArgument(stack, argCnt, i, &d)) { stack[0] = gValueNan; return; }
+		int idx = (int)trunc(d); if (idx < 0) idx = R + 1 + idx;
+		if (idx < 1 || idx > R) { stack[0] = gValueNan; return; }
+		rows.push_back(idx - 1);
+	}
+	std::vector<Value> out; out.reserve(rows.size() * C);
+	for (int r : rows) for (int c = 0; c < C; c++) out.push_back(t[r][c]);
+	EmitSpill2D(stack, cells, kCHOOSEROWFuncNr, (int)rows.size(), C, out);
+}
+void TAKEFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 2) { stack[0] = gValueNan; return; }
+	auto t = ReadRange2D(stack, 0, cells); int R = (int)t.size(), C = (int)t[0].size();
+	double rArg = R, cArg = C; GetDoubleArgument(stack, argCnt, 2, &rArg);
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 3, &cArg);
+	int tr = (int)trunc(rArg), tc = (int)trunc(cArg);
+	if (tr == 0 || tc == 0) { stack[0] = gValueNan; return; }
+	int r0 = tr > 0 ? 0 : std::max(0, R + tr), r1 = tr > 0 ? std::min(R, tr) : R;
+	int c0 = tc > 0 ? 0 : std::max(0, C + tc), c1 = tc > 0 ? std::min(C, tc) : C;
+	std::vector<Value> out;
+	for (int r = r0; r < r1; r++) for (int c = c0; c < c1; c++) out.push_back(t[r][c]);
+	EmitSpill2D(stack, cells, kTAKEFuncNr, r1 - r0, c1 - c0, out);
+}
+void DROPFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 2) { stack[0] = gValueNan; return; }
+	auto t = ReadRange2D(stack, 0, cells); int R = (int)t.size(), C = (int)t[0].size();
+	double rArg = 0, cArg = 0; GetDoubleArgument(stack, argCnt, 2, &rArg);
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 3, &cArg);
+	int dr = (int)trunc(rArg), dc = (int)trunc(cArg);
+	int r0 = dr >= 0 ? dr : 0, r1 = dr >= 0 ? R : R + dr;
+	int c0 = dc >= 0 ? dc : 0, c1 = dc >= 0 ? C : C + dc;
+	if (r0 >= r1 || c0 >= c1) { stack[0] = gValueNan; return; }
+	std::vector<Value> out;
+	for (int r = r0; r < r1; r++) for (int c = c0; c < c1; c++) out.push_back(t[r][c]);
+	EmitSpill2D(stack, cells, kDROPFuncNr, r1 - r0, c1 - c0, out);
+}
+void VSTACKFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 1) { stack[0] = gValueNan; return; }
+	int maxC = 1, totR = 0; std::vector<std::vector<std::vector<Value> > > arrs;
+	for (int i = 0; i < argCnt; i++) { auto t = ReadRange2D(stack, i, cells); totR += (int)t.size(); maxC = std::max(maxC, (int)t[0].size()); arrs.push_back(t); }
+	std::vector<Value> out; out.reserve(totR * maxC);
+	for (auto& t : arrs) for (auto& row : t) { for (int c = 0; c < maxC; c++) out.push_back(c < (int)row.size() ? row[c] : Value(gNANan)); }
+	EmitSpill2D(stack, cells, kVSTACKFuncNr, totR, maxC, out);
+}
+void HSTACKFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 1) { stack[0] = gValueNan; return; }
+	int maxR = 1, totC = 0; std::vector<std::vector<std::vector<Value> > > arrs;
+	for (int i = 0; i < argCnt; i++) { auto t = ReadRange2D(stack, i, cells); maxR = std::max(maxR, (int)t.size()); totC += (int)t[0].size(); arrs.push_back(t); }
+	std::vector<Value> out; out.reserve(maxR * totC);
+	for (int r = 0; r < maxR; r++) for (auto& t : arrs) for (int c = 0; c < (int)t[0].size(); c++) out.push_back(r < (int)t.size() ? t[r][c] : Value(gNANan));
+	EmitSpill2D(stack, cells, kHSTACKFuncNr, maxR, totC, out);
+}
+void WRAPROWSFunction(Value* stack, int argCnt, CContainer* cells) {
+	double wc = 0; if (argCnt < 2 || !GetDoubleArgument(stack, argCnt, 2, &wc) || wc < 1) { stack[0] = gValueNan; return; }
+	int cols = (int)floor(wc); Value pad = (argCnt >= 3) ? stack[2] : Value(gNANan);
+	auto t = ReadRange2D(stack, 0, cells); std::vector<Value> flat;
+	for (auto& r : t) for (auto& v : r) flat.push_back(v);
+	int rows = ((int)flat.size() + cols - 1) / cols;
+	while ((int)flat.size() < rows * cols) flat.push_back(pad);
+	EmitSpill2D(stack, cells, kWRAPROWSFuncNr, rows, cols, flat);
+}
+void WRAPCOLSFunction(Value* stack, int argCnt, CContainer* cells) {
+	double wc = 0; if (argCnt < 2 || !GetDoubleArgument(stack, argCnt, 2, &wc) || wc < 1) { stack[0] = gValueNan; return; }
+	int rows = (int)floor(wc); Value pad = (argCnt >= 3) ? stack[2] : Value(gNANan);
+	auto t = ReadRange2D(stack, 0, cells); std::vector<Value> flat;
+	for (auto& r : t) for (auto& v : r) flat.push_back(v);
+	int cols = ((int)flat.size() + rows - 1) / rows;
+	std::vector<Value> out(rows * cols, pad);
+	for (size_t i = 0; i < flat.size(); i++) out[(i % rows) * cols + (i / rows)] = flat[i];
+	EmitSpill2D(stack, cells, kWRAPCOLSFuncNr, rows, cols, out);
+}
+void TEXTSPLITFunction(Value* stack, int argCnt, CContainer* cells) {
+	char txt[4096], cdel[128] = "", rdel[128] = "";
+	if (argCnt < 2 || !GetTextArgument(stack, argCnt, 1, txt)) { stack[0] = gValueNan; return; }
+	if (stack[1].fType != eNoData) GetTextArgument(stack, argCnt, 2, cdel);
+	if (argCnt >= 3 && stack[2].fType != eNoData) GetTextArgument(stack, argCnt, 3, rdel);
+	auto splitBy = [](const std::string& s, const std::string& d) {
+		std::vector<std::string> res; if (d.empty()) { res.push_back(s); return res; }
+		size_t pos = 0, f; while ((f = s.find(d, pos)) != std::string::npos) { res.push_back(s.substr(pos, f - pos)); pos = f + d.size(); }
+		res.push_back(s.substr(pos)); return res;
+	};
+	auto rowsStr = splitBy(txt, rdel); int maxC = 1;
+	std::vector<std::vector<std::string> > grid;
+	for (auto& rs : rowsStr) { auto cs = splitBy(rs, cdel); maxC = std::max(maxC, (int)cs.size()); grid.push_back(cs); }
+	std::vector<Value> out; out.reserve(grid.size() * maxC);
+	for (auto& row : grid) for (int c = 0; c < maxC; c++) out.push_back(c < (int)row.size() ? Value(row[c].c_str()) : Value(gNANan));
+	EmitSpill2D(stack, cells, kTEXTSPLITFuncNr, (int)grid.size(), maxC, out);
+}

@@ -346,6 +346,10 @@ int GetFunctionNr(const char *name)
 		if (MatchesFuncNameAlias(name, "WORKDAY.INTL")) return kWRKDYINTLFuncNr;
 	if (MatchesFuncNameAlias(name, "NETWORKDAYS.INTL")) return kNETWKINTLFuncNr;
 	if (MatchesFuncNameAlias(name, "GAMMA.DIST")) return kGAMMADISTFuncNr;
+		if (MatchesFuncNameAlias(name, "CHOOSECOLS")) return kCHOOSECOLFuncNr;
+	if (MatchesFuncNameAlias(name, "CHOOSEROWS")) return kCHOOSEROWFuncNr;
+	if (MatchesFuncNameAlias(name, "IMARGUMENT")) return kIMARGUMENFuncNr;
+	if (MatchesFuncNameAlias(name, "IMCONJUGATE")) return kIMCONJUGAFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.DIST")) return kNORMDISTFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.S.DIST")) return kNORMSDISTFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.INV")) return kNORMINVFuncNr;

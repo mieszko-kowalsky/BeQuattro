@@ -4,6 +4,23 @@ Detailed, per-release history of what shipped and the real bugs found
 along the way. This is a diary, not a plan — for current status and
 what's next, see `ROADMAP.md`.
 
+What shipped in v1.3.0, on top of v1.2.0:
+- Expanded formula engine to 342 built-in functions (+39 new functions in
+  Packages F and G) with full localized Polish/English descriptions and
+  parameter signatures in the Function Wizard (`fx`):
+  - Dynamic Array 365 Functions: `TOCOL`, `TOROW`, `CHOOSECOLS`, `CHOOSEROWS`,
+    `TAKE`, `DROP`, `VSTACK`, `HSTACK`, `WRAPROWS`, `WRAPCOLS`, `TEXTSPLIT`.
+  - Complete Database (`D*`) Function Suite: `DSUM`, `DAVERAGE`, `DCOUNT`,
+    `DCOUNTA`, `DMIN`, `DMAX`, `DGET`, `DSTDEV`, `DVAR`, `DPRODUCT` with
+    multi-row OR / multi-column AND criteria evaluation.
+  - Complex Number Engineering Suite: `COMPLEX`, `IMABS`, `IMREAL`,
+    `IMAGINARY`, `IMARGUMENT`, `IMCONJUGATE`, `IMSUM`, `IMSUB`,
+    `IMPRODUCT`, `IMDIV`, `IMPOWER`, `IMSQRT`, `IMEXP`.
+  - International Workday Calendar & Regression: `WORKDAY.INTL`,
+    `NETWORKDAYS.INTL`, `PEARSON`, `STEYX`, `GAMMA.DIST`.
+  - Function Wizard (`fx`) UX: fixed-height 2-line wrapped description box
+    preventing layout jitter across all 342 functions.
+
 What shipped in v1.2.0, on top of v1.1.0:
 - Expanded formula engine to 303 built-in functions (+65 new functions in
   Packages D and E), all dynamically listed in the Function Wizard (`fx`):

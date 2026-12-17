@@ -302,3 +302,27 @@ Returns the number of whole workdays between two dates using parameters to indic
 Returns the Pearson product moment correlation coefficient
 Returns the standard error of the predicted y-value for each x in the regression
 Returns the gamma distribution
+Returns the array in a single column
+Returns the array in a single row
+Returns the specified columns from an array
+Returns the specified rows from an array
+Returns a specified number of contiguous rows or columns from the start or end of an array
+Excludes a specified number of rows or columns from the start or end of an array
+Appends arrays vertically and in sequence to return a larger array
+Appends arrays horizontally and in sequence to return a larger array
+Wraps the provided row or column of values by rows after a specified number of elements
+Wraps the provided row or column of values by columns after a specified number of elements
+Splits text strings by using column and row delimiters
+Converts real and imaginary coefficients into a complex number
+Returns the absolute value (modulus) of a complex number
+Returns the real coefficient of a complex number
+Returns the imaginary coefficient of a complex number
+Returns the argument theta, an angle expressed in radians
+Returns the complex conjugate of a complex number
+Returns the sum of complex numbers
+Returns the difference of two complex numbers
+Returns the product of complex numbers
+Returns the quotient of two complex numbers
+Returns a complex number raised to an integer power
+Returns the square root of a complex number
+Returns the exponential of a complex number
