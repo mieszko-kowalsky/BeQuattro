@@ -199,3 +199,26 @@ Returns TRUE if the value is a logical value
 Returns TRUE if the value is not text
 Converts a binary number to decimal
 Converts a decimal number to binary
+Returns the normal cumulative distribution
+Returns the standard normal cumulative distribution
+Returns the inverse of the normal cumulative distribution
+Returns the inverse of the standard normal cumulative distribution
+Returns the exponential distribution
+Returns the Poisson distribution
+Returns the individual term binomial distribution probability
+Returns the Weibull distribution
+Returns the cumulative lognormal distribution
+Returns the natural logarithm of the gamma function
+Returns the Fisher transformation
+Returns the inverse of the Fisher transformation
+Returns a normalized value
+Returns the confidence interval for a population mean
+Converts a hexadecimal number to decimal
+Converts an octal number to decimal
+Converts a decimal number to octal
+Converts a binary number to hexadecimal
+Converts a hexadecimal number to binary
+Returns the cumulative interest paid between two periods
+Returns the cumulative principal paid on a loan between two periods
+Returns the error function
+Returns the complementary error function

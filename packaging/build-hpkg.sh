@@ -41,7 +41,7 @@ set -e
 
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
-VERSION="1.0.0-1"
+VERSION="1.1.0-1"
 ARCH="${ARCH:-x86_64}"
 if [ "$ARCH" = "x86_64" ]; then
 	PKG_NAME="bequattro"
@@ -113,7 +113,7 @@ copyrights {
 }
 provides {
 	$PKG_NAME = 0.9.1
-	app:BeQuattro = 1.0.0
+	app:BeQuattro = 1.1.0
 }
 requires {
 	$REQUIRES_HAIKU

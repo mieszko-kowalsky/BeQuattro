@@ -1225,3 +1225,50 @@ void DEC2BINFunction(Value* stack, int argCnt, CContainer*) {
 	}
 	stack[0] = out;
 }
+
+static bool ParseBaseStr(const char* s, int base, int maxLen, long long& out) {
+	size_t len = strlen(s); if (len == 0 || (int)len > maxLen) return false;
+	long long v = 0;
+	for (size_t i = 0; i < len; i++) {
+		char c = (char)toupper((unsigned char)s[i]);
+		int d = (c >= '0' && c <= '9') ? (c - '0') : ((c >= 'A' && c <= 'F') ? (c - 'A' + 10) : -1);
+		if (d < 0 || d >= base) return false;
+		v = v * base + d;
+	}
+	long long topBit = 1LL << (maxLen * (base == 16 ? 4 : 3) - 1);
+	if ((int)len == maxLen && v >= topBit) v -= (topBit << 1);
+	out = v; return true;
+}
+void HEX2DECFunction(Value* stack, int argCnt, CContainer*) {
+	char b[64]; long long v = 0;
+	stack[0] = (argCnt == 1 && GetTextArgument(stack, argCnt, 1, b) && ParseBaseStr(b, 16, 10, v)) ? (double)v : gValueNan;
+}
+void OCT2DECFunction(Value* stack, int argCnt, CContainer*) {
+	char b[64]; long long v = 0;
+	stack[0] = (argCnt == 1 && GetTextArgument(stack, argCnt, 1, b) && ParseBaseStr(b, 8, 10, v)) ? (double)v : gValueNan;
+}
+void DEC2OCTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, pl = 0; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetDoubleArgument(stack, argCnt, 2, &pl);
+	long long v = (long long)trunc(x); if (v < -536870912LL || v > 536870911LL) { stack[0] = gValueNan; return; }
+	char buf[32];
+	if (v < 0) snprintf(buf, sizeof(buf), "%010llo", (unsigned long long)((1LL << 30) + v));
+	else { int p = std::min(10, (int)floor(pl)); if (p > 0) snprintf(buf, sizeof(buf), "%0*llo", p, (unsigned long long)v); else snprintf(buf, sizeof(buf), "%llo", (unsigned long long)v); }
+	stack[0] = buf;
+}
+void BIN2HEXFunction(Value* stack, int argCnt, CContainer* c) {
+	BIN2DECFunction(stack, 1, c); if (stack[0].IsNan()) return;
+	DEC2HEXFunction(stack, argCnt, c);
+}
+void HEX2BINFunction(Value* stack, int argCnt, CContainer* c) {
+	HEX2DECFunction(stack, 1, c); if (stack[0].IsNan()) return;
+	DEC2BINFunction(stack, argCnt, c);
+}
+void ERFFunction(Value* stack, int argCnt, CContainer*) {
+	double lo, hi = 0; if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &lo)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2 && GetDoubleArgument(stack, argCnt, 2, &hi)) stack[0] = erf(hi) - erf(lo);
+	else stack[0] = erf(lo);
+}
+void ERFCFunction(Value* stack, int argCnt, CContainer*) {
+	double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x)) ? erfc(x) : gValueNan;
+}

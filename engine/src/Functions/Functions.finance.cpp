@@ -452,3 +452,30 @@ void XNPVFunction(Value* stack, int argCnt, CContainer* cells) {
 	}
 	stack[0] = npv;
 }
+
+void CUMIPMTFunction(Value* stack, int argCnt, CContainer* cells) {
+	double rate, nper, pv, sp, ep, type;
+	if (argCnt != 6 || !GetDoubleArgument(stack, argCnt, 1, &rate) || !GetDoubleArgument(stack, argCnt, 2, &nper) || !GetDoubleArgument(stack, argCnt, 3, &pv)
+		|| !GetDoubleArgument(stack, argCnt, 4, &sp) || !GetDoubleArgument(stack, argCnt, 5, &ep) || !GetDoubleArgument(stack, argCnt, 6, &type)
+		|| rate <= 0 || nper <= 0 || pv <= 0 || sp < 1 || ep < sp || ep > nper) { stack[0] = gValueNan; return; }
+	double sum = 0.0;
+	for (int p = (int)ceil(sp); p <= (int)floor(ep); p++) {
+		Value tmp[6] = { rate, (double)p, nper, pv, 0.0, type };
+		IPMTFunction(tmp, 6, cells); if (tmp[0].IsNan()) { stack[0] = gValueNan; return; }
+		sum += tmp[0].fDouble;
+	}
+	stack[0] = sum;
+}
+void CUMPRINCFunction(Value* stack, int argCnt, CContainer* cells) {
+	double rate, nper, pv, sp, ep, type;
+	if (argCnt != 6 || !GetDoubleArgument(stack, argCnt, 1, &rate) || !GetDoubleArgument(stack, argCnt, 2, &nper) || !GetDoubleArgument(stack, argCnt, 3, &pv)
+		|| !GetDoubleArgument(stack, argCnt, 4, &sp) || !GetDoubleArgument(stack, argCnt, 5, &ep) || !GetDoubleArgument(stack, argCnt, 6, &type)
+		|| rate <= 0 || nper <= 0 || pv <= 0 || sp < 1 || ep < sp || ep > nper) { stack[0] = gValueNan; return; }
+	double sum = 0.0;
+	for (int p = (int)ceil(sp); p <= (int)floor(ep); p++) {
+		Value tmp[6] = { rate, (double)p, nper, pv, 0.0, type };
+		PPMTFunction(tmp, 6, cells); if (tmp[0].IsNan()) { stack[0] = gValueNan; return; }
+		sum += tmp[0].fDouble;
+	}
+	stack[0] = sum;
+}

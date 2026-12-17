@@ -785,3 +785,94 @@ void FORECASTFunction(Value* stack, int argCnt, CContainer* cells) {
 	double sl, ic, r; if (!CalcLinReg(ys, xs, sl, ic, r)) { stack[0] = gDivNan; return; }
 	stack[0] = ic + sl * x;
 }
+
+static double StdNormPdf(double z) { return exp(-0.5 * z * z) / sqrt(2.0 * M_PI); }
+static double StdNormCdf(double z) { return 0.5 * erfc(-z / sqrt(2.0)); }
+static double StdNormInv(double p) {
+	if (p <= 0.0 || p >= 1.0) return NAN;
+	double z = 0.0;
+	if (p < 0.5) z = -sqrt(-2.0 * log(p)); else z = sqrt(-2.0 * log(1.0 - p));
+	for (int i = 0; i < 8; i++) {
+		double err = StdNormCdf(z) - p;
+		double pdf = StdNormPdf(z);
+		if (pdf < 1e-15) break;
+		z -= err / pdf;
+	}
+	return z;
+}
+void NORMDISTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, mean, sd; bool cum = true;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &mean) || !GetDoubleArgument(stack, argCnt, 3, &sd) || !GetBooleanArgument(stack, argCnt, 4, &cum) || sd <= 0.0) { stack[0] = gValueNan; return; }
+	double z = (x - mean) / sd;
+	stack[0] = cum ? StdNormCdf(z) : (StdNormPdf(z) / sd);
+}
+void NORMSDISTFunction(Value* stack, int argCnt, CContainer*) {
+	double z; bool cum = true;
+	if (argCnt < 1 || !GetDoubleArgument(stack, argCnt, 1, &z)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 2) GetBooleanArgument(stack, argCnt, 2, &cum);
+	stack[0] = cum ? StdNormCdf(z) : StdNormPdf(z);
+}
+void NORMINVFunction(Value* stack, int argCnt, CContainer*) {
+	double p, mean, sd;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &p) || !GetDoubleArgument(stack, argCnt, 2, &mean) || !GetDoubleArgument(stack, argCnt, 3, &sd) || sd <= 0.0 || p <= 0.0 || p >= 1.0) { stack[0] = gValueNan; return; }
+	stack[0] = mean + sd * StdNormInv(p);
+}
+void NORMSINVFunction(Value* stack, int argCnt, CContainer*) {
+	double p; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &p) || p <= 0.0 || p >= 1.0) { stack[0] = gValueNan; return; }
+	stack[0] = StdNormInv(p);
+}
+void EXPONDISTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, lam; bool cum = true;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &lam) || !GetBooleanArgument(stack, argCnt, 3, &cum) || x < 0.0 || lam <= 0.0) { stack[0] = gValueNan; return; }
+	stack[0] = cum ? (1.0 - exp(-lam * x)) : (lam * exp(-lam * x));
+}
+void POISSONFunction(Value* stack, int argCnt, CContainer*) {
+	double x, mean; bool cum = true;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &mean) || !GetBooleanArgument(stack, argCnt, 3, &cum) || x < 0.0 || mean < 0.0) { stack[0] = gValueNan; return; }
+	int k = (int)floor(x);
+	auto pmf = [&](int j) { return exp(-mean + j * log(mean > 0 ? mean : 1e-300) - lgamma(j + 1.0)); };
+	if (!cum) { stack[0] = (mean == 0.0) ? (k == 0 ? 1.0 : 0.0) : pmf(k); return; }
+	double s = 0.0; for (int j = 0; j <= k; j++) s += (mean == 0.0 ? (j == 0 ? 1.0 : 0.0) : pmf(j));
+	stack[0] = s;
+}
+void BINOMDISTFunction(Value* stack, int argCnt, CContainer*) {
+	double ns, tr, pr; bool cum = true;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &ns) || !GetDoubleArgument(stack, argCnt, 2, &tr) || !GetDoubleArgument(stack, argCnt, 3, &pr) || !GetBooleanArgument(stack, argCnt, 4, &cum)) { stack[0] = gValueNan; return; }
+	int k = (int)floor(ns), n = (int)floor(tr);
+	if (k < 0 || k > n || pr < 0.0 || pr > 1.0) { stack[0] = gValueNan; return; }
+	auto pmf = [&](int j) {
+		if (pr == 0.0) return j == 0 ? 1.0 : 0.0;
+		if (pr == 1.0) return j == n ? 1.0 : 0.0;
+		double lc = lgamma(n + 1.0) - lgamma(j + 1.0) - lgamma(n - j + 1.0);
+		return exp(lc + j * log(pr) + (n - j) * log(1.0 - pr));
+	};
+	if (!cum) { stack[0] = pmf(k); return; }
+	double s = 0.0; for (int j = 0; j <= k; j++) s += pmf(j);
+	stack[0] = s;
+}
+void WEIBULLFunction(Value* stack, int argCnt, CContainer*) {
+	double x, a, b; bool cum = true;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &a) || !GetDoubleArgument(stack, argCnt, 3, &b) || !GetBooleanArgument(stack, argCnt, 4, &cum) || x < 0.0 || a <= 0.0 || b <= 0.0) { stack[0] = gValueNan; return; }
+	double t = pow(x / b, a);
+	stack[0] = cum ? (1.0 - exp(-t)) : ((a / pow(b, a)) * pow(x, a - 1.0) * exp(-t));
+}
+void LOGNORMDFunction(Value* stack, int argCnt, CContainer*) {
+	double x, mean, sd; bool cum = true;
+	if (argCnt < 3 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &mean) || !GetDoubleArgument(stack, argCnt, 3, &sd) || x <= 0.0 || sd <= 0.0) { stack[0] = gValueNan; return; }
+	if (argCnt >= 4) GetBooleanArgument(stack, argCnt, 4, &cum);
+	double z = (log(x) - mean) / sd;
+	stack[0] = cum ? StdNormCdf(z) : (StdNormPdf(z) / (x * sd));
+}
+void GAMMALNFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x) && x > 0.0) ? lgamma(x) : gValueNan; }
+void FISHERFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x) && x > -1.0 && x < 1.0) ? (0.5 * log((1.0 + x) / (1.0 - x))) : gValueNan; }
+void FISHERINVFunction(Value* stack, int argCnt, CContainer*) { double y; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &y)) ? tanh(y) : gValueNan; }
+void STANDARDIFunction(Value* stack, int argCnt, CContainer*) {
+	double x, mean, sd;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &mean) || !GetDoubleArgument(stack, argCnt, 3, &sd) || sd <= 0.0) { stack[0] = gValueNan; return; }
+	stack[0] = (x - mean) / sd;
+}
+void CONFIDENCFunction(Value* stack, int argCnt, CContainer*) {
+	double alpha, sd, sz;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &alpha) || !GetDoubleArgument(stack, argCnt, 2, &sd) || !GetDoubleArgument(stack, argCnt, 3, &sz) || alpha <= 0.0 || alpha >= 1.0 || sd <= 0.0 || sz < 1.0) { stack[0] = gValueNan; return; }
+	stack[0] = StdNormInv(1.0 - alpha * 0.5) * sd / sqrt(floor(sz));
+}

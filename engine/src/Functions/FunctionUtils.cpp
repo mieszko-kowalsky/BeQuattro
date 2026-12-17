@@ -422,6 +422,17 @@ void SetupDefaultFuncs()
 	gFuncs[kISEVENFuncNr] = ISEVENFunction; gFuncs[kISODDFuncNr] = ISODDFunction;
 	gFuncs[kISLOGICALFuncNr] = ISLOGICALFunction; gFuncs[kISNONTEXTFuncNr] = ISNONTEXTFunction;
 	gFuncs[kBIN2DECFuncNr] = BIN2DECFunction; gFuncs[kDEC2BINFuncNr] = DEC2BINFunction;
+	gFuncs[kNORMDISTFuncNr] = NORMDISTFunction; gFuncs[kNORMSDISTFuncNr] = NORMSDISTFunction;
+	gFuncs[kNORMINVFuncNr] = NORMINVFunction; gFuncs[kNORMSINVFuncNr] = NORMSINVFunction;
+	gFuncs[kEXPONDISTFuncNr] = EXPONDISTFunction; gFuncs[kPOISSONFuncNr] = POISSONFunction;
+	gFuncs[kBINOMDISTFuncNr] = BINOMDISTFunction; gFuncs[kWEIBULLFuncNr] = WEIBULLFunction;
+	gFuncs[kLOGNORMDFuncNr] = LOGNORMDFunction; gFuncs[kGAMMALNFuncNr] = GAMMALNFunction;
+	gFuncs[kFISHERFuncNr] = FISHERFunction; gFuncs[kFISHERINVFuncNr] = FISHERINVFunction;
+	gFuncs[kSTANDARDIFuncNr] = STANDARDIFunction; gFuncs[kCONFIDENCFuncNr] = CONFIDENCFunction;
+	gFuncs[kHEX2DECFuncNr] = HEX2DECFunction; gFuncs[kOCT2DECFuncNr] = OCT2DECFunction;
+	gFuncs[kDEC2OCTFuncNr] = DEC2OCTFunction; gFuncs[kBIN2HEXFuncNr] = BIN2HEXFunction; gFuncs[kHEX2BINFuncNr] = HEX2BINFunction;
+	gFuncs[kCUMIPMTFuncNr] = CUMIPMTFunction; gFuncs[kCUMPRINCFuncNr] = CUMPRINCFunction;
+	gFuncs[kERFFuncNr] = ERFFunction; gFuncs[kERFCFuncNr] = ERFCFunction;
 } /* InitFunctions */
 
 void LoadPlugIns()

@@ -4,6 +4,26 @@ Detailed, per-release history of what shipped and the real bugs found
 along the way. This is a diary, not a plan — for current status and
 what's next, see `ROADMAP.md`.
 
+What shipped in v1.1.0, on top of v1.0.0:
+- Expanded formula engine from 166 to 231 built-in functions across three
+  new function packages, all exposed dynamically in the Function Wizard (`fx`):
+  - Statistics & Regression: `STDEV.S`, `STDEV.P`, `VAR.S`, `VAR.P`,
+    `GEOMEAN`, `HARMEAN`, `DEVSQ`, `AVEDEV`, `PERCENTILE` / `PERCENTILE.INC`,
+    `QUARTILE` / `QUARTILE.INC`, `CORREL`, `SLOPE`, `INTERCEPT`, `RSQ`,
+    `FORECAST` / `FORECAST.LINEAR`, `STANDARDIZE`, `CONFIDENCE.NORM`,
+    `FISHER`, `FISHERINV`, `GAMMALN`.
+  - Probability Distributions: `NORM.DIST`, `NORM.S.DIST`, `NORM.INV`,
+    `NORM.S.INV`, `EXPON.DIST`, `POISSON.DIST`, `BINOM.DIST`,
+    `WEIBULL.DIST`, `LOGNORM.DIST`, `ERF`, `ERFC`.
+  - Finance & Business Dates: `NPER`, `IPMT`, `PPMT`, `CUMIPMT`, `CUMPRINC`,
+    `EFFECT`, `NOMINAL`, `MIRR`, `XNPV`, `DAYS`, `DAYS360`, `YEARFRAC`,
+    `ISOWEEKNUM`.
+  - Math, Text 365, Info & Number Bases: `DEGREES`, `RADIANS`, `EVEN`,
+    `ODD`, `GCD`, `LCM`, `COMBIN`, `PERMUT`, `TRUNC`, `QUOTIENT`, `SINH`,
+    `COSH`, `TANH`, `ASINH`, `ACOSH`, `ATANH`, `TEXTBEFORE`, `TEXTAFTER`,
+    `NUMBERVALUE`, `ISEVEN`, `ISODD`, `ISLOGICAL`, `ISNONTEXT`, `BIN2DEC`,
+    `DEC2BIN`, `HEX2DEC`, `OCT2DEC`, `DEC2OCT`, `BIN2HEX`, `HEX2BIN`.
+
 What shipped in v1.0.0, on top of v0.9.5:
 - Complete toolbar and menu iconography overhaul: added 30+ custom
   procedural vector pictograms in `IconCatalog.cpp` and `MainWindow.cpp`

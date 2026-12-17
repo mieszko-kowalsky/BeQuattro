@@ -298,6 +298,11 @@ enum {
 	kCOMBINFuncNr, kPERMUTFuncNr, kTRUNCFuncNr, kQUOTIENTFuncNr, kSINHFuncNr, kCOSHFuncNr, kTANHFuncNr,
 	kASINHFuncNr, kACOSHFuncNr, kATANHFuncNr, kTEXTBEFORFuncNr, kTEXTAFTERFuncNr, kNUMBERVALFuncNr,
 	kISEVENFuncNr, kISODDFuncNr, kISLOGICALFuncNr, kISNONTEXTFuncNr, kBIN2DECFuncNr, kDEC2BINFuncNr,
+	kNORMDISTFuncNr, kNORMSDISTFuncNr, kNORMINVFuncNr, kNORMSINVFuncNr, kEXPONDISTFuncNr,
+	kPOISSONFuncNr, kBINOMDISTFuncNr, kWEIBULLFuncNr, kLOGNORMDFuncNr, kGAMMALNFuncNr,
+	kFISHERFuncNr, kFISHERINVFuncNr, kSTANDARDIFuncNr, kCONFIDENCFuncNr,
+	kHEX2DECFuncNr, kOCT2DECFuncNr, kDEC2OCTFuncNr, kBIN2HEXFuncNr, kHEX2BINFuncNr,
+	kCUMIPMTFuncNr, kCUMPRINCFuncNr, kERFFuncNr, kERFCFuncNr,
 	kFunctionCount
 };
 
@@ -502,5 +507,28 @@ void ISLOGICALFunction(Value *stack, int argCnt, CContainer *cells);
 void ISNONTEXTFunction(Value *stack, int argCnt, CContainer *cells);
 void BIN2DECFunction(Value *stack, int argCnt, CContainer *cells);
 void DEC2BINFunction(Value *stack, int argCnt, CContainer *cells);
+void NORMDISTFunction(Value *stack, int argCnt, CContainer *cells);
+void NORMSDISTFunction(Value *stack, int argCnt, CContainer *cells);
+void NORMINVFunction(Value *stack, int argCnt, CContainer *cells);
+void NORMSINVFunction(Value *stack, int argCnt, CContainer *cells);
+void EXPONDISTFunction(Value *stack, int argCnt, CContainer *cells);
+void POISSONFunction(Value *stack, int argCnt, CContainer *cells);
+void BINOMDISTFunction(Value *stack, int argCnt, CContainer *cells);
+void WEIBULLFunction(Value *stack, int argCnt, CContainer *cells);
+void LOGNORMDFunction(Value *stack, int argCnt, CContainer *cells);
+void GAMMALNFunction(Value *stack, int argCnt, CContainer *cells);
+void FISHERFunction(Value *stack, int argCnt, CContainer *cells);
+void FISHERINVFunction(Value *stack, int argCnt, CContainer *cells);
+void STANDARDIFunction(Value *stack, int argCnt, CContainer *cells);
+void CONFIDENCFunction(Value *stack, int argCnt, CContainer *cells);
+void HEX2DECFunction(Value *stack, int argCnt, CContainer *cells);
+void OCT2DECFunction(Value *stack, int argCnt, CContainer *cells);
+void DEC2OCTFunction(Value *stack, int argCnt, CContainer *cells);
+void BIN2HEXFunction(Value *stack, int argCnt, CContainer *cells);
+void HEX2BINFunction(Value *stack, int argCnt, CContainer *cells);
+void CUMIPMTFunction(Value *stack, int argCnt, CContainer *cells);
+void CUMPRINCFunction(Value *stack, int argCnt, CContainer *cells);
+void ERFFunction(Value *stack, int argCnt, CContainer *cells);
+void ERFCFunction(Value *stack, int argCnt, CContainer *cells);
 
 #endif
