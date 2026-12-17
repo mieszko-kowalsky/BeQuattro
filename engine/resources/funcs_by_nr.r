@@ -343,6 +343,17 @@ resource 'Func' (128, "Functions")
 		"CUMIPMT", 6, 220, 3,
 		"CUMPRINC", 6, 221, 3,
 		"ERF", 65535, 222, 4,
-		"ERFC", 1, 223, 4
+		"ERFC", 1, 223, 4,
+		"CHISQDIST", 3, 224, 5, "CHISQRT", 2, 225, 5,
+		"TDIST", 3, 226, 5, "TDIST2T", 2, 227, 5, "TDISTRT", 2, 228, 5,
+		"FDIST", 4, 229, 5, "FDISTRT", 3, 230, 5,
+		"NEGBINOM", 4, 231, 5, "HYPGEOM", 5, 232, 5,
+		"PCTEXC", 2, 233, 5, "QUARTEXC", 2, 234, 5, "PCTRANK", 65535, 235, 5,
+		"COVARP", 2, 236, 5, "COVARS", 2, 237, 5,
+		"SKEW", 65535, 238, 5, "KURT", 65535, 239, 5, "TRIMMEAN", 2, 240, 5,
+		"RANKAVG", 65535, 241, 5,
+		"CSC", 1, 242, 4, "SEC", 1, 243, 4, "CSCH", 1, 244, 4, "SECH", 1, 245, 4, "COTH", 1, 246, 4,
+		"ACOT", 1, 247, 4, "ACOTH", 1, 248, 4, "MULTINOM", 65535, 249, 4,
+		"SERIESSUM", 4, 250, 4, "SQRTPI", 1, 251, 4, "BASE", 65535, 252, 4, "DECIMAL", 2, 253, 4
 	}
 };

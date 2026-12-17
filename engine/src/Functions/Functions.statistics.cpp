@@ -1,3 +1,4 @@
+#include <functional>
 /*
 	Copyright 1996, 1997, 1998, 2000
 	        Hekkelman Programmatuur B.V.  All rights reserved.
@@ -875,4 +876,154 @@ void CONFIDENCFunction(Value* stack, int argCnt, CContainer*) {
 	double alpha, sd, sz;
 	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &alpha) || !GetDoubleArgument(stack, argCnt, 2, &sd) || !GetDoubleArgument(stack, argCnt, 3, &sz) || alpha <= 0.0 || alpha >= 1.0 || sd <= 0.0 || sz < 1.0) { stack[0] = gValueNan; return; }
 	stack[0] = StdNormInv(1.0 - alpha * 0.5) * sd / sqrt(floor(sz));
+}
+
+static double SimpInt(std::function<double(double)> f, double a, double b, int steps = 400) {
+	if (b <= a) return 0.0;
+	double h = (b - a) / steps, s = f(a) + f(b);
+	for (int i = 1; i < steps; i++) s += (i % 2 == 0 ? 2.0 : 4.0) * f(a + i * h);
+	return s * h / 3.0;
+}
+static double ChiSqPdf(double x, double k) {
+	if (x <= 0.0) return 0.0;
+	return exp((0.5 * k - 1.0) * log(x) - 0.5 * x - 0.5 * k * log(2.0) - lgamma(0.5 * k));
+}
+void CHISQDISTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, k; bool cum = true;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &k) || !GetBooleanArgument(stack, argCnt, 3, &cum) || x < 0.0 || k < 1.0) { stack[0] = gValueNan; return; }
+	k = floor(k);
+	stack[0] = cum ? std::min(1.0, SimpInt([&](double t) { return ChiSqPdf(t, k); }, 1e-9, x, 600)) : ChiSqPdf(x, k);
+}
+void CHISQRTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, k; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &k) || x < 0.0 || k < 1.0) { stack[0] = gValueNan; return; }
+	k = floor(k); stack[0] = std::max(0.0, 1.0 - SimpInt([&](double t) { return ChiSqPdf(t, k); }, 1e-9, x, 600));
+}
+static double StudentPdf(double t, double v) {
+	return exp(lgamma(0.5 * (v + 1.0)) - lgamma(0.5 * v) - 0.5 * log(v * M_PI) - 0.5 * (v + 1.0) * log(1.0 + (t * t) / v));
+}
+void TDISTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, v; bool cum = true;
+	if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &v) || !GetBooleanArgument(stack, argCnt, 3, &cum) || v < 1.0) { stack[0] = gValueNan; return; }
+	v = floor(v);
+	if (!cum) { stack[0] = StudentPdf(x, v); return; }
+	double half = SimpInt([&](double t) { return StudentPdf(t, v); }, 0.0, fabs(x), 500);
+	stack[0] = (x >= 0.0) ? std::min(1.0, 0.5 + half) : std::max(0.0, 0.5 - half);
+}
+void TDIST2TFunction(Value* stack, int argCnt, CContainer*) {
+	double x, v; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &v) || x < 0.0 || v < 1.0) { stack[0] = gValueNan; return; }
+	v = floor(v); stack[0] = std::max(0.0, 1.0 - 2.0 * SimpInt([&](double t) { return StudentPdf(t, v); }, 0.0, x, 500));
+}
+void TDISTRTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, v; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &v) || v < 1.0) { stack[0] = gValueNan; return; }
+	v = floor(v); double half = SimpInt([&](double t) { return StudentPdf(t, v); }, 0.0, fabs(x), 500);
+	stack[0] = (x >= 0.0) ? std::max(0.0, 0.5 - half) : std::min(1.0, 0.5 + half);
+}
+static double FisherFPdf(double x, double d1, double d2) {
+	if (x <= 0.0) return 0.0;
+	double lb = lgamma(0.5 * d1) + lgamma(0.5 * d2) - lgamma(0.5 * (d1 + d2));
+	return exp(0.5 * d1 * log(d1) + 0.5 * d2 * log(d2) + (0.5 * d1 - 1.0) * log(x) - 0.5 * (d1 + d2) * log(d2 + d1 * x) - lb);
+}
+void FDISTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, d1, d2; bool cum = true;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &d1) || !GetDoubleArgument(stack, argCnt, 3, &d2) || !GetBooleanArgument(stack, argCnt, 4, &cum) || x < 0.0 || d1 < 1.0 || d2 < 1.0) { stack[0] = gValueNan; return; }
+	d1 = floor(d1); d2 = floor(d2);
+	stack[0] = cum ? std::min(1.0, SimpInt([&](double t) { return FisherFPdf(t, d1, d2); }, 1e-9, x, 600)) : FisherFPdf(x, d1, d2);
+}
+void FDISTRTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, d1, d2; if (argCnt != 3 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &d1) || !GetDoubleArgument(stack, argCnt, 3, &d2) || x < 0.0 || d1 < 1.0 || d2 < 1.0) { stack[0] = gValueNan; return; }
+	d1 = floor(d1); d2 = floor(d2); stack[0] = std::max(0.0, 1.0 - SimpInt([&](double t) { return FisherFPdf(t, d1, d2); }, 1e-9, x, 600));
+}
+void NEGBINOMFunction(Value* stack, int argCnt, CContainer*) {
+	double nf, ns, p; bool cum = true;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &nf) || !GetDoubleArgument(stack, argCnt, 2, &ns) || !GetDoubleArgument(stack, argCnt, 3, &p) || !GetBooleanArgument(stack, argCnt, 4, &cum) || nf < 0 || ns < 1 || p <= 0 || p > 1) { stack[0] = gValueNan; return; }
+	int k = (int)floor(nf), r = (int)floor(ns);
+	auto pmf = [&](int j) { double lc = lgamma(j + r) - lgamma(r) - lgamma(j + 1); return exp(lc + r * log(p) + j * log(std::max(1e-300, 1.0 - p))); };
+	if (!cum) { stack[0] = pmf(k); return; }
+	double s = 0; for (int j = 0; j <= k; j++) s += pmf(j); stack[0] = s;
+}
+void HYPGEOMFunction(Value* stack, int argCnt, CContainer*) {
+	double ss, ns, ps, np; bool cum = true;
+	if (argCnt != 5 || !GetDoubleArgument(stack, argCnt, 1, &ss) || !GetDoubleArgument(stack, argCnt, 2, &ns) || !GetDoubleArgument(stack, argCnt, 3, &ps) || !GetDoubleArgument(stack, argCnt, 4, &np) || !GetBooleanArgument(stack, argCnt, 5, &cum)) { stack[0] = gValueNan; return; }
+	int k = (int)floor(ss), n = (int)floor(ns), M = (int)floor(ps), N = (int)floor(np);
+	if (k < 0 || n <= 0 || M < 0 || N <= 0 || n > N || M > N || k > n || k > M) { stack[0] = gValueNan; return; }
+	auto lcomb = [](int a, int b) { return lgamma(a + 1.0) - lgamma(b + 1.0) - lgamma(a - b + 1.0); };
+	auto pmf = [&](int j) { return exp(lcomb(M, j) + lcomb(N - M, n - j) - lcomb(N, n)); };
+	if (!cum) { stack[0] = pmf(k); return; }
+	double s = 0; for (int j = std::max(0, n - (N - M)); j <= k; j++) s += pmf(j); stack[0] = s;
+}
+
+void PCTEXCFunction(Value* stack, int argCnt, CContainer* cells) {
+	double k = 0; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 2, &k)) { stack[0] = gValueNan; return; }
+	std::vector<double> v; CollectNumericArgs(stack, 1, cells, v);
+	double n = (double)v.size(); if (n < 1 || k <= 1.0 / (n + 1.0) || k >= n / (n + 1.0)) { stack[0] = gValueNan; return; }
+	std::sort(v.begin(), v.end()); double idx = k * (n + 1.0) - 1.0; size_t lo = (size_t)floor(idx), hi = (size_t)ceil(idx);
+	stack[0] = v[lo] + (idx - lo) * (v[hi] - v[lo]);
+}
+void QUARTEXCFunction(Value* stack, int argCnt, CContainer* cells) {
+	double q = 0; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 2, &q) || q < 1 || q > 3) { stack[0] = gValueNan; return; }
+	stack[1] = floor(q) * 0.25; PCTEXCFunction(stack, 2, cells);
+}
+void PCTRANKFunction(Value* stack, int argCnt, CContainer* cells) {
+	double x = 0, sig = 3; if (argCnt < 2 || !GetDoubleArgument(stack, argCnt, 2, &x)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 3, &sig);
+	std::vector<double> v; CollectNumericArgs(stack, 1, cells, v);
+	if (v.empty()) { stack[0] = gValueNan; return; }
+	std::sort(v.begin(), v.end()); if (x < v.front() || x > v.back()) { stack[0] = gValueNan; return; }
+	int less = 0; for (double a : v) if (a < x) less++;
+	double r = (v.size() == 1) ? 1.0 : ((double)less / (v.size() - 1));
+	double p = pow(10.0, floor(sig)); stack[0] = trunc(r * p) / p;
+}
+void COVARPFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 0, 1, ys, xs);
+	if (ys.empty()) { stack[0] = gDivNan; return; }
+	double mx = 0, my = 0, s = 0; for (size_t i = 0; i < ys.size(); i++) { mx += xs[i]; my += ys[i]; } mx /= ys.size(); my /= ys.size();
+	for (size_t i = 0; i < ys.size(); i++)
+		s += (xs[i] - mx) * (ys[i] - my);
+	stack[0] = s / ys.size();
+}
+void COVARSFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 0, 1, ys, xs);
+	if (ys.size() < 2) { stack[0] = gDivNan; return; }
+	double mx = 0, my = 0, s = 0; for (size_t i = 0; i < ys.size(); i++) { mx += xs[i]; my += ys[i]; } mx /= ys.size(); my /= ys.size();
+	for (size_t i = 0; i < ys.size(); i++)
+		s += (xs[i] - mx) * (ys[i] - my);
+	stack[0] = s / (ys.size() - 1);
+}
+void SKEWFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	size_t n = v.size(); if (n < 3) { stack[0] = gDivNan; return; }
+	double m = 0, s2 = 0, s3 = 0; for (double x : v) m += x; m /= n;
+	for (double x : v) { double d = x - m; s2 += d * d; s3 += d * d * d; }
+	double sd = sqrt(s2 / (n - 1)); if (sd == 0.0) { stack[0] = gDivNan; return; }
+	stack[0] = (n / ((double)(n - 1) * (n - 2))) * (s3 / (sd * sd * sd));
+}
+void KURTFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> v; CollectNumericArgs(stack, argCnt, cells, v);
+	size_t n = v.size(); if (n < 4) { stack[0] = gDivNan; return; }
+	double m = 0, s2 = 0, s4 = 0; for (double x : v) m += x; m /= n;
+	for (double x : v) { double d = x - m; s2 += d * d; s4 += d * d * d * d; }
+	double sd = sqrt(s2 / (n - 1)); if (sd == 0.0) { stack[0] = gDivNan; return; }
+	double c1 = (double)(n * (n + 1)) / ((n - 1) * (n - 2) * (n - 3));
+	double c2 = 3.0 * (n - 1) * (n - 1) / ((double)(n - 2) * (n - 3));
+	stack[0] = c1 * (s4 / (sd * sd * sd * sd)) - c2;
+}
+void TRIMMEANFunction(Value* stack, int argCnt, CContainer* cells) {
+	double pct = 0; if (argCnt != 2 || !GetDoubleArgument(stack, argCnt, 2, &pct) || pct < 0.0 || pct >= 1.0) { stack[0] = gValueNan; return; }
+	std::vector<double> v; CollectNumericArgs(stack, 1, cells, v);
+	if (v.empty()) { stack[0] = gValueNan; return; }
+	std::sort(v.begin(), v.end()); size_t cut = (size_t)floor(v.size() * pct * 0.5);
+	double s = 0; size_t cnt = 0; for (size_t i = cut; i < v.size() - cut; i++) { s += v[i]; cnt++; }
+	stack[0] = cnt > 0 ? (s / cnt) : gValueNan;
+}
+void RANKAVGFunction(Value* stack, int argCnt, CContainer* cells) {
+	double num = 0, ord = 0; if (argCnt < 2 || !GetDoubleArgument(stack, argCnt, 1, &num) || stack[1].fType != eRangeData) { stack[0] = gValueNan; return; }
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 3, &ord);
+	range r = stack[1].fRange; CContainer* src = GetRangeContainer(stack, 1, cells);
+	std::vector<double> v;
+	for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+		Value cv; src->GetValue(cell(col, row), cv); if (cv.fType == eNumData && !cv.IsNan()) v.push_back(cv.fDouble);
+	}
+	int better = 0, eq = 0;
+	for (double x : v) { if (x == num) eq++; else if (ord == 0 ? (x > num) : (x < num)) better++; }
+	stack[0] = eq == 0 ? gValueNan : (better + 1.0 + (eq - 1.0) * 0.5);
 }

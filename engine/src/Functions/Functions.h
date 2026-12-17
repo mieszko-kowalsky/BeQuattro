@@ -302,7 +302,7 @@ enum {
 	kPOISSONFuncNr, kBINOMDISTFuncNr, kWEIBULLFuncNr, kLOGNORMDFuncNr, kGAMMALNFuncNr,
 	kFISHERFuncNr, kFISHERINVFuncNr, kSTANDARDIFuncNr, kCONFIDENCFuncNr,
 	kHEX2DECFuncNr, kOCT2DECFuncNr, kDEC2OCTFuncNr, kBIN2HEXFuncNr, kHEX2BINFuncNr,
-	kCUMIPMTFuncNr, kCUMPRINCFuncNr, kERFFuncNr, kERFCFuncNr,
+	kCUMIPMTFuncNr, kCUMPRINCFuncNr, kERFFuncNr, kERFCFuncNr, kCHISQDISTFuncNr, kCHISQRTFuncNr, kTDISTFuncNr, kTDIST2TFuncNr, kTDISTRTFuncNr, kFDISTFuncNr, kFDISTRTFuncNr, kNEGBINOMFuncNr, kHYPGEOMFuncNr, kPCTEXCFuncNr, kQUARTEXCFuncNr, kPCTRANKFuncNr, kCOVARPFuncNr, kCOVARSFuncNr, kSKEWFuncNr, kKURTFuncNr, kTRIMMEANFuncNr, kRANKAVGFuncNr, kCSCFuncNr, kSECFuncNr, kCSCHFuncNr, kSECHFuncNr, kCOTHFuncNr, kACOTFuncNr, kACOTHFuncNr, kMULTINOMFuncNr, kSERIESSUMFuncNr, kSQRTPIFuncNr, kBASEFuncNr, kDECIMALFuncNr,
 	kFunctionCount
 };
 
@@ -530,5 +530,35 @@ void CUMIPMTFunction(Value *stack, int argCnt, CContainer *cells);
 void CUMPRINCFunction(Value *stack, int argCnt, CContainer *cells);
 void ERFFunction(Value *stack, int argCnt, CContainer *cells);
 void ERFCFunction(Value *stack, int argCnt, CContainer *cells);
+void CHISQDISTFunction(Value *stack, int argCnt, CContainer *cells);
+void CHISQRTFunction(Value *stack, int argCnt, CContainer *cells);
+void TDISTFunction(Value *stack, int argCnt, CContainer *cells);
+void TDIST2TFunction(Value *stack, int argCnt, CContainer *cells);
+void TDISTRTFunction(Value *stack, int argCnt, CContainer *cells);
+void FDISTFunction(Value *stack, int argCnt, CContainer *cells);
+void FDISTRTFunction(Value *stack, int argCnt, CContainer *cells);
+void NEGBINOMFunction(Value *stack, int argCnt, CContainer *cells);
+void HYPGEOMFunction(Value *stack, int argCnt, CContainer *cells);
+void PCTEXCFunction(Value *stack, int argCnt, CContainer *cells);
+void QUARTEXCFunction(Value *stack, int argCnt, CContainer *cells);
+void PCTRANKFunction(Value *stack, int argCnt, CContainer *cells);
+void COVARPFunction(Value *stack, int argCnt, CContainer *cells);
+void COVARSFunction(Value *stack, int argCnt, CContainer *cells);
+void SKEWFunction(Value *stack, int argCnt, CContainer *cells);
+void KURTFunction(Value *stack, int argCnt, CContainer *cells);
+void TRIMMEANFunction(Value *stack, int argCnt, CContainer *cells);
+void RANKAVGFunction(Value *stack, int argCnt, CContainer *cells);
+void CSCFunction(Value *stack, int argCnt, CContainer *cells);
+void SECFunction(Value *stack, int argCnt, CContainer *cells);
+void CSCHFunction(Value *stack, int argCnt, CContainer *cells);
+void SECHFunction(Value *stack, int argCnt, CContainer *cells);
+void COTHFunction(Value *stack, int argCnt, CContainer *cells);
+void ACOTFunction(Value *stack, int argCnt, CContainer *cells);
+void ACOTHFunction(Value *stack, int argCnt, CContainer *cells);
+void MULTINOMFunction(Value *stack, int argCnt, CContainer *cells);
+void SERIESSUMFunction(Value *stack, int argCnt, CContainer *cells);
+void SQRTPIFunction(Value *stack, int argCnt, CContainer *cells);
+void BASEFunction(Value *stack, int argCnt, CContainer *cells);
+void DECIMALFunction(Value *stack, int argCnt, CContainer *cells);
 
 #endif

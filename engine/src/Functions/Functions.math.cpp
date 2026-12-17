@@ -1,3 +1,4 @@
+#include <algorithm>
 /*
 	Copyright 1996, 1997, 1998, 2000
 	        Hekkelman Programmatuur B.V.  All rights reserved.
@@ -1271,4 +1272,65 @@ void ERFFunction(Value* stack, int argCnt, CContainer*) {
 }
 void ERFCFunction(Value* stack, int argCnt, CContainer*) {
 	double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x)) ? erfc(x) : gValueNan;
+}
+
+void CSCFunction(Value* stack, int argCnt, CContainer*) { double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x) || sin(x) == 0.0) { stack[0] = gDivNan; return; } stack[0] = 1.0 / sin(x); }
+void SECFunction(Value* stack, int argCnt, CContainer*) { double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x) || cos(x) == 0.0) { stack[0] = gDivNan; return; } stack[0] = 1.0 / cos(x); }
+void CSCHFunction(Value* stack, int argCnt, CContainer*) { double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x) || sinh(x) == 0.0) { stack[0] = gDivNan; return; } stack[0] = 1.0 / sinh(x); }
+void SECHFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x)) ? (1.0 / cosh(x)) : gValueNan; }
+void COTHFunction(Value* stack, int argCnt, CContainer*) { double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x) || tanh(x) == 0.0) { stack[0] = gDivNan; return; } stack[0] = 1.0 / tanh(x); }
+void ACOTFunction(Value* stack, int argCnt, CContainer*) { double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x)) { stack[0] = gValueNan; return; } stack[0] = (x == 0.0) ? (M_PI * 0.5) : atan(1.0 / x) + (x < 0.0 ? M_PI : 0.0); }
+void ACOTHFunction(Value* stack, int argCnt, CContainer*) { double x; if (argCnt != 1 || !GetDoubleArgument(stack, argCnt, 1, &x) || fabs(x) <= 1.0) { stack[0] = gValueNan; return; } stack[0] = 0.5 * log((x + 1.0) / (x - 1.0)); }
+void MULTINOMFunction(Value* stack, int argCnt, CContainer* cells) {
+	if (argCnt < 1) { stack[0] = gValueNan; return; }
+	double sumN = 0.0, logDen = 0.0;
+	auto addVal = [&](double d) -> bool {
+		if (d < 0.0) return false;
+		double k = floor(d); sumN += k; logDen += lgamma(k + 1.0); return true;
+	};
+	for (int i = 0; i < argCnt; i++) {
+		if (stack[i].fType == eNumData && !stack[i].IsNan()) { if (!addVal(stack[i].fDouble)) { stack[0] = gValueNan; return; } }
+		else if (stack[i].fType == eRangeData) {
+			range r = stack[i].fRange; CContainer* src = GetRangeContainer(stack, i, cells);
+			for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+				Value v; src->GetValue(cell(col, row), v);
+				if (v.fType == eNumData && !v.IsNan() && !addVal(v.fDouble)) { stack[0] = gValueNan; return; }
+			}
+		}
+	}
+	stack[0] = round(exp(lgamma(sumN + 1.0) - logDen));
+}
+void SERIESSUMFunction(Value* stack, int argCnt, CContainer* cells) {
+	double x, n, m;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &n) || !GetDoubleArgument(stack, argCnt, 3, &m)) { stack[0] = gValueNan; return; }
+	std::vector<double> coeffs;
+	if (stack[3].fType == eNumData && !stack[3].IsNan()) coeffs.push_back(stack[3].fDouble);
+	else if (stack[3].fType == eRangeData) {
+		range r = stack[3].fRange; CContainer* src = GetRangeContainer(stack, 3, cells);
+		for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+			Value v; src->GetValue(cell(col, row), v); if (v.fType == eNumData && !v.IsNan()) coeffs.push_back(v.fDouble);
+		}
+	}
+	double res = 0.0; for (size_t i = 0; i < coeffs.size(); i++) res += coeffs[i] * pow(x, n + i * m);
+	stack[0] = res;
+}
+void SQRTPIFunction(Value* stack, int argCnt, CContainer*) { double x; stack[0] = (argCnt == 1 && GetDoubleArgument(stack, argCnt, 1, &x) && x >= 0.0) ? sqrt(x * M_PI) : gValueNan; }
+void BASEFunction(Value* stack, int argCnt, CContainer*) {
+	double num, rad, minL = 0;
+	if (argCnt < 2 || !GetDoubleArgument(stack, argCnt, 1, &num) || !GetDoubleArgument(stack, argCnt, 2, &rad)) { stack[0] = gValueNan; return; }
+	if (argCnt >= 3) GetDoubleArgument(stack, argCnt, 3, &minL);
+	long long v = (long long)trunc(num); int b = (int)floor(rad), ml = std::min(64, std::max(0, (int)floor(minL)));
+	if (v < 0 || b < 2 || b > 36) { stack[0] = gValueNan; return; }
+	const char* digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	std::string s; if (v == 0) s = "0"; else while (v > 0) { s.push_back(digits[v % b]); v /= b; }
+	while ((int)s.size() < ml) s.push_back('0');
+	std::reverse(s.begin(), s.end()); stack[0] = s.c_str();
+}
+void DECIMALFunction(Value* stack, int argCnt, CContainer*) {
+	char txt[128]; double rad;
+	if (argCnt != 2 || !GetTextArgument(stack, argCnt, 1, txt) || !GetDoubleArgument(stack, argCnt, 2, &rad)) { stack[0] = gValueNan; return; }
+	int b = (int)floor(rad); if (b < 2 || b > 36 || txt[0] == 0) { stack[0] = gValueNan; return; }
+	char* ep = NULL; long long v = strtoll(txt, &ep, b);
+	if (ep == txt || *ep != '\0') { stack[0] = gValueNan; return; }
+	stack[0] = (double)v;
 }

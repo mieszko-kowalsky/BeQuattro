@@ -433,6 +433,7 @@ void SetupDefaultFuncs()
 	gFuncs[kDEC2OCTFuncNr] = DEC2OCTFunction; gFuncs[kBIN2HEXFuncNr] = BIN2HEXFunction; gFuncs[kHEX2BINFuncNr] = HEX2BINFunction;
 	gFuncs[kCUMIPMTFuncNr] = CUMIPMTFunction; gFuncs[kCUMPRINCFuncNr] = CUMPRINCFunction;
 	gFuncs[kERFFuncNr] = ERFFunction; gFuncs[kERFCFuncNr] = ERFCFunction;
+	gFuncs[kCHISQDISTFuncNr] = CHISQDISTFunction; gFuncs[kCHISQRTFuncNr] = CHISQRTFunction; gFuncs[kTDISTFuncNr] = TDISTFunction; gFuncs[kTDIST2TFuncNr] = TDIST2TFunction; gFuncs[kTDISTRTFuncNr] = TDISTRTFunction; gFuncs[kFDISTFuncNr] = FDISTFunction; gFuncs[kFDISTRTFuncNr] = FDISTRTFunction; gFuncs[kNEGBINOMFuncNr] = NEGBINOMFunction; gFuncs[kHYPGEOMFuncNr] = HYPGEOMFunction; gFuncs[kPCTEXCFuncNr] = PCTEXCFunction; gFuncs[kQUARTEXCFuncNr] = QUARTEXCFunction; gFuncs[kPCTRANKFuncNr] = PCTRANKFunction; gFuncs[kCOVARPFuncNr] = COVARPFunction; gFuncs[kCOVARSFuncNr] = COVARSFunction; gFuncs[kSKEWFuncNr] = SKEWFunction; gFuncs[kKURTFuncNr] = KURTFunction; gFuncs[kTRIMMEANFuncNr] = TRIMMEANFunction; gFuncs[kRANKAVGFuncNr] = RANKAVGFunction; gFuncs[kCSCFuncNr] = CSCFunction; gFuncs[kSECFuncNr] = SECFunction; gFuncs[kCSCHFuncNr] = CSCHFunction; gFuncs[kSECHFuncNr] = SECHFunction; gFuncs[kCOTHFuncNr] = COTHFunction; gFuncs[kACOTFuncNr] = ACOTFunction; gFuncs[kACOTHFuncNr] = ACOTHFunction; gFuncs[kMULTINOMFuncNr] = MULTINOMFunction; gFuncs[kSERIESSUMFuncNr] = SERIESSUMFunction; gFuncs[kSQRTPIFuncNr] = SQRTPIFunction; gFuncs[kBASEFuncNr] = BASEFunction; gFuncs[kDECIMALFuncNr] = DECIMALFunction;
 } /* InitFunctions */
 
 void LoadPlugIns()

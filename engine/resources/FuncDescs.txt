@@ -222,3 +222,33 @@ Returns the cumulative interest paid between two periods
 Returns the cumulative principal paid on a loan between two periods
 Returns the error function
 Returns the complementary error function
+Returns the cumulative chi-squared distribution
+Returns the right-tailed chi-squared distribution
+Returns the Student's t-distribution
+Returns the two-tailed Student's t-distribution
+Returns the right-tailed Student's t-distribution
+Returns the F probability distribution
+Returns the right-tailed F probability distribution
+Returns the negative binomial distribution
+Returns the hypergeometric distribution
+Returns the k-th percentile of values in a range (exclusive)
+Returns the quartile of a data set (exclusive)
+Returns the percentage rank of a value in a data set
+Returns population covariance
+Returns sample covariance
+Returns the skewness of a distribution
+Returns the kurtosis of a distribution
+Returns the mean of the interior of a data set
+Returns the average rank of a number in a list
+Returns the cosecant of an angle
+Returns the secant of an angle
+Returns the hyperbolic cosecant of an angle
+Returns the hyperbolic secant of an angle
+Returns the hyperbolic cotangent of a number
+Returns the arccotangent of a number
+Returns the inverse hyperbolic cotangent of a number
+Returns the multinomial of a set of numbers
+Returns the sum of a power series
+Returns the square root of (number * pi)
+Converts a number into a text representation with the given radix
+Converts a text representation of a number in a given base into a decimal number
