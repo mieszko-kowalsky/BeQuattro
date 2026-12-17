@@ -1,4 +1,4 @@
-1	French	x-vnd.BeQuattro-BeQuatro	386162159
+1	French	x-vnd.BeQuattro-BeQuatro	1393137965
 Password	PasswordWindow		Mot de passe
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		En-tête/pied de page
@@ -88,7 +88,7 @@ Sinistro	BorderWindow		Gauche
 Larghe:	PageSetupWindow		Largeur :
 Lingua (al prossimo avvio):	PreferencesWindow		Langue (au prochain démarrage) :
 Ogni quanti minuti:	PreferencesWindow		Toutes les combien de minutes :
-Inserisci righe sotto	SheetView		Inserisci righe sotto
+Inserisci righe sotto	SheetView		Insert Rows Below
 Intestazione 1	NamedStyleWindow		Heading 1
 Elimina foglio	MainWindow		Supprimer la feuille
 Importazione testo / CSV	MainWindow		Text / CSV Import
@@ -243,7 +243,7 @@ Elimina colonna	MainWindow		Supprimer la colonne
 Vai a	NameWindow		Atteindre
 Colore bordo…	MainWindow		Couleur de bordure…
 Commento (facoltativo):	ScenarioWindow		Commentaire (facultatif) :
-Inserisci righe sopra	SheetView		Inserisci righe sopra
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		Plage de données ou cellule de destination non valide.
 Aggregazione:	PivotWindow		Agrégation :
 Lati	BorderWindow		Côtés
@@ -256,7 +256,7 @@ Nessuna	ValidationWindow		Aucune
 Macro VBA	MainWindow		Macros VBA
 Inserisci riga	SheetView		Insérer une ligne
 Non contiene celle vuote	ConditionalFormatWindow		Ne contient pas de cellules vides
-Inserisci colonne dopo	SheetView		Inserisci colonne dopo
+Inserisci colonne dopo	SheetView		Insert Columns Right
 Intervalli con nome	MainWindow		Plages nommées
 Apri file di esempio	MainWindow		Ouvrir le fichier exemple
 Corsivo	MainWindow		Italique
@@ -272,7 +272,7 @@ Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		Remplacer
 Password errata: il foglio resta protetto.	MainWindow		Mot de passe incorrect : la feuille reste protégée.
 Solo valori	PasteSpecialWindow		Valeurs uniquement
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		Valeur cible…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		Icônes de la barre d'outils de hvif-store.art — merci !
 Elimina	MainWindow		Supprimer
@@ -491,7 +491,7 @@ Commento cella…	MainWindow		Commentaire de cellule…
 Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	Modification
 Esci	MainWindow		Quitter
 Foglio protetto	SheetView		Feuille protégée
-Nascondi righe	SheetView		Nascondi righe
+Nascondi righe	SheetView		Hide Rows
 Conferma password:	PasswordWindow		Confirmer le mot de passe :
 Applica	PreferencesWindow		Appliquer
 Tipo:	FillSeriesWindow		Type:
@@ -511,7 +511,7 @@ Inserisci riga	MainWindow		Insérer une ligne
 Somma	PreferencesWindow		Somme
 Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		Nombre
-Modifica commento…	SheetView		Modifica commento…
+Modifica commento…	SheetView		Edit Comment…
 Minore di	ConditionalFormatWindow		Inférieur à
 Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
@@ -540,7 +540,7 @@ Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Plage des cellules variables non valide.
-Inserisci colonne prima	SheetView		Inserisci colonne prima
+Inserisci colonne prima	SheetView		Insert Columns Left
 Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
@@ -615,6 +615,7 @@ Corsivo	NamedStyleWindow		Italique
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		La cellule que vous essayez de modifier est protégée. Pour la modifier, déverrouillez d'abord la cellule (Données > Déverrouiller les cellules sélectionnées) ou désactivez la protection de la feuille (Données > Protéger la feuille).
 Somma	MainWindow		Somme
 Sinistro	FormatCellsWindow		Left
+OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Campo Colonne:	PivotWindow		Champ Colonnes :
 Minimo	PreferencesWindow		Minimum
 Percentuale	FormatCellsWindow		Percent
@@ -624,7 +625,7 @@ Cancella	SheetView		Effacer
 Linee	ChartWindow		Lignes
 Superiore	BorderWindow		Haut
 Preferenze	PreferencesWindow		Préférences
-Mostra righe nascoste	SheetView		Mostra righe nascoste
+Mostra righe nascoste	SheetView		Show Hidden Rows
 Crea	WhatIfWindow		Créer
 Applica	SubtotalsWindow		Apply
 Riempi serie…	MainWindow		Fill Series…
@@ -696,8 +697,8 @@ File recenti da ricordare:	PreferencesWindow		Fichiers récents à mémoriser :
 Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		Bordure de cellule
 Grafico	MainWindow		Graphique
-Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.
-Mostra colonne nascoste	SheetView		Mostra colonne nascoste
+Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Cannot insert: some cells at the bottom/right of the sheet would exceed the limit.
+Mostra colonne nascoste	SheetView		Show Hidden Columns
 Riempi in basso	MainWindow		Remplir vers le bas
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		Supprimer la feuille « %s » ? Cette opération ne peut pas être annulée.
 Applica	AutoFilterWindow		Apply
@@ -710,7 +711,7 @@ Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		Ne contient pas de texte
 Allinea a sinistra	MainWindow		Aligner à gauche
 Centra verticalmente	MainWindow		Centrer verticalement
-Nascondi colonne	SheetView		Nascondi colonne
+Nascondi colonne	SheetView		Hide Columns
 Rinomina	RenameSheetWindow		Renommer
 Massimo	PreferencesWindow		Maximum
 Somma	Pivot		Somme
@@ -722,7 +723,7 @@ Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		Barres d'erreur :
 Salva con nome…	MainWindow		Enregistrer sous…
 La cella \"Imposta\" deve contenere una formula.	MainWindow		La cellule \"À définir\" doit contenir une formule.
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		Référence de la cellule à modifier non valide.
 Grafico	ChartWindow		Graphique
 Prima riga come intestazione	CsvImportWindow		First row as header

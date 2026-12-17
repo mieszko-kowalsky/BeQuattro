@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	386162159
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	1393137965
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		页眉/页脚
@@ -88,7 +88,7 @@ Sinistro	BorderWindow		左
 Larghe:	PageSetupWindow		宽：
 Lingua (al prossimo avvio):	PreferencesWindow		语言（下次启动时生效）：
 Ogni quanti minuti:	PreferencesWindow		间隔分钟数：
-Inserisci righe sotto	SheetView		Inserisci righe sotto
+Inserisci righe sotto	SheetView		Insert Rows Below
 Intestazione 1	NamedStyleWindow		Heading 1
 Elimina foglio	MainWindow		删除工作表
 Importazione testo / CSV	MainWindow		Text / CSV Import
@@ -243,7 +243,7 @@ Elimina colonna	MainWindow		删除列
 Vai a	NameWindow		定位
 Colore bordo…	MainWindow		边框颜色…
 Commento (facoltativo):	ScenarioWindow		注释（可选）：
-Inserisci righe sopra	SheetView		Inserisci righe sopra
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		数据区域或目标单元格无效。
 Aggregazione:	PivotWindow		汇总方式：
 Lati	BorderWindow		边
@@ -256,7 +256,7 @@ Nessuna	ValidationWindow		无
 Macro VBA	MainWindow		VBA 宏
 Inserisci riga	SheetView		插入行
 Non contiene celle vuote	ConditionalFormatWindow		不包含空单元格
-Inserisci colonne dopo	SheetView		Inserisci colonne dopo
+Inserisci colonne dopo	SheetView		Insert Columns Right
 Intervalli con nome	MainWindow		命名区域
 Apri file di esempio	MainWindow		打开示例文件
 Corsivo	MainWindow		斜体
@@ -272,7 +272,7 @@ Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		替换
 Password errata: il foglio resta protetto.	MainWindow		密码错误：工作表仍处于保护状态。
 Solo valori	PasteSpecialWindow		仅数值
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		单变量求解…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		工具栏图标来自 hvif-store.art —— 谢谢！
 Elimina	MainWindow		删除
@@ -491,7 +491,7 @@ Commento cella…	MainWindow		单元格批注…
 Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	编辑中
 Esci	MainWindow		退出
 Foglio protetto	SheetView		受保护的工作表
-Nascondi righe	SheetView		Nascondi righe
+Nascondi righe	SheetView		Hide Rows
 Conferma password:	PasswordWindow		确认密码：
 Applica	PreferencesWindow		应用
 Tipo:	FillSeriesWindow		Type:
@@ -511,7 +511,7 @@ Inserisci riga	MainWindow		插入行
 Somma	PreferencesWindow		求和
 Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		计数
-Modifica commento…	SheetView		Modifica commento…
+Modifica commento…	SheetView		Edit Comment…
 Minore di	ConditionalFormatWindow		小于
 Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
@@ -540,7 +540,7 @@ Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		可变单元格区域无效。
-Inserisci colonne prima	SheetView		Inserisci colonne prima
+Inserisci colonne prima	SheetView		Insert Columns Left
 Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
@@ -615,6 +615,7 @@ Corsivo	NamedStyleWindow		斜体
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		您尝试编辑的单元格受保护。要编辑它，请先解除单元格锁定（数据 > 解除锁定选定单元格），或取消工作表保护（数据 > 保护工作表）。
 Somma	MainWindow		求和
 Sinistro	FormatCellsWindow		Left
+OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Campo Colonne:	PivotWindow		列字段：
 Minimo	PreferencesWindow		最小值
 Percentuale	FormatCellsWindow		Percent
@@ -624,7 +625,7 @@ Cancella	SheetView		清除
 Linee	ChartWindow		折线图
 Superiore	BorderWindow		上
 Preferenze	PreferencesWindow		首选项
-Mostra righe nascoste	SheetView		Mostra righe nascoste
+Mostra righe nascoste	SheetView		Show Hidden Rows
 Crea	WhatIfWindow		创建
 Applica	SubtotalsWindow		Apply
 Riempi serie…	MainWindow		Fill Series…
@@ -696,8 +697,8 @@ File recenti da ricordare:	PreferencesWindow		要记住的最近文件数：
 Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		单元格边框
 Grafico	MainWindow		图表
-Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.
-Mostra colonne nascoste	SheetView		Mostra colonne nascoste
+Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Cannot insert: some cells at the bottom/right of the sheet would exceed the limit.
+Mostra colonne nascoste	SheetView		Show Hidden Columns
 Riempi in basso	MainWindow		向下填充
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		是否删除工作表 \"%s\"？此操作无法撤销。
 Applica	AutoFilterWindow		Apply
@@ -710,7 +711,7 @@ Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		不包含文本
 Allinea a sinistra	MainWindow		左对齐
 Centra verticalmente	MainWindow		垂直居中
-Nascondi colonne	SheetView		Nascondi colonne
+Nascondi colonne	SheetView		Hide Columns
 Rinomina	RenameSheetWindow		重命名
 Massimo	PreferencesWindow		最大值
 Somma	Pivot		求和
@@ -722,7 +723,7 @@ Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		误差线：
 Salva con nome…	MainWindow		另存为…
 La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目标\"单元格必须包含公式。
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		要更改的单元格引用无效。
 Grafico	ChartWindow		图表
 Prima riga come intestazione	CsvImportWindow		First row as header

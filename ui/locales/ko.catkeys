@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	386162159
+1	Korean	x-vnd.BeQuattro-BeQuatro	1393137965
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Intestazione/piè di pagina	PageSetupWindow		머리글/바닥글
@@ -88,7 +88,7 @@ Sinistro	BorderWindow		왼쪽
 Larghe:	PageSetupWindow		용지 너비:
 Lingua (al prossimo avvio):	PreferencesWindow		언어(다음 실행 시 적용):
 Ogni quanti minuti:	PreferencesWindow		저장 간격(분):
-Inserisci righe sotto	SheetView		Inserisci righe sotto
+Inserisci righe sotto	SheetView		Insert Rows Below
 Intestazione 1	NamedStyleWindow		Heading 1
 Elimina foglio	MainWindow		시트 삭제
 Importazione testo / CSV	MainWindow		Text / CSV Import
@@ -243,7 +243,7 @@ Elimina colonna	MainWindow		열 삭제
 Vai a	NameWindow		이동
 Colore bordo…	MainWindow		테두리 색…
 Commento (facoltativo):	ScenarioWindow		설명(선택 사항):
-Inserisci righe sopra	SheetView		Inserisci righe sopra
+Inserisci righe sopra	SheetView		Insert Rows Above
 Intervallo dati o cella di destinazione non validi.	MainWindow		데이터 범위 또는 대상 셀이 올바르지 않습니다.
 Aggregazione:	PivotWindow		요약 방법:
 Lati	BorderWindow		테두리 위치
@@ -256,7 +256,7 @@ Nessuna	ValidationWindow		모든 값
 Macro VBA	MainWindow		VBA 매크로
 Inserisci riga	SheetView		행 삽입
 Non contiene celle vuote	ConditionalFormatWindow		빈 셀 없음
-Inserisci colonne dopo	SheetView		Inserisci colonne dopo
+Inserisci colonne dopo	SheetView		Insert Columns Right
 Intervalli con nome	MainWindow		명명된 범위
 Apri file di esempio	MainWindow		샘플 파일 열기
 Corsivo	MainWindow		기울임꼴
@@ -272,7 +272,7 @@ Categoria:	FunctionWizardWindow		Category:
 Sostituisci	MainWindow		바꾸기
 Password errata: il foglio resta protetto.	MainWindow		비밀번호가 올바르지 않습니다. 시트는 계속 보호됩니다.
 Solo valori	PasteSpecialWindow		값만
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		Il file conteneva un grafico non implementato in BeQuattro:\n
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
 Ricerca obiettivo…	MainWindow		목표값 찾기…
 Icone della barra strumenti da hvif-store.art — grazie!	AboutWindow		도구 막대 아이콘 제공: hvif-store.art — 감사합니다!
 Elimina	MainWindow		삭제
@@ -491,7 +491,7 @@ Commento cella…	MainWindow		셀 메모…
 Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	편집
 Esci	MainWindow		종료
 Foglio protetto	SheetView		보호된 시트
-Nascondi righe	SheetView		Nascondi righe
+Nascondi righe	SheetView		Hide Rows
 Conferma password:	PasswordWindow		비밀번호 확인:
 Applica	PreferencesWindow		적용
 Tipo:	FillSeriesWindow		Type:
@@ -511,7 +511,7 @@ Inserisci riga	MainWindow		행 삽입
 Somma	PreferencesWindow		합계
 Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
 Conteggio	Pivot		개수
-Modifica commento…	SheetView		Modifica commento…
+Modifica commento…	SheetView		Edit Comment…
 Minore di	ConditionalFormatWindow		다음 값보다 작음
 Informazioni	FunctionWizardWindow		Information
 Testo in colonne…	MainWindow		Text to columns…
@@ -540,7 +540,7 @@ Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		변경 셀 범위가 올바르지 않습니다.
-Inserisci colonne prima	SheetView		Inserisci colonne prima
+Inserisci colonne prima	SheetView		Insert Columns Left
 Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
@@ -615,6 +615,7 @@ Corsivo	NamedStyleWindow		기울임꼴
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		편집하려는 셀은 보호되어 있습니다. 편집하려면 먼저 셀 잠금을 해제하거나(데이터 > 선택한 셀 잠금 해제) 시트 보호를 해제하세요(데이터 > 시트 보호).
 Somma	MainWindow		합계
 Sinistro	FormatCellsWindow		Left
+OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
 Campo Colonne:	PivotWindow		열 필드:
 Minimo	PreferencesWindow		최소값
 Percentuale	FormatCellsWindow		Percent
@@ -624,7 +625,7 @@ Cancella	SheetView		지우기
 Linee	ChartWindow		꺾은선형
 Superiore	BorderWindow		위쪽
 Preferenze	PreferencesWindow		환경설정
-Mostra righe nascoste	SheetView		Mostra righe nascoste
+Mostra righe nascoste	SheetView		Show Hidden Rows
 Crea	WhatIfWindow		만들기
 Applica	SubtotalsWindow		Apply
 Riempi serie…	MainWindow		Fill Series…
@@ -696,8 +697,8 @@ File recenti da ricordare:	PreferencesWindow		기억할 최근 파일 수:
 Accent3	NamedStyleWindow		Accent 3
 Bordo cella	MainWindow		셀 테두리
 Grafico	MainWindow		차트
-Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.
-Mostra colonne nascoste	SheetView		Mostra colonne nascoste
+Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Cannot insert: some cells at the bottom/right of the sheet would exceed the limit.
+Mostra colonne nascoste	SheetView		Show Hidden Columns
 Riempi in basso	MainWindow		아래로 채우기
 Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		\"%s\" 시트를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
 Applica	AutoFilterWindow		Apply
@@ -710,7 +711,7 @@ Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 Non contiene testo	ConditionalFormatWindow		텍스트 포함 안 함
 Allinea a sinistra	MainWindow		왼쪽 맞춤
 Centra verticalmente	MainWindow		세로 가운데 맞춤
-Nascondi colonne	SheetView		Nascondi colonne
+Nascondi colonne	SheetView		Hide Columns
 Rinomina	RenameSheetWindow		이름 바꾸기
 Massimo	PreferencesWindow		최대값
 Somma	Pivot		합계
@@ -722,7 +723,7 @@ Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		오차 막대:
 Salva con nome…	MainWindow		다른 이름으로 저장…
 La cella \"Imposta\" deve contenere una formula.	MainWindow		\"수식 셀\"에는 수식이 있어야 합니다.
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Il file conteneva grafici non implementati in BeQuattro:\n
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		변경할 셀 참조가 올바르지 않습니다.
 Grafico	ChartWindow		차트
 Prima riga come intestazione	CsvImportWindow		First row as header
