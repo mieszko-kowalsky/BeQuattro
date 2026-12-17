@@ -302,7 +302,7 @@ enum {
 	kPOISSONFuncNr, kBINOMDISTFuncNr, kWEIBULLFuncNr, kLOGNORMDFuncNr, kGAMMALNFuncNr,
 	kFISHERFuncNr, kFISHERINVFuncNr, kSTANDARDIFuncNr, kCONFIDENCFuncNr,
 	kHEX2DECFuncNr, kOCT2DECFuncNr, kDEC2OCTFuncNr, kBIN2HEXFuncNr, kHEX2BINFuncNr,
-	kCUMIPMTFuncNr, kCUMPRINCFuncNr, kERFFuncNr, kERFCFuncNr, kCHISQDISTFuncNr, kCHISQRTFuncNr, kTDISTFuncNr, kTDIST2TFuncNr, kTDISTRTFuncNr, kFDISTFuncNr, kFDISTRTFuncNr, kNEGBINOMFuncNr, kHYPGEOMFuncNr, kPCTEXCFuncNr, kQUARTEXCFuncNr, kPCTRANKFuncNr, kCOVARPFuncNr, kCOVARSFuncNr, kSKEWFuncNr, kKURTFuncNr, kTRIMMEANFuncNr, kRANKAVGFuncNr, kCSCFuncNr, kSECFuncNr, kCSCHFuncNr, kSECHFuncNr, kCOTHFuncNr, kACOTFuncNr, kACOTHFuncNr, kMULTINOMFuncNr, kSERIESSUMFuncNr, kSQRTPIFuncNr, kBASEFuncNr, kDECIMALFuncNr, kUNICHARFuncNr, kUNICODEFuncNr, kVALTOTXTFuncNr, kARRTOTXTFuncNr, kTFuncNr, kNFuncNr, kDOLLARFuncNr, kFIXEDFuncNr, kBAHTTEXTFuncNr, kSUMSQFuncNr, kSUMX2MY2FuncNr, kSUMX2PY2FuncNr, kSUMXMY2FuncNr, kROMANFuncNr, kARABICFuncNr, kCEILPRECFuncNr, kFLRPRECFuncNr, kBITANDFuncNr, kBITORFuncNr, kBITXORFuncNr, kBITLSHFTFuncNr, kBITRSHFTFuncNr, kDELTAFuncNr, kGESTEPFuncNr, kSLNFuncNr, kSYDFuncNr, kDDBFuncNr, kVDBFuncNr, kFVSCHEDFuncNr, kPDURATIONFuncNr, kRRIFuncNr, kDOLLARDEFuncNr, kDOLLARFRFuncNr, kDISCFuncNr, kINTRATEFuncNr,
+	kCUMIPMTFuncNr, kCUMPRINCFuncNr, kERFFuncNr, kERFCFuncNr, kCHISQDISTFuncNr, kCHISQRTFuncNr, kTDISTFuncNr, kTDIST2TFuncNr, kTDISTRTFuncNr, kFDISTFuncNr, kFDISTRTFuncNr, kNEGBINOMFuncNr, kHYPGEOMFuncNr, kPCTEXCFuncNr, kQUARTEXCFuncNr, kPCTRANKFuncNr, kCOVARPFuncNr, kCOVARSFuncNr, kSKEWFuncNr, kKURTFuncNr, kTRIMMEANFuncNr, kRANKAVGFuncNr, kCSCFuncNr, kSECFuncNr, kCSCHFuncNr, kSECHFuncNr, kCOTHFuncNr, kACOTFuncNr, kACOTHFuncNr, kMULTINOMFuncNr, kSERIESSUMFuncNr, kSQRTPIFuncNr, kBASEFuncNr, kDECIMALFuncNr, kUNICHARFuncNr, kUNICODEFuncNr, kVALTOTXTFuncNr, kARRTOTXTFuncNr, kTFuncNr, kNFuncNr, kDOLLARFuncNr, kFIXEDFuncNr, kBAHTTEXTFuncNr, kSUMSQFuncNr, kSUMX2MY2FuncNr, kSUMX2PY2FuncNr, kSUMXMY2FuncNr, kROMANFuncNr, kARABICFuncNr, kCEILPRECFuncNr, kFLRPRECFuncNr, kBITANDFuncNr, kBITORFuncNr, kBITXORFuncNr, kBITLSHFTFuncNr, kBITRSHFTFuncNr, kDELTAFuncNr, kGESTEPFuncNr, kSLNFuncNr, kSYDFuncNr, kDDBFuncNr, kVDBFuncNr, kFVSCHEDFuncNr, kPDURATIONFuncNr, kRRIFuncNr, kDOLLARDEFuncNr, kDOLLARFRFuncNr, kDISCFuncNr, kINTRATEFuncNr, kDSUMFuncNr, kDAVERAGEFuncNr, kDCOUNTFuncNr, kDCOUNTAFuncNr, kDMINFuncNr, kDMAXFuncNr, kDGETFuncNr, kDSTDEVFuncNr, kDVARFuncNr, kDPRODUCTFuncNr, kWRKDYINTLFuncNr, kNETWKINTLFuncNr, kPEARSONFuncNr, kSTEYXFuncNr, kGAMMADISTFuncNr,
 	kFunctionCount
 };
 
@@ -595,5 +595,20 @@ void DOLLARDEFunction(Value *stack, int argCnt, CContainer *cells);
 void DOLLARFRFunction(Value *stack, int argCnt, CContainer *cells);
 void DISCFunction(Value *stack, int argCnt, CContainer *cells);
 void INTRATEFunction(Value *stack, int argCnt, CContainer *cells);
+void DSUMFunction(Value *stack, int argCnt, CContainer *cells);
+void DAVERAGEFunction(Value *stack, int argCnt, CContainer *cells);
+void DCOUNTFunction(Value *stack, int argCnt, CContainer *cells);
+void DCOUNTAFunction(Value *stack, int argCnt, CContainer *cells);
+void DMINFunction(Value *stack, int argCnt, CContainer *cells);
+void DMAXFunction(Value *stack, int argCnt, CContainer *cells);
+void DGETFunction(Value *stack, int argCnt, CContainer *cells);
+void DSTDEVFunction(Value *stack, int argCnt, CContainer *cells);
+void DVARFunction(Value *stack, int argCnt, CContainer *cells);
+void DPRODUCTFunction(Value *stack, int argCnt, CContainer *cells);
+void WRKDYINTLFunction(Value *stack, int argCnt, CContainer *cells);
+void NETWKINTLFunction(Value *stack, int argCnt, CContainer *cells);
+void PEARSONFunction(Value *stack, int argCnt, CContainer *cells);
+void STEYXFunction(Value *stack, int argCnt, CContainer *cells);
+void GAMMADISTFunction(Value *stack, int argCnt, CContainer *cells);
 
 #endif

@@ -1027,3 +1027,120 @@ void RANKAVGFunction(Value* stack, int argCnt, CContainer* cells) {
 	for (double x : v) { if (x == num) eq++; else if (ord == 0 ? (x > num) : (x < num)) better++; }
 	stack[0] = eq == 0 ? gValueNan : (better + 1.0 + (eq - 1.0) * 0.5);
 }
+
+static bool MatchDbCriterion(Value cellVal, Value critVal) {
+	if (critVal.fType == eNoData) return true;
+	if (critVal.fType == eNumData && !critVal.IsNan())
+		return (cellVal.fType == eNumData && !cellVal.IsNan() && fabs(cellVal.fDouble - critVal.fDouble) < 1e-12);
+	if (critVal.fType == eBoolData)
+		return (cellVal.fType == eBoolData && cellVal.fBool == critVal.fBool);
+	if (critVal.fType != eTextData || !critVal.fText) return false;
+	const char* s = critVal.fText;
+	if (!s[0]) return true;
+	int op = 0; // 0:eq, 1:ne, 2:lt, 3:le, 4:gt, 5:ge
+	if (s[0] == '<' && s[1] == '>') { op = 1; s += 2; }
+	else if (s[0] == '<' && s[1] == '=') { op = 3; s += 2; }
+	else if (s[0] == '>' && s[1] == '=') { op = 5; s += 2; }
+	else if (s[0] == '<') { op = 2; s += 1; }
+	else if (s[0] == '>') { op = 4; s += 1; }
+	else if (s[0] == '=') { op = 0; s += 1; }
+	char* ep = NULL; double cn = strtod(s, &ep);
+	if (s[0] && ep != s && *ep == '\0' && cellVal.fType == eNumData && !cellVal.IsNan()) {
+		double v = cellVal.fDouble;
+		switch (op) { case 0: return fabs(v - cn) < 1e-12; case 1: return fabs(v - cn) >= 1e-12; case 2: return v < cn; case 3: return v <= cn; case 4: return v > cn; case 5: return v >= cn; }
+	}
+	std::string cs;
+	if (cellVal.fType == eTextData && cellVal.fText) cs = cellVal.fText;
+	else if (cellVal.fType == eNumData && !cellVal.IsNan()) { char b[64]; snprintf(b, sizeof(b), "%g", cellVal.fDouble); cs = b; }
+	else if (cellVal.fType == eBoolData) cs = cellVal.fBool ? "TRUE" : "FALSE";
+	int cmp = strcasecmp(cs.c_str(), s);
+	switch (op) { case 0: return cmp == 0; case 1: return cmp != 0; case 2: return cmp < 0; case 3: return cmp <= 0; case 4: return cmp > 0; case 5: return cmp >= 0; }
+	return false;
+}
+
+static void EvalDbFunc(Value* stack, int argCnt, CContainer* cells, int mode) {
+	if (argCnt != 3 || stack[0].fType != eRangeData || stack[2].fType != eRangeData) { stack[0] = gValueNan; return; }
+	range db = stack[0].fRange, cr = stack[2].fRange;
+	CContainer* dbC = GetRangeContainer(stack, 0, cells); CContainer* crC = GetRangeContainer(stack, 2, cells);
+	if (db.bottom <= db.top || cr.bottom <= cr.top) { stack[0] = gValueNan; return; }
+	int targetCol = -1;
+	if (stack[1].fType == eNumData && !stack[1].IsNan()) {
+		int idx = (int)floor(stack[1].fDouble);
+		if (idx >= 1 && db.left + idx - 1 <= db.right) targetCol = db.left + idx - 1;
+	} else if (stack[1].fType == eTextData && stack[1].fText) {
+		for (int c = db.left; c <= db.right; c++) {
+			Value hv; dbC->GetValue(cell(c, db.top), hv);
+			if (hv.fType == eTextData && hv.fText && strcasecmp(hv.fText, stack[1].fText) == 0) { targetCol = c; break; }
+		}
+	}
+	if (targetCol < 0) { stack[0] = gValueNan; return; }
+	std::vector<int> critCols(cr.right - cr.left + 1, -1);
+	for (int cc = cr.left; cc <= cr.right; cc++) {
+		Value ch; crC->GetValue(cell(cc, cr.top), ch);
+		if (ch.fType != eTextData || !ch.fText) continue;
+		for (int c = db.left; c <= db.right; c++) {
+			Value dh; dbC->GetValue(cell(c, db.top), dh);
+			if (dh.fType == eTextData && dh.fText && strcasecmp(dh.fText, ch.fText) == 0) { critCols[cc - cr.left] = c; break; }
+		}
+	}
+	std::vector<double> nums; int nonEmpty = 0; Value lastMatch;
+	for (int r = db.top + 1; r <= db.bottom; r++) {
+		bool rowOk = false;
+		for (int crow = cr.top + 1; crow <= cr.bottom && !rowOk; crow++) {
+			bool andOk = true; bool anyCrit = false;
+			for (int cc = cr.left; cc <= cr.right; cc++) {
+				Value cv; crC->GetValue(cell(cc, crow), cv);
+				if (cv.fType == eNoData) continue;
+				anyCrit = true; int mcol = critCols[cc - cr.left];
+				if (mcol < 0) { andOk = false; break; }
+				Value dv; dbC->GetValue(cell(mcol, r), dv);
+				if (!MatchDbCriterion(dv, cv)) { andOk = false; break; }
+			}
+			if (anyCrit && andOk) rowOk = true;
+		}
+		if (!rowOk) continue;
+		Value tv; dbC->GetValue(cell(targetCol, r), tv);
+		if (tv.fType != eNoData) { nonEmpty++; lastMatch = tv; }
+		if (tv.fType == eNumData && !tv.IsNan()) nums.push_back(tv.fDouble);
+	}
+	if (mode == 0) { double s = 0; for (double x : nums) s += x; stack[0] = s; }
+	else if (mode == 1) { if (nums.empty()) stack[0] = gDivNan; else { double s = 0; for (double x : nums) s += x; stack[0] = s / nums.size(); } }
+	else if (mode == 2) stack[0] = (double)nums.size();
+	else if (mode == 3) stack[0] = (double)nonEmpty;
+	else if (mode == 4) { stack[0] = nums.empty() ? 0.0 : *std::min_element(nums.begin(), nums.end()); }
+	else if (mode == 5) { stack[0] = nums.empty() ? 0.0 : *std::max_element(nums.begin(), nums.end()); }
+	else if (mode == 6) { if (nonEmpty == 1) stack[0] = lastMatch; else stack[0] = gValueNan; }
+	else if (mode == 7 || mode == 8) {
+		if (nums.size() < 2) { stack[0] = gDivNan; return; }
+		double m = 0, s = 0; for (double x : nums) m += x; m /= nums.size();
+		for (double x : nums) s += (x - m) * (x - m);
+		double var = s / (nums.size() - 1); stack[0] = (mode == 7) ? sqrt(var) : var;
+	} else if (mode == 9) { double p = nums.empty() ? 0.0 : 1.0; for (double x : nums) p *= x; stack[0] = p; }
+}
+void DSUMFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 0); }
+void DAVERAGEFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 1); }
+void DCOUNTFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 2); }
+void DCOUNTAFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 3); }
+void DMINFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 4); }
+void DMAXFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 5); }
+void DGETFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 6); }
+void DSTDEVFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 7); }
+void DVARFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 8); }
+void DPRODUCTFunction(Value* s, int a, CContainer* c) { EvalDbFunc(s, a, c, 9); }
+void PEARSONFunction(Value* s, int a, CContainer* c) { CORRELFunction(s, a, c); }
+void STEYXFunction(Value* stack, int argCnt, CContainer* cells) {
+	std::vector<double> ys, xs; CollectPairRanges(stack, argCnt, cells, 0, 1, ys, xs);
+	size_t n = ys.size(); if (n < 3) { stack[0] = gDivNan; return; }
+	double mx = 0, my = 0; for (size_t i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
+	double sxx = 0, syy = 0, sxy = 0;
+	for (size_t i = 0; i < n; i++) { double dx = xs[i] - mx, dy = ys[i] - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dx * 0 + dx * dy; }
+	if (sxx == 0.0) { stack[0] = gDivNan; return; }
+	double sse = std::max(0.0, syy - (sxy * sxy) / sxx);
+	stack[0] = sqrt(sse / (n - 2));
+}
+void GAMMADISTFunction(Value* stack, int argCnt, CContainer*) {
+	double x, a, b; bool cum = true;
+	if (argCnt != 4 || !GetDoubleArgument(stack, argCnt, 1, &x) || !GetDoubleArgument(stack, argCnt, 2, &a) || !GetDoubleArgument(stack, argCnt, 3, &b) || !GetBooleanArgument(stack, argCnt, 4, &cum) || x < 0 || a <= 0 || b <= 0) { stack[0] = gValueNan; return; }
+	auto pdf = [&](double t) { return t <= 0 ? 0.0 : exp((a - 1.0) * log(t) - t / b - a * log(b) - lgamma(a)); };
+	stack[0] = cum ? std::min(1.0, SimpInt(pdf, 1e-9, x, 600)) : pdf(x);
+}

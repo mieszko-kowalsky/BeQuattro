@@ -117,6 +117,21 @@ static int GuessFuncCategory(const BString& n) {
 
 struct EngineFuncMeta { const char* name; const char* sig; const char* descPl; const char* descEn; };
 static const EngineFuncMeta kEngineFuncMeta[] = {
+	{"DAVERAGE", "DAVERAGE(database; field; criteria)", "Oblicza średnią wartości w kolumnie bazy danych spełniających kryteria.", "Averages the values in a field column of records in a database that match criteria"},
+	{"DCOUNT", "DCOUNT(database; field; criteria)", "Zlicza komórki z liczbami w kolumnie bazy danych spełniające kryteria.", "Counts the cells that contain numbers in a field column of records that match criteria"},
+	{"DCOUNTA", "DCOUNTA(database; field; criteria)", "Zlicza niepuste komórki w kolumnie bazy danych spełniające kryteria.", "Counts nonblank cells in a field column of records that match criteria"},
+	{"DGET", "DGET(database; field; criteria)", "Wyodrębnia z bazy danych pojedynczy rekord spełniający kryteria.", "Extracts from a database a single record that matches the specified criteria"},
+	{"DMAX", "DMAX(database; field; criteria)", "Zwraca największą liczbę w kolumnie bazy danych spełniającą kryteria.", "Returns the largest number in a field column of records that match criteria"},
+	{"DMIN", "DMIN(database; field; criteria)", "Zwraca najmniejszą liczbę w kolumnie bazy danych spełniającą kryteria.", "Returns the smallest number in a field column of records that match criteria"},
+	{"DPRODUCT", "DPRODUCT(database; field; criteria)", "Mnoży wartości w kolumnie bazy danych spełniające kryteria.", "Multiplies the values in a particular field of records that match the criteria"},
+	{"DSTDEV", "DSTDEV(database; field; criteria)", "Szacuje odchylenie standardowe na podstawie próbki rekordów bazy danych.", "Estimates standard deviation based on a sample of selected database entries"},
+	{"DSUM", "DSUM(database; field; criteria)", "Sumuje liczby w kolumnie bazy danych spełniające podane kryteria.", "Adds the numbers in a field column of records in a database that match criteria"},
+	{"DVAR", "DVAR(database; field; criteria)", "Szacuje wariancję na podstawie próbki rekordów bazy danych.", "Estimates variance based on a sample of selected database entries"},
+	{"GAMMA.DIST", "GAMMA.DIST(x; alpha; beta; cumulative)", "Zwraca rozkład gamma.", "Returns the gamma distribution"},
+	{"NETWORKDAYS.INTL", "NETWORKDAYS.INTL(start_date; end_date; weekend; holidays)", "Zwraca liczbę dni roboczych z niestandardowymi dniami weekendu.", "Returns the number of whole workdays between two dates using parameters to indicate weekend days"},
+	{"PEARSON", "PEARSON(array1; array2)", "Zwraca współczynnik korelacji liniowej Pearsona.", "Returns the Pearson product moment correlation coefficient"},
+	{"STEYX", "STEYX(known_y's; known_x's)", "Zwraca błąd standardowy przewidywanej wartości Y w regresji.", "Returns the standard error of the predicted y-value for each x in the regression"},
+	{"WORKDAY.INTL", "WORKDAY.INTL(start_date; days; weekend; holidays)", "Zwraca datę oddaloną o liczbę dni roboczych z własnym weekendem.", "Returns the date before or after a specified number of workdays with custom weekend parameters"},
 	{"ABS", "ABS(number)", "Zwraca wartość bezwzględną liczby.", "Absolute Value"},
 	{"ACOS", "ACOS(number)", "Zwraca arcus cosinus liczby (w radianach).", "Arccosine"},
 	{"ACOSH", "ACOSH(number)", "Returns the inverse hyperbolic cosine of a number", "Returns the inverse hyperbolic cosine of a number"},

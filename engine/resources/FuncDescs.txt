@@ -287,3 +287,18 @@ Converts a dollar price expressed as a fraction into a decimal number
 Converts a dollar price expressed as a decimal number into a fraction
 Returns the discount rate for a security
 Returns the interest rate for a fully invested security
+Adds the numbers in a field column of records in a database that match criteria
+Averages the values in a field column of records in a database that match criteria
+Counts the cells that contain numbers in a field column of records that match criteria
+Counts nonblank cells in a field column of records that match criteria
+Returns the smallest number in a field column of records that match criteria
+Returns the largest number in a field column of records that match criteria
+Extracts from a database a single record that matches the specified criteria
+Estimates standard deviation based on a sample of selected database entries
+Estimates variance based on a sample of selected database entries
+Multiplies the values in a particular field of records that match the criteria
+Returns the date before or after a specified number of workdays with custom weekend parameters
+Returns the number of whole workdays between two dates using parameters to indicate weekend days
+Returns the Pearson product moment correlation coefficient
+Returns the standard error of the predicted y-value for each x in the regression
+Returns the gamma distribution

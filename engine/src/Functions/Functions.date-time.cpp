@@ -1,3 +1,5 @@
+#include <vector>
+#include <algorithm>
 /*
 	Copyright 1996, 1997, 1998, 2000
 	        Hekkelman Programmatuur B.V.  All rights reserved.
@@ -659,4 +661,65 @@ void YEARFRACFunction(Value* stack, int argCnt, CContainer*) {
 	if (b == 2) stack[0] = days / 360.0;
 	else if (b == 3) stack[0] = days / 365.0;
 	else stack[0] = days / 365.25;
+}
+
+static int ParseWeekendMask(Value* stack, int argCnt, int argNr) {
+	int mask = (1 << 0) | (1 << 6); // domyslnie Sob+Niedz (wday: 0=Nd, 6=Sob)
+	if (argCnt < argNr || stack[argNr - 1].fType == eNoData) return mask;
+	if (stack[argNr - 1].fType == eTextData && stack[argNr - 1].fText && strlen(stack[argNr - 1].fText) == 7) {
+		const char* s = stack[argNr - 1].fText; mask = 0;
+		for (int i = 0; i < 7; i++) if (s[i] == '1') mask |= (1 << ((i + 1) % 7));
+		return mask;
+	}
+	double code = 1;
+	if (GetDoubleArgument(stack, argCnt, argNr, &code)) {
+		switch ((int)floor(code)) {
+			case 1: return (1<<0)|(1<<6); case 2: return (1<<0)|(1<<1); case 3: return (1<<1)|(1<<2);
+			case 4: return (1<<2)|(1<<3); case 5: return (1<<3)|(1<<4); case 6: return (1<<4)|(1<<5);
+			case 7: return (1<<5)|(1<<6); case 11: return (1<<0); case 12: return (1<<1); case 13: return (1<<2);
+			case 14: return (1<<3); case 15: return (1<<4); case 16: return (1<<5); case 17: return (1<<6);
+		}
+	}
+	return mask;
+}
+static void CollectHolidayDays(Value* stack, int argCnt, int argNr, CContainer* cells, std::vector<long>& hols) {
+	if (argCnt < argNr) return;
+	if (stack[argNr - 1].fType == eRangeData) {
+		range r = stack[argNr - 1].fRange; CContainer* src = GetRangeContainer(stack, argNr - 1, cells);
+		for (int row = r.top; row <= r.bottom; row++) for (int col = r.left; col <= r.right; col++) {
+			Value v; src->GetValue(cell(col, row), v); time_t ht = 0; Value tmp[1] = { v };
+			if (GetTimeArgument(tmp, 1, 0, &ht)) hols.push_back((long)(ht / 86400));
+		}
+	} else {
+		time_t ht = 0; if (GetTimeArgument(stack, argCnt, argNr, &ht)) hols.push_back((long)(ht / 86400));
+	}
+}
+void WRKDYINTLFunction(Value* stack, int argCnt, CContainer* cells) {
+	time_t tStart = 0; double days = 0;
+	if (argCnt < 2 || !GetTimeArgument(stack, argCnt, 1, &tStart) || !GetDoubleArgument(stack, argCnt, 2, &days)) { stack[0] = gValueNan; return; }
+	int mask = ParseWeekendMask(stack, argCnt, 3);
+	std::vector<long> hols; CollectHolidayDays(stack, argCnt, 4, cells, hols);
+	int rem = (int)trunc(days), step = (rem >= 0) ? 1 : -1; rem = abs(rem);
+	time_t cur = tStart;
+	while (rem > 0) {
+		cur += step * 86400; struct tm lt; localtime_r(&cur, &lt); long dId = (long)(cur / 86400);
+		if ((mask & (1 << lt.tm_wday)) != 0) continue;
+		if (std::find(hols.begin(), hols.end(), dId) != hols.end()) continue;
+		rem--;
+	}
+	Return(stack, eTimeData, &cur);
+}
+void NETWKINTLFunction(Value* stack, int argCnt, CContainer* cells) {
+	time_t tStart = 0, tEnd = 0;
+	if (argCnt < 2 || !GetTimeArgument(stack, argCnt, 1, &tStart) || !GetTimeArgument(stack, argCnt, 2, &tEnd)) { stack[0] = gValueNan; return; }
+	int mask = ParseWeekendMask(stack, argCnt, 3);
+	std::vector<long> hols; CollectHolidayDays(stack, argCnt, 4, cells, hols);
+	int dir = (tEnd >= tStart) ? 1 : -1; long d0 = (long)(tStart / 86400), d1 = (long)(tEnd / 86400), cnt = 0;
+	for (long d = d0; dir > 0 ? (d <= d1) : (d >= d1); d += dir) {
+		time_t tt = (time_t)d * 86400 + 43200; struct tm lt; localtime_r(&tt, &lt);
+		if ((mask & (1 << lt.tm_wday)) != 0) continue;
+		if (std::find(hols.begin(), hols.end(), d) != hols.end()) continue;
+		cnt += dir;
+	}
+	stack[0] = (double)cnt;
 }

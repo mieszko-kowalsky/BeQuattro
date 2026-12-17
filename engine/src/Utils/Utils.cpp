@@ -343,6 +343,9 @@ int GetFunctionNr(const char *name)
 	if (MatchesFuncNameAlias(name, "BITLSHIFT")) return kBITLSHFTFuncNr;
 	if (MatchesFuncNameAlias(name, "BITRSHIFT")) return kBITRSHFTFuncNr;
 	if (MatchesFuncNameAlias(name, "FVSCHEDULE")) return kFVSCHEDFuncNr;
+		if (MatchesFuncNameAlias(name, "WORKDAY.INTL")) return kWRKDYINTLFuncNr;
+	if (MatchesFuncNameAlias(name, "NETWORKDAYS.INTL")) return kNETWKINTLFuncNr;
+	if (MatchesFuncNameAlias(name, "GAMMA.DIST")) return kGAMMADISTFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.DIST")) return kNORMDISTFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.S.DIST")) return kNORMSDISTFuncNr;
 	if (MatchesFuncNameAlias(name, "NORM.INV")) return kNORMINVFuncNr;
