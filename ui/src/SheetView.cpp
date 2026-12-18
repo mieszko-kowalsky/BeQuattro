@@ -5197,7 +5197,7 @@ void SheetView::Draw(BRect updateRect)
 	// sono disattivate (vedi il commento su fSuppressPrintHeaders).
 	// Con testo di intestazione pagina, scende di fPrintTopInset (0 a
 	// video e senza intestazione: identica a prima).
-	if (!fSuppressPrintHeaders)
+	if (!fSuppressPrintHeaders && (!fColHeaderView || fPrintGridOverride))
 	{
 	float headerTop = Bounds().top + fPrintTopInset;
 	BRect hdrBand(updateRect.left, headerTop, updateRect.right, headerTop + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) - 1);
@@ -5273,6 +5273,8 @@ void SheetView::Draw(BRect updateRect)
 
 void SheetView::MouseDown(BPoint where)
 {
+	if (!IsFocus()) MakeFocus(true);
+	if (MainWindow* mw = dynamic_cast<MainWindow*>(Window())) mw->SyncAutoFilterFromPane(this);
 	if (fEditor) {
 		BRect b = Bounds();
 		if (where.x >= b.left + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) && where.y >= b.top + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight)) {
@@ -6787,12 +6789,14 @@ void SheetView::MessageReceived(BMessage* message)
 				for (int32 i = 0; message->FindString("hiddenVal", i, &s) == B_OK; i++)
 					hv.push_back(s);
 				RecomputeAutoFilterVisibility();
+				if (MainWindow* mw = dynamic_cast<MainWindow*>(Window())) mw->SyncAutoFilterFromPane(this);
 			}
 			break;
 		}
 		case kMsgAutoFilterClearAll:
 			SaveAutoFilterUndoState();
 			ClearColumnFilters();
+			if (MainWindow* mw = dynamic_cast<MainWindow*>(Window())) mw->SyncAutoFilterFromPane(this);
 			break;
 		case kMsgAutoFilterSort:
 		{
@@ -6844,6 +6848,7 @@ void SheetView::MessageReceived(BMessage* message)
 					}
 					RecalculateOwningWorkbook(range(fAutoFilterRange.left, fAutoFilterRange.top + 1, fAutoFilterRange.right, bottom));
 					RecomputeAutoFilterVisibility(); Invalidate(); NotifyDocumentChanged();
+					if (MainWindow* mw = dynamic_cast<MainWindow*>(Window())) mw->SyncAutoFilterFromPane(this);
 				}
 			}
 			break;

@@ -174,6 +174,7 @@ public:
 	// tests/test_autosave.cpp.
 	void AutoSaveBackup();
 	void SelectionChanged(cell c);
+	void SyncAutoFilterFromPane(SheetView* src);
 
 	// Footer stile Excel (Fase 17): indicatore di modalita' ("Pronto"/
 	// "Modifica") a sinistra del footer, pubblico per lo stesso motivo
