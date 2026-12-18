@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	3208496293
+1	Japanese	x-vnd.BeQuattro-BeQuatro	428832806
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -47,6 +47,7 @@ Posizioni decimali:	FormatCellsWindow		Decimal places:
 Applica	PageSetupWindow		適用
 Nowy z szablonu…	MainWindow		テンプレートから新規作成…
 Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
+Folder:	TemplateWindow		フォルダ:
 Inserisci righe sotto	SheetView		Insert Rows Below
 Cancel	TemplateWindow		キャンセル
 Elimina foglio	MainWindow		シートの削除
@@ -111,8 +112,8 @@ Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		データ範囲が正しくありません。2 列 (ラベル、値) で、数値の行が 1 行以上必要です (例: A1:B5)。
 Ordina crescente	MainWindow		昇順で並べ替え
 Przywróć 100%	MainWindow		Przywróć 100%
-Data - Mesi	FillSeriesWindow		Date - Months
 Centratura	PageSetupWindow		ページ中央
+Data - Mesi	FillSeriesWindow		Date - Months
 Tabella pivot…	MainWindow		ピボットテーブル…
 Serializzazione del documento fallita.	MainWindow		ドキュメントのシリアル化に失敗しました。
 Ordina per:	MultiSortWindow		Sort by:
@@ -426,6 +427,7 @@ Nessun valore positivo da mostrare.	Chart		表示できる正の値がありま�
 VAT Sales Invoice	TemplateWindow		請求書（消費税対応）
 Cartella backup (vuota = accanto al file):	PreferencesWindow		バックアップフォルダー (空欄 = ファイルと同じ場所):
 Proteggi foglio	MainWindow		シートの保護
+My Templates	TemplateWindow		マイテンプレート
 Collegamento ipertestuale	MainWindow		ハイパーリンク
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
@@ -441,6 +443,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		保存されていない変更は失われます。続けますか？
 E:	ConditionalFormatWindow		かつ:
 Tabella pivot	PivotWindow		ピボットテーブル
+Add File…	TemplateWindow		ファイルを追加…
 Mostra griglia	PreferencesWindow		枠線を表示
 Trova e sostituisci	FindWindow		検索と置換
 Inferiore:	PageSetupWindow		下:
@@ -560,6 +563,7 @@ Inizia con	ConditionalFormatWindow		次の文字列で始まる
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
+Store your own reusable spreadsheet templates (.ods, .xlsx, .ascd, .csv). Use 'Add File' to import a template or 'Save Current' to save your open workbook.	TemplateWindow		独自のテンプレート（.ods, .xlsx, .ascd, .csv）を保存できます。「ファイルを追加…」または「現在のシートを保存」を使用してください。
 Offrimi un caffe' ☕	AboutWindow		コーヒーをおごる ☕
 Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		貼り付ける内容:
@@ -610,8 +614,8 @@ Imposta cella (deve contenere una formula):	GoalSeekWindow		目標値を設定�
 Nessuno	CsvExportWindow		なし
 Buono	NamedStyleWindow		Good
 Project Schedule	TemplateWindow		プロジェクト工程表
-Accent5	NamedStyleWindow		Accent 5
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P ページ番号、&N 総ページ数、&D 日付
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" は許可された値ではありません。許可された値:\n%s
@@ -684,6 +688,7 @@ Dispersione (XY)	ChartWindow		散布図 (XY)
 Duplica foglio	SheetTabView		Duplicate Sheet
 Sviluppato da StudioBernardi.eu	AtomGLView		開発: StudioBernardi.eu
 Convalida dati	ValidationWindow		データの入力規則
+Remove	TemplateWindow		削除
 Esporta…	CsvExportWindow		Export…
 Codifica:	CsvExportWindow		Encoding:
 Sotto la media (invece di sopra)	ConditionalFormatWindow		平均より下 (平均より上の代わりに)
@@ -692,6 +697,7 @@ Titolo	NamedStyleWindow		Title
 Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
+Built-in	TemplateWindow		組み込み
 Tutto	MainWindow		All
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
@@ -710,6 +716,7 @@ La cella da cambiare e' protetta.	MainWindow		変化させるセルは保護さ�
 Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		OK
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
+Save Current	TemplateWindow		現在のシートを保存
 Valore:	ChartSeriesOptionsWindow		値:
 Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:

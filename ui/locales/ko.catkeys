@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	3208496293
+1	Korean	x-vnd.BeQuattro-BeQuatro	428832806
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -47,6 +47,7 @@ Posizioni decimali:	FormatCellsWindow		Decimal places:
 Applica	PageSetupWindow		적용
 Nowy z szablonu…	MainWindow		템플릿에서 새로 만들기…
 Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
+Folder:	TemplateWindow		폴더:
 Inserisci righe sotto	SheetView		Insert Rows Below
 Cancel	TemplateWindow		취소
 Elimina foglio	MainWindow		시트 삭제
@@ -111,8 +112,8 @@ Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		데이터 범위가 올바르지 않습니다. 두 열(레이블, 값)이어야 하며 숫자 행이 하나 이상 있어야 합니다(예: A1:B5).
 Ordina crescente	MainWindow		오름차순 정렬
 Przywróć 100%	MainWindow		Przywróć 100%
-Data - Mesi	FillSeriesWindow		Date - Months
 Centratura	PageSetupWindow		페이지 가운데 맞춤
+Data - Mesi	FillSeriesWindow		Date - Months
 Tabella pivot…	MainWindow		피벗 테이블…
 Serializzazione del documento fallita.	MainWindow		문서를 직렬화하지 못했습니다.
 Ordina per:	MultiSortWindow		Sort by:
@@ -426,6 +427,7 @@ Nessun valore positivo da mostrare.	Chart		표시할 양수 값이 없습니다.
 VAT Sales Invoice	TemplateWindow		부가세 매출 세금계산서
 Cartella backup (vuota = accanto al file):	PreferencesWindow		백업 폴더(비워 두면 파일과 같은 위치):
 Proteggi foglio	MainWindow		시트 보호
+My Templates	TemplateWindow		내 템플릿
 Collegamento ipertestuale	MainWindow		하이퍼링크
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
@@ -441,6 +443,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		저장하지 않은 변경 사항은 사라집니다. 계속하시겠습니까?
 E:	ConditionalFormatWindow		끝:
 Tabella pivot	PivotWindow		피벗 테이블
+Add File…	TemplateWindow		파일 추가…
 Mostra griglia	PreferencesWindow		눈금선 표시
 Trova e sostituisci	FindWindow		찾기 및 바꾸기
 Inferiore:	PageSetupWindow		아래쪽:
@@ -560,6 +563,7 @@ Inizia con	ConditionalFormatWindow		다음 문자로 시작함
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
+Store your own reusable spreadsheet templates (.ods, .xlsx, .ascd, .csv). Use 'Add File' to import a template or 'Save Current' to save your open workbook.	TemplateWindow		나만의 스프레드시트 템플릿(.ods, .xlsx, .ascd, .csv)을 보관하세요. '파일 추가…' 또는 '현재 시트 저장'을 사용하세요.
 Offrimi un caffe' ☕	AboutWindow		커피 한 잔 사주기 ☕
 Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		붙여넣을 항목:
@@ -610,8 +614,8 @@ Imposta cella (deve contenere una formula):	GoalSeekWindow		수식 셀(수식을
 Nessuno	CsvExportWindow		없음
 Buono	NamedStyleWindow		Good
 Project Schedule	TemplateWindow		프로젝트 일정표
-Accent5	NamedStyleWindow		Accent 5
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P 페이지 번호, &N 전체 페이지 수, &D 날짜
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\"은(는) 허용된 값이 아닙니다. 허용된 값:\n%s
@@ -684,6 +688,7 @@ Dispersione (XY)	ChartWindow		분산형(XY)
 Duplica foglio	SheetTabView		Duplicate Sheet
 Sviluppato da StudioBernardi.eu	AtomGLView		개발: StudioBernardi.eu
 Convalida dati	ValidationWindow		데이터 유효성 검사
+Remove	TemplateWindow		삭제
 Esporta…	CsvExportWindow		Export…
 Codifica:	CsvExportWindow		Encoding:
 Sotto la media (invece di sopra)	ConditionalFormatWindow		평균 미만(초과 대신)
@@ -692,6 +697,7 @@ Titolo	NamedStyleWindow		Title
 Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
+Built-in	TemplateWindow		기본 제공
 Tutto	MainWindow		All
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
@@ -710,6 +716,7 @@ La cella da cambiare e' protetta.	MainWindow		변경할 셀이 보호되어 있�
 Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		확인
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
+Save Current	TemplateWindow		현재 시트 저장
 Valore:	ChartSeriesOptionsWindow		값:
 Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:

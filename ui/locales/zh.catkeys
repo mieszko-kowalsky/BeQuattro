@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	3208496293
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	428832806
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -47,6 +47,7 @@ Posizioni decimali:	FormatCellsWindow		Decimal places:
 Applica	PageSetupWindow		应用
 Nowy z szablonu…	MainWindow		从模板新建…
 Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
+Folder:	TemplateWindow		文件夹:
 Inserisci righe sotto	SheetView		Insert Rows Below
 Cancel	TemplateWindow		取消
 Elimina foglio	MainWindow		删除工作表
@@ -111,8 +112,8 @@ Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		数据区域无效：必须有两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Ordina crescente	MainWindow		升序排序
 Przywróć 100%	MainWindow		Przywróć 100%
-Data - Mesi	FillSeriesWindow		Date - Months
 Centratura	PageSetupWindow		居中方式
+Data - Mesi	FillSeriesWindow		Date - Months
 Tabella pivot…	MainWindow		数据透视表…
 Serializzazione del documento fallita.	MainWindow		文档序列化失败。
 Ordina per:	MultiSortWindow		Sort by:
@@ -426,6 +427,7 @@ Nessun valore positivo da mostrare.	Chart		没有可显示的正值。
 VAT Sales Invoice	TemplateWindow		增值税销售发票
 Cartella backup (vuota = accanto al file):	PreferencesWindow		备份文件夹（留空表示与文件相同位置）：
 Proteggi foglio	MainWindow		保护工作表
+My Templates	TemplateWindow		我的模板
 Collegamento ipertestuale	MainWindow		超链接
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
@@ -441,6 +443,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		未保存的更改将丢失。是否继续？
 E:	ConditionalFormatWindow		且：
 Tabella pivot	PivotWindow		数据透视表
+Add File…	TemplateWindow		添加文件…
 Mostra griglia	PreferencesWindow		显示网格线
 Trova e sostituisci	FindWindow		查找和替换
 Inferiore:	PageSetupWindow		下：
@@ -560,6 +563,7 @@ Inizia con	ConditionalFormatWindow		开头为
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
+Store your own reusable spreadsheet templates (.ods, .xlsx, .ascd, .csv). Use 'Add File' to import a template or 'Save Current' to save your open workbook.	TemplateWindow		保存您自己的可重复使用电子表格模板（.ods, .xlsx, .ascd, .csv）。使用“添加文件…”或“保存当前表”。
 Offrimi un caffe' ☕	AboutWindow		请我喝杯咖啡 ☕
 Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		粘贴内容：
@@ -610,8 +614,8 @@ Imposta cella (deve contenere una formula):	GoalSeekWindow		目标单元格（�
 Nessuno	CsvExportWindow		无
 Buono	NamedStyleWindow		Good
 Project Schedule	TemplateWindow		项目进度表
-Accent5	NamedStyleWindow		Accent 5
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		第 &P 页，共 &N 页，&D 日期
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" 不是允许的值之一：\n%s
@@ -684,6 +688,7 @@ Dispersione (XY)	ChartWindow		散点图 (XY)
 Duplica foglio	SheetTabView		Duplicate Sheet
 Sviluppato da StudioBernardi.eu	AtomGLView		由 StudioBernardi.eu 开发
 Convalida dati	ValidationWindow		数据验证
+Remove	TemplateWindow		删除
 Esporta…	CsvExportWindow		Export…
 Codifica:	CsvExportWindow		Encoding:
 Sotto la media (invece di sopra)	ConditionalFormatWindow		低于平均值（而非高于）
@@ -692,6 +697,7 @@ Titolo	NamedStyleWindow		Title
 Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
+Built-in	TemplateWindow		内置
 Tutto	MainWindow		All
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
@@ -710,6 +716,7 @@ La cella da cambiare e' protetta.	MainWindow		要更改的单元格已被保护�
 Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		确定
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
+Save Current	TemplateWindow		保存当前表
 Valore:	ChartSeriesOptionsWindow		值：
 Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:

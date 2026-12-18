@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	3208496293
+1	Arabic	x-vnd.BeQuattro-BeQuatro	428832806
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -47,6 +47,7 @@ Posizioni decimali:	FormatCellsWindow		Decimal places:
 Applica	PageSetupWindow		تطبيق
 Nowy z szablonu…	MainWindow		جديد من قالب…
 Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
+Folder:	TemplateWindow		المجلد:
 Inserisci righe sotto	SheetView		Insert Rows Below
 Cancel	TemplateWindow		إلغاء
 Elimina foglio	MainWindow		حذف الورقة
@@ -111,8 +112,8 @@ Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق بيانات غير صالح: يجب أن يحتوي على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Ordina crescente	MainWindow		فرز تصاعدي
 Przywróć 100%	MainWindow		Przywróć 100%
-Data - Mesi	FillSeriesWindow		Date - Months
 Centratura	PageSetupWindow		التوسيط
+Data - Mesi	FillSeriesWindow		Date - Months
 Tabella pivot…	MainWindow		جدول محوري…
 Serializzazione del documento fallita.	MainWindow		فشل تسلسل المستند.
 Ordina per:	MultiSortWindow		Sort by:
@@ -426,6 +427,7 @@ Nessun valore positivo da mostrare.	Chart		لا توجد قيمة موجبة ل�
 VAT Sales Invoice	TemplateWindow		فاتورة مبيعات ضريبية
 Cartella backup (vuota = accanto al file):	PreferencesWindow		مجلد النسخ الاحتياطي (فارغ = بجانب الملف):
 Proteggi foglio	MainWindow		حماية الورقة
+My Templates	TemplateWindow		قوالبي
 Collegamento ipertestuale	MainWindow		ارتباط تشعبي
 Virgola (,)	CsvExportWindow		Comma (,)
 Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
@@ -441,6 +443,7 @@ Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Le modifiche non salvate andranno perse. Continuare?	MainWindow		ستُفقد التغييرات غير المحفوظة. هل تريد المتابعة؟
 E:	ConditionalFormatWindow		و:
 Tabella pivot	PivotWindow		جدول محوري
+Add File…	TemplateWindow		إضافة ملف…
 Mostra griglia	PreferencesWindow		إظهار خطوط الشبكة
 Trova e sostituisci	FindWindow		بحث واستبدال
 Inferiore:	PageSetupWindow		سفلي:
@@ -560,6 +563,7 @@ Inizia con	ConditionalFormatWindow		يبدأ بـ
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
 In basso	FormatCellsWindow		Bottom
+Store your own reusable spreadsheet templates (.ods, .xlsx, .ascd, .csv). Use 'Add File' to import a template or 'Save Current' to save your open workbook.	TemplateWindow		احفظ قوالب جداول البيانات الخاصة بك (.ods, .xlsx, .ascd, .csv). استخدم «إضافة ملف…» أو «حفظ الحالي».
 Offrimi un caffe' ☕	AboutWindow		اشترِ لي قهوة ☕
 Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		ماذا تريد لصقه:
@@ -610,8 +614,8 @@ Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغ�
 Nessuno	CsvExportWindow		بلا
 Buono	NamedStyleWindow		Good
 Project Schedule	TemplateWindow		الجدول الزمني للمشروع
-Accent5	NamedStyleWindow		Accent 5
 Cancella area di stampa	PageSetupWindow		Clear print area
+Accent5	NamedStyleWindow		Accent 5
 Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
 &P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
 \"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ليست إحدى القيم المسموح بها:\n%s
@@ -684,6 +688,7 @@ Dispersione (XY)	ChartWindow		تبعثر (XY)
 Duplica foglio	SheetTabView		Duplicate Sheet
 Sviluppato da StudioBernardi.eu	AtomGLView		تم التطوير بواسطة StudioBernardi.eu
 Convalida dati	ValidationWindow		التحقق من صحة البيانات
+Remove	TemplateWindow		إزالة
 Esporta…	CsvExportWindow		Export…
 Codifica:	CsvExportWindow		Encoding:
 Sotto la media (invece di sopra)	ConditionalFormatWindow		أقل من المتوسط (بدلًا من أعلى منه)
@@ -692,6 +697,7 @@ Titolo	NamedStyleWindow		Title
 Incremento:	FillSeriesWindow		Step value:
 Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
+Built-in	TemplateWindow		مضمنة
 Tutto	MainWindow		All
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
@@ -710,6 +716,7 @@ La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة مح
 Ordina personalizzato	MultiSortWindow		Multi-Column Sort
 OK	SheetView		موافق
 Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
+Save Current	TemplateWindow		حفظ الحالي
 Valore:	ChartSeriesOptionsWindow		القيمة:
 Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Statistiche barra di stato:	PreferencesWindow		Status bar statistics:

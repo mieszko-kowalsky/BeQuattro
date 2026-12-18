@@ -9097,6 +9097,42 @@ void MainWindow::MessageReceived(BMessage* message)
 {
 	switch (message->what)
 	{
+		case kMsgCreateFromUserTemplate:
+		{
+			BString path;
+			if (message->FindString("path", &path) != B_OK) break;
+			entry_ref ref;
+			if (BEntry(path.String()).GetRef(&ref) == B_OK) {
+				OpenFile(ref);
+				fDocumentName = "";
+				fModified = false;
+				UpdateTitle();
+			}
+			break;
+		}
+		case kMsgSaveCurrentAsTemplate:
+		{
+			BString dirStr; BMessenger replyTo;
+			if (message->FindString("dir", &dirStr) != B_OK) break;
+			message->FindMessenger("replyTo", &replyTo);
+			BString base = BaseNameWithoutExtension(fDocumentName);
+			BPath outP(dirStr.String());
+			BString fn(base); fn << ".ods";
+			for (int n = 1; BEntry(BPath(dirStr.String(), fn.String()).Path()).Exists(); n++) {
+				fn = base; fn << "_" << n << ".ods";
+			}
+			outP.Append(fn.String());
+			BFile outF(outP.Path(), B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
+			if (outF.InitCheck() == B_OK) {
+				fSheets[fActiveSheetIndex].charts = fCharts;
+				fSheets[fActiveSheetIndex].colWidths = fSheetView->CustomColumnWidths();
+				fSheets[fActiveSheetIndex].rowHeights = fSheetView->CustomRowHeights();
+				fSheets[fActiveSheetIndex].hiddenRows = fSheetView->HiddenRows();
+				SaveODSBook(fSheets, &outF);
+				if (replyTo.IsValid()) replyTo.SendMessage('tprf');
+			}
+			break;
+		}
 		case 'shtp':
 			(new TemplateWindow(BMessenger(this)))->Show();
 			break;
