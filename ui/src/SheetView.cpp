@@ -4092,7 +4092,7 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 	if (PrintGridEffective())
 	{
 		SetDrawingMode(B_OP_ALPHA);
-		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_COMPOSITE);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
 		SetHighColor(0, 0, 0, 34);
 		for (int col = firstCol; col <= lastCol; col++)
 			if (!fColHidden[col - 1]) StrokeLine(BPoint(xOrigin + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fColOffsets[col - 1], clipRect.top),
@@ -4632,8 +4632,8 @@ bool SheetView::SelectionBorderContains(BPoint where) const
 		r = ActiveCellRect(fSelection);
 	if (FillHandleRect().Contains(where))
 		return false;
-	BRect outer = r.InsetByCopy(-3.0f, -3.0f);
-	BRect inner = r.InsetByCopy(3.0f, 3.0f);
+	BRect outer = r.InsetByCopy(-1.5f, -1.5f);
+	BRect inner = r.InsetByCopy(1.5f, 1.5f);
 	return outer.Contains(where) && !inner.Contains(where);
 }
 
@@ -4867,7 +4867,7 @@ void SheetView::Draw(BRect updateRect)
 		// celle"). Ripristinata subito dopo: StrokeRect() sotto e il
 		// resto di Draw() si aspettano B_OP_COPY.
 		SetDrawingMode(B_OP_ALPHA);
-		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_COMPOSITE);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
 		SetHighColor(80, 130, 220, 60);
 		BRegion tint(selOuter);
 		tint.Exclude(activeRect);
@@ -4931,7 +4931,7 @@ void SheetView::Draw(BRect updateRect)
 		BRect dstRect = PinnedCellRect(fDragTargetRange.TopLeft())
 			| PinnedCellRect(fDragTargetRange.BotRight());
 		SetDrawingMode(B_OP_ALPHA);
-		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_COMPOSITE);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
 		SetHighColor(40, 165, 95, 45);
 		FillRect(dstRect);
 		SetDrawingMode(B_OP_COPY);
@@ -4945,7 +4945,7 @@ void SheetView::Draw(BRect updateRect)
 		BRect previewRect = PinnedCellRect(fAutoFillPreviewRange.TopLeft())
 			| PinnedCellRect(fAutoFillPreviewRange.BotRight());
 		SetDrawingMode(B_OP_ALPHA);
-		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_COMPOSITE);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
 		SetHighColor(30, 110, 220, 35);
 		FillRect(previewRect);
 		SetDrawingMode(B_OP_COPY);
