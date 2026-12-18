@@ -49,10 +49,22 @@ class MainWindow;
 // vista.
 BBitmap* DecodeImageBytes(const std::vector<uint8>& data);
 
+struct SparklineDef {
+	range dataRange;
+	int32 type;
+	rgb_color color;
+	bool showMarkers;
+};
+
 class SheetView : public BView {
 public:
 	void			StartEditing(cell c, const char* initialText = NULL);
 	void			CommitFormulaText(cell targetCell, const char* rawText);
+	void			SaveSparklineUndoState();
+	void			SetSparkline(cell dest, const SparklineDef& def);
+	void			ClearSparklinesInRange(range r);
+	std::vector<AscdSparkline>	ExportSparklines() const;
+	void			ImportSparklines(const std::vector<AscdSparkline>& list);
 	BString			FormulaDraftForCell(cell c) const;
 	void			CommitEditing(bool cancel, int moveH = 0, int moveV = 1);
 	bool			HandlePointModeMouse(cell c, bool dragging);
@@ -1162,6 +1174,8 @@ private:
 		// com'era prima di MergeCells/UnmergeCells, non un singolo
 		// intervallo.
 		bool isMergeSnapshot = false;
+		bool isSparklineSnapshot = false;
+		std::map<uint32, SparklineDef> sparklinesBefore;
 		bool isGroupSnapshot = false;
 		bool isAutoFilterSnapshot = false;
 		bool afHasBefore = false;

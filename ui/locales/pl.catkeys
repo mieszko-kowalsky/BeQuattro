@@ -1,4 +1,4 @@
-1	Polish	x-vnd.BeQuattro-BeQuatro	2233068504
+1	Polish	x-vnd.BeQuattro-BeQuatro	2568647790
 Password	PasswordWindow		Hasło
 Intera cella	FindWindow		Cała zawartość komórki
 Anteprima di stampa…	MainWindow		Podgląd wydruku…
@@ -61,8 +61,8 @@ Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		Od wiersza:
 Usa funzione:	SubtotalsWindow		Użyj funkcji:
 Cancella filtri	AutoFilterWindow		Wyczyść wszystkie filtry
-Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Do wstawienia fragmentatora wymagany jest aktywny Autofiltr.
 Stampa intestazioni righe/colonne	PageSetupWindow		Drukuj nagłówki wierszy i kolumn
+Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Do wstawienia fragmentatora wymagany jest aktywny Autofiltr.
 Scambia righe/colonne	ChartWindow		Zamień wiersze/kolumny
 Titolo (facoltativo):	ChartWindow		Tytuł (opcjonalnie):
 Modifiche non salvate	MainWindow		Niezapisane zmiany
@@ -115,6 +115,7 @@ Przywróć 100%	MainWindow		Przywróć 100%
 Centratura	PageSetupWindow		Wyśrodkowanie
 Data - Mesi	FillSeriesWindow		Data — Miesiące
 Tabella pivot…	MainWindow		Tabela przestawna…
+Blue	SparklineWindow		Niebieski
 Serializzazione del documento fallita.	MainWindow		Serializacja dokumentu nie powiodła się.
 Ordina per:	MultiSortWindow		Sortuj według:
 Accent1	NamedStyleWindow		Akcent 1
@@ -136,7 +137,6 @@ Commento (facoltativo):	ScenarioWindow		Komentarz (opcjonalnie):
 Intervallo dati o cella di destinazione non validi.	MainWindow		Nieprawidłowy zakres danych lub komórka docelowa.
 Sostituisci	FindWindow		Zamień
 Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		Nie można usunąć jedynego arkusza w skoroszycie.
-Intervallo non valido: serve almeno una riga numerica in ogni colonna serie.	MainWindow		Nieprawidłowy zakres: wymagany jest co najmniej jeden wiersz liczbowy w każdej kolumnie serii.
 Dividi celle	MainWindow		Podziel komórki
 Nessuna	ValidationWindow		Brak
 Inserisci colonne dopo	SheetView		Wstaw kolumny po prawej
@@ -189,7 +189,6 @@ Incolla CSV da appunti…	MainWindow		Wklej CSV…
 Spessore:	FormatCellsWindow		Grubość:
 Destro	BorderWindow		Prawy
 Conteggio numeri	MainWindow		Licznik liczb
-Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Nieprawidłowy zakres: wymagane są dokładnie dwie kolumny (etykiety, wartości) z co najmniej jednym wierszem liczbowym, np. A1:B5.
 Carattere:	FormatCellsWindow		Czcionka:
 Versione	AboutWindow		Wersja
 Sostituisci tutto	MainWindow		Zamień wszystko
@@ -260,6 +259,7 @@ Applica	ColorWindow		Zastosuj
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		Pasek danych (minimum -> maksimum)
 Nessuno	MainWindow		Brak
 Cella di destinazione nel foglio:	ChartWindow		Komórka docelowa w arkuszu:
+Win / Loss	SparklineWindow		Zysk / Strata
 Foglio protetto	SheetView		Arkusz chroniony
 Esci	MainWindow		Zakończ
 Conferma password:	PasswordWindow		Potwierdź hasło:
@@ -274,8 +274,8 @@ Larghezza di una pagina	PageSetupWindow		Dopasuj do szerokości jednej strony
 Ricerca obiettivo	MainWindow		Szukaj wyniku
 Vai a	GoToWindow		Przejdź do
 Trova successivo	FindWindow		Znajdź następny
-Uguale a (=)	AutoFilterWindow		Równe (=)
 Intestazione:	PageSetupWindow		Nagłówek:
+Uguale a (=)	AutoFilterWindow		Równe (=)
 %d cella/e sostituita/e.	MainWindow		Zamieniono komórek: %d.
 Formattazione condizionale	MainWindow		Formatowanie warunkowe
 Errore	MainWindow		Błąd
@@ -320,6 +320,7 @@ Delimitatore testo:	CsvExportWindow		Ogranicznik tekstu:
 Colore scheda…	SheetTabView		Kolor karty…
 Operatore:	ConditionalFormatWindow		Operator:
 Colonne da confrontare:	DataToolsWindows		Kolumny do porównania:
+Highlight min / max points	SparklineWindow		Wyróżnij punkty min / maks
 La prima riga contiene intestazioni	DataToolsWindows		Pierwszy wiersz zawiera nagłówki
 Opzioni serie	ChartSeriesOptionsWindow		Opcje serii
 Raggruppa righe	SheetView		Grupuj wiersze
@@ -349,6 +350,7 @@ Formato celle…	MainWindow		Formatuj komórki…
 Sottolineato	MainWindow		Podkreślenie
 Spesso	BorderWindow		Gruba
 Misure:	PivotWindow		Miary (wartości):
+Line	SparklineWindow		Liniowy
 Minore di (<)	AutoFilterWindow		Mniejsze niż (<)
 Vivace	ChartWindow		Żywa
 Intervallo dati:	PivotWindow		Zakres danych:
@@ -375,6 +377,7 @@ Mostra colonne nascoste	SheetView		Pokaż ukryte kolumny
 Applica	AutoFilterWindow		Zastosuj
 Codifica:	CsvImportWindow		Kodowanie:
 Esporta PDF…	PageSetupWindow		Eksportuj PDF…
+Data range:	SparklineWindow		Zakres danych:
 Inserisci funzione (fx)…	MainWindow		Wstaw funkcję (fx)…
 (ultima colonna)	PivotWindow		(ostatnia kolumna)
 Massimo	PreferencesWindow		Maksimum
@@ -449,8 +452,8 @@ Trova e sostituisci	FindWindow		Znajdź i zamień
 Inferiore:	PageSetupWindow		Dolny:
 Seleziona tutto	MainWindow		Zaznacz wszystko
 Sinistro	BorderWindow		Lewy
-Lingua (al prossimo avvio):	PreferencesWindow		Język (po ponownym uruchomieniu):
 Larghe:	PageSetupWindow		Na szerokość:
+Lingua (al prossimo avvio):	PreferencesWindow		Język (po ponownym uruchomieniu):
 Ogni quanti minuti:	PreferencesWindow		Co ile minut:
 Importazione testo / CSV	MainWindow		Import tekstu / CSV
 Data - Giorni	FillSeriesWindow		Data — Dni
@@ -460,6 +463,7 @@ Elimina foglio	SheetTabView		Usuń arkusz
 Usa separatore migliaia	FormatCellsWindow		Użyj separatora tysięcy (1 000)
 Sinistra	FormatCellsWindow		Do lewej
 Usate di recente	FunctionWizardWindow		Ostatnio używane
+Purple	SparklineWindow		Fioletowy
 Dimensione:	FormatCellsWindow		Rozmiar:
 Esiste già un foglio con questo nome.	MainWindow		Arkusz o tej nazwie już istnieje.
 Continua comunque	MainWindow		Kontynuuj mimo to
@@ -560,6 +564,7 @@ Copia formato	MainWindow		Malarz formatów
 Domyślny kolor obramowania	ColorWindow		Domyślny kolor obramowania
 Linea di tendenza:	ChartSeriesOptionsWindow		Linia trendu:
 Ordina personalizzato…	MainWindow		Sortuj niestandardowo…
+Orange	SparklineWindow		Pomarańczowy
 Inizia con	ConditionalFormatWindow		Zaczyna się od
 Area e titoli di stampa	PageSetupWindow		Obszar i tytuły wydruku
 (Seleziona tutto)	AutoFilterWindow		(Zaznacz wszystko)
@@ -569,7 +574,9 @@ Offrimi un caffe' ☕	AboutWindow		Postaw mi kawę ☕
 Maggiore di (>)	AutoFilterWindow		Większe niż (>)
 Cosa incollare:	PasteSpecialWindow		Co wkleić:
 Tavolozza:	ChartWindow		Paleta:
+Insert Sparkline	SparklineWindow		Wstaw wykres przebiegu (Sparkline)
 Ad ogni cambiamento in:	SubtotalsWindow		Przy każdej zmianie w:
+Insert	SparklineWindow		Wstaw
 Medio	MainWindow		Średnie
 Collegamento ipertestuale	HyperlinkWindow		Hiperłącze
 Convalida dati	MainWindow		Sprawdź poprawność
@@ -584,10 +591,11 @@ Password:	PasswordWindow		Hasło:
 Cerca in tutti i fogli	FindWindow		Szukaj we wszystkich arkuszach
 Uguale a	ConditionalFormatWindow		Równe
 Aggiorna tabelle pivot	MainWindow		Odśwież tabele przestawne
+Destination:	SparklineWindow		Komórka docelowa:
 Barre	ChartWindow		Słupkowy
 Formato file non riconosciuto da nessun translator installato.	MainWindow		Format pliku nie został rozpoznany przez żaden zainstalowany translator.
-Traduzione del file in corso...	MainWindow		Konwertowanie pliku...
 Colonne:	PageSetupWindow		Kolumny:
+Traduzione del file in corso...	MainWindow		Konwertowanie pliku...
 Inserisci in un nuovo foglio	PivotWindow		Wstaw do nowego arkusza
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Usunięto zduplikowanych wierszy: %d. Pozostało unikatowych: %d.
 Incolla CSV da appunti…	SheetView		Wklej CSV…
@@ -597,6 +605,7 @@ Create Sheet	TemplateWindow		Utwórz arkusz
 Editor macro VBA	MainWindow		Edytor makr VBA
 Taglia	SheetView		Wytnij
 Inserisci funzione (fx)	MainWindow		Wstaw funkcję (fx)
+Column	SparklineWindow		Kolumnowy
 Sinistro:	PageSetupWindow		Lewy:
 Percentuale	ConditionalFormatWindow		Procent
 Loan Payment Calculator	TemplateWindow		Kalkulator rat kredytu
@@ -642,6 +651,7 @@ Colore testo…	FormatCellsWindow		Kolor czcionki…
 In alto	FormatCellsWindow		Do góry
 Valore:	ConditionalFormatWindow		Wartość:
 Spesso	MainWindow		Grube
+Green	SparklineWindow		Zielony
 Punti media mobile:	ChartSeriesOptionsWindow		Okres średniej ruchomej:
 Media	PivotWindow		Średnia
 Tabella pivot	MainWindow		Tabela przestawna
@@ -650,7 +660,6 @@ Dettagli 	MainWindow		Szczegóły
 Scrittura del file fallita.	MainWindow		Zapis pliku nie powiódł się.
 Inserisci funzione (fx)	FunctionWizardWindow		Wstaw funkcję (fx)
 Finance & Banking	TemplateWindow		Finanse i bankowość
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Nieprawidłowy zakres: wymagana jest co najmniej jedna kolumna liczbowa w każdym wierszu serii.
 Tutte	FunctionWizardWindow		Wszystkie
 Altre funzioni…	MainWindow		Więcej funkcji…
 Ricalcolo in corso...	MainWindow		Przeliczanie...
@@ -683,11 +692,12 @@ Informazioni	FunctionWizardWindow		Informacyjne
 Minore di	ConditionalFormatWindow		Mniejsze niż
 Testo in colonne…	MainWindow		Tekst jako kolumny…
 Cella di destinazione:	PivotWindow		Komórka docelowa:
-Minore o uguale (≤)	AutoFilterWindow		Mniejsze lub równe (≤)
 Righe:	PageSetupWindow		Wiersze:
+Minore o uguale (≤)	AutoFilterWindow		Mniejsze lub równe (≤)
 Dispersione (XY)	ChartWindow		Punktowy (XY)
 Duplica foglio	SheetTabView		Duplikuj arkusz
 Sviluppato da StudioBernardi.eu	AtomGLView		Opracowane przez StudioBernardi.eu
+Sparkline…	MainWindow		Sparkline…
 Convalida dati	ValidationWindow		Sprawdzanie poprawności danych
 Remove	TemplateWindow		Usuń
 Esporta…	CsvExportWindow		Eksportuj…
@@ -700,6 +710,7 @@ Destro	FormatCellsWindow		Prawa
 A capo automatico	FormatCellsWindow		Zawijaj tekst
 Built-in	TemplateWindow		Wbudowane
 Tutto	MainWindow		Wszystko
+Color:	SparklineWindow		Kolor:
 Informazioni su BeQuattro	AboutWindow		O programie BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Scal kolejne separatory
 Subtotali	SubtotalsWindow		Sumy częściowe
@@ -732,10 +743,10 @@ Rinomina foglio…	SheetTabView		Zmień nazwę arkusza…
 Esporta HTML	MainWindow		Eksportuj HTML
 Nessuna procedura Sub trovata nel codice.	MainWindow		Nie znaleziono żadnej procedury Sub w kodzie.
 Rinomina foglio	RenameSheetWindow		Zmień nazwę arkusza
+Type:	SparklineWindow		Typ:
 Somma	MainWindow		Suma
 Minimo	PreferencesWindow		Minimum
 Percentuale	FormatCellsWindow		Procent
-Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		Nieprawidłowy zakres: wykres punktowy wymaga dokładnie dwóch kolumn LICZBOWYCH (X, Y) z co najmniej jednym prawidłowym wierszem, np. A1:B5.
 Punto (.)	PreferencesWindow		Kropka (.)
 Superiore	BorderWindow		Górny
 Mostra righe nascoste	SheetView		Pokaż ukryte wiersze
@@ -744,6 +755,7 @@ Riempi serie…	MainWindow		Wypełnij serią…
 Data - Giorni lavorativi	FillSeriesWindow		Data — Dni robocze
 Nessun bordo	FormatCellsWindow		Brak obramowania
 Data - Anni	FillSeriesWindow		Data — Lata
+Red	SparklineWindow		Czerwony
 Accent6	NamedStyleWindow		Akcent 6
 Intervallo:	NameWindow		Zakres:
 Password errata: impossibile aprire il file.	MainWindow		Nieprawidłowe hasło: nie można otworzyć pliku.
@@ -795,6 +807,7 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		Komórka \"Ustaw\" 
 Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		Plik zawierał wykresy nieobsługiwane jeszcze w BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		Nieprawidłowe odwołanie do komórki zmienianej.
 Medio	FormatCellsWindow		Średnia
+Cancel	SparklineWindow		Anuluj
 Commento cella	MainWindow		Komentarz komórki
 Formato celle…	SheetView		Formatuj komórki…
 Start quickly with pre-built formulas, formatting, and charts.	TemplateWindow		Zacznij szybko z gotowymi formułami, formatowaniem i wykresami.

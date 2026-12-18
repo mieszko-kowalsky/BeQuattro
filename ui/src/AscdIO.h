@@ -329,10 +329,19 @@ bool IsASCDFile(BPositionIO* source);
 // gia' valido per qualunque CContainer). "charts"/"colWidths"
 // seguono lo stesso significato di LoadASCD/SaveASCD sopra -- i
 // colori invece non compaiono qui: vivono gia' dentro "doc".
+struct AscdSparkline {
+	cell dest;
+	range dataRange;
+	int32 type;
+	rgb_color color;
+	bool showMarkers;
+};
+
 struct AscdSheet {
 	BString name;
 	CContainer* doc;
 	std::vector<ChartObject> charts;
+	std::vector<AscdSparkline> sparklines;
 	std::vector<std::pair<int, float> > colWidths;
 	// Fase 10: vedi il commento sopra LoadASCD/SaveASCD.
 	std::vector<std::pair<int, float> > rowHeights;

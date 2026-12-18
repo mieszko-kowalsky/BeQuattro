@@ -1,3 +1,4 @@
+#include "SparklineWindow.h"
 #include "TemplateWindow.h"
 #include <Cursor.h>
 #include "SubtotalsWindow.h"
@@ -1737,6 +1738,7 @@ MainWindow::MainWindow()
 	// altri sei arrivassero, e non rifletteva piu' cosa fa davvero il
 	// comando.
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Grafico" B_UTF8_ELLIPSIS), new BMessage(kMsgShowChart), kIconChart));
+	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Sparkline" B_UTF8_ELLIPSIS), new BMessage('shsp'), kIconChart));
 	insertMenu->AddItem(new IconMenuItem(B_TRANSLATE("Tabella pivot" B_UTF8_ELLIPSIS), new BMessage(kMsgShowPivot), kIconTable));
 	// Una tabella pivot creata da "Tabella pivot..." sopra resta ferma
 	// sulla sua cache finche' non arriva questo comando esplicito --
@@ -1809,6 +1811,7 @@ MainWindow::MainWindow()
 	fSheetView = new SheetView(fDoc);
 	sPrimarySheetView = fSheetView;
 	fSheetView->SetCharts(&fCharts);
+	fSheetView->ImportSparklines(fSheets[0].sparklines);
 	fSheetView->SetImages(&fImages);
 	fSheetView->SetSlicers(&fSlicers);
 
@@ -2148,6 +2151,7 @@ void MainWindow::ResetWorkbook(const char* name)
 	{
 		fSheetView->SetDocument(fDoc);
 		fSheetView->SetCharts(&fCharts);
+	fSheetView->ImportSparklines(fSheets[0].sparklines);
 		fSheetView->SetImages(&fImages);
 		fSheetView->SetSlicers(&fSlicers);
 		fSheetView->SetColumnWidths(fSheets[0].colWidths);
@@ -2337,6 +2341,7 @@ void MainWindow::SwitchToSheet(int index)
 	// foglio: vedi il commento sui campi in MainWindow.h), vanno
 	// risincronizzati esplicitamente in entrambe le direzioni.
 	fSheets[fActiveSheetIndex].charts = fCharts;
+		fSheets[fActiveSheetIndex].sparklines = fSheetView->ExportSparklines();
 	fSheets[fActiveSheetIndex].images = fImages;
 	fSheets[fActiveSheetIndex].slicers = fSlicers;
 	fSheets[fActiveSheetIndex].scenarios = fScenarios;
@@ -2374,6 +2379,7 @@ void MainWindow::SwitchToSheet(int index)
 	// solo l'altezza di riga necessaria a contenerle alla larghezza di
 	// colonna corrente di QUESTO foglio.
 	fSheetView->RecalculateWrappedRowHeights();
+	fSheetView->ImportSparklines(fSheets[index].sparklines);
 	fSheetView->SetFreezePanes(fSheets[index].frozenRows, fSheets[index].frozenCols);
 	fSheetView->SetShowGrid(fSheets[index].showGrid);
 	fSheetView->SetProtected(fSheets[index].isProtected);
@@ -3152,6 +3158,7 @@ void MainWindow::OpenFile(const entry_ref& ref)
 	fScenarios = fSheets[0].scenarios;
 	fSheetView->SetDocument(fDoc);
 	fSheetView->SetCharts(&fCharts);
+	fSheetView->ImportSparklines(fSheets[0].sparklines);
 	fSheetView->SetImages(&fImages);
 	fSheetView->SetSlicers(&fSlicers);
 	fSheetView->SetColumnWidths(fSheets[0].colWidths);
@@ -3511,6 +3518,7 @@ void MainWindow::HandleFileLoadResult(BMessage* message)
 	fScenarios = fSheets[0].scenarios;
 	fSheetView->SetDocument(fDoc);
 	fSheetView->SetCharts(&fCharts);
+	fSheetView->ImportSparklines(fSheets[0].sparklines);
 	fSheetView->SetImages(&fImages);
 	fSheetView->SetSlicers(&fSlicers);
 	fSheetView->SetColumnWidths(fSheets[0].colWidths);
@@ -3739,6 +3747,7 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 	if (outType == kAtomoOdsFormat)
 	{
 		fSheets[fActiveSheetIndex].charts = fCharts;
+		fSheets[fActiveSheetIndex].sparklines = fSheetView->ExportSparklines();
 		fSheets[fActiveSheetIndex].colWidths = fSheetView->CustomColumnWidths();
 		fSheets[fActiveSheetIndex].rowHeights = fSheetView->CustomRowHeights();
 		fSheets[fActiveSheetIndex].hiddenRows = fSheetView->HiddenRows();
@@ -3764,6 +3773,7 @@ void MainWindow::SaveToFile(const entry_ref& dir, const char* name)
 		// scrivere, altrimenti l'ultima modifica ai grafici/alle
 		// larghezze di colonna del foglio attivo non verrebbe salvata.
 		fSheets[fActiveSheetIndex].charts = fCharts;
+		fSheets[fActiveSheetIndex].sparklines = fSheetView->ExportSparklines();
 		fSheets[fActiveSheetIndex].images = fImages;
 		fSheets[fActiveSheetIndex].slicers = fSlicers;
 		fSheets[fActiveSheetIndex].scenarios = fScenarios;
@@ -3983,6 +3993,7 @@ void MainWindow::AutoSaveBackup()
 	if (outType == kAtomoNativeFormat)
 	{
 		fSheets[fActiveSheetIndex].charts = fCharts;
+		fSheets[fActiveSheetIndex].sparklines = fSheetView->ExportSparklines();
 		fSheets[fActiveSheetIndex].images = fImages;
 		fSheets[fActiveSheetIndex].slicers = fSlicers;
 		fSheets[fActiveSheetIndex].scenarios = fScenarios;
@@ -9111,6 +9122,7 @@ void MainWindow::MessageReceived(BMessage* message)
 			BFile outF(outP.Path(), B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
 			if (outF.InitCheck() == B_OK) {
 				fSheets[fActiveSheetIndex].charts = fCharts;
+		fSheets[fActiveSheetIndex].sparklines = fSheetView->ExportSparklines();
 				fSheets[fActiveSheetIndex].colWidths = fSheetView->CustomColumnWidths();
 				fSheets[fActiveSheetIndex].rowHeights = fSheetView->CustomRowHeights();
 				fSheets[fActiveSheetIndex].hiddenRows = fSheetView->HiddenRows();
@@ -10498,6 +10510,54 @@ void MainWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case 'shsp':
+		{
+			SheetView* sv = ActivePane(fSheetView);
+			range sel = sv ? sv->SelectionRange() : range(1,1,1,1);
+			char dstBuf[32], srcBuf[32];
+			FormatRangeRef(sel, dstBuf, sizeof(dstBuf));
+			range guess(std::max(1, sel.left - 4), sel.top, std::max(1, sel.left - 1), sel.bottom);
+			FormatRangeRef(guess, srcBuf, sizeof(srcBuf));
+			(new SparklineWindow(BMessenger(this), srcBuf, dstBuf))->Show();
+			break;
+		}
+		case kMsgSparklinePickReq:
+		{
+			bool start = true; message->FindBool("start", &start);
+			BMessenger replyTo; message->FindMessenger("replyTo", &replyTo);
+			SheetView* sv = ActivePane(fSheetView);
+			if (sv) {
+				if (start && replyTo.IsValid()) sv->StartRangePicker(replyTo, kMsgSparklinePicked);
+				else sv->CancelRangePicker();
+			}
+			break;
+		}
+		case kMsgInsertSparkline:
+		{
+			BString dStr, dstStr; int32 sType = 0, cIdx = 0; bool mrk = true;
+			message->FindString("dataRange", &dStr); message->FindString("destRange", &dstStr);
+			message->FindInt32("type", &sType); message->FindInt32("color", &cIdx); message->FindBool("markers", &mrk);
+			range dr, dst;
+			if (!ParseRangeRef(dStr.String(), dr) || !ParseRangeRef(dstStr.String(), dst)) break;
+			static const rgb_color kSpkCols[5] = {{30,100,210,255},{35,160,85,255},{230,120,35,255},{135,70,195,255},{215,55,55,255}};
+			SheetView* sv = ActivePane(fSheetView);
+			sv->SaveSparklineUndoState();
+			int dRows = dst.bottom - dst.top + 1, dCols = dst.right - dst.left + 1;
+			for (int r = 0; r < dRows; r++) {
+				for (int c = 0; c < dCols; c++) {
+					SparklineDef sd; sd.type = sType; sd.color = kSpkCols[std::max(0, std::min(4, (int)cIdx))]; sd.showMarkers = mrk;
+					if (dRows > 1 && dCols == 1 && (dr.bottom - dr.top + 1) == dRows)
+						sd.dataRange = range(dr.left, dr.top + r, dr.right, dr.top + r);
+					else if (dCols > 1 && dRows == 1 && (dr.right - dr.left + 1) == dCols)
+						sd.dataRange = range(dr.left + c, dr.top, dr.left + c, dr.bottom);
+					else
+						sd.dataRange = dr;
+					sv->SetSparkline(cell(dst.left + c, dst.top + r), sd);
+				}
+			}
+			MarkModified();
+			break;
+		}
 		case kMsgShowChart:
 			ShowChartWindow();
 			break;

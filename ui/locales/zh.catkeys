@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2233068504
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2568647790
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -61,8 +61,8 @@ Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
 Usa funzione:	SubtotalsWindow		Use function:
 Cancella filtri	AutoFilterWindow		Clear all filters
-Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		插入切片器需要启用自动筛选。
 Stampa intestazioni righe/colonne	PageSetupWindow		打印行/列标题
+Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		插入切片器需要启用自动筛选。
 Scambia righe/colonne	ChartWindow		切换行/列
 Titolo (facoltativo):	ChartWindow		标题（可选）：
 Modifiche non salvate	MainWindow		未保存的更改
@@ -115,6 +115,7 @@ Przywróć 100%	MainWindow		Przywróć 100%
 Centratura	PageSetupWindow		居中方式
 Data - Mesi	FillSeriesWindow		Date - Months
 Tabella pivot…	MainWindow		数据透视表…
+Blue	SparklineWindow		蓝色
 Serializzazione del documento fallita.	MainWindow		文档序列化失败。
 Ordina per:	MultiSortWindow		Sort by:
 Accent1	NamedStyleWindow		Accent 1
@@ -136,7 +137,6 @@ Commento (facoltativo):	ScenarioWindow		注释（可选）：
 Intervallo dati o cella di destinazione non validi.	MainWindow		数据区域或目标单元格无效。
 Sostituisci	FindWindow		替换
 Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		无法删除工作簿中唯一的工作表。
-Intervallo non valido: serve almeno una riga numerica in ogni colonna serie.	MainWindow		区域无效：每个系列列中至少需要一行数值。
 Dividi celle	MainWindow		取消合并单元格
 Nessuna	ValidationWindow		无
 Inserisci colonne dopo	SheetView		Insert Columns Right
@@ -189,7 +189,6 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		右
 Conteggio numeri	MainWindow		Count Numbers
-Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		区域无效：需要正好两列（标签、数值），且至少有一行数值，例如 A1:B5。
 Carattere:	FormatCellsWindow		Font:
 Versione	AboutWindow		版本
 Sostituisci tutto	MainWindow		全部替换
@@ -260,6 +259,7 @@ Applica	ColorWindow		应用
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		数据条（最小值 -> 最大值）
 Nessuno	MainWindow		无
 Cella di destinazione nel foglio:	ChartWindow		工作表中的目标单元格：
+Win / Loss	SparklineWindow		盈亏图
 Foglio protetto	SheetView		受保护的工作表
 Esci	MainWindow		退出
 Conferma password:	PasswordWindow		确认密码：
@@ -274,8 +274,8 @@ Larghezza di una pagina	PageSetupWindow		调整为页宽
 Ricerca obiettivo	MainWindow		单变量求解
 Vai a	GoToWindow		定位
 Trova successivo	FindWindow		查找下一个
-Uguale a (=)	AutoFilterWindow		Equals (=)
 Intestazione:	PageSetupWindow		页眉：
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		已替换 %d 个单元格。
 Formattazione condizionale	MainWindow		条件格式
 Errore	MainWindow		错误
@@ -320,6 +320,7 @@ Delimitatore testo:	CsvExportWindow		Text delimiter:
 Colore scheda…	SheetTabView		工作表标签颜色…
 Operatore:	ConditionalFormatWindow		运算符：
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Highlight min / max points	SparklineWindow		突出显示最大/最小值点
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Opzioni serie	ChartSeriesOptionsWindow		系列选项
 Raggruppa righe	SheetView		Group Rows
@@ -349,6 +350,7 @@ Formato celle…	MainWindow		Format Cells…
 Sottolineato	MainWindow		下划线
 Spesso	BorderWindow		粗
 Misure:	PivotWindow		Measures (values):
+Line	SparklineWindow		折线图
 Minore di (<)	AutoFilterWindow		Less than (<)
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
@@ -375,6 +377,7 @@ Mostra colonne nascoste	SheetView		Show Hidden Columns
 Applica	AutoFilterWindow		Apply
 Codifica:	CsvImportWindow		Encoding:
 Esporta PDF…	PageSetupWindow		Export PDF…
+Data range:	SparklineWindow		数据范围:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 (ultima colonna)	PivotWindow		(last column)
 Massimo	PreferencesWindow		最大值
@@ -449,8 +452,8 @@ Trova e sostituisci	FindWindow		查找和替换
 Inferiore:	PageSetupWindow		下：
 Seleziona tutto	MainWindow		全选
 Sinistro	BorderWindow		左
-Lingua (al prossimo avvio):	PreferencesWindow		语言（下次启动时生效）：
 Larghe:	PageSetupWindow		宽：
+Lingua (al prossimo avvio):	PreferencesWindow		语言（下次启动时生效）：
 Ogni quanti minuti:	PreferencesWindow		间隔分钟数：
 Importazione testo / CSV	MainWindow		Text / CSV Import
 Data - Giorni	FillSeriesWindow		Date - Days
@@ -460,6 +463,7 @@ Elimina foglio	SheetTabView		删除工作表
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
+Purple	SparklineWindow		紫色
 Dimensione:	FormatCellsWindow		Size:
 Esiste già un foglio con questo nome.	MainWindow		已存在同名工作表。
 Continua comunque	MainWindow		仍然继续
@@ -560,6 +564,7 @@ Copia formato	MainWindow		Format Painter
 Domyślny kolor obramowania	ColorWindow		Default border color
 Linea di tendenza:	ChartSeriesOptionsWindow		趋势线：
 Ordina personalizzato…	MainWindow		Custom Sort…
+Orange	SparklineWindow		橙色
 Inizia con	ConditionalFormatWindow		开头为
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
@@ -569,7 +574,9 @@ Offrimi un caffe' ☕	AboutWindow		请我喝杯咖啡 ☕
 Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		粘贴内容：
 Tavolozza:	ChartWindow		Palette:
+Insert Sparkline	SparklineWindow		插入迷你图
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Insert	SparklineWindow		插入
 Medio	MainWindow		中等
 Collegamento ipertestuale	HyperlinkWindow		超链接
 Convalida dati	MainWindow		验证
@@ -584,10 +591,11 @@ Password:	PasswordWindow		密码：
 Cerca in tutti i fogli	FindWindow		Search in all sheets
 Uguale a	ConditionalFormatWindow		等于
 Aggiorna tabelle pivot	MainWindow		刷新数据透视表
+Destination:	SparklineWindow		目标位置:
 Barre	ChartWindow		柱形图
 Formato file non riconosciuto da nessun translator installato.	MainWindow		没有已安装的转换器能识别此文件格式。
-Traduzione del file in corso...	MainWindow		正在转换文件…
 Colonne:	PageSetupWindow		列：
+Traduzione del file in corso...	MainWindow		正在转换文件…
 Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Incolla CSV da appunti…	SheetView		Paste CSV…
@@ -597,6 +605,7 @@ Create Sheet	TemplateWindow		创建工作表
 Editor macro VBA	MainWindow		VBA macro editor
 Taglia	SheetView		剪切
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Column	SparklineWindow		柱形图
 Sinistro:	PageSetupWindow		左：
 Percentuale	ConditionalFormatWindow		百分比
 Loan Payment Calculator	TemplateWindow		贷款还款计算器
@@ -642,6 +651,7 @@ Colore testo…	FormatCellsWindow		Text color…
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		值：
 Spesso	MainWindow		粗
+Green	SparklineWindow		绿色
 Punti media mobile:	ChartSeriesOptionsWindow		移动平均点数：
 Media	PivotWindow		平均值
 Tabella pivot	MainWindow		数据透视表
@@ -650,7 +660,6 @@ Dettagli 	MainWindow		Details
 Scrittura del file fallita.	MainWindow		写入文件失败。
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Finance & Banking	TemplateWindow		金融与银行
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		区域无效：每个系列行中至少需要一列数值。
 Tutte	FunctionWizardWindow		All
 Altre funzioni…	MainWindow		More Functions…
 Ricalcolo in corso...	MainWindow		正在重新计算…
@@ -683,11 +692,12 @@ Informazioni	FunctionWizardWindow		Information
 Minore di	ConditionalFormatWindow		小于
 Testo in colonne…	MainWindow		Text to columns…
 Cella di destinazione:	PivotWindow		目标单元格：
-Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Righe:	PageSetupWindow		行：
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Dispersione (XY)	ChartWindow		散点图 (XY)
 Duplica foglio	SheetTabView		Duplicate Sheet
 Sviluppato da StudioBernardi.eu	AtomGLView		由 StudioBernardi.eu 开发
+Sparkline…	MainWindow		迷你图…
 Convalida dati	ValidationWindow		数据验证
 Remove	TemplateWindow		删除
 Esporta…	CsvExportWindow		Export…
@@ -700,6 +710,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Built-in	TemplateWindow		内置
 Tutto	MainWindow		All
+Color:	SparklineWindow		颜色:
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Subtotali	SubtotalsWindow		Subtotals
@@ -732,10 +743,10 @@ Rinomina foglio…	SheetTabView		重命名工作表…
 Esporta HTML	MainWindow		Export HTML
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		重命名工作表
+Type:	SparklineWindow		类型:
 Somma	MainWindow		求和
 Minimo	PreferencesWindow		最小值
 Percentuale	FormatCellsWindow		Percent
-Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		区域无效：散点图需要正好两列数值（X、Y），且至少有一行有效数据，例如 A1:B5。
 Punto (.)	PreferencesWindow		句点 (.)
 Superiore	BorderWindow		上
 Mostra righe nascoste	SheetView		Show Hidden Rows
@@ -744,6 +755,7 @@ Riempi serie…	MainWindow		Fill Series…
 Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
 Nessun bordo	FormatCellsWindow		No border
 Data - Anni	FillSeriesWindow		Date - Years
+Red	SparklineWindow		红色
 Accent6	NamedStyleWindow		Accent 6
 Intervallo:	NameWindow		区域：
 Password errata: impossibile aprire il file.	MainWindow		密码错误：无法打开文件。
@@ -795,6 +807,7 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目标\"单元格
 Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		要更改的单元格引用无效。
 Medio	FormatCellsWindow		Medium
+Cancel	SparklineWindow		取消
 Commento cella	MainWindow		单元格批注
 Formato celle…	SheetView		Format Cells…
 Start quickly with pre-built formulas, formatting, and charts.	TemplateWindow		使用预设公式、格式和图表快速开始。

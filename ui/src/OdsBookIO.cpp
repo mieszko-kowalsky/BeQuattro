@@ -1,3 +1,4 @@
+#include "RangeRef.h"
 #include "OdsBookIO.h"
 #include "MiniZip.h"
 #include "CellIterator.h"
@@ -147,11 +148,32 @@ status_t SaveODSBook(const std::vector<AscdSheet>& sheets, BPositionIO* dest) {
 					c.frame.left * 0.75f, c.frame.top * 0.75f, c.frame.Width() * 0.75f, c.frame.Height() * 0.75f);
 				tablesXml += cb; AppendXmlEsc(tablesXml, c.title.String()); tablesXml += "</text:p></draw:text-box></draw:frame>";
 			}
+
 			tablesXml += "</table:shapes>";
+		}
+		if (!sheets[s].sparklines.empty()) {
+			auto colStr = [](int col, char* o) { char b[8]; int n=0; while(col>0){b[n++]='A'+(col-1)%26; col=(col-1)/26;} for(int i=0;i<n;i++)o[i]=b[n-1-i]; o[n]=0; };
+			std::string shRef; bool hasSp = (sheets[s].name.FindFirst(' ') >= 0);
+			if (hasSp) shRef += "&apos;";
+			AppendXmlEsc(shRef, sheets[s].name.String(), true);
+			if (hasSp) shRef += "&apos;";
+			tablesXml += "<calcext:sparkline-groups>";
+			for (size_t sp = 0; sp < sheets[s].sparklines.size(); sp++) {
+				const AscdSparkline& sk = sheets[s].sparklines[sp];
+				const char* tpStr = (sk.type == 1) ? "column" : (sk.type == 2 ? "stacked" : "line");
+				char cDest[8], cL[8], cR[8], gBuf[512], sBuf[256];
+				colStr(sk.dest.h, cDest); colStr(sk.dataRange.left, cL); colStr(sk.dataRange.right, cR);
+				snprintf(gBuf, sizeof(gBuf), "<calcext:sparkline-group calcext:id=\"00000001-0001-4000-8000-%012zu\" calcext:type=\"%s\" calcext:series-color=\"%s\" calcext:line-width=\"0.75pt\" calcext:display-empty-cells-as=\"zero\" calcext:high=\"%s\" calcext:low=\"%s\" calcext:min-axis-type=\"individual\" calcext:max-axis-type=\"individual\" calcext:color-negative=\"#d73737\" calcext:color-high=\"#1ea550\" calcext:color-low=\"#d72d2d\"><calcext:sparklines>",
+					sp + 1, tpStr, HexColor(sk.color).c_str(), sk.showMarkers ? "true" : "false", sk.showMarkers ? "true" : "false");
+				snprintf(sBuf, sizeof(sBuf), "<calcext:sparkline calcext:cell-address=\"%s.%s%d\" calcext:data-range=\"%s.%s%d:%s.%s%d\"/></calcext:sparklines></calcext:sparkline-group>",
+					shRef.c_str(), cDest, sk.dest.v, shRef.c_str(), cL, sk.dataRange.top, shRef.c_str(), cR, sk.dataRange.bottom);
+				tablesXml += gBuf; tablesXml += sBuf;
+			}
+			tablesXml += "</calcext:sparkline-groups>";
 		}
 		tablesXml += "</table:table>";
 	}
-	std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" office:version=\"1.2\"><office:automatic-styles>" + colStylesXml + rowStylesXml + stylesXml + "</office:automatic-styles><office:body><office:spreadsheet>" + tablesXml + "</office:spreadsheet></office:body></office:document-content>";
+	std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" office:version=\"1.3\"><office:automatic-styles>" + colStylesXml + rowStylesXml + stylesXml + "</office:automatic-styles><office:body><office:spreadsheet>" + tablesXml + "</office:spreadsheet></office:body></office:document-content>";
 	static const char kMime[] = "application/vnd.oasis.opendocument.spreadsheet";
 	CZipWriter zip; zip.Begin(dest);
 	std::string manExtra;
@@ -164,7 +186,7 @@ status_t SaveODSBook(const std::vector<AscdSheet>& sheets, BPositionIO* dest) {
 			manExtra += "<manifest:file-entry manifest:full-path=\"" + std::string(pn) + "\" manifest:media-type=\"image/png\"/>\n";
 		}
 	}
-	std::string manStr = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<manifest:manifest xmlns:manifest=\"urn:oasis:names:tc:opendocument:xmlns:manifest:1.0\" manifest:version=\"1.2\"><manifest:file-entry manifest:full-path=\"/\" manifest:version=\"1.2\" manifest:media-type=\"application/vnd.oasis.opendocument.spreadsheet\"/><manifest:file-entry manifest:full-path=\"content.xml\" manifest:media-type=\"text/xml\"/>" + manExtra + "</manifest:manifest>\n";
+	std::string manStr = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<manifest:manifest xmlns:manifest=\"urn:oasis:names:tc:opendocument:xmlns:manifest:1.0\" manifest:version=\"1.3\"><manifest:file-entry manifest:full-path=\"/\" manifest:version=\"1.3\" manifest:media-type=\"application/vnd.oasis.opendocument.spreadsheet\"/><manifest:file-entry manifest:full-path=\"content.xml\" manifest:media-type=\"text/xml\"/>" + manExtra + "</manifest:manifest>\n";
 	if (!zip.AddEntry("mimetype", kMime, strlen(kMime)) || !zip.AddEntry("META-INF/manifest.xml", manStr.data(), manStr.size()) || !zip.AddEntry("content.xml", xml.data(), xml.size())) return B_IO_ERROR;
 	return zip.Close() ? B_OK : B_IO_ERROR;
 }
@@ -176,7 +198,7 @@ struct OdsBookParseCtx {
 	std::vector<AscdSheet>* outSheets; AscdSheet curSheet; bool inTable = false, inTextP = false;
 	int curRow = 1, curCol = 1, colRep = 1, rowRep = 1, tableColIdx = 1, colSpan = 1, rowSpan = 1;
 	std::string valType, valStr, formulaStr, textStr, cellStyleName, curStyleName, curStyleFamily;
-	std::map<std::string, OdsCellStyleDef> cellStyles; std::map<std::string, float> colStyles, rowStyles; CZipReader* zip = NULL; bool inChartFrame = false; ChartObject pendingChart;
+	std::map<std::string, OdsCellStyleDef> cellStyles; std::map<std::string, float> colStyles, rowStyles; CZipReader* zip = NULL; bool inChartFrame = false; ChartObject pendingChart; int32 spkGrpType = 0; rgb_color spkGrpCol = {30,100,210,255}; bool spkGrpMrk = true;
 };
 static const char* GetXmlAttr(const char** atts, const char* name) { for (int i = 0; atts && atts[i]; i += 2) if (strcmp(atts[i], name) == 0) return atts[i + 1]; return NULL; }
 static std::string OdsFormulaToInternal(const std::string& f) {
@@ -188,8 +210,8 @@ static int ParseOdsBrd(const char* b) { if (!b || strcmp(b, "none") == 0) return
 static void XMLCALL OdsStart(void* ud, const char* name, const char** atts) {
 	OdsBookParseCtx* ctx = (OdsBookParseCtx*)ud;
 	if (strcmp(name, "style:style") == 0) { const char* nm = GetXmlAttr(atts, "style:name"); const char* fm = GetXmlAttr(atts, "style:family"); ctx->curStyleName = nm ? nm : ""; ctx->curStyleFamily = fm ? fm : ""; }
-	else if (strcmp(name, "style:table-column-properties") == 0 && ctx->curStyleFamily == "table-column") { if (const char* cw = GetXmlAttr(atts, "style:column-width")) { float mm = (float)atof(cw); if (mm > 1.0f) ctx->colStyles[ctx->curStyleName] = std::max(28.0f, mm * 3.77f); } }
-	else if (strcmp(name, "style:table-row-properties") == 0 && ctx->curStyleFamily == "table-row") { if (const char* rh = GetXmlAttr(atts, "style:row-height")) { float mm = (float)atof(rh); if (mm > 1.0f) ctx->rowStyles[ctx->curStyleName] = std::max(16.0f, mm * 3.77f); } }
+	else if (strcmp(name, "style:table-column-properties") == 0 && ctx->curStyleFamily == "table-column") { if (const char* cw = GetXmlAttr(atts, "style:column-width")) { float mm = (float)atof(cw); if (strstr(cw, "cm")) mm *= 10.0f; else if (strstr(cw, "in")) mm *= 25.4f; else if (strstr(cw, "pt")) mm *= 0.3528f; if (mm > 1.0f) ctx->colStyles[ctx->curStyleName] = std::max(28.0f, mm * 3.77f); } }
+	else if (strcmp(name, "style:table-row-properties") == 0 && ctx->curStyleFamily == "table-row") { if (const char* rh = GetXmlAttr(atts, "style:row-height")) { float mm = (float)atof(rh); if (strstr(rh, "cm")) mm *= 10.0f; else if (strstr(rh, "in")) mm *= 25.4f; else if (strstr(rh, "pt")) mm *= 0.3528f; if (mm > 1.0f) ctx->rowStyles[ctx->curStyleName] = std::max(16.0f, mm * 3.77f); } }
 	else if (strcmp(name, "style:table-cell-properties") == 0 && ctx->curStyleFamily == "table-cell") {
 		OdsCellStyleDef& d = ctx->cellStyles[ctx->curStyleName];
 		if (const char* bg = GetXmlAttr(atts, "fo:background-color")) d.bg = ParseHexColor(bg, d.bg);
@@ -230,10 +252,39 @@ static void XMLCALL OdsStart(void* ud, const char* name, const char** atts) {
 		if (const char* r = GetXmlAttr(atts, "table:number-columns-repeated")) ctx->colRep = std::max(1, atoi(r));
 		if (const char* cs = GetXmlAttr(atts, "table:number-columns-spanned")) ctx->colSpan = std::max(1, atoi(cs));
 		if (const char* rs = GetXmlAttr(atts, "table:number-rows-spanned")) ctx->rowSpan = std::max(1, atoi(rs));
+	} else if (strcmp(name, "calcext:sparkline-group") == 0) {
+		const char* tp = GetXmlAttr(atts, "calcext:type");
+		ctx->spkGrpType = (tp && strcmp(tp, "column") == 0) ? 1 : ((tp && strcmp(tp, "stacked") == 0) ? 2 : 0);
+		if (const char* sc = GetXmlAttr(atts, "calcext:series-color")) ctx->spkGrpCol = ParseHexColor(sc, rgb_color{30,100,210,255});
+		const char* hi = GetXmlAttr(atts, "calcext:high"); const char* lo = GetXmlAttr(atts, "calcext:low");
+		ctx->spkGrpMrk = (hi && strcmp(hi, "true") == 0) || (lo && strcmp(lo, "true") == 0);
+	} else if (strcmp(name, "calcext:sparkline") == 0) {
+		const char* ca = GetXmlAttr(atts, "calcext:cell-address");
+		const char* dr = GetXmlAttr(atts, "calcext:data-range");
+		if (ca && dr) {
+			const char* dot1 = strrchr(ca, '.'); range rDst;
+			std::string drs(dr); size_t colPos = drs.find(':');
+			std::string p1 = (colPos != std::string::npos) ? drs.substr(0, colPos) : drs;
+			std::string p2 = (colPos != std::string::npos) ? drs.substr(colPos + 1) : drs;
+			size_t d1 = p1.rfind('.'), d2 = p2.rfind('.');
+			range r1, r2;
+			if (dot1 && ParseRangeRef(dot1 + 1, rDst)
+				&& d1 != std::string::npos && ParseRangeRef(p1.substr(d1 + 1).c_str(), r1)
+				&& d2 != std::string::npos && ParseRangeRef(p2.substr(d2 + 1).c_str(), r2)) {
+				AscdSparkline sk; sk.dest.Set(rDst.left, rDst.top);
+				sk.dataRange.Set(std::min(r1.left, r2.left), std::min(r1.top, r2.top), std::max(r1.right, r2.right), std::max(r1.bottom, r2.bottom));
+				sk.type = ctx->spkGrpType; sk.color = ctx->spkGrpCol; sk.showMarkers = ctx->spkGrpMrk;
+				ctx->curSheet.sparklines.push_back(sk);
+			}
+		}
 	} else if (strcmp(name, "draw:frame") == 0) {
 		const char* dn = GetXmlAttr(atts, "draw:name");
-		int l=1, t=1, r=2, b=5, tp=0, ro=0; float fl=100, ft=40, fr=400, fb=220;
-		if (dn && sscanf(dn, "bq_chart:%d:%d:%d:%d:%d:%d:%f:%f:%f:%f", &l, &t, &r, &b, &tp, &ro, &fl, &ft, &fr, &fb) == 10) {
+		int l=1, t=1, r=2, b=5, tp=0, ro=0, ch=1, cv=1, cr=30, cg=100, cb=210, mk=1; float fl=100, ft=40, fr=400, fb=220;
+		if (dn && sscanf(dn, "bq_sparkline:%d:%d:%d:%d:%d:%d:%d:%d:%d:%d:%d", &ch, &cv, &l, &t, &r, &b, &tp, &cr, &cg, &cb, &mk) == 11) {
+			AscdSparkline sk; sk.dest.Set(ch, cv); sk.dataRange.Set(l, t, r, b); sk.type = tp;
+			sk.color = rgb_color{(uint8)cr, (uint8)cg, (uint8)cb, 255}; sk.showMarkers = (mk != 0);
+			ctx->curSheet.sparklines.push_back(sk);
+		} else if (dn && sscanf(dn, "bq_chart:%d:%d:%d:%d:%d:%d:%f:%f:%f:%f", &l, &t, &r, &b, &tp, &ro, &fl, &ft, &fr, &fb) == 10) {
 			ctx->inChartFrame = true; ctx->pendingChart = ChartObject();
 			ctx->pendingChart.dataRange.Set(l, t, r, b); ctx->pendingChart.type = (ChartType)tp; ctx->pendingChart.rowOriented = (ro != 0);
 			ctx->pendingChart.frame.Set(fl, ft, fr, fb); ctx->textStr.clear();

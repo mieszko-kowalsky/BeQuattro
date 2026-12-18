@@ -1,4 +1,4 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	2233068504
+1	Arabic	x-vnd.BeQuattro-BeQuatro	2568647790
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -61,8 +61,8 @@ Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
 Usa funzione:	SubtotalsWindow		Use function:
 Cancella filtri	AutoFilterWindow		Clear all filters
-Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		يلزم تفعيل التصفية التلقائية لإدراج شريحة تصفية.
 Stampa intestazioni righe/colonne	PageSetupWindow		طباعة عناوين الصفوف/الأعمدة
+Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		يلزم تفعيل التصفية التلقائية لإدراج شريحة تصفية.
 Scambia righe/colonne	ChartWindow		تبديل الصفوف/الأعمدة
 Titolo (facoltativo):	ChartWindow		العنوان (اختياري):
 Modifiche non salvate	MainWindow		تغييرات غير محفوظة
@@ -115,6 +115,7 @@ Przywróć 100%	MainWindow		Przywróć 100%
 Centratura	PageSetupWindow		التوسيط
 Data - Mesi	FillSeriesWindow		Date - Months
 Tabella pivot…	MainWindow		جدول محوري…
+Blue	SparklineWindow		أزرق
 Serializzazione del documento fallita.	MainWindow		فشل تسلسل المستند.
 Ordina per:	MultiSortWindow		Sort by:
 Accent1	NamedStyleWindow		Accent 1
@@ -136,7 +137,6 @@ Commento (facoltativo):	ScenarioWindow		تعليق (اختياري):
 Intervallo dati o cella di destinazione non validi.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة.
 Sostituisci	FindWindow		استبدال
 Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		لا يمكن حذف الورقة الوحيدة في المصنف.
-Intervallo non valido: serve almeno una riga numerica in ogni colonna serie.	MainWindow		نطاق غير صالح: يلزم صف رقمي واحد على الأقل في كل عمود سلسلة.
 Dividi celle	MainWindow		إلغاء دمج الخلايا
 Nessuna	ValidationWindow		بلا
 Inserisci colonne dopo	SheetView		Insert Columns Right
@@ -189,7 +189,6 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		يمين
 Conteggio numeri	MainWindow		Count Numbers
-Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق غير صالح: يلزم عمودان بالضبط (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Carattere:	FormatCellsWindow		Font:
 Versione	AboutWindow		الإصدار
 Sostituisci tutto	MainWindow		استبدال الكل
@@ -260,6 +259,7 @@ Applica	ColorWindow		تطبيق
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		شريط البيانات (الحد الأدنى -> الحد الأقصى)
 Nessuno	MainWindow		بلا
 Cella di destinazione nel foglio:	ChartWindow		خلية الوجهة في الورقة:
+Win / Loss	SparklineWindow		ربح / خسارة
 Foglio protetto	SheetView		ورقة محمية
 Esci	MainWindow		إنهاء
 Conferma password:	PasswordWindow		تأكيد كلمة المرور:
@@ -274,8 +274,8 @@ Larghezza di una pagina	PageSetupWindow		عرض صفحة واحدة
 Ricerca obiettivo	MainWindow		الوصول إلى الهدف
 Vai a	GoToWindow		الانتقال إلى
 Trova successivo	FindWindow		بحث عن التالي
-Uguale a (=)	AutoFilterWindow		Equals (=)
 Intestazione:	PageSetupWindow		الرأس:
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		تم استبدال %d خلية.
 Formattazione condizionale	MainWindow		التنسيق الشرطي
 Errore	MainWindow		خطأ
@@ -320,6 +320,7 @@ Delimitatore testo:	CsvExportWindow		Text delimiter:
 Colore scheda…	SheetTabView		لون علامة التبويب…
 Operatore:	ConditionalFormatWindow		المعامل:
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Highlight min / max points	SparklineWindow		تمييز نقاط الحد الأدنى والأقصى
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Opzioni serie	ChartSeriesOptionsWindow		خيارات السلسلة
 Raggruppa righe	SheetView		Group Rows
@@ -349,6 +350,7 @@ Formato celle…	MainWindow		Format Cells…
 Sottolineato	MainWindow		تسطير
 Spesso	BorderWindow		سميك
 Misure:	PivotWindow		Measures (values):
+Line	SparklineWindow		خطي
 Minore di (<)	AutoFilterWindow		Less than (<)
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
@@ -375,6 +377,7 @@ Mostra colonne nascoste	SheetView		Show Hidden Columns
 Applica	AutoFilterWindow		Apply
 Codifica:	CsvImportWindow		Encoding:
 Esporta PDF…	PageSetupWindow		Export PDF…
+Data range:	SparklineWindow		نطاق البيانات:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 (ultima colonna)	PivotWindow		(last column)
 Massimo	PreferencesWindow		الحد الأقصى
@@ -449,8 +452,8 @@ Trova e sostituisci	FindWindow		بحث واستبدال
 Inferiore:	PageSetupWindow		سفلي:
 Seleziona tutto	MainWindow		تحديد الكل
 Sinistro	BorderWindow		يسار
-Lingua (al prossimo avvio):	PreferencesWindow		اللغة (عند التشغيل التالي):
 Larghe:	PageSetupWindow		عرضًا:
+Lingua (al prossimo avvio):	PreferencesWindow		اللغة (عند التشغيل التالي):
 Ogni quanti minuti:	PreferencesWindow		كل عدد الدقائق:
 Importazione testo / CSV	MainWindow		Text / CSV Import
 Data - Giorni	FillSeriesWindow		Date - Days
@@ -460,6 +463,7 @@ Elimina foglio	SheetTabView		حذف الورقة
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
+Purple	SparklineWindow		بنفسجي
 Dimensione:	FormatCellsWindow		Size:
 Esiste già un foglio con questo nome.	MainWindow		توجد ورقة بهذا الاسم بالفعل.
 Continua comunque	MainWindow		المتابعة على أي حال
@@ -560,6 +564,7 @@ Copia formato	MainWindow		Format Painter
 Domyślny kolor obramowania	ColorWindow		Default border color
 Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
 Ordina personalizzato…	MainWindow		Custom Sort…
+Orange	SparklineWindow		برتقالي
 Inizia con	ConditionalFormatWindow		يبدأ بـ
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
@@ -569,7 +574,9 @@ Offrimi un caffe' ☕	AboutWindow		اشترِ لي قهوة ☕
 Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		ماذا تريد لصقه:
 Tavolozza:	ChartWindow		Palette:
+Insert Sparkline	SparklineWindow		إدراج مخطط مصغر
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Insert	SparklineWindow		إدراج
 Medio	MainWindow		متوسط
 Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
 Convalida dati	MainWindow		تحقق
@@ -584,10 +591,11 @@ Password:	PasswordWindow		كلمة المرور:
 Cerca in tutti i fogli	FindWindow		Search in all sheets
 Uguale a	ConditionalFormatWindow		يساوي
 Aggiorna tabelle pivot	MainWindow		تحديث الجداول المحورية
+Destination:	SparklineWindow		الوجهة:
 Barre	ChartWindow		أعمدة
 Formato file non riconosciuto da nessun translator installato.	MainWindow		تنسيق الملف غير معروف لدى أي محوّل مثبت.
-Traduzione del file in corso...	MainWindow		جارٍ تحويل الملف...
 Colonne:	PageSetupWindow		الأعمدة:
+Traduzione del file in corso...	MainWindow		جارٍ تحويل الملف...
 Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Incolla CSV da appunti…	SheetView		Paste CSV…
@@ -597,6 +605,7 @@ Create Sheet	TemplateWindow		إنشاء ورقة
 Editor macro VBA	MainWindow		VBA macro editor
 Taglia	SheetView		قص
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Column	SparklineWindow		عمودي
 Sinistro:	PageSetupWindow		يسار:
 Percentuale	ConditionalFormatWindow		نسبة مئوية
 Loan Payment Calculator	TemplateWindow		حاسبة أقساط القرض
@@ -642,6 +651,7 @@ Colore testo…	FormatCellsWindow		Text color…
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		القيمة:
 Spesso	MainWindow		سميك
+Green	SparklineWindow		أخضر
 Punti media mobile:	ChartSeriesOptionsWindow		نقاط المتوسط المتحرك:
 Media	PivotWindow		المتوسط
 Tabella pivot	MainWindow		جدول محوري
@@ -650,7 +660,6 @@ Dettagli 	MainWindow		Details
 Scrittura del file fallita.	MainWindow		فشلت كتابة الملف.
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Finance & Banking	TemplateWindow		المالية والمصارف
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		نطاق غير صالح: يلزم عمود رقمي واحد على الأقل في كل صف سلسلة.
 Tutte	FunctionWizardWindow		All
 Altre funzioni…	MainWindow		More Functions…
 Ricalcolo in corso...	MainWindow		جارٍ إعادة الحساب...
@@ -683,11 +692,12 @@ Informazioni	FunctionWizardWindow		Information
 Minore di	ConditionalFormatWindow		أصغر من
 Testo in colonne…	MainWindow		Text to columns…
 Cella di destinazione:	PivotWindow		خلية الوجهة:
-Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Righe:	PageSetupWindow		الصفوف:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Dispersione (XY)	ChartWindow		تبعثر (XY)
 Duplica foglio	SheetTabView		Duplicate Sheet
 Sviluppato da StudioBernardi.eu	AtomGLView		تم التطوير بواسطة StudioBernardi.eu
+Sparkline…	MainWindow		مخطط مصغر…
 Convalida dati	ValidationWindow		التحقق من صحة البيانات
 Remove	TemplateWindow		إزالة
 Esporta…	CsvExportWindow		Export…
@@ -700,6 +710,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Built-in	TemplateWindow		مضمنة
 Tutto	MainWindow		All
+Color:	SparklineWindow		اللون:
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Subtotali	SubtotalsWindow		Subtotals
@@ -732,10 +743,10 @@ Rinomina foglio…	SheetTabView		إعادة تسمية الورقة…
 Esporta HTML	MainWindow		Export HTML
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
+Type:	SparklineWindow		النوع:
 Somma	MainWindow		المجموع
 Minimo	PreferencesWindow		الحد الأدنى
 Percentuale	FormatCellsWindow		Percent
-Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		نطاق غير صالح: يتطلب مخطط التبعثر عمودين رقميين بالضبط (X، Y) بصف صالح واحد على الأقل، مثل A1:B5.
 Punto (.)	PreferencesWindow		نقطة (.)
 Superiore	BorderWindow		علوي
 Mostra righe nascoste	SheetView		Show Hidden Rows
@@ -744,6 +755,7 @@ Riempi serie…	MainWindow		Fill Series…
 Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
 Nessun bordo	FormatCellsWindow		No border
 Data - Anni	FillSeriesWindow		Date - Years
+Red	SparklineWindow		أحمر
 Accent6	NamedStyleWindow		Accent 6
 Intervallo:	NameWindow		النطاق:
 Password errata: impossibile aprire il file.	MainWindow		كلمة مرور خاطئة: تعذر فتح الملف.
@@ -795,6 +807,7 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		يجب أن تحت�
 Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		مرجع الخلية المتغيرة غير صالح.
 Medio	FormatCellsWindow		Medium
+Cancel	SparklineWindow		إلغاء
 Commento cella	MainWindow		تعليق الخلية
 Formato celle…	SheetView		Format Cells…
 Start quickly with pre-built formulas, formatting, and charts.	TemplateWindow		ابدأ بسرعة باستخدام صيغ وتنسيقات ومخططات جاهزة.

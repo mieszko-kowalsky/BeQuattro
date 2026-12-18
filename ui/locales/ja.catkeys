@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	2233068504
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2568647790
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -61,8 +61,8 @@ Separatore:	CsvImportWindow		Separator:
 Dalla riga:	CsvImportWindow		From row:
 Usa funzione:	SubtotalsWindow		Use function:
 Cancella filtri	AutoFilterWindow		Clear all filters
-Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		スライサーを挿入するには、オートフィルターを有効にする必要があります。
 Stampa intestazioni righe/colonne	PageSetupWindow		行列番号を印刷
+Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		スライサーを挿入するには、オートフィルターを有効にする必要があります。
 Scambia righe/colonne	ChartWindow		行/列の切り替え
 Titolo (facoltativo):	ChartWindow		タイトル (省略可):
 Modifiche non salvate	MainWindow		保存されていない変更
@@ -115,6 +115,7 @@ Przywróć 100%	MainWindow		Przywróć 100%
 Centratura	PageSetupWindow		ページ中央
 Data - Mesi	FillSeriesWindow		Date - Months
 Tabella pivot…	MainWindow		ピボットテーブル…
+Blue	SparklineWindow		青
 Serializzazione del documento fallita.	MainWindow		ドキュメントのシリアル化に失敗しました。
 Ordina per:	MultiSortWindow		Sort by:
 Accent1	NamedStyleWindow		Accent 1
@@ -136,7 +137,6 @@ Commento (facoltativo):	ScenarioWindow		コメント (省略可):
 Intervallo dati o cella di destinazione non validi.	MainWindow		データ範囲または出力先のセルが正しくありません。
 Sostituisci	FindWindow		置換
 Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		ブック内の唯一のシートは削除できません。
-Intervallo non valido: serve almeno una riga numerica in ogni colonna serie.	MainWindow		範囲が正しくありません。各系列の列に数値の行が 1 行以上必要です。
 Dividi celle	MainWindow		セル結合の解除
 Nessuna	ValidationWindow		すべての値
 Inserisci colonne dopo	SheetView		Insert Columns Right
@@ -189,7 +189,6 @@ Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		右
 Conteggio numeri	MainWindow		Count Numbers
-Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		範囲が正しくありません。ちょうど 2 列 (ラベル、値) と、数値の行が 1 行以上必要です (例: A1:B5)。
 Carattere:	FormatCellsWindow		Font:
 Versione	AboutWindow		バージョン
 Sostituisci tutto	MainWindow		すべて置換
@@ -260,6 +259,7 @@ Applica	ColorWindow		適用
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		データバー (最小値 -> 最大値)
 Nessuno	MainWindow		なし
 Cella di destinazione nel foglio:	ChartWindow		挿入先のセル:
+Win / Loss	SparklineWindow		勝敗
 Foglio protetto	SheetView		保護されたシート
 Esci	MainWindow		終了
 Conferma password:	PasswordWindow		パスワードの確認:
@@ -274,8 +274,8 @@ Larghezza di una pagina	PageSetupWindow		ページの幅に合わせる
 Ricerca obiettivo	MainWindow		ゴールシーク
 Vai a	GoToWindow		ジャンプ
 Trova successivo	FindWindow		次を検索
-Uguale a (=)	AutoFilterWindow		Equals (=)
 Intestazione:	PageSetupWindow		ヘッダー:
+Uguale a (=)	AutoFilterWindow		Equals (=)
 %d cella/e sostituita/e.	MainWindow		%d 個のセルを置換しました。
 Formattazione condizionale	MainWindow		条件付き書式
 Errore	MainWindow		エラー
@@ -320,6 +320,7 @@ Delimitatore testo:	CsvExportWindow		Text delimiter:
 Colore scheda…	SheetTabView		シート見出しの色…
 Operatore:	ConditionalFormatWindow		演算子:
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
+Highlight min / max points	SparklineWindow		最小値・最大値を強調表示
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
 Opzioni serie	ChartSeriesOptionsWindow		系列のオプション
 Raggruppa righe	SheetView		Group Rows
@@ -349,6 +350,7 @@ Formato celle…	MainWindow		Format Cells…
 Sottolineato	MainWindow		下線
 Spesso	BorderWindow		太線
 Misure:	PivotWindow		Measures (values):
+Line	SparklineWindow		折れ線
 Minore di (<)	AutoFilterWindow		Less than (<)
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
@@ -375,6 +377,7 @@ Mostra colonne nascoste	SheetView		Show Hidden Columns
 Applica	AutoFilterWindow		Apply
 Codifica:	CsvImportWindow		Encoding:
 Esporta PDF…	PageSetupWindow		Export PDF…
+Data range:	SparklineWindow		データ範囲:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
 (ultima colonna)	PivotWindow		(last column)
 Massimo	PreferencesWindow		最大値
@@ -449,8 +452,8 @@ Trova e sostituisci	FindWindow		検索と置換
 Inferiore:	PageSetupWindow		下:
 Seleziona tutto	MainWindow		すべて選択
 Sinistro	BorderWindow		左
-Lingua (al prossimo avvio):	PreferencesWindow		言語 (次回起動時に適用):
 Larghe:	PageSetupWindow		横:
+Lingua (al prossimo avvio):	PreferencesWindow		言語 (次回起動時に適用):
 Ogni quanti minuti:	PreferencesWindow		保存間隔 (分):
 Importazione testo / CSV	MainWindow		Text / CSV Import
 Data - Giorni	FillSeriesWindow		Date - Days
@@ -460,6 +463,7 @@ Elimina foglio	SheetTabView		シートの削除
 Usa separatore migliaia	FormatCellsWindow		Use thousands separator
 Sinistra	FormatCellsWindow		Left
 Usate di recente	FunctionWizardWindow		Recently Used
+Purple	SparklineWindow		紫
 Dimensione:	FormatCellsWindow		Size:
 Esiste già un foglio con questo nome.	MainWindow		同じ名前のシートが既に存在します。
 Continua comunque	MainWindow		続行する
@@ -560,6 +564,7 @@ Copia formato	MainWindow		Format Painter
 Domyślny kolor obramowania	ColorWindow		Default border color
 Linea di tendenza:	ChartSeriesOptionsWindow		トレンドライン:
 Ordina personalizzato…	MainWindow		Custom Sort…
+Orange	SparklineWindow		オレンジ
 Inizia con	ConditionalFormatWindow		次の文字列で始まる
 Area e titoli di stampa	PageSetupWindow		Print Area & Titles
 (Seleziona tutto)	AutoFilterWindow		(Select All)
@@ -569,7 +574,9 @@ Offrimi un caffe' ☕	AboutWindow		コーヒーをおごる ☕
 Maggiore di (>)	AutoFilterWindow		Greater than (>)
 Cosa incollare:	PasteSpecialWindow		貼り付ける内容:
 Tavolozza:	ChartWindow		Palette:
+Insert Sparkline	SparklineWindow		スパークラインの挿入
 Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Insert	SparklineWindow		挿入
 Medio	MainWindow		中線
 Collegamento ipertestuale	HyperlinkWindow		ハイパーリンク
 Convalida dati	MainWindow		入力規則
@@ -584,10 +591,11 @@ Password:	PasswordWindow		パスワード:
 Cerca in tutti i fogli	FindWindow		Search in all sheets
 Uguale a	ConditionalFormatWindow		次の値に等しい
 Aggiorna tabelle pivot	MainWindow		ピボットテーブルの更新
+Destination:	SparklineWindow		配置先:
 Barre	ChartWindow		棒
 Formato file non riconosciuto da nessun translator installato.	MainWindow		インストールされているトランスレーターでは認識できないファイル形式です。
-Traduzione del file in corso...	MainWindow		ファイルを変換しています...
 Colonne:	PageSetupWindow		タイトル列:
+Traduzione del file in corso...	MainWindow		ファイルを変換しています...
 Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
 Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Incolla CSV da appunti…	SheetView		Paste CSV…
@@ -597,6 +605,7 @@ Create Sheet	TemplateWindow		シートを作成
 Editor macro VBA	MainWindow		VBA macro editor
 Taglia	SheetView		切り取り
 Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Column	SparklineWindow		縦棒
 Sinistro:	PageSetupWindow		左:
 Percentuale	ConditionalFormatWindow		パーセンテージ
 Loan Payment Calculator	TemplateWindow		ローン返済計算機
@@ -642,6 +651,7 @@ Colore testo…	FormatCellsWindow		Text color…
 In alto	FormatCellsWindow		Top
 Valore:	ConditionalFormatWindow		値:
 Spesso	MainWindow		太線
+Green	SparklineWindow		緑
 Punti media mobile:	ChartSeriesOptionsWindow		移動平均の区間:
 Media	PivotWindow		平均
 Tabella pivot	MainWindow		ピボットテーブル
@@ -650,7 +660,6 @@ Dettagli 	MainWindow		Details
 Scrittura del file fallita.	MainWindow		ファイルの書き込みに失敗しました。
 Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Finance & Banking	TemplateWindow		金融・銀行
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		範囲が正しくありません。各系列の行に数値の列が 1 列以上必要です。
 Tutte	FunctionWizardWindow		All
 Altre funzioni…	MainWindow		More Functions…
 Ricalcolo in corso...	MainWindow		再計算しています...
@@ -683,11 +692,12 @@ Informazioni	FunctionWizardWindow		Information
 Minore di	ConditionalFormatWindow		次の値より小さい
 Testo in colonne…	MainWindow		Text to columns…
 Cella di destinazione:	PivotWindow		出力先のセル:
-Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Righe:	PageSetupWindow		タイトル行:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Dispersione (XY)	ChartWindow		散布図 (XY)
 Duplica foglio	SheetTabView		Duplicate Sheet
 Sviluppato da StudioBernardi.eu	AtomGLView		開発: StudioBernardi.eu
+Sparkline…	MainWindow		スパークライン…
 Convalida dati	ValidationWindow		データの入力規則
 Remove	TemplateWindow		削除
 Esporta…	CsvExportWindow		Export…
@@ -700,6 +710,7 @@ Destro	FormatCellsWindow		Right
 A capo automatico	FormatCellsWindow		Wrap text
 Built-in	TemplateWindow		組み込み
 Tutto	MainWindow		All
+Color:	SparklineWindow		色:
 Informazioni su BeQuattro	AboutWindow		About BeQuattro
 Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Subtotali	SubtotalsWindow		Subtotals
@@ -732,10 +743,10 @@ Rinomina foglio…	SheetTabView		シート名の変更…
 Esporta HTML	MainWindow		Export HTML
 Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
 Rinomina foglio	RenameSheetWindow		シート名の変更
+Type:	SparklineWindow		種類:
 Somma	MainWindow		合計
 Minimo	PreferencesWindow		最小値
 Percentuale	FormatCellsWindow		Percent
-Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		範囲が正しくありません。散布図には、ちょうど 2 つの数値の列 (X、Y) と、有効な行が 1 行以上必要です (例: A1:B5)。
 Punto (.)	PreferencesWindow		ピリオド (.)
 Superiore	BorderWindow		上
 Mostra righe nascoste	SheetView		Show Hidden Rows
@@ -744,6 +755,7 @@ Riempi serie…	MainWindow		Fill Series…
 Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
 Nessun bordo	FormatCellsWindow		No border
 Data - Anni	FillSeriesWindow		Date - Years
+Red	SparklineWindow		赤
 Accent6	NamedStyleWindow		Accent 6
 Intervallo:	NameWindow		範囲:
 Password errata: impossibile aprire il file.	MainWindow		パスワードが正しくありません。ファイルを開けませんでした。
@@ -795,6 +807,7 @@ La cella \"Imposta\" deve contenere una formula.	MainWindow		\"目標値を設�
 Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
 Riferimento della cella da cambiare non valido.	MainWindow		変化させるセルの参照が正しくありません。
 Medio	FormatCellsWindow		Medium
+Cancel	SparklineWindow		キャンセル
 Commento cella	MainWindow		セルのコメント
 Formato celle…	SheetView		Format Cells…
 Start quickly with pre-built formulas, formatting, and charts.	TemplateWindow		組み込みの数式、書式、グラフですぐに作業を開始できます。

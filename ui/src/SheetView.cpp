@@ -1954,6 +1954,7 @@ void SheetView::ClearSelection()
 		return;
 	SaveUndoState(sel);
 
+	ClearSparklinesInRange(sel);
 	CCellIterator iter(fDoc, &sel);
 	cell c;
 	while (iter.NextExisting(c))
@@ -2892,6 +2893,20 @@ void SheetView::SaveMergeUndoState()
 	fRedoStack.clear();
 }
 
+static std::map<std::pair<CContainer*, uint32>, SparklineDef> sSparklines;
+
+static std::map<uint32, SparklineDef> CaptureDocSparklines(CContainer* doc) {
+	std::map<uint32, SparklineDef> out;
+	for (auto& kv : sSparklines) if (kv.first.first == doc) out[kv.first.second] = kv.second;
+	return out;
+}
+static void RestoreDocSparklines(CContainer* doc, const std::map<uint32, SparklineDef>& snap) {
+	for (auto it = sSparklines.begin(); it != sSparklines.end(); ) {
+		if (it->first.first == doc) it = sSparklines.erase(it); else ++it;
+	}
+	for (auto& kv : snap) sSparklines[std::make_pair(doc, kv.first)] = kv.second;
+}
+
 void SheetView::Undo()
 {
 	if (fUndoStack.empty() || !fDoc)
@@ -3062,6 +3077,14 @@ void SheetView::Undo()
 		Invalidate(); NotifyDocumentChanged();
 		return;
 	}
+	if (toRestore.isSparklineSnapshot)
+	{
+		UndoSnapshot cur; cur.isSparklineSnapshot = true; cur.sparklinesBefore = CaptureDocSparklines(fDoc);
+		fRedoStack.push_back(cur);
+		RestoreDocSparklines(fDoc, toRestore.sparklinesBefore);
+		Invalidate(); NotifyDocumentChanged();
+		return;
+	}
 	if (toRestore.isGroupSnapshot)
 	{
 		UndoSnapshot cur; cur.isGroupSnapshot = true;
@@ -3206,6 +3229,14 @@ void SheetView::Redo()
 		return;
 	}
 	// Celle unite/divise: vedi il commento nel ramo equivalente di Undo() sopra.
+	if (toRestore.isSparklineSnapshot)
+	{
+		UndoSnapshot cur; cur.isSparklineSnapshot = true; cur.sparklinesBefore = CaptureDocSparklines(fDoc);
+		fUndoStack.push_back(cur);
+		RestoreDocSparklines(fDoc, toRestore.sparklinesBefore);
+		Invalidate(); NotifyDocumentChanged();
+		return;
+	}
 	if (toRestore.isGroupSnapshot)
 	{
 		UndoSnapshot cur; cur.isGroupSnapshot = true;
@@ -3854,6 +3885,107 @@ static rgb_color IconColorForTier(int iconIndex, int iconCount)
 // banda congelata. clipRect e' gia' in coordinate sullo schermo
 // (comprensive dell'origine): limita sia il disegno sia cosa
 // StrokeLine/DrawString toccano fuori dal blocco.
+
+void SheetView::SaveSparklineUndoState() {
+	if (!fDoc) return;
+	UndoSnapshot snap; snap.isSparklineSnapshot = true; snap.sparklinesBefore = CaptureDocSparklines(fDoc);
+	fUndoStack.push_back(snap);
+	if (fSavedUndoDepth > (int)fUndoStack.size()) fSavedUndoDepth = -1;
+	fRedoStack.clear();
+}
+
+void SheetView::SetSparkline(cell dest, const SparklineDef& def) {
+	if (!fDoc) return;
+	sSparklines[std::make_pair(fDoc, ((uint32)dest.v << 16) | (uint16)dest.h)] = def;
+	Invalidate(CellRect(dest));
+}
+
+std::vector<AscdSparkline> SheetView::ExportSparklines() const {
+	std::vector<AscdSparkline> out;
+	for (auto& kv : sSparklines) {
+		if (kv.first.first != fDoc) continue;
+		AscdSparkline sk; sk.dest.Set((int)(kv.first.second & 0xFFFF), (int)(kv.first.second >> 16));
+		sk.dataRange = kv.second.dataRange; sk.type = kv.second.type; sk.color = kv.second.color; sk.showMarkers = kv.second.showMarkers;
+		out.push_back(sk);
+	}
+	return out;
+}
+void SheetView::ImportSparklines(const std::vector<AscdSparkline>& list) {
+	for (auto it = sSparklines.begin(); it != sSparklines.end(); ) {
+		if (it->first.first == fDoc) it = sSparklines.erase(it); else ++it;
+	}
+	for (size_t i = 0; i < list.size(); i++) {
+		SparklineDef sd; sd.dataRange = list[i].dataRange; sd.type = list[i].type; sd.color = list[i].color; sd.showMarkers = list[i].showMarkers;
+		sSparklines[std::make_pair(fDoc, ((uint32)list[i].dest.v << 16) | (uint16)list[i].dest.h)] = sd;
+	}
+	Invalidate();
+}
+
+void SheetView::ClearSparklinesInRange(range r) {
+	if (!fDoc) return;
+	for (int row = r.top; row <= r.bottom; row++)
+		for (int col = r.left; col <= r.right; col++)
+			sSparklines.erase(std::make_pair(fDoc, ((uint32)row << 16) | (uint16)col));
+}
+
+static void DrawCellSparkline(BView* v, CContainer* doc, BRect cellR, const SparklineDef& sp) {
+	if (!doc) return;
+	std::vector<double> vals;
+	for (int r = sp.dataRange.top; r <= sp.dataRange.bottom; r++) {
+		for (int c = sp.dataRange.left; c <= sp.dataRange.right; c++) {
+			Value val; doc->GetValue(cell(c, r), val);
+			if (val.fType == eNumData && !val.IsNan()) vals.push_back((double)val);
+		}
+	}
+	if (vals.empty()) return;
+	BRect box = cellR.InsetByCopy(4.0f, 3.0f);
+	if (box.Width() < 6.0f || box.Height() < 4.0f) return;
+	double lo = vals[0], hi = vals[0]; size_t minIdx = 0, maxIdx = 0;
+	for (size_t i = 1; i < vals.size(); i++) {
+		if (vals[i] < lo) { lo = vals[i]; minIdx = i; }
+		if (vals[i] > hi) { hi = vals[i]; maxIdx = i; }
+	}
+	size_t n = vals.size();
+	if (sp.type == 1) { // Kolumnowy
+		double rLo = std::min(0.0, lo), rHi = std::max(0.0, hi);
+		if (rHi == rLo) rHi = rLo + 1.0;
+		float zeroY = box.bottom - box.Height() * (float)((0.0 - rLo) / (rHi - rLo));
+		float step = box.Width() / (float)n, bw = std::max(1.5f, step - 1.5f);
+		v->SetHighColor(sp.color);
+		for (size_t i = 0; i < n; i++) {
+			float y = box.bottom - box.Height() * (float)((vals[i] - rLo) / (rHi - rLo));
+			float x0 = box.left + i * step + (step - bw) * 0.5f;
+			v->FillRect(BRect(x0, std::min(y, zeroY), x0 + bw, std::max(y, zeroY)));
+		}
+	} else if (sp.type == 2) { // Zysk / Strata
+		float midY = (box.top + box.bottom) * 0.5f;
+		float step = box.Width() / (float)n, bw = std::max(1.5f, step - 1.5f);
+		for (size_t i = 0; i < n; i++) {
+			if (fabs(vals[i]) < 1e-12) continue;
+			float x0 = box.left + i * step + (step - bw) * 0.5f;
+			v->SetHighColor(vals[i] > 0 ? rgb_color{35, 160, 85, 255} : rgb_color{215, 55, 55, 255});
+			v->FillRect(vals[i] > 0 ? BRect(x0, box.top + 1.0f, x0 + bw, midY - 0.5f) : BRect(x0, midY + 0.5f, x0 + bw, box.bottom - 1.0f));
+		}
+	} else { // Liniowy
+		if (hi == lo) { lo -= 1.0; hi += 1.0; }
+		std::vector<BPoint> pts(n);
+		for (size_t i = 0; i < n; i++) {
+			float x = (n == 1) ? (box.left + box.Width() * 0.5f) : (box.left + box.Width() * (float)i / (float)(n - 1));
+			float y = box.bottom - box.Height() * (float)((vals[i] - lo) / (hi - lo));
+			pts[i].Set(x, y);
+		}
+		v->SetHighColor(sp.color); v->SetPenSize(1.5f);
+		for (size_t i = 1; i < n; i++) v->StrokeLine(pts[i - 1], pts[i]);
+		v->SetPenSize(1.0f);
+		if (sp.showMarkers && n > 1) {
+			float xMin = roundf(pts[minIdx].x), yMin = roundf(pts[minIdx].y);
+			float xMax = roundf(pts[maxIdx].x), yMax = roundf(pts[maxIdx].y);
+			v->SetHighColor(215, 45, 45); v->FillRect(BRect(xMin - 2, yMin - 2, xMin + 2, yMin + 2));
+			v->SetHighColor(30, 165, 80); v->FillRect(BRect(xMax - 2, yMax - 2, xMax + 2, yMax + 2));
+		}
+	}
+}
+
 void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 	int firstRow, int lastRow, float xOrigin, float yOrigin)
 {
@@ -3944,6 +4076,14 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 						full.right - 2, full.top + 2 + kIconSize);
 					SetHighColor(IconColorForTier(ic->second.iconIndex, ic->second.iconCount));
 					FillEllipse(iconRect);
+				}
+				auto spIt = sSparklines.find(std::make_pair(fDoc, ((uint32)row << 16) | (uint16)col));
+				if (spIt != sSparklines.end()) {
+					BRect spR = CellRect(c).OffsetByCopy(xOrigin, yOrigin);
+					BRegion spClip(spR);
+					ConstrainClippingRegion(&spClip);
+					DrawCellSparkline(this, fDoc, spR, spIt->second);
+					ConstrainClippingRegion(&clip);
 				}
 			}
 		}
