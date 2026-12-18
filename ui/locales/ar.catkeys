@@ -1,790 +1,813 @@
-1	Arabic	x-vnd.BeQuattro-BeQuatro	3905563579
+1	Arabic	x-vnd.BeQuattro-BeQuatro	3208496293
 Password	PasswordWindow		كلمة المرور
 Intera cella	FindWindow		Match entire cell
-Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
-Modifica	MainWindow		تحرير
-Salva	HyperlinkWindow		حفظ
-(nessuno)	MainWindow		(بلا)
 Anteprima di stampa…	MainWindow		Print Preview…
-Tutti i bordi	FormatCellsWindow		All borders
 Contiene	AutoFilterWindow		Contains
 Deseleziona tutto	DataToolsWindows		Clear all
-Esegui macro…	MainWindow		تشغيل الماكرو…
-Conteggio numerico	PreferencesWindow		العدد الرقمي
-Rimuovi collegamento	HyperlinkWindow		إزالة الارتباط
-Grassetto	NamedStyleWindow		غامق
 Collegamento ipertestuale…	MainWindow		ارتباط تشعبي…
-Neutro	NamedStyleWindow		Neutral
 Testo:	NamedStyleWindow		النص:
-Pastello	ChartWindow		Pastel
-Data odierna	MainWindow		Current Date (Ctrl+;)
+Neutro	NamedStyleWindow		Neutral
 OK	FillSeriesWindow		موافق
 Grassetto	FormatCellsWindow		Bold
-Esegui macro	MainWindow		تشغيل الماكرو
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
-Conteggio	MainWindow		العدد
-Spesso	FormatCellsWindow		Thick
-Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		مقارنة رقمية (راجع المعامل)
-Mostra interruzioni di pagina	MainWindow		Show Page Breaks
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
-Intestazione 4	NamedStyleWindow		Heading 4
-Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore migliaia	MainWindow		Thousands Separator
-Separatore delle migliaia:	PreferencesWindow		فاصل الآلاف:
+Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Crea	PivotWindow		إنشاء
-Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		يوجد نمط بهذا الاسم بالفعل.
-Nessun valore positivo da mostrare.	Chart		لا توجد قيمة موجبة لعرضها.
+Separa colonne	MainWindow		Ungroup Columns
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		التفضيلات…
 Bordo superiore	MainWindow		الحد العلوي
 Intervallo dati:	ChartWindow		Data range:
-Anteprima:	FormatCellsWindow		Preview:
 Elimina riga	MainWindow		حذف صف
+Anteprima:	FormatCellsWindow		Preview:
 Incolla	PasteSpecialWindow		لصق
-Cartella backup (vuota = accanto al file):	PreferencesWindow		مجلد النسخ الاحتياطي (فارغ = بجانب الملف):
 Rimuovi	WatchWindow		إزالة
-Ultimi (invece di primi)	ConditionalFormatWindow		الأخيرة (بدلًا من الأولى)
-Proteggi foglio	MainWindow		حماية الورقة
 Aggiorna	ChartWindow		تحديث
+Ultimi (invece di primi)	ConditionalFormatWindow		الأخيرة (بدلًا من الأولى)
 Sottrai	PasteSpecialWindow		طرح
 Colori tema	NamedStyleWindow		ألوان السمة
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		يحتوي هذا الملف على ماكرو VBA. يمكن للماكرو تشغيل تعليمات برمجية بوصول كامل إلى المستند — فعّلها فقط إذا كنت تثق في مصدر هذا الملف.\n\nهل تريد تفعيلها لهذه الجلسة؟
 Stampa griglia	PageSetupWindow		طباعة خطوط الشبكة
 Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
-Collegamento ipertestuale	MainWindow		ارتباط تشعبي
-Virgola (,)	CsvExportWindow		Comma (,)
-Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		لصق خاص…
 Data	FormatCellsWindow		Date
-Valori duplicati nella selezione	ConditionalFormatWindow		القيم المكررة في التحديد
-Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		عدد القيم لا يتطابق مع عدد الخلايا في النطاق.
 Esegui	MacroEditorWindow		Run
-URL:	HyperlinkWindow		URL:
-Raggruppa righe	MainWindow		Group Rows
 Quanti valori:	ConditionalFormatWindow		عدد القيم:
-Scientifico	FormatCellsWindow		Scientific
-Inserisci esempio	MacroEditorWindow		Insert example
-Trasponi righe e colonne	PasteSpecialWindow		نقل الصفوف والأعمدة
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		مسافة ( )
-Spazio	CsvImportWindow		Space
-Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Minimo:	ValidationWindow		الحد الأدنى:
-Le modifiche non salvate andranno perse. Continuare?	MainWindow		ستُفقد التغييرات غير المحفوظة. هل تريد المتابعة؟
-E:	ConditionalFormatWindow		و:
 Altre funzioni rapide	MainWindow		More quick functions
+Personal Finance	TemplateWindow		التمويل الشخصي
 Separatore di elenco:	PreferencesWindow		فاصل القائمة:
-Tabella pivot	PivotWindow		جدول محوري
-Posizioni decimali:	FormatCellsWindow		Decimal places:
 Serie	Chart		السلسلة
-Mostra griglia	PreferencesWindow		إظهار خطوط الشبكة
+Posizioni decimali:	FormatCellsWindow		Decimal places:
 Applica	PageSetupWindow		تطبيق
-Trova e sostituisci	FindWindow		بحث واستبدال
+Nowy z szablonu…	MainWindow		جديد من قالب…
 Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
-Inferiore:	PageSetupWindow		سفلي:
-Seleziona tutto	MainWindow		تحديد الكل
-Sinistro	BorderWindow		يسار
-Larghe:	PageSetupWindow		عرضًا:
-Lingua (al prossimo avvio):	PreferencesWindow		اللغة (عند التشغيل التالي):
-Ogni quanti minuti:	PreferencesWindow		كل عدد الدقائق:
 Inserisci righe sotto	SheetView		Insert Rows Below
-Intestazione 1	NamedStyleWindow		Heading 1
+Cancel	TemplateWindow		إلغاء
 Elimina foglio	MainWindow		حذف الورقة
-Importazione testo / CSV	MainWindow		Text / CSV Import
+Intestazione 1	NamedStyleWindow		Heading 1
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		لا توجد بيانات صالحة في النطاق (يلزم عمودان على الأقل: عمود أو أكثر للفئة النصية، ثم القيمة الرقمية).
-Data - Giorni	FillSeriesWindow		Date - Days
-Colore sfondo	MainWindow		لون التعبئة
-Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		تعبئة لليمين
+Formato file	CsvImportWindow		File Format & Delimiters
 Annulla	FillSeriesWindow		إلغاء
-Esporta PDF	MainWindow		Export PDF
-Elimina foglio	SheetTabView		حذف الورقة
 Stampa…	PageSetupWindow		طباعة…
-Usa separatore migliaia	FormatCellsWindow		Use thousands separator
-Sinistra	FormatCellsWindow		Left
-Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
-Usa funzione:	SubtotalsWindow		Use function:
 Dalla riga:	CsvImportWindow		From row:
+Usa funzione:	SubtotalsWindow		Use function:
 Cancella filtri	AutoFilterWindow		Clear all filters
-Stampa intestazioni righe/colonne	PageSetupWindow		طباعة عناوين الصفوف/الأعمدة
-Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		يلزم تفعيل التصفية التلقائية لإدراج شريحة تصفية.
-Esiste già un foglio con questo nome.	MainWindow		توجد ورقة بهذا الاسم بالفعل.
+Stampa intestazioni righe/colonne	PageSetupWindow		طباعة عناوين الصفوف/الأعمدة
 Scambia righe/colonne	ChartWindow		تبديل الصفوف/الأعمدة
-Totale	NamedStyleWindow		Total
-Continua comunque	MainWindow		المتابعة على أي حال
-Modifiche non salvate	MainWindow		تغييرات غير محفوظة
 Titolo (facoltativo):	ChartWindow		العنوان (اختياري):
-(Puste)	AutoFilterWindow		(Blanks)
+Modifiche non salvate	MainWindow		تغييرات غير محفوظة
 Categoria	Pivot		الفئة
 Salva	ValidationWindow		حفظ
-Ordina Z-A	MainWindow		فرز من ي إلى أ
 Finanziarie	FunctionWizardWindow		Financial
-Scegli una macro da eseguire:	MacroListWindow		اختر ماكرو لتشغيله:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		الاسم (لـ \"جديد من التحديد\"):
-Spessore:	BorderWindow		السماكة:
 Diverso da (≠)	AutoFilterWindow		Not equal (≠)
-Mostra valori per serie	ChartWindow		إظهار القيم لكل سلسلة
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
-Primi/ultimi N valori	ConditionalFormatWindow		أول/آخر N من القيم
 Percentuale	MainWindow		نسبة مئوية
 Conteggio numerico	MainWindow		العدد الرقمي
-Cancella	MainWindow		مسح
 Copia	SheetView		نسخ
-Media mobile	ChartSeriesOptionsWindow		المتوسط المتحرك
-Blocca riga superiore	SheetView		Freeze Top Row
-Finestra di controllo…	MainWindow		نافذة المراقبة…
-Contiene testo	ConditionalFormatWindow		يحتوي على نص
-Media	PreferencesWindow		المتوسط
-Minore o uguale a	ConditionalFormatWindow		أصغر من أو يساوي
 Gestione stili cella	NamedStyleWindow		إدارة أنماط الخلايا
-Tra	ConditionalFormatWindow		بين
+Minore o uguale a	ConditionalFormatWindow		أصغر من أو يساوي
 Bordo destro	MainWindow		الحد الأيمن
+Tra	ConditionalFormatWindow		بين
 Trova tutto	FindWindow		Find All
-La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		تتداخل خلية الوجهة مع نطاق البيانات: اختر خلية خارج بيانات المصدر.
-Inizia con	AutoFilterWindow		Begins with
 Oceano	ChartWindow		Ocean
-Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		الحد الأيسر
-Annulla	MainWindow		تراجع
 Incolla speciale…	SheetView		لصق خاص…
-Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		حدد خلية الصيغة والقيمة المطلوبة والخلية المتغيرة.
-Allinea in basso	MainWindow		محاذاة للأسفل
-Foglio1	MainWindow		Foglio1
 Intervalli con nome	NameWindow		النطاقات المسماة
 Gestione scenari	ScenarioWindow		إدارة السيناريوهات
 Risultati:	FindWindow		Results:
-Bordo cella	BorderWindow		حد الخلية
-Non tra	ConditionalFormatWindow		ليس بين
+Reports & Charts	TemplateWindow		التقارير والمخططات
 Rimuovi frecce	MainWindow		إزالة الأسهم
-Gestione scenari…	MainWindow		إدارة السيناريوهات…
 Apri	HyperlinkWindow		فتح
-Adatta larghezza colonne	MainWindow		AutoFit Column Width
-Accent4	NamedStyleWindow		Accent 4
-Massimo:	ValidationWindow		الحد الأقصى:
-Rinomina foglio	MainWindow		إعادة تسمية الورقة
 Media	Pivot		المتوسط
-Questo foglio e' protetto da password:	PasswordWindow		هذه الورقة محمية بكلمة مرور:
-Bordo	MainWindow		الحد
-Non contiene errori	ConditionalFormatWindow		لا يحتوي على أخطاء
-Seleziona tutto	DataToolsWindows		Select all
 Sblocca celle selezionate	MainWindow		إلغاء تأمين الخلايا المحددة
-Rimuovi commento	CommentWindow		إزالة التعليق
-Elimina	NameWindow		حذف
-Esporta PDF…	MainWindow		Export PDF…
+Non contiene errori	ConditionalFormatWindow		لا يحتوي على أخطاء
 Nessuna anteprima	PageSetupWindow		لا توجد معاينة
-Ricerca obiettivo	GoalSeekWindow		الوصول إلى الهدف
-Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Tabulazione	DataToolsWindows		Tab
+Domyślny kolor	ColorWindow		Domyślny kolor
 Traccia dipendenti	MainWindow		تتبع التابعات
-Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		مرجع خلية إدخال العمود غير صالح.
-Statistica	FunctionWizardWindow		Statistical
-Riempi serie	FillSeriesWindow		Fill Series
-Righe (verso destra)	FillSeriesWindow		Rows (Right)
-Inserisci nel foglio	ChartWindow		إدراج في الورقة
-Elenco di valori	ValidationWindow		قائمة القيم
-Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		بحث واستبدال…
 Nessun dato da mostrare.	Chart		لا توجد بيانات لعرضها.
-Importa	CsvImportWindow		Import
+Podziel okno	MainWindow		تقسيم النافذة
 Le due password non corrispondono.	PasswordWindow		كلمتا المرور غير متطابقتين.
 Convalida dati…	MainWindow		التحقق من صحة البيانات…
-Immagine PNG	SheetView		صورة PNG
+Project Management	TemplateWindow		إدارة المشاريع
 \"%s\" non è un numero compreso fra %g e %g.	MainWindow		\"%s\" ليس رقمًا بين %g و %g.
-Tipo:	ValidationWindow		النوع:
 Foglio	MainWindow		Foglio
-Numero	FormatCellsWindow		Number
 Ripeti	MainWindow		إعادة
-Apri recenti	MainWindow		فتح الملفات الأخيرة
-Esegui	MacroListWindow		تشغيل
-Blocca celle selezionate	MainWindow		تأمين الخلايا المحددة
 Grassetto	MainWindow		غامق
 Somma	PivotWindow		المجموع
-Adatta larghezza colonne	CsvImportWindow		Auto-fit column widths
 Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق بيانات غير صالح: يجب أن يحتوي على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
-Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		لا توجد بيانات صالحة في النطاق لتركيبة حقل الأعمدة/المقاييس المحددة.
-Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		فرز تصاعدي
-Appunti	MainWindow		Clipboard
-Centratura	PageSetupWindow		التوسيط
+Przywróć 100%	MainWindow		Przywróć 100%
 Data - Mesi	FillSeriesWindow		Date - Months
-Scala	PageSetupWindow		المقياس
-Centro	FormatCellsWindow		Center
+Centratura	PageSetupWindow		التوسيط
 Tabella pivot…	MainWindow		جدول محوري…
-Rimuovi tutte le regole	ConditionalFormatWindow		إزالة كل القواعد
-Percentuale (%):	ChartSeriesOptionsWindow		النسبة المئوية (%):
-Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		الصيغ والدوال · استيراد/تصدير XLSX/XLSM/ODS/CSV/XLS · المخططات والجداول المحورية · أوراق متعددة
 Serializzazione del documento fallita.	MainWindow		فشل تسلسل المستند.
-Sottile	FormatCellsWindow		Thin
-Punto e virgola (;)	PreferencesWindow		فاصلة منقوطة (;)
-Accent1	NamedStyleWindow		Accent 1
 Ordina per:	MultiSortWindow		Sort by:
-Impossibile creare il file.	MainWindow		تعذر إنشاء الملف.
+Accent1	NamedStyleWindow		Accent 1
+Punto e virgola (;)	PreferencesWindow		فاصلة منقوطة (;)
 Disabilita	MainWindow		تعطيل
-Percentuale:	PageSetupWindow		النسبة المئوية:
 Stampa	MainWindow		طباعة
-Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		مخطط…
-Contenuto	MainWindow		Contents
+Virgola (,)	CsvImportWindow		Comma (,)
 Automatico	CsvImportWindow		Automatic
-Intervalli con nome…	MainWindow		النطاقات المسماة…
 Argomenti:	FunctionWizardWindow		Arguments:
-Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		كان هذا الملف محميًا بكلمة مرور للفتح. حفظه باستخدام \"حفظ\" يزيل الحماية: يصبح الملف قابلًا للقراءة بدون كلمة مرور. استخدم \"حفظ باسم\" للحفاظ على النسخة الأصلية المشفرة سليمة.
 Totale complessivo	MainWindow		Grand Total
 Password	MainWindow		كلمة المرور
-Sovrascrivi	PasteSpecialWindow		استبدال
-Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		كلمة مرور اختيارية لهذه الورقة (فارغة = حماية بدون كلمة مرور):
-Crescita (geometrica)	FillSeriesWindow		Growth (Geometric)
+Accounting & Business	TemplateWindow		المحاسبة والأعمال
 Valore fisso	ChartSeriesOptionsWindow		قيمة ثابتة
-Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		خلية الصيغة في الأعلى يسارًا، القيم إلى اليمين/الأسفل:
 Elimina colonna	MainWindow		حذف عمود
-Vai a	NameWindow		الانتقال إلى
 Colore bordo…	MainWindow		لون الحدود…
-Commento (facoltativo):	ScenarioWindow		تعليق (اختياري):
 Inserisci righe sopra	SheetView		Insert Rows Above
+Commento (facoltativo):	ScenarioWindow		تعليق (اختياري):
 Intervallo dati o cella di destinazione non validi.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة.
-Aggregazione:	PivotWindow		التجميع:
-Lati	BorderWindow		الجوانب
-Codice nuovo su licenza MIT · motore derivato da Sum-It (BSD, Hekkelman Programmatuur).	AboutWindow		شيفرة جديدة بترخيص MIT · محرك مشتق من Sum-It (BSD، Hekkelman Programmatuur).
-Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		لا يمكن حذف الورقة الوحيدة في المصنف.
 Sostituisci	FindWindow		استبدال
+Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		لا يمكن حذف الورقة الوحيدة في المصنف.
 Intervallo non valido: serve almeno una riga numerica in ogni colonna serie.	MainWindow		نطاق غير صالح: يلزم صف رقمي واحد على الأقل في كل عمود سلسلة.
 Dividi celle	MainWindow		إلغاء دمج الخلايا
 Nessuna	ValidationWindow		بلا
-Macro VBA	MainWindow		ماكرو VBA
-Inserisci riga	SheetView		إدراج صف
-Non contiene celle vuote	ConditionalFormatWindow		لا يحتوي على خلايا فارغة
 Inserisci colonne dopo	SheetView		Insert Columns Right
+Non contiene celle vuote	ConditionalFormatWindow		لا يحتوي على خلايا فارغة
 Intervalli con nome	MainWindow		النطاقات المسماة
-Apri file di esempio	MainWindow		فتح ملف نموذجي
-Corsivo	MainWindow		مائل
-Numero	MainWindow		رقم
-Sistema	PreferencesWindow		النظام
-Radar	ChartWindow		Radar
 Finisce con	ConditionalFormatWindow		ينتهي بـ
-Valore iniziale:	FillSeriesWindow		Start value:
-Tutto	SheetView		All
 Torta	ChartWindow		دائري
-Asse 2	ChartWindow		المحور 2
-Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		الصفوف مثل 1:3، الأعمدة مثل A:C (فارغ = بلا)
-Categoria:	FunctionWizardWindow		Category:
-Sostituisci	MainWindow		استبدال
-Password errata: il foglio resta protetto.	MainWindow		كلمة مرور خاطئة: تبقى الورقة محمية.
 Solo valori	PasteSpecialWindow		القيم فقط
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
+Password errata: il foglio resta protetto.	MainWindow		كلمة مرور خاطئة: تبقى الورقة محمية.
+Sostituisci	MainWindow		استبدال
+Categoria:	FunctionWizardWindow		Category:
 Ricerca obiettivo…	MainWindow		الوصول إلى الهدف…
-Elimina	MainWindow		حذف
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Tabulazione (Tab)	CsvExportWindow		Tab
-Massimo	MainWindow		الحد الأقصى
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		تمت ترجمة الملف، لكن البيانات الناتجة غير صالحة.
 Al centro	FormatCellsWindow		Middle
 Sottile	BorderWindow		رفيع
 Slicer	MainWindow		شريحة التصفية
-Formato celle	FormatCellsWindow		Format Cells
-Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
 Solo formattazione	PasteSpecialWindow		Formats Only
-Intestazioni	PageSetupWindow		العناوين
-Virgola (,)	PreferencesWindow		فاصلة (,)
 Area di stampa:	PageSetupWindow		Print area:
-Finestra di controllo	WatchWindow		نافذة المراقبة
-Percentuale	ChartSeriesOptionsWindow		نسبة مئوية
-Cella input riga (opzionale):	WhatIfWindow		خلية إدخال الصف (اختياري):
-Ordina	MultiSortWindow		Sort
 Inserisci	FunctionWizardWindow		Insert
-Copia formato	MainWindow		Format Painter
-Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
-Domyślny kolor obramowania	ColorWindow		Default border color
-Ordina personalizzato…	MainWindow		Custom Sort…
-Inizia con	ConditionalFormatWindow		يبدأ بـ
+Ordina	MultiSortWindow		Sort
 Trova	FindWindow		Find
 Simbolo valuta:	PreferencesWindow		رمز العملة:
 di	PageSetupWindow		من
-Applica alla selezione	ConditionalFormatWindow		تطبيق على التحديد
 Barre orizzontali	ChartWindow		أعمدة أفقية
+Applica alla selezione	ConditionalFormatWindow		تطبيق على التحديد
 Nuovo foglio	MainWindow		ورقة جديدة
 Maggiore o uguale (≥)	AutoFilterWindow		Greater or equal (≥)
 Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
-Area e titoli di stampa	PageSetupWindow		Print Area & Titles
-(Seleziona tutto)	AutoFilterWindow		(Select All)
-In basso	FormatCellsWindow		Bottom
-Offrimi un caffe' ☕	AboutWindow		اشترِ لي قهوة ☕
 Trova	MainWindow		بحث
-Maggiore di (>)	AutoFilterWindow		Greater than (>)
-Cosa incollare:	PasteSpecialWindow		ماذا تريد لصقه:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
-Tavolozza:	ChartWindow		Palette:
-Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
-Nome:	ScenarioWindow		الاسم:
-Intervallo numerico	ValidationWindow		نطاق رقمي
-Senza titolo	MainWindow		بلا عنوان
 Continua senza salvare	MainWindow		المتابعة دون حفظ
-Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
-Medio	MainWindow		متوسط
+Senza titolo	MainWindow		بلا عنوان
+Intervallo numerico	ValidationWindow		نطاق رقمي
+Nome:	ScenarioWindow		الاسم:
 Abilita	MainWindow		تفعيل
 Aggiorna	NamedStyleWindow		تحديث
 Valori (separati da virgola):	ValidationWindow		القيم (مفصولة بفواصل):
-Convalida dati	MainWindow		تحقق
-File	MainWindow		ملف
-Vai a	MainWindow		الانتقال إلى
-Allinea a destra	MainWindow		محاذاة لليمين
-Aumenta decimali	MainWindow		Increase Decimal
-Elimina	NamedStyleWindow		حذف
 Conteggio	PivotWindow		العدد
-Incolla	MainWindow		لصق
+Elimina	NamedStyleWindow		حذف
 Intestazione 2	NamedStyleWindow		Heading 2
-Esegui macro	MacroListWindow		تشغيل الماكرو
-Applica	ChartSeriesOptionsWindow		تطبيق
-Traccia precedenti	MainWindow		تتبع السوابق
 Editor macro VBA…	MainWindow		VBA macro editor…
-Password:	PasswordWindow		كلمة المرور:
-Cerca in tutti i fogli	FindWindow		Search in all sheets
-Uguale a	ConditionalFormatWindow		يساوي
+Traccia precedenti	MainWindow		تتبع السوابق
+Applica	ChartSeriesOptionsWindow		تطبيق
 Unisci celle	MainWindow		دمج الخلايا
-Aggiorna tabelle pivot	MainWindow		تحديث الجداول المحورية
 Sostituisci tutto	FindWindow		استبدال الكل
 Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		يمين
-Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق غير صالح: يلزم عمودان بالضبط (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Conteggio numeri	MainWindow		Count Numbers
+Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق غير صالح: يلزم عمودان بالضبط (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
 Carattere:	FormatCellsWindow		Font:
-Barre	ChartWindow		أعمدة
-Formato file non riconosciuto da nessun translator installato.	MainWindow		تنسيق الملف غير معروف لدى أي محوّل مثبت.
-Colonne:	PageSetupWindow		الأعمدة:
 Versione	AboutWindow		الإصدار
-Traduzione del file in corso...	MainWindow		جارٍ تحويل الملف...
 Sostituisci tutto	MainWindow		استبدال الكل
-Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
-Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		مجموعة الأيقونات (3 مستويات)
 Salva	MacroEditorWindow		Save
-Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
-Formato	PreferencesWindow		Format & Numbers
-La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
-Vai a…	MainWindow		الانتقال إلى…
+La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
-Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		بحث عن:
-Taglia	SheetView		قص
 Nome:	NameWindow		الاسم:
-Sinistro:	PageSetupWindow		يسار:
-Inserisci funzione (fx)	MainWindow		Insert function (fx)
 Formattazione	SheetView		Formatting
-Percentuale	ConditionalFormatWindow		نسبة مئوية
 Testo	FunctionWizardWindow		Text
-Questo documento non contiene macro VBA.	MainWindow		لا يحتوي هذا المستند على ماكرو VBA.
-Anello	ChartWindow		Doughnut
-Pronto	MainWindow		جاهز
-Rimuovi commento	SheetView		إزالة التعليق
-Pagina	PageSetupWindow		صفحة
 Taglia	MainWindow		قص
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
-Dividi	PasteSpecialWindow		قسمة
-Formattazione	MainWindow		Formatting
-Nuovo documento	MainWindow		مستند جديد
 Sostituisci con:	FindWindow		استبدال بـ:
-Minimo	PivotWindow		الحد الأدنى
-Moltiplica	PasteSpecialWindow		ضرب
 Maggiore di	ConditionalFormatWindow		أكبر من
-Stampa…	MainWindow		طباعة…
-Commento cella…	SheetView		تعليق الخلية…
+Choose a Spreadsheet Template	TemplateWindow		اختر قالب جدول بيانات
 Minimo	Pivot		الحد الأدنى
+Commento cella…	SheetView		تعليق الخلية…
 Generale	MainWindow		عام
-Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
 Predefinita	ChartWindow		Default
+Categoria:	FormatCellsWindow		Category:
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
-Buono	NamedStyleWindow		Good
-Nessuno	CsvExportWindow		بلا
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
-Cancella area di stampa	PageSetupWindow		Clear print area
-Accent5	NamedStyleWindow		Accent 5
-Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
-&P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
 Cambiando la cella:	GoalSeekWindow		بتغيير الخلية:
-Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
 (Filtro per condizione)	AutoFilterWindow		(Condition filter)
-\"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ليست إحدى القيم المسموح بها:\n%s
+Contiene errori	ConditionalFormatWindow		يحتوي على أخطاء
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		قم بإلغاء تحديد سلسلة لإخفاء تسمياتها الرقمية فقط في المخطط؛ تظل السلسلة نفسها مرئية.
-Normale	NamedStyleWindow		Normal
-Annulla	CsvExportWindow		إلغاء
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
-Al valore:	GoalSeekWindow		إلى القيمة:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		مقياس لوني (الحد الأدنى -> الحد الأقصى)
-Nota	NamedStyleWindow		Note
 Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
-Formule	MainWindow		الصيغ
-Spessore bordo	MainWindow		سماكة الحدود
-Stampa	PageSetupWindow		طباعة
-Nessuna	ChartSeriesOptionsWindow		بلا
-Testo in colonne	DataToolsWindows		Text to columns
-Stili cella…	MainWindow		أنماط الخلايا…
-Annulla	SubtotalsWindow		إلغاء
-Solo intervallo selezionato	CsvExportWindow		Selected range only
-Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		إلغاء
 Tabella pivot 	MainWindow		Pivot Table 
-Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		صورة.png
 Pivot	MainWindow		محوري
 Applica	NamedStyleWindow		تطبيق
-Ordine pagine	PageSetupWindow		ترتيب الصفحات
-Colore testo…	FormatCellsWindow		Text color…
-Personalizzato	CsvExportWindow		Custom
 Separa righe	SheetView		Ungroup Rows
-Massimo	Pivot		الحد الأقصى
-Apertura del file in corso...	MainWindow		جارٍ فتح الملف...
 Formato	MainWindow		تنسيق
+Apertura del file in corso...	MainWindow		جارٍ فتح الملف...
 Annulla	MultiSortWindow		إلغاء
-In alto	FormatCellsWindow		Top
-Valore:	ConditionalFormatWindow		القيمة:
 Margini	PageSetupWindow		الهوامش
-Spesso	MainWindow		سميك
-Punti media mobile:	ChartSeriesOptionsWindow		نقاط المتوسط المتحرك:
-Media	PivotWindow		المتوسط
-Tabella pivot	MainWindow		جدول محوري
-Allinea in alto	MainWindow		محاذاة للأعلى
 Salva	MainWindow		حفظ
 Maiuscole/minuscole	FindWindow		Match case
-Dettagli 	MainWindow		Details 
 Sottolineato	NamedStyleWindow		تسطير
-Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		جديد
-Scrittura del file fallita.	MainWindow		فشلت كتابة الملف.
+Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		مرجع خلية \"الصيغة\" غير صالح.
 Accent2	NamedStyleWindow		Accent 2
-Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		حذف صف
 OK	PasswordWindow		موافق
-Tutte	FunctionWizardWindow		All
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		نطاق غير صالح: يلزم عمود رقمي واحد على الأقل في كل صف سلسلة.
 Grafico non implementato	MainWindow		مخطط غير مدعوم
-Altre funzioni…	MainWindow		More Functions…
 Versione %u.%u.%u	AboutWindow		الإصدار %u.%u.%u
-Ricalcolo in corso...	MainWindow		جارٍ إعادة الحساب...
 Nuovo dalla selezione	NamedStyleWindow		جديد من التحديد
-Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
-Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Elimina	ScenarioWindow		حذف
-Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
 Impossibile aprire il file selezionato.	MainWindow		تعذر فتح الملف المحدد.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		قد لا تكون عملية الوصول إلى الهدف قد وجدت حلًا لـ %s. أقرب قيمة تم الحصول عليها: %.6g (الهدف: %.6g). لم يتم تعديل %s.
 Non contiene	AutoFilterWindow		Does not contain
 Colore testo…	MainWindow		لون الخط…
 Impossibile avviare il caricamento del file.	MainWindow		تعذر بدء تحميل الملف.
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		الخلايا المتغيرة (نطاق متجاور واحد فقط):
-Dimensione carattere	MainWindow		حجم الخط
-Esporta CSV…	MainWindow		Export CSV…
-Esporta HTML…	MainWindow		Export HTML…
-Alte:	PageSetupWindow		ارتفاعًا:
-Lineare	ChartSeriesOptionsWindow		خطي
-Intervallo:	FillSeriesWindow		Range:
 Conteggio	PreferencesWindow		العدد
 Applica	ColorWindow		تطبيق
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		شريط البيانات (الحد الأدنى -> الحد الأقصى)
 Nessuno	MainWindow		بلا
 Cella di destinazione nel foglio:	ChartWindow		خلية الوجهة في الورقة:
-Commento cella…	MainWindow		تعليق الخلية…
-Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	تحرير
-Esci	MainWindow		إنهاء
 Foglio protetto	SheetView		ورقة محمية
-Nascondi righe	SheetView		Hide Rows
+Esci	MainWindow		إنهاء
 Conferma password:	PasswordWindow		تأكيد كلمة المرور:
-Applica	PreferencesWindow		تطبيق
 Tipo:	FillSeriesWindow		Type:
-Prima giù, poi a destra	PageSetupWindow		لأسفل ثم لليمين
-Cella input colonna (opzionale):	WhatIfWindow		خلية إدخال العمود (اختياري):
-Colore personalizzato	NamedStyleWindow		لون مخصص
-Rimuovi convalida	ValidationWindow		إزالة التحقق من الصحة
-Minimo	MainWindow		الحد الأدنى
+Applica	PreferencesWindow		تطبيق
 Famiglia carattere	MainWindow		نوع الخط
 Applica	BorderWindow		تطبيق
-Riprova	MainWindow		إعادة المحاولة
-Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
 Nessun documento aperto.	MainWindow		لا يوجد مستند مفتوح.
-Destro:	PageSetupWindow		يمين:
 Mostra formule	MainWindow		إظهار الصيغ
-Inserisci riga	MainWindow		إدراج صف
-Somma	PreferencesWindow		المجموع
 Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
-Conteggio	Pivot		العدد
-Modifica commento…	SheetView		Edit Comment…
-Minore di	ConditionalFormatWindow		أصغر من
-Informazioni	FunctionWizardWindow		Information
-Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		عرض صفحة واحدة
-Cella di destinazione:	PivotWindow		خلية الوجهة:
-Righe:	PageSetupWindow		الصفوف:
-Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Ricerca obiettivo	MainWindow		الوصول إلى الهدف
-Duplica foglio	SheetTabView		Duplicate Sheet
-Dispersione (XY)	ChartWindow		تبعثر (XY)
-Sviluppato da StudioBernardi.eu	AtomGLView		تم التطوير بواسطة StudioBernardi.eu
-Convalida dati	ValidationWindow		التحقق من صحة البيانات
 Vai a	GoToWindow		الانتقال إلى
 Trova successivo	FindWindow		بحث عن التالي
-Intestazione:	PageSetupWindow		الرأس:
 Uguale a (=)	AutoFilterWindow		Equals (=)
+Intestazione:	PageSetupWindow		الرأس:
 %d cella/e sostituita/e.	MainWindow		تم استبدال %d خلية.
 Formattazione condizionale	MainWindow		التنسيق الشرطي
-Esporta…	CsvExportWindow		Export…
 Errore	MainWindow		خطأ
-Codifica:	CsvExportWindow		Encoding:
-Sotto la media (invece di sopra)	ConditionalFormatWindow		أقل من المتوسط (بدلًا من أعلى منه)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		نطاق البيانات أو خلية الوجهة غير صالحة: يجب أن يحتوي النطاق على عمودين (تسميات، قيم) بصف رقمي واحد على الأقل، مثل A1:B5.
-Titolo	NamedStyleWindow		Title
-Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
-Incremento:	FillSeriesWindow		Step value:
-Destro	FormatCellsWindow		Right
-A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		نطاق الخلايا المتغيرة غير صالح.
 Inserisci colonne prima	SheetView		Insert Columns Left
-Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
-Informazioni su BeQuattro	AboutWindow		About BeQuattro
-Subtotali	SubtotalsWindow		Subtotals
-Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		بلا
-Rileva colonne	PivotWindow		اكتشاف الأعمدة
 Il file di esempio non e' installato su questo sistema.	MainWindow		الملف النموذجي غير مثبت على هذا النظام.
-Foglio di calcolo nativo per Haiku.	AboutWindow		جدول بيانات أصلي لنظام Haiku.
 A capo automatico	MainWindow		التفاف النص
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		الملف لم يعد متوفرًا في الموقع المسجل.
-Tipo:	ChartWindow		النوع:
 Ordina A → Z	AutoFilterWindow		Sort A → Z
-Diverso da	ConditionalFormatWindow		مختلف عن
 Bordo inferiore	MainWindow		الحد السفلي
-Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
-Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	إلغاء
+Diverso da	ConditionalFormatWindow		مختلف عن
 Inferiore	BorderWindow		سفلي
-Applica	FormatCellsWindow		Apply
 Intestazione 3	NamedStyleWindow		Heading 3
 Blocca riquadri	MainWindow		تجميد الأجزاء
 Inserisci colonna	MainWindow		إدراج عمود
-Annulla	CsvImportWindow		Cancel
 Lineare	FillSeriesWindow		Linear
-Riferimento della cella input riga non valido.	MainWindow		مرجع خلية إدخال الصف غير صالح.
+Annulla	CsvImportWindow		Cancel
 Blocca prima colonna	SheetView		Freeze First Column
-Mostra formule nei fogli nuovi	PreferencesWindow		إظهار الصيغ في الأوراق الجديدة
-  ·  per Haiku	AboutWindow		  ·  لنظام Haiku
-Esportazione PDF fallita.	MainWindow		PDF export failed.
-Incolla speciale	PasteSpecialWindow		لصق خاص
-La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة محمية.
+Riferimento della cella input riga non valido.	MainWindow		مرجع خلية إدخال الصف غير صالح.
 Commento cella	CommentWindow		تعليق الخلية
-Ordina personalizzato	MultiSortWindow		Multi-Column Sort
-OK	SheetView		موافق
-Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Cattivo	NamedStyleWindow		Bad
 Nessun translator installato sa esportare in questo formato.	MainWindow		لا يوجد محوّل مثبت يمكنه التصدير بهذا التنسيق.
-Valore:	ChartSeriesOptionsWindow		القيمة:
-Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
-Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Superiore:	PageSetupWindow		علوي:
 Tabella dati…	MainWindow		جدول البيانات…
 Una sola pagina	PageSetupWindow		ملاءمة في صفحة واحدة
-Prima a destra, poi giù	PageSetupWindow		لليمين ثم لأسفل
 Cella o intervallo:	GoToWindow		الخلية أو النطاق:
+Prima a destra, poi giù	PageSetupWindow		لليمين ثم لأسفل
 Personalizzato	CsvImportWindow		Custom
-Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Vector icons: HVIF set (hvif-store.art, MIT/DSL) and custom BeQuattro procedural icons (MIT).
 Tabella dati	WhatIfWindow		جدول البيانات
-Orizzontale	PageSetupWindow		أفقي
 Formattazione condizionale…	MainWindow		التنسيق الشرطي…
+Orizzontale	PageSetupWindow		أفقي
 Medio	BorderWindow		متوسط
-Esegui	GoalSeekWindow		تشغيل
-Mostra	ScenarioWindow		إظهار
 Ordina decrescente	SheetView		فرز تنازلي
 Nessun bordo	MainWindow		بلا حدود
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
-Editor macro VBA	MacroEditorWindow		VBA macro editor
-Allinea al centro	MainWindow		محاذاة للوسط
 Colore scheda…	SheetTabView		لون علامة التبويب…
 Operatore:	ConditionalFormatWindow		المعامل:
-Sopra/sotto la media	ConditionalFormatWindow		أعلى/أقل من المتوسط
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
-Esporta HTML	MainWindow		Export HTML
-Rinomina foglio…	SheetTabView		إعادة تسمية الورقة…
-Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
-Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
-Opzioni serie	ChartSeriesOptionsWindow		خيارات السلسلة
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
+Opzioni serie	ChartSeriesOptionsWindow		خيارات السلسلة
 Raggruppa righe	SheetView		Group Rows
+Arkusz dolnego panelu:	MainWindow		ورقة اللوحة السفلية:
 Corsivo	NamedStyleWindow		مائل
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		الخلية التي تحاول تعديلها محمية. لتعديلها، قم أولًا بإلغاء تأمين الخلية (البيانات > إلغاء تأمين الخلايا المحددة) أو قم بإلغاء حماية الورقة (البيانات > حماية الورقة).
-Somma	MainWindow		المجموع
-Sinistro	FormatCellsWindow		Left
 OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
+Sinistro	FormatCellsWindow		Left
 Campo Colonne:	PivotWindow		حقل الأعمدة:
-Minimo	PreferencesWindow		الحد الأدنى
-Percentuale	FormatCellsWindow		Percent
-Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		نطاق غير صالح: يتطلب مخطط التبعثر عمودين رقميين بالضبط (X، Y) بصف صالح واحد على الأقل، مثل A1:B5.
-Punto (.)	PreferencesWindow		نقطة (.)
-Cancella	SheetView		مسح
 Linee	ChartWindow		خطوط
-Superiore	BorderWindow		علوي
+Cancella	SheetView		مسح
 Preferenze	PreferencesWindow		التفضيلات
-Mostra righe nascoste	SheetView		Show Hidden Rows
-Crea	WhatIfWindow		إنشاء
 Applica	SubtotalsWindow		Apply
-Riempi serie…	MainWindow		Fill Series…
-Nessun bordo	FormatCellsWindow		No border
-Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
-Data - Anni	FillSeriesWindow		Date - Years
+Quarterly product revenue table (Q1-Q4) with annual SUM totals, percentage revenue share, and an embedded column chart.	TemplateWindow		جدول إيرادات المنتجات الفصلية (Q1-Q4) مع مجاميع SUM السنوية ونسبة المساهمة ومخطط عمودي مدمج.
 Blocca prima colonna	MainWindow		Freeze First Column
-Accent6	NamedStyleWindow		Accent 6
-Password errata: impossibile aprire il file.	MainWindow		كلمة مرور خاطئة: تعذر فتح الملف.
-Intervallo:	NameWindow		النطاق:
 OK	AboutWindow		موافق
-Disegna	ChartWindow		رسم
-Ordina crescente	SheetView		فرز تصاعدي
-Aggiungi/Aggiorna	ScenarioWindow		إضافة/تحديث
 Inserisci	MainWindow		إدراج
-Dati	MainWindow		البيانات
-Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		نمط الجدول
-Elimina colonna	SheetView		حذف عمود
 Somma automatica	MainWindow		جمع تلقائي
+Professional VAT sales invoice with Seller/Buyer blocks, automatic Net, VAT, and Gross line formulas, and currency formatting.	TemplateWindow		فاتورة مبيعات ضريبية احترافية مع بيانات البائع والمشتري وصيغ تلقائية للصافي والضريبة والإجمالي وتنسيق العملة.
 Somma	PasteSpecialWindow		المجموع
-Adatta al:	PageSetupWindow		الملاءمة مع:
 (nessuna)	PivotWindow		(بلا)
 Formattazione condizionale	ConditionalFormatWindow		التنسيق الشرطي
-Aggiungi alla finestra di controllo	MainWindow		إضافة إلى نافذة المراقبة
-Pagine:	PageSetupWindow		الصفحات:
 Sfondo:	NamedStyleWindow		الخلفية:
-Sottolineato	MainWindow		تسطير
-Valuta	MainWindow		عملة
-Ordina A-Z	MainWindow		فرز من أ إلى ي
-Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		لون التعبئة…
+Formato celle…	MainWindow		Format Cells…
+Sottolineato	MainWindow		تسطير
 Spesso	BorderWindow		سميك
-Opzioni	CsvImportWindow		Import Options
-Infine per:	MultiSortWindow		Finally by:
 Misure:	PivotWindow		Measures (values):
-Seleziona una cella dentro una tabella strutturata.	MainWindow		حدد خلية داخل جدول منظم.
-Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		تم العثور على قيمة لـ %s تؤدي بـ %s إلى %.6g (تم الحصول على: %.6g).
 Minore di (<)	AutoFilterWindow		Less than (<)
-Area	ChartWindow		منطقة
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
-Maggiore o uguale a	ConditionalFormatWindow		أكبر من أو يساوي
 Convalida dati	SheetView		التحقق من صحة البيانات
-Sottile	MainWindow		رفيع
 Media	MainWindow		المتوسط
 Incolla	SheetView		لصق
-Colore sfondo…	FormatCellsWindow		Fill color…
-Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
-Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
-Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		القيم البديلة (قيمة واحدة لكل صف، بنفس ترتيب النطاق):
-Orientamento	PageSetupWindow		Page Orientation
-Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
-Separatore decimale:	PreferencesWindow		الفاصلة العشرية:
+Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Salva	CommentWindow		حفظ
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
-OK	MainWindow		موافق
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		خطأ في تشغيل الماكرو \"%s\":\n%s
 Apri	MainWindow		فتح
 Mostra lo splash screen all'avvio	PreferencesWindow		إظهار شاشة البدء عند التشغيل
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
-Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		رأسي
-Generale	PreferencesWindow		General
-Analisi e automazione	MainWindow		Analysis & Automation
+Monthly Household Budget	TemplateWindow		ميزانية الأسرة الشهرية
 Ordina Z → A	AutoFilterWindow		Sort Z → A
-Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		عدد الملفات الأخيرة المراد تذكرها:
 Accent3	NamedStyleWindow		Accent 3
-Bordo cella	MainWindow		حد الخلية
-Grafico	MainWindow		مخطط
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Cannot insert: some cells at the bottom/right of the sheet would exceed the limit.
+Grafico	MainWindow		مخطط
 Mostra colonne nascoste	SheetView		Show Hidden Columns
-Riempi in basso	MainWindow		تعبئة لأسفل
-Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		هل تريد حذف الورقة \"%s\"؟ لا يمكن التراجع عن هذا الإجراء.
 Applica	AutoFilterWindow		Apply
-Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
-Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
 Esporta PDF…	PageSetupWindow		Export PDF…
-Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
-Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
-Allinea a sinistra	MainWindow		محاذاة لليسار
-Centra verticalmente	MainWindow		محاذاة للوسط رأسيًا
-Nascondi colonne	SheetView		Hide Columns
 (ultima colonna)	PivotWindow		(last column)
-Rinomina	RenameSheetWindow		إعادة تسمية
 Massimo	PreferencesWindow		الحد الأقصى
+Project task timeline with start/end dates, NETWORKDAYS workday counts, automatic IF status labels, and AVERAGE progress.	TemplateWindow		جدول مهام المشروع مع تواريخ البدء والانتهاء وحساب أيام العمل NETWORKDAYS وحالة IF التلقائية ومتوسط التقدم AVERAGE.
 Somma	Pivot		المجموع
-Contiene celle vuote	ConditionalFormatWindow		يحتوي على خلايا فارغة
 Separatore:	CsvExportWindow		Delimiter:
 Inferiore	FormatCellsWindow		Bottom
-Inserisci colonna	SheetView		إدراج عمود
-Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		أعمدة الخطأ:
 Salva con nome…	MainWindow		حفظ باسم…
-La cella \"Imposta\" deve contenere una formula.	MainWindow		يجب أن تحتوي خلية \"الصيغة\" على صيغة.
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
-Riferimento della cella da cambiare non valido.	MainWindow		مرجع الخلية المتغيرة غير صالح.
 Grafico	ChartWindow		مخطط
 Prima riga come intestazione	CsvImportWindow		First row as header
 Calda	ChartWindow		Warm
-Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
-Commento cella	MainWindow		تعليق الخلية
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
-Formato celle…	SheetView		Format Cells…
-Dividi	DataToolsWindows		Split
 Nome del foglio:	RenameSheetWindow		اسم الورقة:
-Massimo	PivotWindow		الحد الأقصى
-Raggruppa colonne	MainWindow		Group Columns
-Colore testo	MainWindow		لون الخط
-Riapri i file recenti all'avvio	PreferencesWindow		إعادة فتح الملفات الأخيرة عند التشغيل
-Annulla	PasswordWindow		إلغاء
+Dividi	DataToolsWindows		Split
 Operazione con la cella di destinazione:	PasteSpecialWindow		العملية مع خلية الوجهة:
 Corsivo	FormatCellsWindow		Italic
-Seleziona...	ScenarioWindow		تحديد...
 Opzioni...	ChartWindow		خيارات...
-Apri…	MainWindow		فتح…
-Cerca:	FunctionWizardWindow		Search:
-Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		تفعيل الحفظ التلقائي (نسخة احتياطية)
 Raggruppa colonne	SheetView		Group Columns
-Lettura del file...	MainWindow		جارٍ قراءة الملف...
-Tipo:	ConditionalFormatWindow		النوع:
 Ordina decrescente	MainWindow		فرز تنازلي
 Esporta CSV	CsvExportWindow		Export CSV
-(Nessuna)	MultiSortWindow		(None)
-Copia	MainWindow		نسخ
-Tutto (come Incolla)	PasteSpecialWindow		الكل (مثل اللصق)
-Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		التذييل:
-Valori in centimetri	PageSetupWindow		القيم بالسنتيمتر
 Blocca riga superiore	MainWindow		Freeze Top Row
-Specifica almeno una cella input (riga o colonna).	MainWindow		حدد خلية إدخال واحدة على الأقل (صف أو عمود).
 Altezza di una pagina	PageSetupWindow		ارتفاع صفحة واحدة
 Generale	FormatCellsWindow		General
 Separa colonne	SheetView		Ungroup Columns
-Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		تصفية تلقائية
+Intestazione/piè di pagina	PageSetupWindow		الرأس/التذييل
+Modifica	MainWindow		تحرير
+(nessuno)	MainWindow		(بلا)
+Salva	HyperlinkWindow		حفظ
+Tutti i bordi	FormatCellsWindow		All borders
+Esegui macro…	MainWindow		تشغيل الماكرو…
+Rimuovi collegamento	HyperlinkWindow		إزالة الارتباط
+Conteggio numerico	PreferencesWindow		العدد الرقمي
+Grassetto	NamedStyleWindow		غامق
+Pastello	ChartWindow		Pastel
+Data odierna	MainWindow		Current Date (Ctrl+;)
+Esegui macro	MainWindow		تشغيل الماكرو
+Conteggio	MainWindow		العدد
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		البحث عن القيمة في الخلية المتغيرة التي تؤدي إلى القيمة المطلوبة في خلية الصيغة:
+Informazioni su BeQuattro…	MainWindow		About BeQuattro…
+Spesso	FormatCellsWindow		Thick
+Mostra interruzioni di pagina	MainWindow		Show Page Breaks
+Intestazione 4	NamedStyleWindow		Heading 4
+Separatore delle migliaia:	PreferencesWindow		فاصل الآلاف:
+Nessun valore positivo da mostrare.	Chart		لا توجد قيمة موجبة لعرضها.
+VAT Sales Invoice	TemplateWindow		فاتورة مبيعات ضريبية
+Cartella backup (vuota = accanto al file):	PreferencesWindow		مجلد النسخ الاحتياطي (فارغ = بجانب الملف):
+Proteggi foglio	MainWindow		حماية الورقة
+Collegamento ipertestuale	MainWindow		ارتباط تشعبي
+Virgola (,)	CsvExportWindow		Comma (,)
+Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
+Valori duplicati nella selezione	ConditionalFormatWindow		القيم المكررة في التحديد
+Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		عدد القيم لا يتطابق مع عدد الخلايا في النطاق.
+URL:	HyperlinkWindow		URL:
+Raggruppa righe	MainWindow		Group Rows
+Trasponi righe e colonne	PasteSpecialWindow		نقل الصفوف والأعمدة
+Inserisci esempio	MacroEditorWindow		Insert example
+Scientifico	FormatCellsWindow		Scientific
+Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
+Le modifiche non salvate andranno perse. Continuare?	MainWindow		ستُفقد التغييرات غير المحفوظة. هل تريد المتابعة؟
+E:	ConditionalFormatWindow		و:
+Tabella pivot	PivotWindow		جدول محوري
+Mostra griglia	PreferencesWindow		إظهار خطوط الشبكة
+Trova e sostituisci	FindWindow		بحث واستبدال
+Inferiore:	PageSetupWindow		سفلي:
+Seleziona tutto	MainWindow		تحديد الكل
+Sinistro	BorderWindow		يسار
+Lingua (al prossimo avvio):	PreferencesWindow		اللغة (عند التشغيل التالي):
+Larghe:	PageSetupWindow		عرضًا:
+Ogni quanti minuti:	PreferencesWindow		كل عدد الدقائق:
+Importazione testo / CSV	MainWindow		Text / CSV Import
+Data - Giorni	FillSeriesWindow		Date - Days
+Colore sfondo	MainWindow		لون التعبئة
+Esporta PDF	MainWindow		Export PDF
+Elimina foglio	SheetTabView		حذف الورقة
+Usa separatore migliaia	FormatCellsWindow		Use thousands separator
+Sinistra	FormatCellsWindow		Left
+Usate di recente	FunctionWizardWindow		Recently Used
+Dimensione:	FormatCellsWindow		Size:
+Esiste già un foglio con questo nome.	MainWindow		توجد ورقة بهذا الاسم بالفعل.
+Continua comunque	MainWindow		المتابعة على أي حال
+Totale	NamedStyleWindow		Total
+(Puste)	AutoFilterWindow		(Blanks)
+Ordina Z-A	MainWindow		فرز من ي إلى أ
+Scegli una macro da eseguire:	MacroListWindow		اختر ماكرو لتشغيله:
+Mostra valori per serie	ChartWindow		إظهار القيم لكل سلسلة
+Spessore:	BorderWindow		السماكة:
+Primi/ultimi N valori	ConditionalFormatWindow		أول/آخر N من القيم
+Cancella	MainWindow		مسح
+Blocca riga superiore	SheetView		Freeze Top Row
+Media mobile	ChartSeriesOptionsWindow		المتوسط المتحرك
+Finestra di controllo…	MainWindow		نافذة المراقبة…
+Contiene testo	ConditionalFormatWindow		يحتوي على نص
+Media	PreferencesWindow		المتوسط
+La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		تتداخل خلية الوجهة مع نطاق البيانات: اختر خلية خارج بيانات المصدر.
+Inizia con	AutoFilterWindow		Begins with
+Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
+Annulla	MainWindow		تراجع
+Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		حدد خلية الصيغة والقيمة المطلوبة والخلية المتغيرة.
+Foglio1	MainWindow		Foglio1
+Allinea in basso	MainWindow		محاذاة للأسفل
+Bordo cella	BorderWindow		حد الخلية
+Non tra	ConditionalFormatWindow		ليس بين
+Gestione scenari…	MainWindow		إدارة السيناريوهات…
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
+Accent4	NamedStyleWindow		Accent 4
+Rinomina foglio	MainWindow		إعادة تسمية الورقة
+Massimo:	ValidationWindow		الحد الأقصى:
+Bordo	MainWindow		الحد
+Questo foglio e' protetto da password:	PasswordWindow		هذه الورقة محمية بكلمة مرور:
+Seleziona tutto	DataToolsWindows		Select all
+Elimina	NameWindow		حذف
+Rimuovi commento	CommentWindow		إزالة التعليق
+Esporta PDF…	MainWindow		Export PDF…
+Ricerca obiettivo	GoalSeekWindow		الوصول إلى الهدف
+Tabulazione	DataToolsWindows		Tab
+Superiore	FormatCellsWindow		Top
+Righe (verso destra)	FillSeriesWindow		Rows (Right)
+Riempi serie	FillSeriesWindow		Fill Series
+Statistica	FunctionWizardWindow		Statistical
+Inserisci nel foglio	ChartWindow		إدراج في الورقة
+Elenco di valori	ValidationWindow		قائمة القيم
+Contenuto	SheetView		Contents
+Importa	CsvImportWindow		Import
+Immagine PNG	SheetView		صورة PNG
+Tipo:	ValidationWindow		النوع:
+Numero	FormatCellsWindow		Number
+Apri recenti	MainWindow		فتح الملفات الأخيرة
+Esegui	MacroListWindow		تشغيل
+Blocca celle selezionate	MainWindow		تأمين الخلايا المحددة
+Adatta larghezza colonne	CsvImportWindow		Auto-fit column widths
+Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		لا توجد بيانات صالحة في النطاق لتركيبة حقل الأعمدة/المقاييس المحددة.
+Appunti	MainWindow		Clipboard
+Scala	PageSetupWindow		المقياس
+Centro	FormatCellsWindow		Center
+Rimuovi tutte le regole	ConditionalFormatWindow		إزالة كل القواعد
+Percentuale (%):	ChartSeriesOptionsWindow		النسبة المئوية (%):
+Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		الصيغ والدوال · استيراد/تصدير XLSX/XLSM/ODS/CSV/XLS · المخططات والجداول المحورية · أوراق متعددة
+Sottile	FormatCellsWindow		Thin
+Impossibile creare il file.	MainWindow		تعذر إنشاء الملف.
+Percentuale:	PageSetupWindow		النسبة المئوية:
+Contenuto	MainWindow		Contents
+Intervalli con nome…	MainWindow		النطاقات المسماة…
+Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		كان هذا الملف محميًا بكلمة مرور للفتح. حفظه باستخدام \"حفظ\" يزيل الحماية: يصبح الملف قابلًا للقراءة بدون كلمة مرور. استخدم \"حفظ باسم\" للحفاظ على النسخة الأصلية المشفرة سليمة.
+Sovrascrivi	PasteSpecialWindow		استبدال
+Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		كلمة مرور اختيارية لهذه الورقة (فارغة = حماية بدون كلمة مرور):
+Crescita (geometrica)	FillSeriesWindow		Growth (Geometric)
+Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		خلية الصيغة في الأعلى يسارًا، القيم إلى اليمين/الأسفل:
+Vai a	NameWindow		الانتقال إلى
+Aggregazione:	PivotWindow		التجميع:
+Codice nuovo su licenza MIT · motore derivato da Sum-It (BSD, Hekkelman Programmatuur).	AboutWindow		شيفرة جديدة بترخيص MIT · محرك مشتق من Sum-It (BSD، Hekkelman Programmatuur).
+Lati	BorderWindow		الجوانب
+Inserisci riga	SheetView		إدراج صف
+Macro VBA	MainWindow		ماكرو VBA
+Apri file di esempio	MainWindow		فتح ملف نموذجي
+Corsivo	MainWindow		مائل
+Numero	MainWindow		رقم
+Radar	ChartWindow		Radar
+Sistema	PreferencesWindow		النظام
+Valore iniziale:	FillSeriesWindow		Start value:
+Asse 2	ChartWindow		المحور 2
+Tutto	SheetView		All
+Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		الصفوف مثل 1:3، الأعمدة مثل A:C (فارغ = بلا)
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
+Elimina	MainWindow		حذف
+Massimo	MainWindow		الحد الأقصى
+Vista	PreferencesWindow		View & Status Bar
+Formato celle	FormatCellsWindow		Format Cells
+Intestazioni	PageSetupWindow		العناوين
+Virgola (,)	PreferencesWindow		فاصلة (,)
+Finestra di controllo	WatchWindow		نافذة المراقبة
+Percentuale	ChartSeriesOptionsWindow		نسبة مئوية
+Cella input riga (opzionale):	WhatIfWindow		خلية إدخال الصف (اختياري):
+Copia formato	MainWindow		Format Painter
+Domyślny kolor obramowania	ColorWindow		Default border color
+Linea di tendenza:	ChartSeriesOptionsWindow		خط الاتجاه:
+Ordina personalizzato…	MainWindow		Custom Sort…
+Inizia con	ConditionalFormatWindow		يبدأ بـ
+Area e titoli di stampa	PageSetupWindow		Print Area & Titles
+(Seleziona tutto)	AutoFilterWindow		(Select All)
+In basso	FormatCellsWindow		Bottom
+Offrimi un caffe' ☕	AboutWindow		اشترِ لي قهوة ☕
+Maggiore di (>)	AutoFilterWindow		Greater than (>)
+Cosa incollare:	PasteSpecialWindow		ماذا تريد لصقه:
+Tavolozza:	ChartWindow		Palette:
+Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Medio	MainWindow		متوسط
+Collegamento ipertestuale	HyperlinkWindow		ارتباط تشعبي
+Convalida dati	MainWindow		تحقق
+File	MainWindow		ملف
+Loan payment simulator using PMT, PPMT (principal), and IPMT (interest) with a 12-month amortization schedule.	TemplateWindow		محاكي أقساط القرض باستخدام دوال PMT و PPMT و IPMT مع جدول سداد لمدة 12 شهراً.
+Vai a	MainWindow		الانتقال إلى
+Allinea a destra	MainWindow		محاذاة لليمين
+Aumenta decimali	MainWindow		Increase Decimal
+Incolla	MainWindow		لصق
+Esegui macro	MacroListWindow		تشغيل الماكرو
+Password:	PasswordWindow		كلمة المرور:
+Cerca in tutti i fogli	FindWindow		Search in all sheets
+Uguale a	ConditionalFormatWindow		يساوي
+Aggiorna tabelle pivot	MainWindow		تحديث الجداول المحورية
+Barre	ChartWindow		أعمدة
+Formato file non riconosciuto da nessun translator installato.	MainWindow		تنسيق الملف غير معروف لدى أي محوّل مثبت.
+Traduzione del file in corso...	MainWindow		جارٍ تحويل الملف...
+Colonne:	PageSetupWindow		الأعمدة:
+Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
+Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
+Incolla CSV da appunti…	SheetView		Paste CSV…
+Vai a…	MainWindow		الانتقال إلى…
+Formato	PreferencesWindow		Format & Numbers
+Create Sheet	TemplateWindow		إنشاء ورقة
+Editor macro VBA	MainWindow		VBA macro editor
+Taglia	SheetView		قص
+Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Sinistro:	PageSetupWindow		يسار:
+Percentuale	ConditionalFormatWindow		نسبة مئوية
+Loan Payment Calculator	TemplateWindow		حاسبة أقساط القرض
+Anello	ChartWindow		Doughnut
+Questo documento non contiene macro VBA.	MainWindow		لا يحتوي هذا المستند على ماكرو VBA.
+Pronto	MainWindow		جاهز
+Rimuovi commento	SheetView		إزالة التعليق
+Pagina	PageSetupWindow		صفحة
+Dividi	PasteSpecialWindow		قسمة
+Formattazione	MainWindow		Formatting
+Nuovo documento	MainWindow		مستند جديد
+Minimo	PivotWindow		الحد الأدنى
+Moltiplica	PasteSpecialWindow		ضرب
+Stampa…	MainWindow		طباعة…
+Imposta cella (deve contenere una formula):	GoalSeekWindow		خلية الصيغة (يجب أن تحتوي على صيغة):
+Nessuno	CsvExportWindow		بلا
+Buono	NamedStyleWindow		Good
+Project Schedule	TemplateWindow		الجدول الزمني للمشروع
+Accent5	NamedStyleWindow		Accent 5
+Cancella area di stampa	PageSetupWindow		Clear print area
+Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
+&P pagina, &N totale pagine, &D data	PageSetupWindow		&P صفحة، &N إجمالي الصفحات، &D التاريخ
+\"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" ليست إحدى القيم المسموح بها:\n%s
+Normale	NamedStyleWindow		Normal
+Annulla	CsvExportWindow		إلغاء
+Al valore:	GoalSeekWindow		إلى القيمة:
+Nota	NamedStyleWindow		Note
+Spessore bordo	MainWindow		سماكة الحدود
+Formule	MainWindow		الصيغ
+Stampa	PageSetupWindow		طباعة
+Nessuna	ChartSeriesOptionsWindow		بلا
+Testo in colonne	DataToolsWindows		Text to columns
+Stili cella…	MainWindow		أنماط الخلايا…
+Ready-to-use monthly income and expense planner with SUM, variance, completion %, and built-in comparison chart.	TemplateWindow		مخطط شهري جاهز للدخل والمصروفات مع صيغ SUM والانحرافات ونسبة الإنجاز ومخطط مقارنة.
+Solo intervallo selezionato	CsvExportWindow		Selected range only
+Annulla	SubtotalsWindow		إلغاء
+Tabulazione (Tab)	CsvImportWindow		Tab
+Colore bordo…	FormatCellsWindow		Border color…
+Ordine pagine	PageSetupWindow		ترتيب الصفحات
+Massimo	Pivot		الحد الأقصى
+Personalizzato	CsvExportWindow		Custom
+Colore testo…	FormatCellsWindow		Text color…
+In alto	FormatCellsWindow		Top
+Valore:	ConditionalFormatWindow		القيمة:
+Spesso	MainWindow		سميك
+Punti media mobile:	ChartSeriesOptionsWindow		نقاط المتوسط المتحرك:
+Media	PivotWindow		المتوسط
+Tabella pivot	MainWindow		جدول محوري
+Allinea in alto	MainWindow		محاذاة للأعلى
+Dettagli 	MainWindow		Details 
+Scrittura del file fallita.	MainWindow		فشلت كتابة الملف.
+Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
+Finance & Banking	TemplateWindow		المالية والمصارف
+Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		نطاق غير صالح: يلزم عمود رقمي واحد على الأقل في كل صف سلسلة.
+Tutte	FunctionWizardWindow		All
+Altre funzioni…	MainWindow		More Functions…
+Ricalcolo in corso...	MainWindow		جارٍ إعادة الحساب...
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
+Verticale:	FormatCellsWindow		Vertical:
+Combinato (barre+linee)	ChartWindow		مختلط (أعمدة+خطوط)
+Esporta CSV…	MainWindow		Export CSV…
+Dimensione carattere	MainWindow		حجم الخط
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		الخلايا المتغيرة (نطاق متجاور واحد فقط):
+Esporta HTML…	MainWindow		Export HTML…
+Alte:	PageSetupWindow		ارتفاعًا:
+Lineare	ChartSeriesOptionsWindow		خطي
+Intervallo:	FillSeriesWindow		Range:
+Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	تحرير
+Commento cella…	MainWindow		تعليق الخلية…
+Nascondi righe	SheetView		Hide Rows
+Prima giù, poi a destra	PageSetupWindow		لأسفل ثم لليمين
+Cella input colonna (opzionale):	WhatIfWindow		خلية إدخال العمود (اختياري):
+Rimuovi convalida	ValidationWindow		إزالة التحقق من الصحة
+Colore personalizzato	NamedStyleWindow		لون مخصص
+Minimo	MainWindow		الحد الأدنى
+Riprova	MainWindow		إعادة المحاولة
+Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
+Inserisci riga	MainWindow		إدراج صف
+Destro:	PageSetupWindow		يمين:
+Somma	PreferencesWindow		المجموع
+Conteggio	Pivot		العدد
+Modifica commento…	SheetView		Edit Comment…
+Informazioni	FunctionWizardWindow		Information
+Minore di	ConditionalFormatWindow		أصغر من
+Testo in colonne…	MainWindow		Text to columns…
+Cella di destinazione:	PivotWindow		خلية الوجهة:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
+Righe:	PageSetupWindow		الصفوف:
+Dispersione (XY)	ChartWindow		تبعثر (XY)
+Duplica foglio	SheetTabView		Duplicate Sheet
+Sviluppato da StudioBernardi.eu	AtomGLView		تم التطوير بواسطة StudioBernardi.eu
+Convalida dati	ValidationWindow		التحقق من صحة البيانات
+Esporta…	CsvExportWindow		Export…
+Codifica:	CsvExportWindow		Encoding:
+Sotto la media (invece di sopra)	ConditionalFormatWindow		أقل من المتوسط (بدلًا من أعلى منه)
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
+Titolo	NamedStyleWindow		Title
+Incremento:	FillSeriesWindow		Step value:
+Destro	FormatCellsWindow		Right
+A capo automatico	FormatCellsWindow		Wrap text
+Tutto	MainWindow		All
+Informazioni su BeQuattro	AboutWindow		About BeQuattro
+Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
+Subtotali	SubtotalsWindow		Subtotals
+Rileva colonne	PivotWindow		اكتشاف الأعمدة
+Foglio di calcolo nativo per Haiku.	AboutWindow		جدول بيانات أصلي لنظام Haiku.
+Tipo:	ChartWindow		النوع:
+Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
+Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	إلغاء
+Applica	FormatCellsWindow		Apply
+Mostra formule nei fogli nuovi	PreferencesWindow		إظهار الصيغ في الأوراق الجديدة
+Esportazione PDF fallita.	MainWindow		PDF export failed.
+  ·  per Haiku	AboutWindow		  ·  لنظام Haiku
+Incolla speciale	PasteSpecialWindow		لصق خاص
+La cella da cambiare e' protetta.	MainWindow		الخلية المتغيرة محمية.
+Ordina personalizzato	MultiSortWindow		Multi-Column Sort
+OK	SheetView		موافق
+Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
+Valore:	ChartSeriesOptionsWindow		القيمة:
+Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
+Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Vector icons: HVIF set (hvif-store.art, MIT/DSL) and custom BeQuattro procedural icons (MIT).
+Esegui	GoalSeekWindow		تشغيل
+Mostra	ScenarioWindow		إظهار
+Allinea al centro	MainWindow		محاذاة للوسط
+Editor macro VBA	MacroEditorWindow		VBA macro editor
+Sopra/sotto la media	ConditionalFormatWindow		أعلى/أقل من المتوسط
+Rinomina foglio…	SheetTabView		إعادة تسمية الورقة…
+Esporta HTML	MainWindow		Export HTML
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
+Rinomina foglio	RenameSheetWindow		إعادة تسمية الورقة
+Somma	MainWindow		المجموع
+Minimo	PreferencesWindow		الحد الأدنى
+Percentuale	FormatCellsWindow		Percent
+Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		نطاق غير صالح: يتطلب مخطط التبعثر عمودين رقميين بالضبط (X، Y) بصف صالح واحد على الأقل، مثل A1:B5.
+Punto (.)	PreferencesWindow		نقطة (.)
+Superiore	BorderWindow		علوي
+Mostra righe nascoste	SheetView		Show Hidden Rows
+Crea	WhatIfWindow		إنشاء
+Riempi serie…	MainWindow		Fill Series…
+Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
+Nessun bordo	FormatCellsWindow		No border
+Data - Anni	FillSeriesWindow		Date - Years
+Accent6	NamedStyleWindow		Accent 6
+Intervallo:	NameWindow		النطاق:
+Password errata: impossibile aprire il file.	MainWindow		كلمة مرور خاطئة: تعذر فتح الملف.
+Disegna	ChartWindow		رسم
+Ordina crescente	SheetView		فرز تصاعدي
+Aggiungi/Aggiorna	ScenarioWindow		إضافة/تحديث
+Dati	MainWindow		البيانات
+Więcej kolorów…	ColorWindow		More colors…
+Elimina colonna	SheetView		حذف عمود
+Adatta al:	PageSetupWindow		الملاءمة مع:
+Aggiungi alla finestra di controllo	MainWindow		إضافة إلى نافذة المراقبة
+Pagine:	PageSetupWindow		الصفحات:
+Ordina A-Z	MainWindow		فرز من أ إلى ي
+Valuta	MainWindow		عملة
+Opzioni	CsvImportWindow		Import Options
+Infine per:	MultiSortWindow		Finally by:
+Seleziona una cella dentro una tabella strutturata.	MainWindow		حدد خلية داخل جدول منظم.
+Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		تم العثور على قيمة لـ %s تؤدي بـ %s إلى %.6g (تم الحصول على: %.6g).
+Area	ChartWindow		منطقة
+Maggiore o uguale a	ConditionalFormatWindow		أكبر من أو يساوي
+Sottile	MainWindow		رفيع
+Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
+Sottolineato	FormatCellsWindow		Underline
+Colore sfondo…	FormatCellsWindow		Fill color…
+Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		القيم البديلة (قيمة واحدة لكل صف، بنفس ترتيب النطاق):
+Orientamento	PageSetupWindow		Page Orientation
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
+Separatore decimale:	PreferencesWindow		الفاصلة العشرية:
+OK	MainWindow		موافق
+Separa righe	MainWindow		Ungroup Rows
+Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
+Spazio ( )	DataToolsWindows		Space ( )
+Bordo cella	MainWindow		حد الخلية
+Riempi in basso	MainWindow		تعبئة لأسفل
+Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		هل تريد حذف الورقة \"%s\"؟ لا يمكن التراجع عن هذا الإجراء.
+Il valore obiettivo non e' un numero.	MainWindow		القيمة المطلوبة ليست رقمًا.
+Brak wypełnienia	ColorWindow		No fill
+Altro:	DataToolsWindows		Other:
+Non contiene testo	ConditionalFormatWindow		لا يحتوي على نص
+Nascondi colonne	SheetView		Hide Columns
+Centra verticalmente	MainWindow		محاذاة للوسط رأسيًا
+Allinea a sinistra	MainWindow		محاذاة لليسار
+Rinomina	RenameSheetWindow		إعادة تسمية
+Contiene celle vuote	ConditionalFormatWindow		يحتوي على خلايا فارغة
+Inserisci colonna	SheetView		إدراج عمود
+Carattere e allineamento	FormatCellsWindow		Font & Alignment
+La cella \"Imposta\" deve contenere una formula.	MainWindow		يجب أن تحتوي خلية \"الصيغة\" على صيغة.
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
+Riferimento della cella da cambiare non valido.	MainWindow		مرجع الخلية المتغيرة غير صالح.
+Medio	FormatCellsWindow		Medium
+Commento cella	MainWindow		تعليق الخلية
+Formato celle…	SheetView		Format Cells…
+Start quickly with pre-built formulas, formatting, and charts.	TemplateWindow		ابدأ بسرعة باستخدام صيغ وتنسيقات ومخططات جاهزة.
+Massimo	PivotWindow		الحد الأقصى
+Colore testo	MainWindow		لون الخط
+Raggruppa colonne	MainWindow		Group Columns
+Riapri i file recenti all'avvio	PreferencesWindow		إعادة فتح الملفات الأخيرة عند التشغيل
+New from Template	TemplateWindow		جديد من قالب
+Annulla	PasswordWindow		إلغاء
+Seleziona...	ScenarioWindow		تحديد...
+Apri…	MainWindow		فتح…
+Cerca:	FunctionWizardWindow		Search:
+Numeri	FormatCellsWindow		Numbers
+Lettura del file...	MainWindow		جارٍ قراءة الملف...
+Tipo:	ConditionalFormatWindow		النوع:
+Tutto (come Incolla)	PasteSpecialWindow		الكل (مثل اللصق)
+Copia	MainWindow		نسخ
+(Nessuna)	MultiSortWindow		(None)
+Filtro automatico	SheetView		AutoFilter
+Quarterly Sales Analysis	TemplateWindow		تحليل المبيعات الفصلية
+Valori in centimetri	PageSetupWindow		القيم بالسنتيمتر
+Specifica almeno una cella input (riga o colonna).	MainWindow		حدد خلية إدخال واحدة على الأقل (صف أو عمود).
 Aggiungi/Aggiorna	NameWindow		إضافة/تحديث
+Delimitatore testo:	CsvImportWindow		Text delimiter:
 Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

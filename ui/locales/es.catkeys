@@ -1,790 +1,813 @@
-1	Spanish	x-vnd.BeQuattro-BeQuatro	3905563579
+1	Spanish	x-vnd.BeQuattro-BeQuatro	3208496293
 Password	PasswordWindow		Contraseña
 Intera cella	FindWindow		Match entire cell
-Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
-Modifica	MainWindow		Editar
-Salva	HyperlinkWindow		Guardar
-(nessuno)	MainWindow		(ninguno)
 Anteprima di stampa…	MainWindow		Print Preview…
-Tutti i bordi	FormatCellsWindow		All borders
 Contiene	AutoFilterWindow		Contains
 Deseleziona tutto	DataToolsWindows		Clear all
-Esegui macro…	MainWindow		Ejecutar macro…
-Conteggio numerico	PreferencesWindow		Recuento numérico
-Rimuovi collegamento	HyperlinkWindow		Quitar hipervínculo
-Grassetto	NamedStyleWindow		Negrita
 Collegamento ipertestuale…	MainWindow		Hipervínculo…
-Neutro	NamedStyleWindow		Neutral
 Testo:	NamedStyleWindow		Texto:
-Pastello	ChartWindow		Pastel
-Data odierna	MainWindow		Current Date (Ctrl+;)
+Neutro	NamedStyleWindow		Neutral
 OK	FillSeriesWindow		Aceptar
 Grassetto	FormatCellsWindow		Bold
-Esegui macro	MainWindow		Ejecutar macro
-Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Encuentra el valor de la celda a cambiar que lleva la celda de fórmula al valor deseado:
-Conteggio	MainWindow		Recuento
-Spesso	FormatCellsWindow		Thick
-Informazioni su BeQuattro…	MainWindow		About BeQuattro…
 Confronto numerico (vedi Operatore)	ConditionalFormatWindow		Comparación numérica (ver Operador)
-Mostra interruzioni di pagina	MainWindow		Show Page Breaks
 Destra	FormatCellsWindow		Right
 Więcej kolorów	ColorWindow		More colors
-Intestazione 4	NamedStyleWindow		Heading 4
-Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Separatore migliaia	MainWindow		Thousands Separator
-Separatore delle migliaia:	PreferencesWindow		Separador de miles:
+Rimuovi duplicati	DataToolsWindows		Remove duplicates
 Crea	PivotWindow		Crear
-Separa colonne	MainWindow		Ungroup Columns
 Esiste gia' uno stile con questo nome.	MainWindow		Ya existe un estilo con este nombre.
-Nessun valore positivo da mostrare.	Chart		No hay ningún valor positivo para mostrar.
+Separa colonne	MainWindow		Ungroup Columns
 ‹	PageSetupWindow		‹
 Preferenze…	MainWindow		Preferencias…
 Bordo superiore	MainWindow		Borde superior
 Intervallo dati:	ChartWindow		Data range:
-Anteprima:	FormatCellsWindow		Preview:
 Elimina riga	MainWindow		Eliminar fila
+Anteprima:	FormatCellsWindow		Preview:
 Incolla	PasteSpecialWindow		Pegar
-Cartella backup (vuota = accanto al file):	PreferencesWindow		Carpeta de copia de seguridad (vacía = junto al archivo):
 Rimuovi	WatchWindow		Quitar
-Ultimi (invece di primi)	ConditionalFormatWindow		Últimos (en lugar de primeros)
-Proteggi foglio	MainWindow		Proteger hoja
 Aggiorna	ChartWindow		Actualizar
+Ultimi (invece di primi)	ConditionalFormatWindow		Últimos (en lugar de primeros)
 Sottrai	PasteSpecialWindow		Restar
 Colori tema	NamedStyleWindow		Colores del tema
 Questo file contiene macro VBA. Le macro possono eseguire codice con pieno accesso al documento: abilitale solo se ti fidi della provenienza del file.\n\nVuoi abilitarle per questa sessione?	MainWindow		Este archivo contiene macros de VBA. Las macros pueden ejecutar código con acceso completo al documento: habilítalas solo si confías en el origen de este archivo.\n\n¿Deseas habilitarlas para esta sesión?
 Stampa griglia	PageSetupWindow		Imprimir líneas de cuadrícula
 Valore finale (opzionale):	FillSeriesWindow		Stop value (optional):
-Collegamento ipertestuale	MainWindow		Hipervínculo
-Virgola (,)	CsvExportWindow		Comma (,)
-Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
 Incolla speciale…	MainWindow		Pegado especial…
 Data	FormatCellsWindow		Date
-Valori duplicati nella selezione	ConditionalFormatWindow		Valores duplicados en la selección
-Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		El número de valores no coincide con el número de celdas en el rango.
 Esegui	MacroEditorWindow		Run
-URL:	HyperlinkWindow		URL:
-Raggruppa righe	MainWindow		Group Rows
 Quanti valori:	ConditionalFormatWindow		Cuántos valores:
-Scientifico	FormatCellsWindow		Scientific
-Inserisci esempio	MacroEditorWindow		Insert example
-Trasponi righe e colonne	PasteSpecialWindow		Transponer filas y columnas
 Anteprima di stampa	PageSetupWindow		Print Preview & Page Setup
 Spazio ( )	PreferencesWindow		Espacio ( )
-Spazio	CsvImportWindow		Space
-Commenti e collegamenti	MainWindow		Comments & Hyperlinks
 Minimo:	ValidationWindow		Mínimo:
-Le modifiche non salvate andranno perse. Continuare?	MainWindow		Los cambios sin guardar se perderán. ¿Continuar?
-E:	ConditionalFormatWindow		Y:
 Altre funzioni rapide	MainWindow		More quick functions
+Personal Finance	TemplateWindow		Finanzas personales
 Separatore di elenco:	PreferencesWindow		Separador de listas:
-Tabella pivot	PivotWindow		Tabla dinámica
-Posizioni decimali:	FormatCellsWindow		Decimal places:
 Serie	Chart		Serie
-Mostra griglia	PreferencesWindow		Mostrar cuadrícula
+Posizioni decimali:	FormatCellsWindow		Decimal places:
 Applica	PageSetupWindow		Aplicar
-Trova e sostituisci	FindWindow		Buscar y reemplazar
+Nowy z szablonu…	MainWindow		Nuevo desde plantilla…
 Cella bloccata (protezione foglio)	FormatCellsWindow		Locked cell (sheet protection)
-Inferiore:	PageSetupWindow		Inferior:
-Seleziona tutto	MainWindow		Seleccionar todo
-Sinistro	BorderWindow		Izquierdo
-Larghe:	PageSetupWindow		De ancho:
-Lingua (al prossimo avvio):	PreferencesWindow		Idioma (en el próximo inicio):
-Ogni quanti minuti:	PreferencesWindow		Cada cuántos minutos:
 Inserisci righe sotto	SheetView		Insert Rows Below
-Intestazione 1	NamedStyleWindow		Heading 1
+Cancel	TemplateWindow		Cancelar
 Elimina foglio	MainWindow		Eliminar hoja
-Importazione testo / CSV	MainWindow		Text / CSV Import
+Intestazione 1	NamedStyleWindow		Heading 1
 Nessun dato valido nell'intervallo (servono almeno due colonne: una o piu' di categoria testuale, poi il valore numerico).	MainWindow		No hay datos válidos en el rango (se necesitan al menos dos columnas: una o más de categoría de texto, luego el valor numérico).
-Data - Giorni	FillSeriesWindow		Date - Days
-Colore sfondo	MainWindow		Color de fondo
-Formato file	CsvImportWindow		File Format & Delimiters
 Riempi a destra	MainWindow		Rellenar a la derecha
+Formato file	CsvImportWindow		File Format & Delimiters
 Annulla	FillSeriesWindow		Cancelar
-Esporta PDF	MainWindow		Export PDF
-Elimina foglio	SheetTabView		Eliminar hoja
 Stampa…	PageSetupWindow		Imprimir…
-Usa separatore migliaia	FormatCellsWindow		Use thousands separator
-Sinistra	FormatCellsWindow		Left
-Usate di recente	FunctionWizardWindow		Recently Used
 Separatore:	CsvImportWindow		Separator:
-Usa funzione:	SubtotalsWindow		Use function:
 Dalla riga:	CsvImportWindow		From row:
+Usa funzione:	SubtotalsWindow		Use function:
 Cancella filtri	AutoFilterWindow		Clear all filters
-Stampa intestazioni righe/colonne	PageSetupWindow		Imprimir encabezados de filas/columnas
-Dimensione:	FormatCellsWindow		Size:
 Serve un AutoFilter attivo per inserire uno slicer.	MainWindow		Se necesita un autofiltro activo para insertar un segmentador de datos.
-Esiste già un foglio con questo nome.	MainWindow		Ya existe una hoja con este nombre.
+Stampa intestazioni righe/colonne	PageSetupWindow		Imprimir encabezados de filas/columnas
 Scambia righe/colonne	ChartWindow		Intercambiar filas/columnas
-Totale	NamedStyleWindow		Total
-Continua comunque	MainWindow		Continuar de todos modos
-Modifiche non salvate	MainWindow		Cambios sin guardar
 Titolo (facoltativo):	ChartWindow		Título (opcional):
-(Puste)	AutoFilterWindow		(Blanks)
+Modifiche non salvate	MainWindow		Cambios sin guardar
 Categoria	Pivot		Categoría
 Salva	ValidationWindow		Guardar
-Ordina Z-A	MainWindow		Ordenar de Z a A
 Finanziarie	FunctionWizardWindow		Financial
-Scegli una macro da eseguire:	MacroListWindow		Elige una macro para ejecutar:
 Nome (per \"Nuovo dalla selezione\"):	NamedStyleWindow		Nombre (para \"Nuevo a partir de la selección\"):
-Spessore:	BorderWindow		Grosor:
 Diverso da (≠)	AutoFilterWindow		Not equal (≠)
-Mostra valori per serie	ChartWindow		Mostrar valores por serie
 Punto e virgola (;)	CsvImportWindow		Semicolon (;)
-Primi/ultimi N valori	ConditionalFormatWindow		Primeros/últimos N valores
 Percentuale	MainWindow		Porcentaje
 Conteggio numerico	MainWindow		Recuento numérico
-Cancella	MainWindow		Borrar
 Copia	SheetView		Copiar
-Media mobile	ChartSeriesOptionsWindow		Media móvil
-Blocca riga superiore	SheetView		Freeze Top Row
-Finestra di controllo…	MainWindow		Ventana de inspección…
-Contiene testo	ConditionalFormatWindow		Contiene texto
-Media	PreferencesWindow		Promedio
-Minore o uguale a	ConditionalFormatWindow		Menor o igual que
 Gestione stili cella	NamedStyleWindow		Administrar estilos de celda
-Tra	ConditionalFormatWindow		Entre
+Minore o uguale a	ConditionalFormatWindow		Menor o igual que
 Bordo destro	MainWindow		Borde derecho
+Tra	ConditionalFormatWindow		Entre
 Trova tutto	FindWindow		Find All
-La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		La celda de destino se superpone con el rango de datos: elige una fuera de los datos de origen.
-Inizia con	AutoFilterWindow		Begins with
 Oceano	ChartWindow		Ocean
-Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
 Bordo sinistro	MainWindow		Borde izquierdo
-Annulla	MainWindow		Deshacer
 Incolla speciale…	SheetView		Pegado especial…
-Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Especifica la celda de fórmula, el valor objetivo y la celda a cambiar.
-Allinea in basso	MainWindow		Alinear abajo
-Foglio1	MainWindow		Foglio1
 Intervalli con nome	NameWindow		Rangos con nombre
 Gestione scenari	ScenarioWindow		Administrador de escenarios
 Risultati:	FindWindow		Results:
-Bordo cella	BorderWindow		Borde de celda
-Non tra	ConditionalFormatWindow		No entre
+Reports & Charts	TemplateWindow		Informes y gráficos
 Rimuovi frecce	MainWindow		Quitar flechas
-Gestione scenari…	MainWindow		Administrador de escenarios…
 Apri	HyperlinkWindow		Abrir
-Adatta larghezza colonne	MainWindow		AutoFit Column Width
-Accent4	NamedStyleWindow		Accent 4
-Massimo:	ValidationWindow		Máximo:
-Rinomina foglio	MainWindow		Cambiar nombre de la hoja
 Media	Pivot		Promedio
-Questo foglio e' protetto da password:	PasswordWindow		Esta hoja está protegida con contraseña:
-Bordo	MainWindow		Borde
-Non contiene errori	ConditionalFormatWindow		No contiene errores
-Seleziona tutto	DataToolsWindows		Select all
 Sblocca celle selezionate	MainWindow		Desbloquear celdas seleccionadas
-Rimuovi commento	CommentWindow		Quitar comentario
-Elimina	NameWindow		Eliminar
-Esporta PDF…	MainWindow		Export PDF…
+Non contiene errori	ConditionalFormatWindow		No contiene errores
 Nessuna anteprima	PageSetupWindow		Sin vista previa
-Ricerca obiettivo	GoalSeekWindow		Buscar objetivo
-Domyślny kolor	ColorWindow		Domyślny kolor
 Separatore:	DataToolsWindows		Delimiter:
-Tabulazione	DataToolsWindows		Tab
+Domyślny kolor	ColorWindow		Domyślny kolor
 Traccia dipendenti	MainWindow		Rastrear dependientes
-Superiore	FormatCellsWindow		Top
 Riferimento della cella input colonna non valido.	MainWindow		Referencia de la celda de entrada de columna no válida.
-Statistica	FunctionWizardWindow		Statistical
-Riempi serie	FillSeriesWindow		Fill Series
-Righe (verso destra)	FillSeriesWindow		Rows (Right)
-Inserisci nel foglio	ChartWindow		Insertar en la hoja
-Elenco di valori	ValidationWindow		Lista de valores
-Contenuto	SheetView		Contents
 Trova e sostituisci…	MainWindow		Buscar y reemplazar…
 Nessun dato da mostrare.	Chart		No hay datos para mostrar.
-Importa	CsvImportWindow		Import
+Podziel okno	MainWindow		Dividir ventana
 Le due password non corrispondono.	PasswordWindow		Las dos contraseñas no coinciden.
 Convalida dati…	MainWindow		Validación de datos…
-Immagine PNG	SheetView		Imagen PNG
+Project Management	TemplateWindow		Gestión de proyectos
 \"%s\" non è un numero compreso fra %g e %g.	MainWindow		\"%s\" no es un número entre %g y %g.
-Tipo:	ValidationWindow		Type:
 Foglio	MainWindow		Foglio
-Numero	FormatCellsWindow		Number
 Ripeti	MainWindow		Rehacer
-Apri recenti	MainWindow		Abrir reciente
-Esegui	MacroListWindow		Ejecutar
-Blocca celle selezionate	MainWindow		Bloquear celdas seleccionadas
 Grassetto	MainWindow		Negrita
 Somma	PivotWindow		Suma
-Adatta larghezza colonne	CsvImportWindow		Auto-fit column widths
 Data e ora	FunctionWizardWindow		Date & Time
 Intervallo dati non valido: deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Rango de datos no válido: debe tener dos columnas (etiquetas, valores) con al menos una fila numérica, p. ej. A1:B5.
-Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		No hay datos válidos en el rango para la combinación de campo Columnas/medidas elegida.
-Przywróć 100%	MainWindow		Przywróć 100%
 Ordina crescente	MainWindow		Orden ascendente
-Appunti	MainWindow		Clipboard
-Centratura	PageSetupWindow		Centrado
+Przywróć 100%	MainWindow		Przywróć 100%
 Data - Mesi	FillSeriesWindow		Date - Months
-Scala	PageSetupWindow		Escala
-Centro	FormatCellsWindow		Center
+Centratura	PageSetupWindow		Centrado
 Tabella pivot…	MainWindow		Tabla dinámica…
-Rimuovi tutte le regole	ConditionalFormatWindow		Quitar todas las reglas
-Percentuale (%):	ChartSeriesOptionsWindow		Porcentaje (%):
-Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		Fórmulas y funciones · importación/exportación XLSX/XLSM/ODS/CSV/XLS · gráficos y tablas dinámicas · varias hojas
 Serializzazione del documento fallita.	MainWindow		Error al serializar el documento.
-Sottile	FormatCellsWindow		Thin
-Punto e virgola (;)	PreferencesWindow		Punto y coma (;)
-Accent1	NamedStyleWindow		Accent 1
 Ordina per:	MultiSortWindow		Sort by:
-Impossibile creare il file.	MainWindow		No se pudo crear el archivo.
+Accent1	NamedStyleWindow		Accent 1
+Punto e virgola (;)	PreferencesWindow		Punto y coma (;)
 Disabilita	MainWindow		Deshabilitar
-Percentuale:	PageSetupWindow		Porcentaje:
 Stampa	MainWindow		Imprimir
-Virgola (,)	CsvImportWindow		Comma (,)
 Grafico…	MainWindow		Gráfico…
-Contenuto	MainWindow		Contents
+Virgola (,)	CsvImportWindow		Comma (,)
 Automatico	CsvImportWindow		Automatic
-Intervalli con nome…	MainWindow		Rangos con nombre…
 Argomenti:	FunctionWizardWindow		Arguments:
-Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		Este archivo estaba protegido con una contraseña de apertura. Guardarlo con \"Guardar\" elimina la protección: el archivo queda legible sin contraseña. Usa \"Guardar como\" para mantener el original cifrado intacto.
 Totale complessivo	MainWindow		Grand Total
 Password	MainWindow		Contraseña
-Sovrascrivi	PasteSpecialWindow		Sobrescribir
-Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		Contraseña opcional para esta hoja (vacía = proteger sin contraseña):
-Crescita (geometrica)	FillSeriesWindow		Growth (Geometric)
+Accounting & Business	TemplateWindow		Contabilidad y negocios
 Valore fisso	ChartSeriesOptionsWindow		Valor fijo
-Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Celda de fórmula arriba a la izquierda, valores a la derecha/abajo:
 Elimina colonna	MainWindow		Eliminar columna
-Vai a	NameWindow		Ir a
 Colore bordo…	MainWindow		Color de borde…
-Commento (facoltativo):	ScenarioWindow		Comentario (opcional):
 Inserisci righe sopra	SheetView		Insert Rows Above
+Commento (facoltativo):	ScenarioWindow		Comentario (opcional):
 Intervallo dati o cella di destinazione non validi.	MainWindow		Rango de datos o celda de destino no válidos.
-Aggregazione:	PivotWindow		Agregación:
-Lati	BorderWindow		Lados
-Codice nuovo su licenza MIT · motore derivato da Sum-It (BSD, Hekkelman Programmatuur).	AboutWindow		Código nuevo bajo licencia MIT · motor derivado de Sum-It (BSD, Hekkelman Programmatuur).
-Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		No se puede eliminar la única hoja del libro.
 Sostituisci	FindWindow		Reemplazar
+Non è possibile eliminare l'unico foglio della cartella di lavoro.	MainWindow		No se puede eliminar la única hoja del libro.
 Intervallo non valido: serve almeno una riga numerica in ogni colonna serie.	MainWindow		Rango no válido: se necesita al menos una fila numérica en cada columna de serie.
 Dividi celle	MainWindow		Separar celdas
 Nessuna	ValidationWindow		Ninguna
-Macro VBA	MainWindow		Macros VBA
-Inserisci riga	SheetView		Insertar fila
-Non contiene celle vuote	ConditionalFormatWindow		No contiene celdas vacías
 Inserisci colonne dopo	SheetView		Insert Columns Right
+Non contiene celle vuote	ConditionalFormatWindow		No contiene celdas vacías
 Intervalli con nome	MainWindow		Rangos con nombre
-Apri file di esempio	MainWindow		Abrir archivo de ejemplo
-Corsivo	MainWindow		Cursiva
-Numero	MainWindow		Número
-Sistema	PreferencesWindow		Sistema
-Radar	ChartWindow		Radar
 Finisce con	ConditionalFormatWindow		Termina con
-Valore iniziale:	FillSeriesWindow		Start value:
-Tutto	SheetView		All
 Torta	ChartWindow		Circular
-Asse 2	ChartWindow		Eje 2
-Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Filas como 1:3, columnas como A:C (vacío = ninguno)
-Categoria:	FunctionWizardWindow		Category:
-Sostituisci	MainWindow		Reemplazar
-Password errata: il foglio resta protetto.	MainWindow		Contraseña incorrecta: la hoja permanece protegida.
 Solo valori	PasteSpecialWindow		Solo valores
-Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
+Password errata: il foglio resta protetto.	MainWindow		Contraseña incorrecta: la hoja permanece protegida.
+Sostituisci	MainWindow		Reemplazar
+Categoria:	FunctionWizardWindow		Category:
 Ricerca obiettivo…	MainWindow		Buscar objetivo…
-Elimina	MainWindow		Eliminar
 Punto e virgola (;)	DataToolsWindows		Semicolon (;)
 Tabulazione (Tab)	CsvExportWindow		Tab
-Massimo	MainWindow		Máximo
 Il file e' stato tradotto ma i dati risultanti non sono validi.	MainWindow		El archivo se convirtió, pero los datos resultantes no son válidos.
 Al centro	FormatCellsWindow		Middle
 Sottile	BorderWindow		Fino
 Slicer	MainWindow		Segmentador de datos
-Formato celle	FormatCellsWindow		Format Cells
-Vista	PreferencesWindow		View & Status Bar
 Rimuovi tutto	SubtotalsWindow		Remove All
 Solo formattazione	PasteSpecialWindow		Formats Only
-Intestazioni	PageSetupWindow		Encabezados
-Virgola (,)	PreferencesWindow		Coma (,)
 Area di stampa:	PageSetupWindow		Print area:
-Finestra di controllo	WatchWindow		Ventana de inspección
-Percentuale	ChartSeriesOptionsWindow		Porcentaje
-Cella input riga (opzionale):	WhatIfWindow		Celda de entrada de fila (opcional):
-Ordina	MultiSortWindow		Sort
 Inserisci	FunctionWizardWindow		Insert
-Copia formato	MainWindow		Format Painter
-Linea di tendenza:	ChartSeriesOptionsWindow		Línea de tendencia:
-Domyślny kolor obramowania	ColorWindow		Default border color
-Ordina personalizzato…	MainWindow		Custom Sort…
-Inizia con	ConditionalFormatWindow		Empieza con
+Ordina	MultiSortWindow		Sort
 Trova	FindWindow		Find
 Simbolo valuta:	PreferencesWindow		Símbolo de moneda:
 di	PageSetupWindow		de
-Applica alla selezione	ConditionalFormatWindow		Aplicar a la selección
 Barre orizzontali	ChartWindow		Barras horizontales
+Applica alla selezione	ConditionalFormatWindow		Aplicar a la selección
 Nuovo foglio	MainWindow		Nueva hoja
 Maggiore o uguale (≥)	AutoFilterWindow		Greater or equal (≥)
 Colonne (verso il basso)	FillSeriesWindow		Columns (Down)
-Area e titoli di stampa	PageSetupWindow		Print Area & Titles
-(Seleziona tutto)	AutoFilterWindow		(Select All)
-In basso	FormatCellsWindow		Bottom
-Offrimi un caffe' ☕	AboutWindow		Invítame a un café ☕
 Trova	MainWindow		Buscar
-Maggiore di (>)	AutoFilterWindow		Greater than (>)
-Cosa incollare:	PasteSpecialWindow		Qué pegar:
 Excel (.xlsx)	MainWindow		Excel (.xlsx)
-Tavolozza:	ChartWindow		Palette:
-Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
-Nome:	ScenarioWindow		Nombre:
-Intervallo numerico	ValidationWindow		Rango numérico
-Senza titolo	MainWindow		Sin título
 Continua senza salvare	MainWindow		Continuar sin guardar
-Collegamento ipertestuale	HyperlinkWindow		Hipervínculo
-Medio	MainWindow		Medium
+Senza titolo	MainWindow		Sin título
+Intervallo numerico	ValidationWindow		Rango numérico
+Nome:	ScenarioWindow		Nombre:
 Abilita	MainWindow		Habilitar
 Aggiorna	NamedStyleWindow		Actualizar
 Valori (separati da virgola):	ValidationWindow		Valores (separados por comas):
-Convalida dati	MainWindow		Validar
-File	MainWindow		Archivo
-Vai a	MainWindow		Ir a
-Allinea a destra	MainWindow		Alinear a la derecha
-Aumenta decimali	MainWindow		Increase Decimal
-Elimina	NamedStyleWindow		Eliminar
 Conteggio	PivotWindow		Recuento
-Incolla	MainWindow		Pegar
+Elimina	NamedStyleWindow		Eliminar
 Intestazione 2	NamedStyleWindow		Heading 2
-Esegui macro	MacroListWindow		Ejecutar macro
-Applica	ChartSeriesOptionsWindow		Aplicar
-Traccia precedenti	MainWindow		Rastrear precedentes
 Editor macro VBA…	MainWindow		VBA macro editor…
-Password:	PasswordWindow		Contraseña:
-Cerca in tutti i fogli	FindWindow		Search in all sheets
-Uguale a	ConditionalFormatWindow		Igual a
+Traccia precedenti	MainWindow		Rastrear precedentes
+Applica	ChartSeriesOptionsWindow		Aplicar
 Unisci celle	MainWindow		Combinar celdas
-Aggiorna tabelle pivot	MainWindow		Actualizar tablas dinámicas
 Sostituisci tutto	FindWindow		Reemplazar todo
 Incolla CSV da appunti…	MainWindow		Paste CSV…
 Spessore:	FormatCellsWindow		Thickness:
 Destro	BorderWindow		Derecho
-Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Rango no válido: se necesitan exactamente dos columnas (etiquetas, valores) con al menos una fila numérica, p. ej. A1:B5.
 Conteggio numeri	MainWindow		Count Numbers
+Intervallo non valido: serve esattamente due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Rango no válido: se necesitan exactamente dos columnas (etiquetas, valores) con al menos una fila numérica, p. ej. A1:B5.
 Carattere:	FormatCellsWindow		Font:
-Barre	ChartWindow		Barras
-Formato file non riconosciuto da nessun translator installato.	MainWindow		Ningún traductor instalado reconoce el formato del archivo.
-Colonne:	PageSetupWindow		Columnas:
 Versione	AboutWindow		Versión
-Traduzione del file in corso...	MainWindow		Convirtiendo el archivo...
 Sostituisci tutto	MainWindow		Reemplazar todo
-Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
-Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
 Icon set (3 livelli)	ConditionalFormatWindow		Conjunto de iconos (3 niveles)
 Salva	MacroEditorWindow		Save
-Incolla CSV da appunti…	SheetView		Paste CSV…
 Anteprima:	DataToolsWindows		Preview:
-Formato	PreferencesWindow		Format & Numbers
-La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Logica	FunctionWizardWindow		Logical
-Vai a…	MainWindow		Ir a…
+La prima riga contiene intestazioni	MultiSortWindow		First row contains headers
 Considera separatori consecutivi come uno solo	DataToolsWindows		Treat consecutive delimiters as one
-Editor macro VBA	MainWindow		VBA macro editor
 Cerca:	FindWindow		Buscar:
-Taglia	SheetView		Cortar
 Nome:	NameWindow		Nombre:
-Sinistro:	PageSetupWindow		Izquierdo:
-Inserisci funzione (fx)	MainWindow		Insert function (fx)
 Formattazione	SheetView		Formatting
-Percentuale	ConditionalFormatWindow		Porcentaje
 Testo	FunctionWizardWindow		Text
-Questo documento non contiene macro VBA.	MainWindow		Este documento no contiene macros de VBA.
-Anello	ChartWindow		Doughnut
-Pronto	MainWindow		Listo
-Rimuovi commento	SheetView		Quitar comentario
-Pagina	PageSetupWindow		Página
 Taglia	MainWindow		Cortar
 Matematica	FunctionWizardWindow		Math
 Sostituisci in tutti i fogli	FindWindow		Replace in all sheets
-Dividi	PasteSpecialWindow		Dividir
-Formattazione	MainWindow		Formatting
-Nuovo documento	MainWindow		Nuevo documento
 Sostituisci con:	FindWindow		Reemplazar con:
-Minimo	PivotWindow		Mínimo
-Moltiplica	PasteSpecialWindow		Multiplicar
 Maggiore di	ConditionalFormatWindow		Mayor que
-Stampa…	MainWindow		Imprimir…
-Commento cella…	SheetView		Comentario de celda…
+Choose a Spreadsheet Template	TemplateWindow		Elija una plantilla de hoja de cálculo
 Minimo	Pivot		Mínimo
+Commento cella…	SheetView		Comentario de celda…
 Generale	MainWindow		General
-Categoria:	FormatCellsWindow		Category:
-Imposta cella (deve contenere una formula):	GoalSeekWindow		Definir celda (debe contener una fórmula):
 Predefinita	ChartWindow		Default
+Categoria:	FormatCellsWindow		Category:
 Bordi e sfondo	FormatCellsWindow		Borders & Fill
-Buono	NamedStyleWindow		Good
-Nessuno	CsvExportWindow		Ninguno
 ›	PageSetupWindow		›
 Diminuisci decimali	MainWindow		Decrease Decimal
-Cancella area di stampa	PageSetupWindow		Clear print area
-Accent5	NamedStyleWindow		Accent 5
-Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
-&P pagina, &N totale pagine, &D data	PageSetupWindow		&P página, &N total de páginas, &D fecha
 Cambiando la cella:	GoalSeekWindow		Cambiando la celda:
-Contiene errori	ConditionalFormatWindow		Contiene errores
 (Filtro per condizione)	AutoFilterWindow		(Condition filter)
-\"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" no es uno de los valores permitidos:\n%s
+Contiene errori	ConditionalFormatWindow		Contiene errores
 Deseleziona una serie per nascondere solo le sue etichette numeriche nel grafico; la serie resta comunque visibile.	ChartWindow		Deselecciona una serie para ocultar solo sus etiquetas numéricas en el gráfico; la serie seguirá siendo visible.
-Normale	NamedStyleWindow		Normal
-Annulla	CsvExportWindow		Cancelar
 Anteprima dati (prime 20 righe):	CsvImportWindow		Data preview (first 20 rows):
-Al valore:	GoalSeekWindow		Al valor:
 Scala di colori (minimo -> massimo)	ConditionalFormatWindow		Escala de colores (mínimo -> máximo)
-Nota	NamedStyleWindow		Note
 Seleziona intervallo sul foglio	FunctionWizardWindow		Select range on sheet
-Formule	MainWindow		Fórmulas
-Spessore bordo	MainWindow		Grosor del borde
-Stampa	PageSetupWindow		Imprimir
-Nessuna	ChartSeriesOptionsWindow		Ninguna
-Testo in colonne	DataToolsWindows		Text to columns
-Stili cella…	MainWindow		Estilos de celda…
-Annulla	SubtotalsWindow		Cancelar
-Solo intervallo selezionato	CsvExportWindow		Selected range only
-Tabulazione (Tab)	CsvImportWindow		Tab
 Annulla	AutoFilterWindow		Cancelar
 Tabella pivot 	MainWindow		Pivot Table 
-Colore bordo…	FormatCellsWindow		Border color…
 immagine.png	SheetView		imagen.png
 Pivot	MainWindow		Pivot
 Applica	NamedStyleWindow		Aplicar
-Ordine pagine	PageSetupWindow		Orden de las páginas
-Colore testo…	FormatCellsWindow		Text color…
-Personalizzato	CsvExportWindow		Custom
 Separa righe	SheetView		Ungroup Rows
-Massimo	Pivot		Máximo
-Apertura del file in corso...	MainWindow		Abriendo el archivo...
 Formato	MainWindow		Format & Numbers
+Apertura del file in corso...	MainWindow		Abriendo el archivo...
 Annulla	MultiSortWindow		Cancelar
-In alto	FormatCellsWindow		Top
-Valore:	ConditionalFormatWindow		Valor:
 Margini	PageSetupWindow		Márgenes
-Spesso	MainWindow		Grueso
-Punti media mobile:	ChartSeriesOptionsWindow		Puntos de la media móvil:
-Media	PivotWindow		Promedio
-Tabella pivot	MainWindow		Tabla dinámica
-Allinea in alto	MainWindow		Alinear arriba
 Salva	MainWindow		Guardar
 Maiuscole/minuscole	FindWindow		Match case
-Dettagli 	MainWindow		Details 
 Sottolineato	NamedStyleWindow		Subrayado
-Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Nuovo	MainWindow		Nuevo
-Scrittura del file fallita.	MainWindow		Error al escribir el archivo.
+Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)	MainWindow		Powiększenie: 50% | 100% | 200% (kliknij %, aby zresetować)
 Rimuovi duplicati…	MainWindow		Remove duplicates…
 Riferimento della cella \"Imposta\" non valido.	MainWindow		Referencia de la celda \"Definir\" no válida.
 Accent2	NamedStyleWindow		Accent 2
-Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
 Elimina riga	SheetView		Eliminar fila
 OK	PasswordWindow		Aceptar
-Tutte	FunctionWizardWindow		All
-Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Rango no válido: se necesita al menos una columna numérica en cada fila de serie.
 Grafico non implementato	MainWindow		Gráfico no implementado
-Altre funzioni…	MainWindow		More Functions…
 Versione %u.%u.%u	AboutWindow		Versión %u.%u.%u
-Ricalcolo in corso...	MainWindow		Recalculando...
 Nuovo dalla selezione	NamedStyleWindow		Nuevo a partir de la selección
-Commenti e collegamenti	SheetView		Comments & Hyperlinks
 Subtotali…	MainWindow		Subtotals…
-Verticale:	FormatCellsWindow		Vertical:
 Importazione testo / CSV	CsvImportWindow		Text / CSV Import
 Elimina	ScenarioWindow		Eliminar
-Combinato (barre+linee)	ChartWindow		Combinado (barras y líneas)
 Impossibile aprire il file selezionato.	MainWindow		No se pudo abrir el archivo seleccionado.
 La ricerca obiettivo potrebbe non aver trovato una soluzione per %s. Valore più vicino ottenuto: %.6g (obiettivo: %.6g). %s non è stata modificata.	MainWindow		Es posible que Buscar objetivo no haya encontrado una solución para %s. Valor más cercano obtenido: %.6g (objetivo: %.6g). %s no se ha modificado.
 Non contiene	AutoFilterWindow		Does not contain
 Colore testo…	MainWindow		Color de texto…
 Impossibile avviare il caricamento del file.	MainWindow		No se pudo iniciar la carga del archivo.
-Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Celdas variables (un solo rango contiguo):
-Dimensione carattere	MainWindow		Tamaño de fuente
-Esporta CSV…	MainWindow		Export CSV…
-Esporta HTML…	MainWindow		Export HTML…
-Alte:	PageSetupWindow		De alto:
-Lineare	ChartSeriesOptionsWindow		Lineal
-Intervallo:	FillSeriesWindow		Range:
 Conteggio	PreferencesWindow		Recuento
 Applica	ColorWindow		Aplicar
 Barra dei dati (minimo -> massimo)	ConditionalFormatWindow		Barra de datos (mínimo -> máximo)
 Nessuno	MainWindow		Ninguno
 Cella di destinazione nel foglio:	ChartWindow		Celda de destino en la hoja:
-Commento cella…	MainWindow		Comentario de celda…
-Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	Editando
-Esci	MainWindow		Salir
 Foglio protetto	SheetView		Hoja protegida
-Nascondi righe	SheetView		Hide Rows
+Esci	MainWindow		Salir
 Conferma password:	PasswordWindow		Confirmar contraseña:
-Applica	PreferencesWindow		Aplicar
 Tipo:	FillSeriesWindow		Type:
-Prima giù, poi a destra	PageSetupWindow		Hacia abajo y luego a la derecha
-Cella input colonna (opzionale):	WhatIfWindow		Celda de entrada de columna (opcional):
-Colore personalizzato	NamedStyleWindow		Color personalizado
-Rimuovi convalida	ValidationWindow		Quitar validación
-Minimo	MainWindow		Mínimo
+Applica	PreferencesWindow		Aplicar
 Famiglia carattere	MainWindow		Familia de fuente
 Applica	BorderWindow		Aplicar
-Riprova	MainWindow		Reintentar
-Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
 Nessun documento aperto.	MainWindow		No hay ningún documento abierto.
-Destro:	PageSetupWindow		Derecho:
 Mostra formule	MainWindow		Mostrar fórmulas
-Inserisci riga	MainWindow		Insertar fila
-Somma	PreferencesWindow		Suma
 Seleziona area di stampa sul foglio	PageSetupWindow		Select print area on sheet
-Conteggio	Pivot		Recuento
-Modifica commento…	SheetView		Edit Comment…
-Minore di	ConditionalFormatWindow		Menor que
-Informazioni	FunctionWizardWindow		Information
-Testo in colonne…	MainWindow		Text to columns…
 Larghezza di una pagina	PageSetupWindow		Ancho de una página
-Cella di destinazione:	PivotWindow		Celda de destino:
-Righe:	PageSetupWindow		Filas:
-Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
 Ricerca obiettivo	MainWindow		Buscar objetivo
-Duplica foglio	SheetTabView		Duplicate Sheet
-Dispersione (XY)	ChartWindow		Dispersión (XY)
-Sviluppato da StudioBernardi.eu	AtomGLView		Desarrollado por StudioBernardi.eu
-Convalida dati	ValidationWindow		Validación de datos
 Vai a	GoToWindow		Ir a
 Trova successivo	FindWindow		Buscar siguiente
-Intestazione:	PageSetupWindow		Encabezado:
 Uguale a (=)	AutoFilterWindow		Equals (=)
+Intestazione:	PageSetupWindow		Encabezado:
 %d cella/e sostituita/e.	MainWindow		%d celda(s) reemplazada(s).
 Formattazione condizionale	MainWindow		Formato condicional
-Esporta…	CsvExportWindow		Export…
 Errore	MainWindow		Error
-Codifica:	CsvExportWindow		Encoding:
-Sotto la media (invece di sopra)	ConditionalFormatWindow		Por debajo del promedio (en lugar de por encima)
 Intervallo dati o cella di destinazione non validi: l'intervallo deve avere due colonne (etichette, valori) con almeno una riga numerica, es. A1:B5.	MainWindow		Rango de datos o celda de destino no válidos: el rango debe tener dos columnas (etiquetas, valores) con al menos una fila numérica, p. ej. A1:B5.
-Titolo	NamedStyleWindow		Title
-Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
 Orizzontale:	FormatCellsWindow		Horizontal:
-Incremento:	FillSeriesWindow		Step value:
-Destro	FormatCellsWindow		Right
-A capo automatico	FormatCellsWindow		Wrap text
 Intervallo delle celle variabili non valido.	MainWindow		Rango de celdas variables no válido.
 Inserisci colonne prima	SheetView		Insert Columns Left
-Tutto	MainWindow		All
 Domyślny kolor tekstu	ColorWindow		Default text color
-Informazioni su BeQuattro	AboutWindow		About BeQuattro
-Subtotali	SubtotalsWindow		Subtotals
-Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
 Nessuno	CsvImportWindow		Ninguno
-Rileva colonne	PivotWindow		Detectar columnas
 Il file di esempio non e' installato su questo sistema.	MainWindow		El archivo de ejemplo no está instalado en este sistema.
-Foglio di calcolo nativo per Haiku.	AboutWindow		Hoja de cálculo nativa para Haiku.
 A capo automatico	MainWindow		Ajustar texto
 Il file non e' piu' disponibile nella posizione registrata.	MainWindow		El archivo ya no está disponible en la ubicación registrada.
-Tipo:	ChartWindow		Type:
 Ordina A → Z	AutoFilterWindow		Sort A → Z
-Diverso da	ConditionalFormatWindow		Distinto de
 Bordo inferiore	MainWindow		Borde inferior
-Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
-Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Cancelar
+Diverso da	ConditionalFormatWindow		Distinto de
 Inferiore	BorderWindow		Inferior
-Applica	FormatCellsWindow		Apply
 Intestazione 3	NamedStyleWindow		Heading 3
 Blocca riquadri	MainWindow		Inmovilizar paneles
 Inserisci colonna	MainWindow		Insertar columna
-Annulla	CsvImportWindow		Cancel
 Lineare	FillSeriesWindow		Linear
-Riferimento della cella input riga non valido.	MainWindow		Referencia de la celda de entrada de fila no válida.
+Annulla	CsvImportWindow		Cancel
 Blocca prima colonna	SheetView		Freeze First Column
-Mostra formule nei fogli nuovi	PreferencesWindow		Mostrar fórmulas en las hojas nuevas
-  ·  per Haiku	AboutWindow		  ·  para Haiku
-Esportazione PDF fallita.	MainWindow		PDF export failed.
-Incolla speciale	PasteSpecialWindow		Pegado especial
-La cella da cambiare e' protetta.	MainWindow		La celda a cambiar está protegida.
+Riferimento della cella input riga non valido.	MainWindow		Referencia de la celda de entrada de fila no válida.
 Commento cella	CommentWindow		Comentario de celda
-Ordina personalizzato	MultiSortWindow		Multi-Column Sort
-OK	SheetView		Aceptar
-Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
 Rimuovi duplicati	MainWindow		Remove duplicates
 Cattivo	NamedStyleWindow		Bad
 Nessun translator installato sa esportare in questo formato.	MainWindow		Ningún traductor instalado puede exportar a este formato.
-Valore:	ChartSeriesOptionsWindow		Valor:
-Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
-Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
 Superiore:	PageSetupWindow		Superior:
 Tabella dati…	MainWindow		Tabla de datos…
 Una sola pagina	PageSetupWindow		Ajustar a una página
-Prima a destra, poi giù	PageSetupWindow		Hacia la derecha y luego hacia abajo
 Cella o intervallo:	GoToWindow		Celda o rango:
+Prima a destra, poi giù	PageSetupWindow		Hacia la derecha y luego hacia abajo
 Personalizzato	CsvImportWindow		Custom
-Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Iconos vectoriales: conjunto HVIF (hvif-store.art, MIT/DSL) e iconos propios de BeQuattro (MIT).
 Tabella dati	WhatIfWindow		Tabla de datos
-Orizzontale	PageSetupWindow		Horizontal
 Formattazione condizionale…	MainWindow		Formato condicional…
+Orizzontale	PageSetupWindow		Horizontal
 Medio	BorderWindow		Medium
-Esegui	GoalSeekWindow		Ejecutar
-Mostra	ScenarioWindow		Mostrar
 Ordina decrescente	SheetView		Orden descendente
 Nessun bordo	MainWindow		Sin borde
 Poi per:	MultiSortWindow		Then by:
 Delimitatore testo:	CsvExportWindow		Text delimiter:
-Editor macro VBA	MacroEditorWindow		VBA macro editor
-Allinea al centro	MainWindow		Alinear al centro
 Colore scheda…	SheetTabView		Color de etiqueta…
 Operatore:	ConditionalFormatWindow		Operador:
-Sopra/sotto la media	ConditionalFormatWindow		Por encima/debajo del promedio
 Colonne da confrontare:	DataToolsWindows		Columns to compare:
-Esporta HTML	MainWindow		Export HTML
-Rinomina foglio…	SheetTabView		Cambiar nombre de la hoja…
-Rinomina foglio	RenameSheetWindow		Cambiar nombre de la hoja
-Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
-Opzioni serie	ChartSeriesOptionsWindow		Opciones de serie
 La prima riga contiene intestazioni	DataToolsWindows		First row contains headers
+Opzioni serie	ChartSeriesOptionsWindow		Opciones de serie
 Raggruppa righe	SheetView		Group Rows
+Arkusz dolnego panelu:	MainWindow		Hoja del panel inferior:
 Corsivo	NamedStyleWindow		Cursiva
 La cella che stai cercando di modificare e' protetta. Per modificarla, sblocca prima la cella (Dati > Sblocca celle selezionate) oppure disattiva la protezione del foglio (Dati > Proteggi foglio).	SheetView		La celda que intentas modificar está protegida. Para editarla, primero desbloquea la celda (Datos > Desbloquear celdas seleccionadas) o desactiva la protección de la hoja (Datos > Proteger hoja).
-Somma	MainWindow		Suma
-Sinistro	FormatCellsWindow		Left
 OpenDocument (.ods)	MainWindow		OpenDocument (.ods)
+Sinistro	FormatCellsWindow		Left
 Campo Colonne:	PivotWindow		Campo Columnas:
-Minimo	PreferencesWindow		Mínimo
-Percentuale	FormatCellsWindow		Percent
-Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		Rango no válido: un gráfico de dispersión necesita exactamente dos columnas NUMÉRICAS (X, Y) con al menos una fila válida, p. ej. A1:B5.
-Punto (.)	PreferencesWindow		Punto (.)
-Cancella	SheetView		Borrar
 Linee	ChartWindow		Líneas
-Superiore	BorderWindow		Superior
+Cancella	SheetView		Borrar
 Preferenze	PreferencesWindow		Preferencias
-Mostra righe nascoste	SheetView		Show Hidden Rows
-Crea	WhatIfWindow		Crear
 Applica	SubtotalsWindow		Apply
-Riempi serie…	MainWindow		Fill Series…
-Nessun bordo	FormatCellsWindow		No border
-Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
-Data - Anni	FillSeriesWindow		Date - Years
+Quarterly product revenue table (Q1-Q4) with annual SUM totals, percentage revenue share, and an embedded column chart.	TemplateWindow		Tabla de ingresos trimestrales (Q1–Q4) con totales anuales SUM, cuota porcentual y gráfico de columnas integrado.
 Blocca prima colonna	MainWindow		Freeze First Column
-Accent6	NamedStyleWindow		Accent 6
-Password errata: impossibile aprire il file.	MainWindow		Contraseña incorrecta: no se pudo abrir el archivo.
-Intervallo:	NameWindow		Rango:
 OK	AboutWindow		Aceptar
-Disegna	ChartWindow		Dibujar
-Ordina crescente	SheetView		Orden ascendente
-Aggiungi/Aggiorna	ScenarioWindow		Añadir/Actualizar
 Inserisci	MainWindow		Insertar
-Dati	MainWindow		Datos
-Więcej kolorów…	ColorWindow		More colors…
 Stile tabella	MainWindow		Estilo de tabla
-Elimina colonna	SheetView		Eliminar columna
 Somma automatica	MainWindow		Autosuma
+Professional VAT sales invoice with Seller/Buyer blocks, automatic Net, VAT, and Gross line formulas, and currency formatting.	TemplateWindow		Factura profesional con IVA, bloques de Vendedor/Comprador, fórmulas automáticas de Neto, IVA y Bruto y formato de moneda.
 Somma	PasteSpecialWindow		Suma
-Adatta al:	PageSetupWindow		Ajustar a:
 (nessuna)	PivotWindow		(ninguna)
 Formattazione condizionale	ConditionalFormatWindow		Formato condicional
-Aggiungi alla finestra di controllo	MainWindow		Agregar a la ventana de inspección
-Pagine:	PageSetupWindow		Páginas:
 Sfondo:	NamedStyleWindow		Fondo:
-Sottolineato	MainWindow		Subrayado
-Valuta	MainWindow		Moneda
-Ordina A-Z	MainWindow		Ordenar de A a Z
-Formato celle…	MainWindow		Format Cells…
 Colore sfondo…	MainWindow		Color de fondo…
+Formato celle…	MainWindow		Format Cells…
+Sottolineato	MainWindow		Subrayado
 Spesso	BorderWindow		Grueso
-Opzioni	CsvImportWindow		Import Options
-Infine per:	MultiSortWindow		Finally by:
 Misure:	PivotWindow		Measures (values):
-Seleziona una cella dentro una tabella strutturata.	MainWindow		Selecciona una celda dentro de una tabla estructurada.
-Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Se encontró un valor para %s que lleva %s a %.6g (obtenido: %.6g).
 Minore di (<)	AutoFilterWindow		Less than (<)
-Area	ChartWindow		Área
 Vivace	ChartWindow		Vivid
 Intervallo dati:	PivotWindow		Data range:
-Maggiore o uguale a	ConditionalFormatWindow		Mayor o igual que
 Convalida dati	SheetView		Validación de datos
-Sottile	MainWindow		Fino
 Media	MainWindow		Promedio
 Incolla	SheetView		Pegar
-Colore sfondo…	FormatCellsWindow		Fill color…
-Sottolineato	FormatCellsWindow		Underline
 Valuta	FormatCellsWindow		Currency
-Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
-Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Valores sustitutivos (uno por fila, mismo orden que el rango):
-Orientamento	PageSetupWindow		Page Orientation
-Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Direzione:	FillSeriesWindow		Direction:
-Separatore decimale:	PreferencesWindow		Separador decimal:
+Rileva numeri e date	CsvImportWindow		Detect numbers & dates
 Salva	CommentWindow		Guardar
-Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
-OK	MainWindow		Aceptar
 Salta celle vuote	PasteSpecialWindow		Skip blanks
 Errore nell'esecuzione della macro \"%s\":\n%s	MainWindow		Error al ejecutar la macro \"%s\":\n%s
 Apri	MainWindow		Abrir
 Mostra lo splash screen all'avvio	PreferencesWindow		Mostrar la pantalla de inicio al arrancar
 Fork di Atomo123 · autore originale: Andrea Bernardi	AboutWindow		Fork of Atomo123 · original author: Andrea Bernardi
-Separa righe	MainWindow		Ungroup Rows
 Verticale	PageSetupWindow		Vertical
-Generale	PreferencesWindow		General
-Analisi e automazione	MainWindow		Analysis & Automation
+Monthly Household Budget	TemplateWindow		Presupuesto familiar mensual
 Ordina Z → A	AutoFilterWindow		Sort Z → A
-Spazio ( )	DataToolsWindows		Space ( )
 File recenti da ricordare:	PreferencesWindow		Archivos recientes a recordar:
 Accent3	NamedStyleWindow		Accent 3
-Bordo cella	MainWindow		Borde de celda
-Grafico	MainWindow		Gráfico
 Non si puo' inserire: alcune celle in fondo al foglio uscirebbero dal limite.	SheetView		Cannot insert: some cells at the bottom/right of the sheet would exceed the limit.
+Grafico	MainWindow		Gráfico
 Mostra colonne nascoste	SheetView		Show Hidden Columns
-Riempi in basso	MainWindow		Rellenar hacia abajo
-Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		¿Eliminar la hoja \"%s\"? Esta operación no se puede deshacer.
 Applica	AutoFilterWindow		Apply
-Il valore obiettivo non e' un numero.	MainWindow		El valor objetivo no es un número.
-Brak wypełnienia	ColorWindow		No fill
 Codifica:	CsvImportWindow		Encoding:
 Esporta PDF…	PageSetupWindow		Export PDF…
-Altro:	DataToolsWindows		Other:
 Inserisci funzione (fx)…	MainWindow		Insert function (fx)…
-Non contiene testo	ConditionalFormatWindow		No contiene texto
-Allinea a sinistra	MainWindow		Alinear a la izquierda
-Centra verticalmente	MainWindow		Alinear verticalmente
-Nascondi colonne	SheetView		Hide Columns
 (ultima colonna)	PivotWindow		(last column)
-Rinomina	RenameSheetWindow		Cambiar nombre
 Massimo	PreferencesWindow		Máximo
+Project task timeline with start/end dates, NETWORKDAYS workday counts, automatic IF status labels, and AVERAGE progress.	TemplateWindow		Cronograma de tareas con fechas de inicio/fin, cálculo de días laborables NETWORKDAYS, estado automático IF y progreso AVERAGE.
 Somma	Pivot		Suma
-Contiene celle vuote	ConditionalFormatWindow		Contiene celdas vacías
 Separatore:	CsvExportWindow		Delimiter:
 Inferiore	FormatCellsWindow		Bottom
-Inserisci colonna	SheetView		Insertar columna
-Carattere e allineamento	FormatCellsWindow		Font & Alignment
 Barre d'errore:	ChartSeriesOptionsWindow		Barras de error:
 Salva con nome…	MainWindow		Guardar como…
-La cella \"Imposta\" deve contenere una formula.	MainWindow		La celda \"Definir\" debe contener una fórmula.
-Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
-Riferimento della cella da cambiare non valido.	MainWindow		Referencia de la celda a cambiar no válida.
 Grafico	ChartWindow		Gráfico
 Prima riga come intestazione	CsvImportWindow		First row as header
 Calda	ChartWindow		Warm
-Medio	FormatCellsWindow		Medium
 Virgola (,)	DataToolsWindows		Comma (,)
-Commento cella	MainWindow		Comentario de celda
 Punto e virgola (;)	CsvExportWindow		Semicolon (;)
-Formato celle…	SheetView		Format Cells…
-Dividi	DataToolsWindows		Split
 Nome del foglio:	RenameSheetWindow		Nombre de la hoja:
-Massimo	PivotWindow		Máximo
-Raggruppa colonne	MainWindow		Group Columns
-Colore testo	MainWindow		Color de texto
-Riapri i file recenti all'avvio	PreferencesWindow		Reabrir los archivos recientes al iniciar
-Annulla	PasswordWindow		Cancelar
+Dividi	DataToolsWindows		Split
 Operazione con la cella di destinazione:	PasteSpecialWindow		Operación con la celda de destino:
 Corsivo	FormatCellsWindow		Italic
-Seleziona...	ScenarioWindow		Seleccionar...
 Opzioni...	ChartWindow		Opciones...
-Apri…	MainWindow		Abrir…
-Cerca:	FunctionWizardWindow		Search:
-Numeri	FormatCellsWindow		Numbers
 Abilita il salvataggio automatico (backup)	PreferencesWindow		Activar el guardado automático (copia de seguridad)
 Raggruppa colonne	SheetView		Group Columns
-Lettura del file...	MainWindow		Leyendo el archivo...
-Tipo:	ConditionalFormatWindow		Type:
 Ordina decrescente	MainWindow		Orden descendente
 Esporta CSV	CsvExportWindow		Export CSV
-(Nessuna)	MultiSortWindow		(None)
-Copia	MainWindow		Copiar
-Tutto (come Incolla)	PasteSpecialWindow		Todo (como Pegar)
-Filtro automatico	SheetView		AutoFilter
 Piè di pagina:	PageSetupWindow		Pie de página:
-Valori in centimetri	PageSetupWindow		Valores en centímetros
 Blocca riga superiore	MainWindow		Freeze Top Row
-Specifica almeno una cella input (riga o colonna).	MainWindow		Especifica al menos una celda de entrada (fila o columna).
 Altezza di una pagina	PageSetupWindow		Alto de una página
 Generale	FormatCellsWindow		General
 Separa colonne	SheetView		Ungroup Columns
-Delimitatore testo:	CsvImportWindow		Text delimiter:
 Filtro automatico	MainWindow		Autofiltro
+Intestazione/piè di pagina	PageSetupWindow		Encabezado y pie de página
+Modifica	MainWindow		Editar
+(nessuno)	MainWindow		(ninguno)
+Salva	HyperlinkWindow		Guardar
+Tutti i bordi	FormatCellsWindow		All borders
+Esegui macro…	MainWindow		Ejecutar macro…
+Rimuovi collegamento	HyperlinkWindow		Quitar hipervínculo
+Conteggio numerico	PreferencesWindow		Recuento numérico
+Grassetto	NamedStyleWindow		Negrita
+Pastello	ChartWindow		Pastel
+Data odierna	MainWindow		Current Date (Ctrl+;)
+Esegui macro	MainWindow		Ejecutar macro
+Conteggio	MainWindow		Recuento
+Trova il valore della cella da cambiare che porta la cella formula al valore voluto:	GoalSeekWindow		Encuentra el valor de la celda a cambiar que lleva la celda de fórmula al valor deseado:
+Informazioni su BeQuattro…	MainWindow		About BeQuattro…
+Spesso	FormatCellsWindow		Thick
+Mostra interruzioni di pagina	MainWindow		Show Page Breaks
+Intestazione 4	NamedStyleWindow		Heading 4
+Separatore delle migliaia:	PreferencesWindow		Separador de miles:
+Nessun valore positivo da mostrare.	Chart		No hay ningún valor positivo para mostrar.
+VAT Sales Invoice	TemplateWindow		Factura de venta con IVA
+Cartella backup (vuota = accanto al file):	PreferencesWindow		Carpeta de copia de seguridad (vacía = junto al archivo):
+Proteggi foglio	MainWindow		Proteger hoja
+Collegamento ipertestuale	MainWindow		Hipervínculo
+Virgola (,)	CsvExportWindow		Comma (,)
+Gli appunti non contengono testo.	MainWindow		Clipboard contains no text.
+Valori duplicati nella selezione	ConditionalFormatWindow		Valores duplicados en la selección
+Il numero di valori non corrisponde al numero di celle nell'intervallo.	MainWindow		El número de valores no coincide con el número de celdas en el rango.
+URL:	HyperlinkWindow		URL:
+Raggruppa righe	MainWindow		Group Rows
+Trasponi righe e colonne	PasteSpecialWindow		Transponer filas y columnas
+Inserisci esempio	MacroEditorWindow		Insert example
+Scientifico	FormatCellsWindow		Scientific
+Spazio	CsvImportWindow		Space
+Commenti e collegamenti	MainWindow		Comments & Hyperlinks
+Le modifiche non salvate andranno perse. Continuare?	MainWindow		Los cambios sin guardar se perderán. ¿Continuar?
+E:	ConditionalFormatWindow		Y:
+Tabella pivot	PivotWindow		Tabla dinámica
+Mostra griglia	PreferencesWindow		Mostrar cuadrícula
+Trova e sostituisci	FindWindow		Buscar y reemplazar
+Inferiore:	PageSetupWindow		Inferior:
+Seleziona tutto	MainWindow		Seleccionar todo
+Sinistro	BorderWindow		Izquierdo
+Lingua (al prossimo avvio):	PreferencesWindow		Idioma (en el próximo inicio):
+Larghe:	PageSetupWindow		De ancho:
+Ogni quanti minuti:	PreferencesWindow		Cada cuántos minutos:
+Importazione testo / CSV	MainWindow		Text / CSV Import
+Data - Giorni	FillSeriesWindow		Date - Days
+Colore sfondo	MainWindow		Color de fondo
+Esporta PDF	MainWindow		Export PDF
+Elimina foglio	SheetTabView		Eliminar hoja
+Usa separatore migliaia	FormatCellsWindow		Use thousands separator
+Sinistra	FormatCellsWindow		Left
+Usate di recente	FunctionWizardWindow		Recently Used
+Dimensione:	FormatCellsWindow		Size:
+Esiste già un foglio con questo nome.	MainWindow		Ya existe una hoja con este nombre.
+Continua comunque	MainWindow		Continuar de todos modos
+Totale	NamedStyleWindow		Total
+(Puste)	AutoFilterWindow		(Blanks)
+Ordina Z-A	MainWindow		Ordenar de Z a A
+Scegli una macro da eseguire:	MacroListWindow		Elige una macro para ejecutar:
+Mostra valori per serie	ChartWindow		Mostrar valores por serie
+Spessore:	BorderWindow		Grosor:
+Primi/ultimi N valori	ConditionalFormatWindow		Primeros/últimos N valores
+Cancella	MainWindow		Borrar
+Blocca riga superiore	SheetView		Freeze Top Row
+Media mobile	ChartSeriesOptionsWindow		Media móvil
+Finestra di controllo…	MainWindow		Ventana de inspección…
+Contiene testo	ConditionalFormatWindow		Contiene texto
+Media	PreferencesWindow		Promedio
+La cella di destinazione si sovrappone all'intervallo dati: scegline una fuori dai dati sorgente.	MainWindow		La celda de destino se superpone con el rango de datos: elige una fuera de los datos de origen.
+Inizia con	AutoFilterWindow		Begins with
+Ricerca e riferimento	FunctionWizardWindow		Lookup & Reference
+Annulla	MainWindow		Deshacer
+Specifica la cella formula, il valore obiettivo e la cella da cambiare.	MainWindow		Especifica la celda de fórmula, el valor objetivo y la celda a cambiar.
+Foglio1	MainWindow		Foglio1
+Allinea in basso	MainWindow		Alinear abajo
+Bordo cella	BorderWindow		Borde de celda
+Non tra	ConditionalFormatWindow		No entre
+Gestione scenari…	MainWindow		Administrador de escenarios…
+Adatta larghezza colonne	MainWindow		AutoFit Column Width
+Accent4	NamedStyleWindow		Accent 4
+Rinomina foglio	MainWindow		Cambiar nombre de la hoja
+Massimo:	ValidationWindow		Máximo:
+Bordo	MainWindow		Borde
+Questo foglio e' protetto da password:	PasswordWindow		Esta hoja está protegida con contraseña:
+Seleziona tutto	DataToolsWindows		Select all
+Elimina	NameWindow		Eliminar
+Rimuovi commento	CommentWindow		Quitar comentario
+Esporta PDF…	MainWindow		Export PDF…
+Ricerca obiettivo	GoalSeekWindow		Buscar objetivo
+Tabulazione	DataToolsWindows		Tab
+Superiore	FormatCellsWindow		Top
+Righe (verso destra)	FillSeriesWindow		Rows (Right)
+Riempi serie	FillSeriesWindow		Fill Series
+Statistica	FunctionWizardWindow		Statistical
+Inserisci nel foglio	ChartWindow		Insertar en la hoja
+Elenco di valori	ValidationWindow		Lista de valores
+Contenuto	SheetView		Contents
+Importa	CsvImportWindow		Import
+Immagine PNG	SheetView		Imagen PNG
+Tipo:	ValidationWindow		Type:
+Numero	FormatCellsWindow		Number
+Apri recenti	MainWindow		Abrir reciente
+Esegui	MacroListWindow		Ejecutar
+Blocca celle selezionate	MainWindow		Bloquear celdas seleccionadas
+Adatta larghezza colonne	CsvImportWindow		Auto-fit column widths
+Nessun dato valido nell'intervallo per la combinazione di campo Colonne/misure scelta.	MainWindow		No hay datos válidos en el rango para la combinación de campo Columnas/medidas elegida.
+Appunti	MainWindow		Clipboard
+Scala	PageSetupWindow		Escala
+Centro	FormatCellsWindow		Center
+Rimuovi tutte le regole	ConditionalFormatWindow		Quitar todas las reglas
+Percentuale (%):	ChartSeriesOptionsWindow		Porcentaje (%):
+Formule e funzioni · import/export XLSX/XLSM/ODS/CSV/XLS · grafici e tabelle pivot · piu' fogli	AboutWindow		Fórmulas y funciones · importación/exportación XLSX/XLSM/ODS/CSV/XLS · gráficos y tablas dinámicas · varias hojas
+Sottile	FormatCellsWindow		Thin
+Impossibile creare il file.	MainWindow		No se pudo crear el archivo.
+Percentuale:	PageSetupWindow		Porcentaje:
+Contenuto	MainWindow		Contents
+Intervalli con nome…	MainWindow		Rangos con nombre…
+Questo file era protetto da una password di apertura. Salvarlo con \"Salva\" rimuove la protezione: il file diventa leggibile senza password. Usa \"Salva con nome\" per mantenere l'originale cifrato intatto.	MainWindow		Este archivo estaba protegido con una contraseña de apertura. Guardarlo con \"Guardar\" elimina la protección: el archivo queda legible sin contraseña. Usa \"Guardar como\" para mantener el original cifrado intacto.
+Sovrascrivi	PasteSpecialWindow		Sobrescribir
+Password facoltativa per questo foglio (vuota = proteggi senza password):	PasswordWindow		Contraseña opcional para esta hoja (vacía = proteger sin contraseña):
+Crescita (geometrica)	FillSeriesWindow		Growth (Geometric)
+Cella formula in alto a sinistra, valori a destra/sotto:	WhatIfWindow		Celda de fórmula arriba a la izquierda, valores a la derecha/abajo:
+Vai a	NameWindow		Ir a
+Aggregazione:	PivotWindow		Agregación:
+Codice nuovo su licenza MIT · motore derivato da Sum-It (BSD, Hekkelman Programmatuur).	AboutWindow		Código nuevo bajo licencia MIT · motor derivado de Sum-It (BSD, Hekkelman Programmatuur).
+Lati	BorderWindow		Lados
+Inserisci riga	SheetView		Insertar fila
+Macro VBA	MainWindow		Macros VBA
+Apri file di esempio	MainWindow		Abrir archivo de ejemplo
+Corsivo	MainWindow		Cursiva
+Numero	MainWindow		Número
+Radar	ChartWindow		Radar
+Sistema	PreferencesWindow		Sistema
+Valore iniziale:	FillSeriesWindow		Start value:
+Asse 2	ChartWindow		Eje 2
+Tutto	SheetView		All
+Righe come 1:3, colonne come A:C (vuoto = nessuno)	PageSetupWindow		Filas como 1:3, columnas como A:C (vacío = ninguno)
+Il file conteneva un grafico non implementato in BeQuattro:\n	MainWindow		The file contained a chart type not yet implemented in BeQuattro:\n
+Elimina	MainWindow		Eliminar
+Massimo	MainWindow		Máximo
+Vista	PreferencesWindow		View & Status Bar
+Formato celle	FormatCellsWindow		Format Cells
+Intestazioni	PageSetupWindow		Encabezados
+Virgola (,)	PreferencesWindow		Coma (,)
+Finestra di controllo	WatchWindow		Ventana de inspección
+Percentuale	ChartSeriesOptionsWindow		Porcentaje
+Cella input riga (opzionale):	WhatIfWindow		Celda de entrada de fila (opcional):
+Copia formato	MainWindow		Format Painter
+Domyślny kolor obramowania	ColorWindow		Default border color
+Linea di tendenza:	ChartSeriesOptionsWindow		Línea de tendencia:
+Ordina personalizzato…	MainWindow		Custom Sort…
+Inizia con	ConditionalFormatWindow		Empieza con
+Area e titoli di stampa	PageSetupWindow		Print Area & Titles
+(Seleziona tutto)	AutoFilterWindow		(Select All)
+In basso	FormatCellsWindow		Bottom
+Offrimi un caffe' ☕	AboutWindow		Invítame a un café ☕
+Maggiore di (>)	AutoFilterWindow		Greater than (>)
+Cosa incollare:	PasteSpecialWindow		Qué pegar:
+Tavolozza:	ChartWindow		Palette:
+Ad ogni cambiamento in:	SubtotalsWindow		At each change in:
+Medio	MainWindow		Medium
+Collegamento ipertestuale	HyperlinkWindow		Hipervínculo
+Convalida dati	MainWindow		Validar
+File	MainWindow		Archivo
+Loan payment simulator using PMT, PPMT (principal), and IPMT (interest) with a 12-month amortization schedule.	TemplateWindow		Simulador de préstamos con PMT, PPMT (capital) e IPMT (intereses) y cuadro de amortización de 12 meses.
+Vai a	MainWindow		Ir a
+Allinea a destra	MainWindow		Alinear a la derecha
+Aumenta decimali	MainWindow		Increase Decimal
+Incolla	MainWindow		Pegar
+Esegui macro	MacroListWindow		Ejecutar macro
+Password:	PasswordWindow		Contraseña:
+Cerca in tutti i fogli	FindWindow		Search in all sheets
+Uguale a	ConditionalFormatWindow		Igual a
+Aggiorna tabelle pivot	MainWindow		Actualizar tablas dinámicas
+Barre	ChartWindow		Barras
+Formato file non riconosciuto da nessun translator installato.	MainWindow		Ningún traductor instalado reconoce el formato del archivo.
+Traduzione del file in corso...	MainWindow		Convirtiendo el archivo...
+Colonne:	PageSetupWindow		Columnas:
+Inserisci in un nuovo foglio	PivotWindow		Insert into new sheet
+Righe duplicate rimosse: %d. Righe univoche rimaste: %d.	MainWindow		Duplicate rows removed: %d. Unique rows remaining: %d.
+Incolla CSV da appunti…	SheetView		Paste CSV…
+Vai a…	MainWindow		Ir a…
+Formato	PreferencesWindow		Format & Numbers
+Create Sheet	TemplateWindow		Crear hoja
+Editor macro VBA	MainWindow		VBA macro editor
+Taglia	SheetView		Cortar
+Inserisci funzione (fx)	MainWindow		Insert function (fx)
+Sinistro:	PageSetupWindow		Izquierdo:
+Percentuale	ConditionalFormatWindow		Porcentaje
+Loan Payment Calculator	TemplateWindow		Calculadora de préstamos
+Anello	ChartWindow		Doughnut
+Questo documento non contiene macro VBA.	MainWindow		Este documento no contiene macros de VBA.
+Pronto	MainWindow		Listo
+Rimuovi commento	SheetView		Quitar comentario
+Pagina	PageSetupWindow		Página
+Dividi	PasteSpecialWindow		Dividir
+Formattazione	MainWindow		Formatting
+Nuovo documento	MainWindow		Nuevo documento
+Minimo	PivotWindow		Mínimo
+Moltiplica	PasteSpecialWindow		Multiplicar
+Stampa…	MainWindow		Imprimir…
+Imposta cella (deve contenere una formula):	GoalSeekWindow		Definir celda (debe contener una fórmula):
+Nessuno	CsvExportWindow		Ninguno
+Buono	NamedStyleWindow		Good
+Project Schedule	TemplateWindow		Cronograma del proyecto
+Accent5	NamedStyleWindow		Accent 5
+Cancella area di stampa	PageSetupWindow		Clear print area
+Aggiungi subtotale a:	SubtotalsWindow		Add subtotal to:
+&P pagina, &N totale pagine, &D data	PageSetupWindow		&P página, &N total de páginas, &D fecha
+\"%s\" non è uno dei valori ammessi:\n%s	MainWindow		\"%s\" no es uno de los valores permitidos:\n%s
+Normale	NamedStyleWindow		Normal
+Annulla	CsvExportWindow		Cancelar
+Al valore:	GoalSeekWindow		Al valor:
+Nota	NamedStyleWindow		Note
+Spessore bordo	MainWindow		Grosor del borde
+Formule	MainWindow		Fórmulas
+Stampa	PageSetupWindow		Imprimir
+Nessuna	ChartSeriesOptionsWindow		Ninguna
+Testo in colonne	DataToolsWindows		Text to columns
+Stili cella…	MainWindow		Estilos de celda…
+Ready-to-use monthly income and expense planner with SUM, variance, completion %, and built-in comparison chart.	TemplateWindow		Planificador mensual de ingresos y gastos listo para usar con fórmulas SUM, desviaciones, % de cumplimiento y gráfico comparativo.
+Solo intervallo selezionato	CsvExportWindow		Selected range only
+Annulla	SubtotalsWindow		Cancelar
+Tabulazione (Tab)	CsvImportWindow		Tab
+Colore bordo…	FormatCellsWindow		Border color…
+Ordine pagine	PageSetupWindow		Orden de las páginas
+Massimo	Pivot		Máximo
+Personalizzato	CsvExportWindow		Custom
+Colore testo…	FormatCellsWindow		Text color…
+In alto	FormatCellsWindow		Top
+Valore:	ConditionalFormatWindow		Valor:
+Spesso	MainWindow		Grueso
+Punti media mobile:	ChartSeriesOptionsWindow		Puntos de la media móvil:
+Media	PivotWindow		Promedio
+Tabella pivot	MainWindow		Tabla dinámica
+Allinea in alto	MainWindow		Alinear arriba
+Dettagli 	MainWindow		Details 
+Scrittura del file fallita.	MainWindow		Error al escribir el archivo.
+Inserisci funzione (fx)	FunctionWizardWindow		Insert function (fx)
+Finance & Banking	TemplateWindow		Finanzas y banca
+Intervallo non valido: serve almeno una colonna numerica in ogni riga serie.	MainWindow		Rango no válido: se necesita al menos una columna numérica en cada fila de serie.
+Tutte	FunctionWizardWindow		All
+Altre funzioni…	MainWindow		More Functions…
+Ricalcolo in corso...	MainWindow		Recalculando...
+Commenti e collegamenti	SheetView		Comments & Hyperlinks
+Verticale:	FormatCellsWindow		Vertical:
+Combinato (barre+linee)	ChartWindow		Combinado (barras y líneas)
+Esporta CSV…	MainWindow		Export CSV…
+Dimensione carattere	MainWindow		Tamaño de fuente
+Celle variabili (un solo intervallo contiguo):	ScenarioWindow		Celdas variables (un solo rango contiguo):
+Esporta HTML…	MainWindow		Export HTML…
+Alte:	PageSetupWindow		De alto:
+Lineare	ChartSeriesOptionsWindow		Lineal
+Intervallo:	FillSeriesWindow		Range:
+Modifica	MainWindow	Indicatore di modalita' nel footer: modifica di una cella in corso, non la voce di menu \"Modifica\"	Editando
+Commento cella…	MainWindow		Comentario de celda…
+Nascondi righe	SheetView		Hide Rows
+Prima giù, poi a destra	PageSetupWindow		Hacia abajo y luego a la derecha
+Cella input colonna (opzionale):	WhatIfWindow		Celda de entrada de columna (opcional):
+Rimuovi convalida	ValidationWindow		Quitar validación
+Colore personalizzato	NamedStyleWindow		Color personalizado
+Minimo	MainWindow		Mínimo
+Riprova	MainWindow		Reintentar
+Decrescente (Z → A)	MultiSortWindow		Descending (Z → A)
+Inserisci riga	MainWindow		Insertar fila
+Destro:	PageSetupWindow		Derecho:
+Somma	PreferencesWindow		Suma
+Conteggio	Pivot		Recuento
+Modifica commento…	SheetView		Edit Comment…
+Informazioni	FunctionWizardWindow		Information
+Minore di	ConditionalFormatWindow		Menor que
+Testo in colonne…	MainWindow		Text to columns…
+Cella di destinazione:	PivotWindow		Celda de destino:
+Minore o uguale (≤)	AutoFilterWindow		Less or equal (≤)
+Righe:	PageSetupWindow		Filas:
+Dispersione (XY)	ChartWindow		Dispersión (XY)
+Duplica foglio	SheetTabView		Duplicate Sheet
+Sviluppato da StudioBernardi.eu	AtomGLView		Desarrollado por StudioBernardi.eu
+Convalida dati	ValidationWindow		Validación de datos
+Esporta…	CsvExportWindow		Export…
+Codifica:	CsvExportWindow		Encoding:
+Sotto la media (invece di sopra)	ConditionalFormatWindow		Por debajo del promedio (en lugar de por encima)
+Ora corrente	MainWindow		Current Time (Ctrl+Shift+;)
+Titolo	NamedStyleWindow		Title
+Incremento:	FillSeriesWindow		Step value:
+Destro	FormatCellsWindow		Right
+A capo automatico	FormatCellsWindow		Wrap text
+Tutto	MainWindow		All
+Informazioni su BeQuattro	AboutWindow		About BeQuattro
+Unisci separatori consecutivi	CsvImportWindow		Merge consecutive delimiters
+Subtotali	SubtotalsWindow		Subtotals
+Rileva colonne	PivotWindow		Detectar columnas
+Foglio di calcolo nativo per Haiku.	AboutWindow		Hoja de cálculo nativa para Haiku.
+Tipo:	ChartWindow		Type:
+Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
+Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Cancelar
+Applica	FormatCellsWindow		Apply
+Mostra formule nei fogli nuovi	PreferencesWindow		Mostrar fórmulas en las hojas nuevas
+Esportazione PDF fallita.	MainWindow		PDF export failed.
+  ·  per Haiku	AboutWindow		  ·  para Haiku
+Incolla speciale	PasteSpecialWindow		Pegado especial
+La cella da cambiare e' protetta.	MainWindow		La celda a cambiar está protegida.
+Ordina personalizzato	MultiSortWindow		Multi-Column Sort
+OK	SheetView		Aceptar
+Solo righe visibili (escludi righe nascoste da filtro)	CsvExportWindow		Visible rows only (exclude filtered-out rows)
+Valore:	ChartSeriesOptionsWindow		Valor:
+Crescente (A → Z)	MultiSortWindow		Ascending (A → Z)
+Statistiche barra di stato:	PreferencesWindow		Status bar statistics:
+Icone vettoriali: set HVIF (hvif-store.art, MIT/DSL) e icone procedurali BeQuattro (MIT).	AboutWindow		Iconos vectoriales: conjunto HVIF (hvif-store.art, MIT/DSL) e iconos propios de BeQuattro (MIT).
+Esegui	GoalSeekWindow		Ejecutar
+Mostra	ScenarioWindow		Mostrar
+Allinea al centro	MainWindow		Alinear al centro
+Editor macro VBA	MacroEditorWindow		VBA macro editor
+Sopra/sotto la media	ConditionalFormatWindow		Por encima/debajo del promedio
+Rinomina foglio…	SheetTabView		Cambiar nombre de la hoja…
+Esporta HTML	MainWindow		Export HTML
+Nessuna procedura Sub trovata nel codice.	MainWindow		No Sub procedure found in the code.
+Rinomina foglio	RenameSheetWindow		Cambiar nombre de la hoja
+Somma	MainWindow		Suma
+Minimo	PreferencesWindow		Mínimo
+Percentuale	FormatCellsWindow		Percent
+Intervallo non valido: un grafico a dispersione richiede esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, es. A1:B5.	MainWindow		Rango no válido: un gráfico de dispersión necesita exactamente dos columnas NUMÉRICAS (X, Y) con al menos una fila válida, p. ej. A1:B5.
+Punto (.)	PreferencesWindow		Punto (.)
+Superiore	BorderWindow		Superior
+Mostra righe nascoste	SheetView		Show Hidden Rows
+Crea	WhatIfWindow		Crear
+Riempi serie…	MainWindow		Fill Series…
+Data - Giorni lavorativi	FillSeriesWindow		Date - Weekdays
+Nessun bordo	FormatCellsWindow		No border
+Data - Anni	FillSeriesWindow		Date - Years
+Accent6	NamedStyleWindow		Accent 6
+Intervallo:	NameWindow		Rango:
+Password errata: impossibile aprire il file.	MainWindow		Contraseña incorrecta: no se pudo abrir el archivo.
+Disegna	ChartWindow		Dibujar
+Ordina crescente	SheetView		Orden ascendente
+Aggiungi/Aggiorna	ScenarioWindow		Añadir/Actualizar
+Dati	MainWindow		Datos
+Więcej kolorów…	ColorWindow		More colors…
+Elimina colonna	SheetView		Eliminar columna
+Adatta al:	PageSetupWindow		Ajustar a:
+Aggiungi alla finestra di controllo	MainWindow		Agregar a la ventana de inspección
+Pagine:	PageSetupWindow		Páginas:
+Ordina A-Z	MainWindow		Ordenar de A a Z
+Valuta	MainWindow		Moneda
+Opzioni	CsvImportWindow		Import Options
+Infine per:	MultiSortWindow		Finally by:
+Seleziona una cella dentro una tabella strutturata.	MainWindow		Selecciona una celda dentro de una tabla estructurada.
+Trovato un valore per %s che porta %s a %.6g (ottenuto: %.6g).	MainWindow		Se encontró un valor para %s que lleva %s a %.6g (obtenido: %.6g).
+Area	ChartWindow		Área
+Maggiore o uguale a	ConditionalFormatWindow		Mayor o igual que
+Sottile	MainWindow		Fino
+Codice VBA (Sub ... End Sub):	MacroEditorWindow		VBA code (Sub ... End Sub):
+Sottolineato	FormatCellsWindow		Underline
+Colore sfondo…	FormatCellsWindow		Fill color…
+Valori sostitutivi (uno per riga, stesso ordine dell'intervallo):	ScenarioWindow		Valores sustitutivos (uno por fila, mismo orden que el rango):
+Orientamento	PageSetupWindow		Page Orientation
+Blocca riquadri alla selezione	MainWindow		Freeze Panes at Selection
+Separatore decimale:	PreferencesWindow		Separador decimal:
+OK	MainWindow		Aceptar
+Separa righe	MainWindow		Ungroup Rows
+Generale	PreferencesWindow		General
+Analisi e automazione	MainWindow		Analysis & Automation
+Spazio ( )	DataToolsWindows		Space ( )
+Bordo cella	MainWindow		Borde de celda
+Riempi in basso	MainWindow		Rellenar hacia abajo
+Eliminare il foglio \"%s\"? L'operazione non può essere annullata.	MainWindow		¿Eliminar la hoja \"%s\"? Esta operación no se puede deshacer.
+Il valore obiettivo non e' un numero.	MainWindow		El valor objetivo no es un número.
+Brak wypełnienia	ColorWindow		No fill
+Altro:	DataToolsWindows		Other:
+Non contiene testo	ConditionalFormatWindow		No contiene texto
+Nascondi colonne	SheetView		Hide Columns
+Centra verticalmente	MainWindow		Alinear verticalmente
+Allinea a sinistra	MainWindow		Alinear a la izquierda
+Rinomina	RenameSheetWindow		Cambiar nombre
+Contiene celle vuote	ConditionalFormatWindow		Contiene celdas vacías
+Inserisci colonna	SheetView		Insertar columna
+Carattere e allineamento	FormatCellsWindow		Font & Alignment
+La cella \"Imposta\" deve contenere una formula.	MainWindow		La celda \"Definir\" debe contener una fórmula.
+Il file conteneva grafici non implementati in BeQuattro:\n	MainWindow		The file contained chart types not yet implemented in BeQuattro:\n
+Riferimento della cella da cambiare non valido.	MainWindow		Referencia de la celda a cambiar no válida.
+Medio	FormatCellsWindow		Medium
+Commento cella	MainWindow		Comentario de celda
+Formato celle…	SheetView		Format Cells…
+Start quickly with pre-built formulas, formatting, and charts.	TemplateWindow		Comience rápido con fórmulas, formato y gráficos predefinidos.
+Massimo	PivotWindow		Máximo
+Colore testo	MainWindow		Color de texto
+Raggruppa colonne	MainWindow		Group Columns
+Riapri i file recenti all'avvio	PreferencesWindow		Reabrir los archivos recientes al iniciar
+New from Template	TemplateWindow		Nuevo desde plantilla
+Annulla	PasswordWindow		Cancelar
+Seleziona...	ScenarioWindow		Seleccionar...
+Apri…	MainWindow		Abrir…
+Cerca:	FunctionWizardWindow		Search:
+Numeri	FormatCellsWindow		Numbers
+Lettura del file...	MainWindow		Leyendo el archivo...
+Tipo:	ConditionalFormatWindow		Type:
+Tutto (come Incolla)	PasteSpecialWindow		Todo (como Pegar)
+Copia	MainWindow		Copiar
+(Nessuna)	MultiSortWindow		(None)
+Filtro automatico	SheetView		AutoFilter
+Quarterly Sales Analysis	TemplateWindow		Análisis de ventas trimestrales
+Valori in centimetri	PageSetupWindow		Valores en centímetros
+Specifica almeno una cella input (riga o colonna).	MainWindow		Especifica al menos una celda de entrada (fila o columna).
 Aggiungi/Aggiorna	NameWindow		Agregar/Actualizar
+Delimitatore testo:	CsvImportWindow		Text delimiter:
 Il foglio è vuoto: nulla da esportare.	MainWindow		The sheet is empty: nothing to export.

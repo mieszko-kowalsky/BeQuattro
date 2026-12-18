@@ -1,3 +1,4 @@
+#include "TemplateWindow.h"
 #include <Cursor.h>
 #include "SubtotalsWindow.h"
 #include "MultiSortWindow.h"
@@ -1380,6 +1381,7 @@ MainWindow::MainWindow()
 	BMenuBar* menuBar = new BMenuBar("menu");
 	BMenu* fileMenu = new BMenu(B_TRANSLATE("File"));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo"), new BMessage(kMsgNew), kIconNew, 'N'));
+	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nowy z szablonu" B_UTF8_ELLIPSIS), new BMessage('shtp'), kIconNew));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Nuovo foglio"), new BMessage(kMsgNewSheet), kIconNew));
 	fileMenu->AddItem(new IconMenuItem(B_TRANSLATE("Apri" B_UTF8_ELLIPSIS), new BMessage(kMsgOpen), kIconOpen, 'O'));
 	fRecentMenu = new BMenu(B_TRANSLATE("Apri recenti"));
@@ -9095,6 +9097,110 @@ void MainWindow::MessageReceived(BMessage* message)
 {
 	switch (message->what)
 	{
+		case 'shtp':
+			(new TemplateWindow(BMessenger(this)))->Show();
+			break;
+		case kMsgCreateFromTemplate:
+		{
+			int32 idx = 0; message->FindInt32("index", &idx);
+			if (!ConfirmDiscardChanges()) break;
+			const char* tabNames[] = { "Budżet domowy", "Faktura VAT", "Harmonogram", "Kredyt", "Sprzedaż Q1-Q4" };
+			ResetWorkbook(tabNames[std::max(0, std::min(4, (int)idx))]);
+			font_family ff; font_style fs; be_plain_font->GetFamilyAndStyle(&ff, &fs);
+			int fTitle = (int)gFontSizeTable.GetFontID(ff, "Bold", 15.0f, rgb_color{20, 45, 90, 255});
+			int fHdr   = (int)gFontSizeTable.GetFontID(ff, "Bold", 11.0f, rgb_color{255, 255, 255, 255});
+			int fBold  = (int)gFontSizeTable.GetFontID(ff, "Bold", 11.0f, rgb_color{20, 25, 35, 255});
+			auto styleCell = [&](int col, int row, int fnt, rgb_color bg, int fmt = -1, char al = eAlignGeneral, bool brd = false) {
+				cell c(col, row); CellStyle cs; fDoc->GetCellStyle(c, cs);
+				if (fnt >= 0) cs.fFont = fnt;
+				cs.fLowColor = bg;
+				if (fmt >= 0) cs.fFormat = fmt;
+				if (al != eAlignGeneral) cs.fAlignment = al;
+				if (brd) { cs.fTBorderColor = cs.fBBorderColor = cs.fLBorderColor = cs.fRBorderColor = 1; cs.fBorderColor = rgb_color{185, 198, 215, 255}; }
+				fDoc->SetCellStyle(c, cs);
+			};
+			auto put = [&](int col, int row, const char* txt) {
+				BString expr(txt); if (expr.ByteAt(0) == '=' && gListSeparator != ';') expr.ReplaceAll(';', gListSeparator);
+				try { TryToParseString(expr.String(), cell(col, row), fDoc, false); } catch (...) { fDoc->NewCell(cell(col, row), Value(txt), NULL); }
+			};
+			rgb_color navy = {26, 95, 180, 255}, tint = {238, 244, 252, 255}, sumBg = {222, 232, 246, 255}, white = {255, 255, 255, 255};
+			int curFmt = CFormatter(eCurrency, 2, true).FormatID(), pctFmt = CFormatter(ePercent, 1, false).FormatID();
+			if (idx == 0) {
+				put(1,1,"MIESIĘCZNY BUDŻET DOMOWY"); styleCell(1,1,fTitle,white);
+				const char* h[] = {"Kategoria","Pozycja","Plan","Wykonanie","Różnica"};
+				for (int c=1;c<=5;c++) { put(c,3,h[c-1]); styleCell(c,3,fHdr,navy,-1,eAlignCenter,true); }
+				const char* r[][5] = {
+					{"Przychody","Wynagrodzenie","8500","8500","=D4-C4"},{"Przychody","Premia / zlecenia","1200","1550","=D5-C5"},
+					{"Mieszkanie","Czynsz i media","2400","2380","=D6-C6"},{"Żywność","Zakupy spożywcze","1800","1920","=D7-C7"},
+					{"Transport","Paliwo i bilety","650","590","=D8-C8"},{"Oszczędności","Lokata / IKE","1500","1500","=D9-C9"}
+				};
+				for (int i=0;i<6;i++) { for (int c=1;c<=5;c++) { put(c,4+i,r[i][c-1]); styleCell(c,4+i,-1,i%2?tint:white,c>=3?curFmt:-1,eAlignGeneral,true); } }
+				put(2,10,"SUMA WYDATKÓW I OSZCZĘDNOŚCI"); put(3,10,"=SUM(C6:C9)"); put(4,10,"=SUM(D6:D9)"); put(5,10,"=D10-C10");
+				for (int c=1;c<=5;c++) styleCell(c,10,fBold,sumBg,c>=3?curFmt:-1,eAlignGeneral,true);
+				ChartObject ch; ch.dataRange = range(2,3,4,9); ch.frame.Set(520, 40, 880, 260); ch.type = eBarChart; ch.title = "Plan vs Wykonanie"; fCharts.push_back(ch);
+			} else if (idx == 1) {
+				put(1,1,"FAKTURA VAT NR FV/2026/12/01"); styleCell(1,1,fTitle,white);
+				put(1,3,"Sprzedawca: Biuro Projektowe Alfa Sp. z o.o., ul. Piotrkowska 10, Łódź");
+				put(1,4,"Nabywca: Studio Cyfrowe Beta S.A., ul. Marszałkowska 50, Warszawa");
+				const char* h[] = {"Lp.","Nazwa towaru lub usługi","Ilość","Cena netto","Wartość netto","VAT %","Kwota VAT","Wartość brutto"};
+				for (int c=1;c<=8;c++) { put(c,6,h[c-1]); styleCell(c,6,fHdr,navy,-1,eAlignCenter,true); }
+				const char* r[][5] = {{"1","Wdrożenie systemu analitycznego","1","4500","0.23"},{"2","Licencja stanowiskowa Pro","5","320","0.23"},{"3","Szkolenie zespołu (godz.)","8","180","0.23"}};
+				for (int i=0;i<3;i++) {
+					int row = 7+i; char fN[32], fV[32], fB[32];
+					snprintf(fN,sizeof(fN),"=C%d*D%d",row,row); snprintf(fV,sizeof(fV),"=E%d*F%d",row,row); snprintf(fB,sizeof(fB),"=E%d+G%d",row,row);
+					put(1,row,r[i][0]); put(2,row,r[i][1]); put(3,row,r[i][2]); put(4,row,r[i][3]); put(5,row,fN); put(6,row,r[i][4]); put(7,row,fV); put(8,row,fB);
+					for (int c=1;c<=8;c++) styleCell(c,row,-1,white,(c==4||c==5||c>=7)?curFmt:(c==6?pctFmt:-1),c==1?eAlignCenter:eAlignGeneral,true);
+				}
+				put(4,10,"RAZEM DO ZAPŁATY:"); put(5,10,"=SUM(E7:E9)"); put(7,10,"=SUM(G7:G9)"); put(8,10,"=SUM(H7:H9)");
+				for (int c=4;c<=8;c++) styleCell(c,10,fBold,sumBg,c>=5?curFmt:-1,eAlignGeneral,true);
+			} else if (idx == 2) {
+				put(1,1,"HARMONOGRAM REALIZACJI PROJEKTU"); styleCell(1,1,fTitle,white);
+				const char* h[] = {"Etap","Zadanie","Lider","Start","Koniec","Dni rob.","Postęp","Status"};
+				for (int c=1;c<=8;c++) { put(c,3,h[c-1]); styleCell(c,3,fHdr,navy,-1,eAlignCenter,true); }
+				const char* r[][6] = {{"1. Analiza","Zbieranie wymagań","Anna K.","2026-12-01","2026-12-05","1.0"},{"2. Projekt","Makiety i architektura","Marek W.","2026-12-08","2026-12-14","0.85"},{"3. Wdrożenie","Moduł raportowy","Piotr Z.","2026-12-15","2026-12-23","0.40"},{"4. Testy","Testy akceptacyjne UAT","Ewa N.","2026-12-28","2026-12-31","0.0"}};
+				for (int i=0;i<4;i++) {
+					int row=4+i; char fD[32], fS[64];
+					snprintf(fD,sizeof(fD),"=NETWORKDAYS(D%d;E%d)",row,row); snprintf(fS,sizeof(fS),"=IF(G%d>=1;\"Zakończone\";IF(G%d>0;\"W toku\";\"Planowane\"))",row,row);
+					put(1,row,r[i][0]); put(2,row,r[i][1]); put(3,row,r[i][2]); put(4,row,r[i][3]); put(5,row,r[i][4]); put(6,row,fD); put(7,row,r[i][5]); put(8,row,fS);
+					for (int c=1;c<=8;c++) styleCell(c,row,-1,i%2?tint:white,c==7?pctFmt:-1,c>=4?eAlignCenter:eAlignGeneral,true);
+				}
+				put(5,8,"ŚREDNI POSTĘP:"); put(6,8,"=SUM(F4:F7)"); put(7,8,"=AVERAGE(G4:G7)");
+				for (int c=5;c<=8;c++) styleCell(c,8,fBold,sumBg,c==7?pctFmt:-1,eAlignCenter,true);
+			} else if (idx == 3) {
+				put(1,1,"KALKULATOR RAT KREDYTU"); styleCell(1,1,fTitle,white);
+				put(1,3,"Kwota kredytu"); put(2,3,"350000"); styleCell(2,3,fBold,tint,curFmt,eAlignGeneral,true);
+				put(1,4,"Oprocentowanie roczne"); put(2,4,"0.065"); styleCell(2,4,fBold,tint,pctFmt,eAlignGeneral,true);
+				put(1,5,"Okres (lata)"); put(2,5,"20"); styleCell(2,5,fBold,tint,-1,eAlignGeneral,true);
+				put(1,6,"Miesięczna rata (PMT)"); put(2,6,"=PMT(B4/12;B5*12;-B3)"); styleCell(2,6,fBold,sumBg,curFmt,eAlignGeneral,true);
+				const char* h[] = {"Miesiąc","Rata całkowita","Część kapitałowa (PPMT)","Część odsetkowa (IPMT)"};
+				for (int c=1;c<=4;c++) { put(c,8,h[c-1]); styleCell(c,8,fHdr,navy,-1,eAlignCenter,true); }
+				for (int m=1;m<=12;m++) {
+					int row=8+m; char ms[8], fp[48], fi[48];
+					snprintf(ms,sizeof(ms),"%d",m); snprintf(fp,sizeof(fp),"=PPMT($B$4/12;%d;$B$5*12;-$B$3)",m); snprintf(fi,sizeof(fi),"=IPMT($B$4/12;%d;$B$5*12;-$B$3)",m);
+					put(1,row,ms); put(2,row,"=$B$6"); put(3,row,fp); put(4,row,fi);
+					for (int c=1;c<=4;c++) styleCell(c,row,-1,m%2?white:tint,c>=2?curFmt:-1,c==1?eAlignCenter:eAlignGeneral,true);
+				}
+			} else {
+				put(1,1,"ANALIZA SPRZEDAŻY KWARTALNEJ"); styleCell(1,1,fTitle,white);
+				const char* h[] = {"Produkt","Q1","Q2","Q3","Q4","Suma roczna","Udział %"};
+				for (int c=1;c<=7;c++) { put(c,3,h[c-1]); styleCell(c,3,fHdr,navy,-1,eAlignCenter,true); }
+				const char* r[][5] = {{"Licencja Pro","42000","48500","51200","64000"},{"Wdrożenia ERP","68000","71000","65500","82000"},{"Szkolenia","15400","18200","19800","24500"},{"Wsparcie SLA","29000","31500","33000","36200"}};
+				for (int i=0;i<4;i++) {
+					int row=4+i; char fS[32], fP[32]; snprintf(fS,sizeof(fS),"=SUM(B%d:E%d)",row,row); snprintf(fP,sizeof(fP),"=F%d/$F$8",row);
+					put(1,row,r[i][0]); put(2,row,r[i][1]); put(3,row,r[i][2]); put(4,row,r[i][3]); put(5,row,r[i][4]); put(6,row,fS); put(7,row,fP);
+					for (int c=1;c<=7;c++) styleCell(c,row,-1,i%2?tint:white,(c>=2&&c<=6)?curFmt:(c==7?pctFmt:-1),eAlignGeneral,true);
+				}
+				put(1,8,"RAZEM"); for (int c=2;c<=6;c++) { char colN[8], sf[32]; ColumnName(c,colN); snprintf(sf,sizeof(sf),"=SUM(%s4:%s7)",colN,colN); put(c,8,sf); } put(7,8,"=SUM(G4:G7)");
+				for (int c=1;c<=7;c++) styleCell(c,8,fBold,sumBg,(c>=2&&c<=6)?curFmt:(c==7?pctFmt:-1),eAlignGeneral,true);
+				ChartObject ch; ch.dataRange = range(1,3,5,7); ch.frame.Set(640, 40, 1020, 270); ch.type = eBarChart; ch.title = "Sprzedaż Q1–Q4"; fCharts.push_back(ch);
+			}
+			RecalculateActiveWorkbook();
+			fSheetView->AutoFitSelectedColumns();
+			fSheetView->Invalidate();
+			SelectionChanged(cell(1,1));
+			fDocumentName = ""; fModified = false; UpdateTitle();
+			break;
+		}
 		case kMsgNew:
 			NewDocument();
 			break;
