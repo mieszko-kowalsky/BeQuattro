@@ -1,4 +1,4 @@
-1	Korean	x-vnd.BeQuattro-BeQuatro	428832806
+1	Korean	x-vnd.BeQuattro-BeQuatro	2233068504
 Password	PasswordWindow		비밀번호
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -306,8 +306,8 @@ Nessun translator installato sa esportare in questo formato.	MainWindow		이 형
 Superiore:	PageSetupWindow		위쪽:
 Tabella dati…	MainWindow		데이터 표…
 Una sola pagina	PageSetupWindow		한 페이지에 맞추기
-Cella o intervallo:	GoToWindow		셀 또는 범위:
 Prima a destra, poi giù	PageSetupWindow		행 우선
+Cella o intervallo:	GoToWindow		셀 또는 범위:
 Personalizzato	CsvImportWindow		Custom
 Tabella dati	WhatIfWindow		데이터 표
 Formattazione condizionale…	MainWindow		조건부 서식…
@@ -470,6 +470,7 @@ Scegli una macro da eseguire:	MacroListWindow		실행할 매크로를 선택하�
 Mostra valori per serie	ChartWindow		계열별 값 표시
 Spessore:	BorderWindow		두께:
 Primi/ultimi N valori	ConditionalFormatWindow		상위/하위 N개 값
+Colonne in pila	ChartWindow		누적 세로 막대형
 Cancella	MainWindow		지우기
 Blocca riga superiore	SheetView		Freeze Top Row
 Media mobile	ChartSeriesOptionsWindow		이동 평균
@@ -708,6 +709,7 @@ Tipo:	ChartWindow		종류:
 Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	취소
 Applica	FormatCellsWindow		Apply
+Barre in pila	ChartWindow		누적 가로 막대형
 Mostra formule nei fogli nuovi	PreferencesWindow		새 시트에서 수식 표시
 Esportazione PDF fallita.	MainWindow		PDF export failed.
   ·  per Haiku	AboutWindow		  ·  Haiku용

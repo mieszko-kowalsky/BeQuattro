@@ -160,6 +160,10 @@ void ChartView::Draw(BRect updateRect)
 			DrawGroupedHBarChart(v, f, fMultiData, fTitle);
 		else if (fType == eRadarChart)
 			DrawRadarChart(v, f, fMultiData, fTitle);
+		else if (fType == eStackedColumnChart)
+			DrawStackedColumnChart(v, f, fMultiData, fTitle);
+		else if (fType == eStackedBarChart)
+			DrawStackedBarChart(v, f, fMultiData, fTitle);
 		else
 			DrawGroupedBarChart(v, f, fMultiData, fTitle);
 	});

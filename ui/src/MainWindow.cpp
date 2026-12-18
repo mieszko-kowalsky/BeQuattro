@@ -7205,11 +7205,7 @@ void MainWindow::HandleChartRequest(const char* rangeText, ChartType type, bool 
 	range r;
 	if (!ParseRangeRef(rangeText, r))
 	{
-		BAlert* alert = new BAlert(B_TRANSLATE("Grafico"),
-			B_TRANSLATE("Intervallo non valido: serve esattamente due colonne "
-				"(etichette, valori) con almeno una riga numerica, es. A1:B5."),
-			B_TRANSLATE("OK"));
-		alert->Go();
+		BMessenger(fChartWindow).SendMessage(new BMessage(kMsgChartData));
 		return;
 	}
 
@@ -7224,11 +7220,7 @@ void MainWindow::HandleChartRequest(const char* rangeText, ChartType type, bool 
 		std::vector<ScatterPoint> points;
 		if (!BuildScatterSeries(fDoc, r, points))
 		{
-			BAlert* alert = new BAlert(B_TRANSLATE("Grafico"),
-				B_TRANSLATE("Intervallo non valido: un grafico a dispersione richiede "
-					"esattamente due colonne NUMERICHE (X, Y) con almeno una riga valida, "
-					"es. A1:B5."), B_TRANSLATE("OK"));
-			alert->Go();
+			BMessenger(fChartWindow).SendMessage(new BMessage(kMsgChartData));
 			return;
 		}
 
@@ -7263,10 +7255,7 @@ void MainWindow::HandleChartRequest(const char* rangeText, ChartType type, bool 
 		MultiChartData multi;
 		if (!BuildMultiChartSeriesRows(fDoc, r, multi, valueRows))
 		{
-			BAlert* alert = new BAlert(B_TRANSLATE("Grafico"),
-				B_TRANSLATE("Intervallo non valido: serve almeno una colonna numerica "
-					"in ogni riga serie."), B_TRANSLATE("OK"));
-			alert->Go();
+			BMessenger(fChartWindow).SendMessage(new BMessage(kMsgChartData));
 			return;
 		}
 
@@ -7290,10 +7279,7 @@ void MainWindow::HandleChartRequest(const char* rangeText, ChartType type, bool 
 		MultiChartData multi;
 		if (!BuildMultiChartSeries(fDoc, r, multi))
 		{
-			BAlert* alert = new BAlert(B_TRANSLATE("Grafico"),
-				B_TRANSLATE("Intervallo non valido: serve almeno una riga numerica "
-					"in ogni colonna serie."), B_TRANSLATE("OK"));
-			alert->Go();
+			BMessenger(fChartWindow).SendMessage(new BMessage(kMsgChartData));
 			return;
 		}
 
@@ -7315,11 +7301,7 @@ void MainWindow::HandleChartRequest(const char* rangeText, ChartType type, bool 
 	std::vector<ChartSeries> series;
 	if (!BuildChartSeries(fDoc, r, series))
 	{
-		BAlert* alert = new BAlert(B_TRANSLATE("Grafico"),
-			B_TRANSLATE("Intervallo non valido: serve esattamente due colonne "
-				"(etichette, valori) con almeno una riga numerica, es. A1:B5."),
-			B_TRANSLATE("OK"));
-		alert->Go();
+		BMessenger(fChartWindow).SendMessage(new BMessage(kMsgChartData));
 		return;
 	}
 
@@ -8639,6 +8621,10 @@ std::vector<BBitmap*> MainWindow::GeneratePrintPreviewPages(const AscdPrintSetti
 							DrawGroupedHBarChart(v, f, multi, obj.title);
 						else if (obj.type == eRadarChart)
 							DrawRadarChart(v, f, multi, obj.title);
+						else if (obj.type == eStackedColumnChart)
+							DrawStackedColumnChart(v, f, multi, obj.title);
+						else if (obj.type == eStackedBarChart)
+							DrawStackedBarChart(v, f, multi, obj.title);
 						else
 							DrawGroupedBarChart(v, f, multi, obj.title);
 					});
@@ -10024,6 +10010,8 @@ void MainWindow::MessageReceived(BMessage* message)
 									else if (obj.type == eComboChart) DrawComboChart(v, f, multi, obj.title);
 									else if (obj.type == eHBarChart) DrawGroupedHBarChart(v, f, multi, obj.title);
 									else if (obj.type == eRadarChart) DrawRadarChart(v, f, multi, obj.title);
+									else if (obj.type == eStackedColumnChart) DrawStackedColumnChart(v, f, multi, obj.title);
+									else if (obj.type == eStackedBarChart) DrawStackedBarChart(v, f, multi, obj.title);
 									else DrawGroupedBarChart(v, f, multi, obj.title);
 								});
 							}

@@ -1,4 +1,4 @@
-1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	428832806
+1	Chinese (Simplified)	x-vnd.BeQuattro-BeQuatro	2233068504
 Password	PasswordWindow		密码
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -306,8 +306,8 @@ Nessun translator installato sa esportare in questo formato.	MainWindow		没有�
 Superiore:	PageSetupWindow		上：
 Tabella dati…	MainWindow		模拟运算表…
 Una sola pagina	PageSetupWindow		缩至一页
-Cella o intervallo:	GoToWindow		单元格或区域：
 Prima a destra, poi giù	PageSetupWindow		先列后行
+Cella o intervallo:	GoToWindow		单元格或区域：
 Personalizzato	CsvImportWindow		Custom
 Tabella dati	WhatIfWindow		模拟运算表
 Formattazione condizionale…	MainWindow		条件格式…
@@ -470,6 +470,7 @@ Scegli una macro da eseguire:	MacroListWindow		选择要运行的宏：
 Mostra valori per serie	ChartWindow		显示每个系列的数值
 Spessore:	BorderWindow		粗细：
 Primi/ultimi N valori	ConditionalFormatWindow		前/后 N 个值
+Colonne in pila	ChartWindow		堆积柱形图
 Cancella	MainWindow		清除
 Blocca riga superiore	SheetView		Freeze Top Row
 Media mobile	ChartSeriesOptionsWindow		移动平均
@@ -708,6 +709,7 @@ Tipo:	ChartWindow		类型：
 Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	取消
 Applica	FormatCellsWindow		Apply
+Barre in pila	ChartWindow		堆积条形图
 Mostra formule nei fogli nuovi	PreferencesWindow		在新工作表中显示公式
 Esportazione PDF fallita.	MainWindow		PDF export failed.
   ·  per Haiku	AboutWindow		  ·  面向 Haiku

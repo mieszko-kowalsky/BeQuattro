@@ -1,4 +1,4 @@
-1	German	x-vnd.BeQuattro-BeQuatro	428832806
+1	German	x-vnd.BeQuattro-BeQuatro	2233068504
 Password	PasswordWindow		Passwort
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -306,8 +306,8 @@ Nessun translator installato sa esportare in questo formato.	MainWindow		Kein in
 Superiore:	PageSetupWindow		Oben:
 Tabella dati…	MainWindow		Datentabelle…
 Una sola pagina	PageSetupWindow		Auf eine Seite anpassen
-Cella o intervallo:	GoToWindow		Zelle oder Bereich:
 Prima a destra, poi giù	PageSetupWindow		Nach rechts, dann unten
+Cella o intervallo:	GoToWindow		Zelle oder Bereich:
 Personalizzato	CsvImportWindow		Custom
 Tabella dati	WhatIfWindow		Datentabelle
 Formattazione condizionale…	MainWindow		Bedingte Formatierung…
@@ -470,6 +470,7 @@ Scegli una macro da eseguire:	MacroListWindow		Wählen Sie ein auszuführendes M
 Mostra valori per serie	ChartWindow		Werte pro Reihe anzeigen
 Spessore:	BorderWindow		Stärke:
 Primi/ultimi N valori	ConditionalFormatWindow		Erste/letzte N Werte
+Colonne in pila	ChartWindow		Gestapelte Säulen
 Cancella	MainWindow		Löschen
 Blocca riga superiore	SheetView		Freeze Top Row
 Media mobile	ChartSeriesOptionsWindow		Gleitender Durchschnitt
@@ -708,6 +709,7 @@ Tipo:	ChartWindow		Typ:
 Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	Abbrechen
 Applica	FormatCellsWindow		Apply
+Barre in pila	ChartWindow		Gestapelte Balken
 Mostra formule nei fogli nuovi	PreferencesWindow		Formeln in neuen Blättern anzeigen
 Esportazione PDF fallita.	MainWindow		PDF export failed.
   ·  per Haiku	AboutWindow		  ·  für Haiku

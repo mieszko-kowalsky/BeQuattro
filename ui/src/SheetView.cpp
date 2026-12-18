@@ -5015,6 +5015,10 @@ void SheetView::Draw(BRect updateRect)
 							DrawGroupedHBarChart(v, f, multi, obj.title);
 						else if (obj.type == eRadarChart)
 							DrawRadarChart(v, f, multi, obj.title);
+						else if (obj.type == eStackedColumnChart)
+							DrawStackedColumnChart(v, f, multi, obj.title);
+						else if (obj.type == eStackedBarChart)
+							DrawStackedBarChart(v, f, multi, obj.title);
 						else
 							DrawGroupedBarChart(v, f, multi, obj.title);
 					});

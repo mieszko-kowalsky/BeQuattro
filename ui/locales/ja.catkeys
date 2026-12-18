@@ -1,4 +1,4 @@
-1	Japanese	x-vnd.BeQuattro-BeQuatro	428832806
+1	Japanese	x-vnd.BeQuattro-BeQuatro	2233068504
 Password	PasswordWindow		パスワード
 Intera cella	FindWindow		Match entire cell
 Anteprima di stampa…	MainWindow		Print Preview…
@@ -306,8 +306,8 @@ Nessun translator installato sa esportare in questo formato.	MainWindow		この�
 Superiore:	PageSetupWindow		上:
 Tabella dati…	MainWindow		データ テーブル…
 Una sola pagina	PageSetupWindow		1 ページに収める
-Cella o intervallo:	GoToWindow		セルまたは範囲:
 Prima a destra, poi giù	PageSetupWindow		左から右
+Cella o intervallo:	GoToWindow		セルまたは範囲:
 Personalizzato	CsvImportWindow		Custom
 Tabella dati	WhatIfWindow		データ テーブル
 Formattazione condizionale…	MainWindow		条件付き書式…
@@ -470,6 +470,7 @@ Scegli una macro da eseguire:	MacroListWindow		実行するマクロを選択し
 Mostra valori per serie	ChartWindow		系列ごとに値を表示
 Spessore:	BorderWindow		太さ:
 Primi/ultimi N valori	ConditionalFormatWindow		上位/下位の N 個の値
+Colonne in pila	ChartWindow		積み上げ縦棒
 Cancella	MainWindow		クリア
 Blocca riga superiore	SheetView		Freeze Top Row
 Media mobile	ChartSeriesOptionsWindow		移動平均
@@ -708,6 +709,7 @@ Tipo:	ChartWindow		種類:
 Formato Atomo (.ascd)	MainWindow		Atomo Format (.ascd)
 Annulla	MainWindow	Pulsante di annullamento in una finestra di conferma (\"Cancel\"), non la voce di menu Annulla/Undo	キャンセル
 Applica	FormatCellsWindow		Apply
+Barre in pila	ChartWindow		積み上げ横棒
 Mostra formule nei fogli nuovi	PreferencesWindow		新しいシートで数式を表示
 Esportazione PDF fallita.	MainWindow		PDF export failed.
   ·  per Haiku	AboutWindow		  ·  Haiku 版

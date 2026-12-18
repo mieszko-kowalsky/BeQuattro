@@ -291,6 +291,14 @@ static void ApplyChartPalettePreset(int preset, std::vector<rgb_color>& colors, 
 	for (int i = 0; i < (int)colors.size(); i++) colors[i] = kPalettes[preset][i % 6];
 }
 
+static void DrawStackedColIcon(BView* v) {
+	v->SetHighColor(45, 115, 210); v->FillRect(BRect(2, 9, 5, 14)); v->FillRect(BRect(7, 7, 10, 14)); v->FillRect(BRect(12, 10, 15, 14));
+	v->SetHighColor(235, 125, 45); v->FillRect(BRect(2, 4, 5, 8)); v->FillRect(BRect(7, 2, 10, 6)); v->FillRect(BRect(12, 5, 15, 9));
+}
+static void DrawStackedBarIcon(BView* v) {
+	v->SetHighColor(45, 115, 210); v->FillRect(BRect(2, 2, 7, 5)); v->FillRect(BRect(2, 7, 9, 10)); v->FillRect(BRect(2, 12, 6, 15));
+	v->SetHighColor(235, 125, 45); v->FillRect(BRect(8, 2, 13, 5)); v->FillRect(BRect(10, 7, 15, 10)); v->FillRect(BRect(7, 12, 12, 15));
+}
 ChartWindow::ChartWindow(BMessenger target)
 	:
 	BWindow(BRect(140, 110, 840, 670), B_TRANSLATE("Grafico"),
@@ -347,18 +355,20 @@ ChartWindow::ChartWindow(BMessenger target)
 	// testuale, come nella galleria grafici di Excel.
 	BPopUpMenu* typeMenu = new BPopUpMenu("typeMenu");
 	{
-		const char* labels[9] = {
+		const char* labels[11] = {
 			B_TRANSLATE("Barre"), B_TRANSLATE("Linee"), B_TRANSLATE("Torta"),
 			B_TRANSLATE("Area"), B_TRANSLATE("Dispersione (XY)"),
 			B_TRANSLATE("Combinato (barre+linee)"), B_TRANSLATE("Barre orizzontali"),
-			B_TRANSLATE("Anello"), B_TRANSLATE("Radar")
+			B_TRANSLATE("Anello"), B_TRANSLATE("Radar"),
+			B_TRANSLATE("Colonne in pila"), B_TRANSLATE("Barre in pila")
 		};
-		void (*drawIcon[9])(BView*) = {
+		void (*drawIcon[11])(BView*) = {
 			DrawBarChartTypeIcon, DrawLineChartTypeIcon, DrawPieChartTypeIcon,
 			DrawAreaChartTypeIcon, DrawScatterChartTypeIcon, DrawComboChartTypeIcon,
-			DrawHBarChartTypeIcon, DrawDoughnutChartTypeIcon, DrawRadarChartTypeIcon
+			DrawHBarChartTypeIcon, DrawDoughnutChartTypeIcon, DrawRadarChartTypeIcon,
+			DrawStackedColIcon, DrawStackedBarIcon
 		};
-		for (int i = 0; i < 9; i++)
+		for (int i = 0; i < 11; i++)
 		{
 			BBitmap* icon = IconCatalog::RenderCustom(drawIcon[i]);
 			typeMenu->AddItem(new ChartTypeMenuItem(labels[i],
@@ -481,6 +491,8 @@ ChartType ChartWindow::SelectedType() const
 		case 6: return eHBarChart;
 		case 7: return eDoughnutChart;
 		case 8: return eRadarChart;
+		case 9: return eStackedColumnChart;
+		case 10: return eStackedBarChart;
 		default: return eBarChart;
 	}
 }
@@ -552,6 +564,8 @@ void ChartWindow::LoadForEdit(int chartIndex, const char* rangeText, const char*
 		case eHBarChart: index = 6; break;
 		case eDoughnutChart: index = 7; break;
 		case eRadarChart: index = 8; break;
+		case eStackedColumnChart: index = 9; break;
+		case eStackedBarChart: index = 10; break;
 		default: index = 0; break;
 	}
 	BMenuItem* item = fTypeField->Menu()->ItemAt(index);

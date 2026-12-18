@@ -2591,6 +2591,7 @@ void DrawChart(BView* view, BRect frame, const std::vector<ChartSeries>& data,
 			DrawRadarChart(view, frame, md, title);
 			return;
 		}
+		case eStackedBarChart:
 		case eHBarChart:
 			DrawHBarChart(view, frame, data, title, seriesColors);
 			return;
@@ -2692,4 +2693,91 @@ void DrawChartAntialiased(BView* view, BRect frame,
 	}
 
 	view->DrawBitmap(&small, frame.LeftTop());
+}
+
+void DrawStackedColumnChart(BView* view, BRect frame, const MultiChartData& data, const BString& title)
+{
+	view->SetHighColor(255, 255, 255); view->FillRect(frame); DrawChartTitle(view, frame, title);
+	size_t catCount = data.categories.size(), seriesCount = data.seriesNames.size();
+	if (catCount == 0 || seriesCount == 0) { view->SetHighColor(120, 120, 120); view->DrawString(B_TRANSLATE("Nessun dato da mostrare."), frame.LeftTop() + BPoint(10, 20)); return; }
+	double minV = 0.0, maxV = 0.0;
+	for (size_t c = 0; c < catCount; c++) {
+		double posSum = 0.0, negSum = 0.0;
+		for (size_t s = 0; s < seriesCount && c < data.values[s].size(); s++) {
+			double v = data.values[s][c]; if (v >= 0) posSum += v; else negSum += v;
+		}
+		if (posSum > maxV) maxV = posSum;
+		if (negSum < minV) minV = negSum;
+	}
+	if (minV == maxV) maxV = minV + 1.0;
+	float legendW = 110.0f; BRect plot = frame; plot.InsetBy(10, 10); plot.top += 14; if (!title.IsEmpty()) plot.top += 18; plot.right -= legendW;
+	font_height fh; view->GetFontHeight(&fh); float lh = fh.ascent + fh.descent + fh.leading;
+	plot.bottom -= 12 + lh * kCategoryLabelMaxLines + 4; float catY = plot.bottom + 12; if (minV < 0) plot.bottom -= 14;
+	std::vector<AxisTick> ticks; ComputeYAxisTicks(minV, maxV, plot, ticks);
+	float axW = 0; for (size_t i = 0; i < ticks.size(); i++) axW = std::max(axW, view->StringWidth(ticks[i].label.String()));
+	plot.left += axW + 6; DrawYAxisGrid(view, plot, minV, maxV);
+	float slotW = plot.Width() / catCount, gap = std::min(12.0f, slotW * 0.25f), barW = slotW - gap;
+	for (size_t c = 0; c < catCount; c++) {
+		double posAcc = 0.0, negAcc = 0.0;
+		float x0 = plot.left + c * slotW + gap * 0.5f, x1 = x0 + barW;
+		for (size_t s = 0; s < seriesCount && c < data.values[s].size(); s++) {
+			double v = data.values[s][c];
+			double b0 = (v >= 0) ? posAcc : negAcc;
+			double b1 = b0 + v;
+			if (v >= 0) posAcc = b1; else negAcc = b1;
+			float y0 = ChartValueToY(b0, minV, maxV, plot), y1 = ChartValueToY(b1, minV, maxV, plot);
+			BRect seg(x0, std::min(y0, y1), x1, std::max(y0, y1));
+			if (seg.Height() >= 1.0f) FillBarGradient(view, seg, SeriesColor(data.seriesColors, s));
+		}
+	}
+	DrawMultiSeriesFooter(view, frame, plot, data, minV, maxV, catY);
+}
+
+void DrawStackedBarChart(BView* view, BRect frame, const MultiChartData& data, const BString& title)
+{
+	view->SetHighColor(255, 255, 255); view->FillRect(frame); DrawChartTitle(view, frame, title);
+	size_t catCount = data.categories.size(), seriesCount = data.seriesNames.size();
+	if (catCount == 0 || seriesCount == 0) { view->SetHighColor(120, 120, 120); view->DrawString(B_TRANSLATE("Nessun dato da mostrare."), frame.LeftTop() + BPoint(10, 20)); return; }
+	double minV = 0.0, maxV = 0.0;
+	for (size_t c = 0; c < catCount; c++) {
+		double posSum = 0.0, negSum = 0.0;
+		for (size_t s = 0; s < seriesCount && c < data.values[s].size(); s++) {
+			double v = data.values[s][c]; if (v >= 0) posSum += v; else negSum += v;
+		}
+		if (posSum > maxV) maxV = posSum;
+		if (negSum < minV) minV = negSum;
+	}
+	if (minV == maxV) maxV = minV + 1.0;
+	float legendW = 110.0f; BRect plot = frame; plot.InsetBy(10, 10); if (!title.IsEmpty()) plot.top += 18; plot.right -= legendW;
+	font_height fh; view->GetFontHeight(&fh); float lh = fh.ascent + fh.descent + fh.leading; plot.bottom -= lh + 10;
+	float catW = 0; for (size_t c = 0; c < catCount; c++) catW = std::max(catW, view->StringWidth(data.categories[c].String()));
+	catW = std::min(catW, plot.Width() * 0.35f); plot.left += catW + 10;
+	DrawXAxisGrid(view, plot, minV, maxV);
+	float slotH = plot.Height() / catCount, gap = std::min(12.0f, slotH * 0.25f), barH = slotH - gap;
+	for (size_t c = 0; c < catCount; c++) {
+		double posAcc = 0.0, negAcc = 0.0;
+		float y0 = plot.top + c * slotH + gap * 0.5f, y1 = y0 + barH;
+		for (size_t s = 0; s < seriesCount && c < data.values[s].size(); s++) {
+			double v = data.values[s][c];
+			double b0 = (v >= 0) ? posAcc : negAcc;
+			double b1 = b0 + v;
+			if (v >= 0) posAcc = b1; else negAcc = b1;
+			float x0 = ChartValueToX(b0, minV, maxV, plot), x1 = ChartValueToX(b1, minV, maxV, plot);
+			BRect seg(std::min(x0, x1), y0, std::max(x0, x1), y1);
+			if (seg.Width() >= 1.0f) FillBarGradient(view, seg, SeriesColor(data.seriesColors, s));
+		}
+		float cy = y0 + barH * 0.5f - lh * 0.5f + fh.ascent;
+		BString lbl = data.categories[c]; BFont fnt; view->GetFont(&fnt);
+		if (view->StringWidth(lbl.String()) > catW) fnt.TruncateString(&lbl, B_TRUNCATE_END, catW);
+		view->SetHighColor(0, 0, 0);
+		view->DrawString(lbl.String(), BPoint(plot.left - view->StringWidth(lbl.String()) - 6, cy));
+	}
+	DrawChartFrame(view, frame);
+	float zx = ChartValueToX(0.0, minV, maxV, plot); view->StrokeLine(BPoint(zx, plot.top), BPoint(zx, plot.bottom));
+	float lx = plot.right + 16, ly = plot.top + 4, ltw = 110 - 24;
+	for (size_t s = 0; s < seriesCount; s++) {
+		DrawLegendSwatch(view, BRect(lx, ly - 8, lx + 10, ly + 2), SeriesColor(data.seriesColors, s));
+		float used = DrawWrappedLabel(view, data.seriesNames[s].String(), BPoint(lx + 16, ly), ltw, kLegendLabelMaxLines, false);
+		ly += std::max(16.0f, used + 4);
+	}
 }
