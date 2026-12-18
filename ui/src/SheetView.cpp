@@ -5851,7 +5851,7 @@ void SheetView::MouseDown(BPoint where)
 	{
 		fDraggingRange = true;
 		fDragSourceRange = SelectionRange();
-		fDragTargetRange = fDragSourceRange;
+		fDragTargetRange = range(0, 0, -1, -1);
 		cell grab = CellAt(where);
 		fDragGrabOffset = cell(std::max(0, grab.h - fDragSourceRange.left), std::max(0, grab.v - fDragSourceRange.top));
 		SetMouseEventMask(B_POINTER_EVENTS, B_LOCK_WINDOW_FOCUS);
@@ -6222,6 +6222,45 @@ void SheetView::MouseUp(BPoint where)
 	// invece di duplicati. fAutoFillPreviewRange cresce SEMPRE su un solo
 	// asse rispetto a fAutoFillSourceRange (vedi MouseMoved), quindi i due
 	// casi sotto sono mutuamente esclusivi.
+	if (fDraggingRange)
+	{
+		fDraggingRange = false;
+		range src = fDragSourceRange, dst = fDragTargetRange;
+		fDragTargetRange = range(0, 0, -1, -1);
+		bool copyMode = (modifiers() & (B_CONTROL_KEY | B_COMMAND_KEY)) != 0;
+		if (fDoc && dst.IsValid() && (dst.left != src.left || dst.top != src.top)
+			&& GuardProtectedEdit(dst) && (copyMode || GuardProtectedEdit(src)))
+		{
+			SaveUndoState(UnionRange(src, dst));
+			int w = src.right - src.left + 1, h = src.bottom - src.top + 1;
+			struct MovedCell { bool hasF; std::string form; Value val; CellStyle st; std::string link; };
+			std::vector<MovedCell> buf(w * h);
+			for (int r = 0; r < h; r++) {
+				for (int c = 0; c < w; c++) {
+					cell sc(src.left + c, src.top + r); MovedCell& m = buf[r * w + c];
+					m.hasF = (fDoc->GetCellFormula(sc) != NULL);
+					if (m.hasF) { char fb[4000]; fDoc->GetCellFormula(sc, fb, sizeof(fb), false); m.form = std::string("=") + fb; }
+					else fDoc->GetValue(sc, m.val);
+					fDoc->GetCellStyle(sc, m.st); m.link = fDoc->GetHyperlink(sc);
+					if (!copyMode) fDoc->DisposeCell(sc);
+				}
+			}
+			for (int r = 0; r < h; r++) {
+				for (int c = 0; c < w; c++) {
+					cell dc(dst.left + c, dst.top + r); MovedCell& m = buf[r * w + c];
+					fDoc->DisposeCell(dc);
+					if (m.hasF) { try { TryToParseString(m.form.c_str(), dc, fDoc, true); } catch (...) {} }
+					else if (m.val.fType != eNoData) fDoc->NewCell(dc, m.val, NULL);
+					fDoc->SetCellStyle(dc, m.st);
+					if (!m.link.empty()) fDoc->SetHyperlink(dc, m.link);
+				}
+			}
+			RecalculateOwningWorkbook(UnionRange(src, dst));
+			SetSelection(dst.TopLeft()); ExtendSelection(dst.BotRight());
+			NotifySelectionChanged(); NotifyDocumentChanged();
+		}
+		Invalidate();
+	}
 	if (fAutoFilling)
 	{
 		range src = fAutoFillSourceRange;
@@ -6440,6 +6479,21 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 	// SEMPRE ricalcolato da fAutoFillSourceRange (non accumulato), cosi'
 	// un rientro verso l'origine lo restringe di nuovo fino al minimo
 	// (la sola selezione di partenza), mai oltre.
+	if (fDraggingRange)
+	{
+		cell c = CellAt(where);
+		int w = fDragSourceRange.right - fDragSourceRange.left;
+		int h = fDragSourceRange.bottom - fDragSourceRange.top;
+		int nl = std::max(1, std::min((int)kColCount - w, c.h - fDragGrabOffset.h));
+		int nt = std::max(1, std::min((int)kRowCount - h, c.v - fDragGrabOffset.v));
+		range next(nl, nt, nl + w, nt + h);
+		if (next.left != fDragTargetRange.left || next.top != fDragTargetRange.top) {
+			fDragTargetRange = next;
+			ScrollToShowRect(PinnedCellRect(next.TopLeft()) | PinnedCellRect(next.BotRight()));
+			Invalidate();
+		}
+		return;
+	}
 	if (fAutoFilling)
 	{
 		range preview = fAutoFillSourceRange;
