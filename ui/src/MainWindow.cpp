@@ -1248,10 +1248,13 @@ private: MainWindow* fWin;
 };
 
 static SheetView* sSplitSheetView = NULL;
+static BMenuField* sSplitSheetField = NULL;
 static BGroupView* sSplitContainer = NULL;
 static BScrollBar* sSplitVScroll = NULL;
 static BScrollBar* sSplitHScroll = NULL;
 static bool sSplitActive = false;
+static int sSplitSheetIndex = 0;
+static const uint32 kMsgSplitSwitchSheet = 'spsw';
 
 class SplitDividerView : public BView {
 public:
@@ -1299,10 +1302,14 @@ static SheetView* ActivePane(SheetView* primary) {
 	if (sSplitActive && sSplitSheetView && sLastActivePane == sSplitSheetView) return sSplitSheetView;
 	return primary;
 }
+static CContainer* ActiveDoc(CContainer* primaryDoc, const std::vector<AscdSheet>& sheets) {
+	if (sSplitActive && sSplitSheetView && sLastActivePane == sSplitSheetView
+		&& sSplitSheetIndex >= 0 && sSplitSheetIndex < (int)sheets.size())
+		return sheets[sSplitSheetIndex].doc;
+	return primaryDoc;
+}
 static void SyncSplitPanes(SheetView* primary) {
 	if (!sSplitActive || !sSplitSheetView || !primary) return;
-	sSplitSheetView->SetColumnWidths(primary->CustomColumnWidths());
-	sSplitSheetView->SetRowHeights(primary->CustomRowHeights());
 	sSplitSheetView->Invalidate();
 	primary->Invalidate();
 }
@@ -1919,8 +1926,14 @@ MainWindow::MainWindow()
 			auto* spCh = new ColumnHeaderView(sSplitSheetView);
 			auto* spRh = new RowHeaderView(sSplitSheetView);
 			sSplitSheetView->SetHeaderViews(spCh, spRh);
+			BPopUpMenu* spMenu = new BPopUpMenu("splitSheetMenu");
+			sSplitSheetField = new BMenuField("splitSheetField", B_TRANSLATE("Arkusz dolnego panelu:"), spMenu);
+			sSplitSheetField->SetExplicitMaxSize(BSize(280, 20));
 			BLayoutBuilder::Group<>(sSplitContainer, B_VERTICAL, 0)
-				.Add(new SplitDividerView(sSplitContainer))
+				.AddGroup(B_HORIZONTAL, 4)
+					.Add(new SplitDividerView(sSplitContainer))
+					.Add(sSplitSheetField)
+				.End()
 				.AddGroup(B_HORIZONTAL, 0)
 					.AddGroup(B_VERTICAL, 0)
 						.AddGroup(B_HORIZONTAL, 0)
@@ -2401,6 +2414,17 @@ void MainWindow::RebuildSheetTabs()
 	}
 
 	fSheetTabView->SetSheets(names, fActiveSheetIndex, &hasColor, &colors);
+	if (sSplitSheetField && sSplitSheetField->Menu()) {
+		BMenu* m = sSplitSheetField->Menu();
+		while (BMenuItem* it = m->RemoveItem((int32)0)) delete it;
+		for (size_t i = 0; i < names.size(); i++) {
+			BMessage* sm = new BMessage(kMsgSplitSwitchSheet); sm->AddInt32("index", (int32)i);
+			BMenuItem* mi = new BMenuItem(names[i].String(), sm);
+			mi->SetTarget(this);
+			if ((int)i == sSplitSheetIndex) mi->SetMarked(true);
+			m->AddItem(mi);
+		}
+	}
 }
 
 BString MainWindow::UniqueSheetName(const char* prefix) const
@@ -4068,10 +4092,10 @@ static bool sSkipBlanksPaste = false;
 void MainWindow::CopySelection(bool cut)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange(), db(0, 0, -1, -1);
-	fDoc->GetBounds(db);
+	doc->GetBounds(db);
 	if (db.left >= 1 && db.top >= 1 && db.right >= db.left && db.bottom >= db.top) {
 		if (sel.right > db.right) sel.right = db.right;
 		if (sel.bottom > db.bottom) sel.bottom = db.bottom;
@@ -4112,10 +4136,10 @@ void MainWindow::CopySelection(bool cut)
 			}
 			cell src(sel.left + j, sel.top + i);
 			char text[4096];
-			fDoc->GetCellStyle(src, sCopiedStyles[i][j]);
-			fDoc->GetCellFormula(src, text, sizeof(text), false);
+			doc->GetCellStyle(src, sCopiedStyles[i][j]);
+			doc->GetCellFormula(src, text, sizeof(text), false);
 			clipText << text;
-			fDoc->GetCellResult(src, text, sizeof(text), true);
+			doc->GetCellResult(src, text, sizeof(text), true);
 			valuesText << text;
 		}
 	}
@@ -4139,7 +4163,7 @@ void MainWindow::CopySelection(bool cut)
 		sv->SaveUndoState(sel);
 		for (int i = 0; i < numRows; i++)
 			for (int j = 0; j < numCols; j++)
-				fDoc->DisposeCell(cell(sel.left + j, sel.top + i));
+				doc->DisposeCell(cell(sel.left + j, sel.top + i));
 		RecalculateActiveWorkbook(sel);
 		sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 		SelectionChanged(sv->Selection());
@@ -4193,7 +4217,7 @@ static void ParseTSVGrid(const char* text, ssize_t len,
 void MainWindow::PasteSelection()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	if (!be_clipboard->Lock())
 		return;
@@ -4255,7 +4279,7 @@ void MainWindow::PasteSelection()
 
 					cell dest(col, row);
 					if (fieldText[0] == 0) {
-						if (!sSkipBlanksPaste) fDoc->DisposeCell(dest);
+						if (!sSkipBlanksPaste) doc->DisposeCell(dest);
 					}
 					else
 					{
@@ -4268,7 +4292,7 @@ void MainWindow::PasteSelection()
 						}
 					}
 					if (!sCopiedStyles.empty() && sCopiedStyles.size() == (size_t)numRows && sCopiedStyles[0].size() == (size_t)numCols) {
-						fDoc->SetCellStyle(dest, sCopiedStyles[srcRow][srcCol]);
+						doc->SetCellStyle(dest, sCopiedStyles[srcRow][srcCol]);
 					}
 				}
 			}
@@ -4343,7 +4367,8 @@ void MainWindow::HandlePasteSpecialRequest(int32 content, int32 operation, bool 
 		for (size_t i = 0; i < grid.size(); i++)
 			numCols = std::max(numCols, (int)grid[i].size());
 
-		range sel = ActivePane(fSheetView)->SelectionRange();
+		SheetView* activeSv = ActivePane(fSheetView);
+	range sel = activeSv->SelectionRange();
 		cell anchor = sel.TopLeft();
 
 		range destRange;
@@ -5216,7 +5241,7 @@ static void ApplyFontToRange(CContainer* doc, range sel,
 void MainWindow::ToggleBold()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 	if (!sv->GuardProtectedEdit(sv->SelectionRange()))
 		return;
 
@@ -5227,7 +5252,7 @@ void MainWindow::ToggleBold()
 	sv->SaveUndoState(sv->SelectionRange());
 
 	CellStyle cs;
-	fDoc->GetCellStyle(sv->Selection(), cs);
+	doc->GetCellStyle(sv->Selection(), cs);
 	font_family family;
 	font_style style;
 	float size;
@@ -5253,7 +5278,7 @@ void MainWindow::ToggleBold()
 	else
 		strlcpy(newStyle, "Regular", sizeof(newStyle));
 
-	ApplyFontToRange(fDoc, sv->SelectionRange(), family, newStyle, size, color);
+	ApplyFontToRange(doc, sv->SelectionRange(), family, newStyle, size, color);
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	UpdateFontFields(sv->Selection());
 	MarkModified();
@@ -5262,7 +5287,7 @@ void MainWindow::ToggleBold()
 void MainWindow::ToggleItalic()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 	if (!sv->GuardProtectedEdit(sv->SelectionRange()))
 		return;
 
@@ -5270,7 +5295,7 @@ void MainWindow::ToggleItalic()
 	sv->SaveUndoState(sv->SelectionRange());
 
 	CellStyle cs;
-	fDoc->GetCellStyle(sv->Selection(), cs);
+	doc->GetCellStyle(sv->Selection(), cs);
 	font_family family;
 	font_style style;
 	float size;
@@ -5291,7 +5316,7 @@ void MainWindow::ToggleItalic()
 	else
 		strlcpy(newStyle, "Regular", sizeof(newStyle));
 
-	ApplyFontToRange(fDoc, sv->SelectionRange(), family, newStyle, size, color);
+	ApplyFontToRange(doc, sv->SelectionRange(), family, newStyle, size, color);
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	UpdateFontFields(sv->Selection());
 	MarkModified();
@@ -5300,7 +5325,7 @@ void MainWindow::ToggleItalic()
 void MainWindow::SetAlignment(char alignment)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange();
 	if (!sv->GuardProtectedEdit(sel))
@@ -5311,9 +5336,9 @@ void MainWindow::SetAlignment(char alignment)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fAlignment = alignment;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	UpdateFontFields(sv->Selection());
@@ -5323,7 +5348,7 @@ void MainWindow::SetAlignment(char alignment)
 void MainWindow::SetVerticalAlignment(char alignment)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange();
 	if (!sv->GuardProtectedEdit(sel))
@@ -5334,9 +5359,9 @@ void MainWindow::SetVerticalAlignment(char alignment)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fVerticalAlignment = alignment;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	UpdateFontFields(sv->Selection());
@@ -5346,7 +5371,7 @@ void MainWindow::SetVerticalAlignment(char alignment)
 void MainWindow::SetTextColor(rgb_color color)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange();
 	if (!sv->GuardProtectedEdit(sel))
@@ -5357,9 +5382,9 @@ void MainWindow::SetTextColor(rgb_color color)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fHighColor = color;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	MarkModified();
@@ -5368,7 +5393,7 @@ void MainWindow::SetTextColor(rgb_color color)
 void MainWindow::SetBackgroundColor(rgb_color color)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange();
 	if (!sv->GuardProtectedEdit(sel))
@@ -5379,9 +5404,9 @@ void MainWindow::SetBackgroundColor(rgb_color color)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fLowColor = color;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	MarkModified();
@@ -5406,13 +5431,13 @@ static uchar& BorderField(CellStyle& cs, int side)
 void MainWindow::ToggleBorder(int side)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	// Stato di partenza dalla sola cella attiva (come Grassetto/
 	// Corsivo): se non ha gia' un bordo su quel lato, l'intera
 	// selezione lo ottiene; se ce l'ha gia', lo perde.
 	CellStyle activeStyle;
-	fDoc->GetCellStyle(sv->Selection(), activeStyle);
+	doc->GetCellStyle(sv->Selection(), activeStyle);
 	bool hadBorder = BorderField(activeStyle, side) != 0;
 	uchar newValue = hadBorder ? 0 : 1;
 
@@ -5425,9 +5450,9 @@ void MainWindow::ToggleBorder(int side)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			BorderField(cs, side) = newValue;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	MarkModified();
@@ -5436,7 +5461,7 @@ void MainWindow::ToggleBorder(int side)
 void MainWindow::ClearBorders()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange();
 	if (!sv->GuardProtectedEdit(sel))
@@ -5447,9 +5472,9 @@ void MainWindow::ClearBorders()
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fTBorderColor = cs.fLBorderColor = cs.fBBorderColor = cs.fRBorderColor = 0;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	MarkModified();
@@ -5458,7 +5483,7 @@ void MainWindow::ClearBorders()
 void MainWindow::SetBorderThickness(uchar thickness)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	// Solo i lati GIA' presenti cambiano spessore -- un lato a 0
 	// (nessun bordo) resta a 0: cambiare spessore non e' lo stesso di
@@ -5473,14 +5498,14 @@ void MainWindow::SetBorderThickness(uchar thickness)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			bool changed = false;
 			if (cs.fTBorderColor) { cs.fTBorderColor = thickness; changed = true; }
 			if (cs.fLBorderColor) { cs.fLBorderColor = thickness; changed = true; }
 			if (cs.fBBorderColor) { cs.fBBorderColor = thickness; changed = true; }
 			if (cs.fRBorderColor) { cs.fRBorderColor = thickness; changed = true; }
 			if (changed)
-				fDoc->SetCellStyle(c, cs);
+				doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	MarkModified();
@@ -5489,7 +5514,7 @@ void MainWindow::SetBorderThickness(uchar thickness)
 void MainWindow::SetBorderColor(rgb_color color)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange();
 	if (!sv->GuardProtectedEdit(sel))
@@ -5500,9 +5525,9 @@ void MainWindow::SetBorderColor(rgb_color color)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fBorderColor = color;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	MarkModified();
@@ -5553,10 +5578,10 @@ void MainWindow::HandleBorderFormatRequest(bool top, bool left, bool bottom, boo
 void MainWindow::ToggleUnderline()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	CellStyle activeStyle;
-	fDoc->GetCellStyle(sv->Selection(), activeStyle);
+	doc->GetCellStyle(sv->Selection(), activeStyle);
 	bool newValue = !activeStyle.fUnderline;
 
 	range sel = sv->SelectionRange();
@@ -5568,9 +5593,9 @@ void MainWindow::ToggleUnderline()
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fUnderline = newValue;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	UpdateFontFields(sv->Selection());
@@ -5588,10 +5613,10 @@ void MainWindow::ToggleUnderline()
 void MainWindow::ToggleWrapText()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	CellStyle activeStyle;
-	fDoc->GetCellStyle(sv->Selection(), activeStyle);
+	doc->GetCellStyle(sv->Selection(), activeStyle);
 	bool newValue = !activeStyle.fWrapText;
 
 	range sel = sv->SelectionRange();
@@ -5603,9 +5628,9 @@ void MainWindow::ToggleWrapText()
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fWrapText = newValue;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->RecalculateWrappedRowHeights();
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
@@ -5778,7 +5803,7 @@ static std::vector<range> RemoveOverlappingMerges(const std::vector<range>& exis
 void MainWindow::MergeCells()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	range sel = sv->SelectionRange();
 	if (sel.left == sel.right && sel.top == sel.bottom)
@@ -5786,11 +5811,11 @@ void MainWindow::MergeCells()
 
 	sv->SaveMergeUndoState();
 
-	std::vector<range> kept = RemoveOverlappingMerges(fDoc->GetMergedRanges(), sel);
-	fDoc->ClearMergedRanges();
+	std::vector<range> kept = RemoveOverlappingMerges(doc->GetMergedRanges(), sel);
+	doc->ClearMergedRanges();
 	for (size_t i = 0; i < kept.size(); i++)
-		fDoc->AddMergedRange(kept[i]);
-	fDoc->AddMergedRange(sel);
+		doc->AddMergedRange(kept[i]);
+	doc->AddMergedRange(sel);
 
 	sv->RecalculateWrappedRowHeights();
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
@@ -5800,15 +5825,15 @@ void MainWindow::MergeCells()
 void MainWindow::UnmergeCells()
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	sv->SaveMergeUndoState();
 
 	range sel = sv->SelectionRange();
-	std::vector<range> kept = RemoveOverlappingMerges(fDoc->GetMergedRanges(), sel);
-	fDoc->ClearMergedRanges();
+	std::vector<range> kept = RemoveOverlappingMerges(doc->GetMergedRanges(), sel);
+	doc->ClearMergedRanges();
 	for (size_t i = 0; i < kept.size(); i++)
-		fDoc->AddMergedRange(kept[i]);
+		doc->AddMergedRange(kept[i]);
 
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	MarkModified();
@@ -8040,7 +8065,7 @@ void MainWindow::ReplaceAll(const char* searchText, const char* replaceText)
 void MainWindow::SetCellFormat(int32 format)
 {
 	if (!fDoc) return;
-	SheetView* sv = ActivePane(fSheetView);
+	SheetView* sv = ActivePane(fSheetView); CContainer* doc = ActiveDoc(fDoc, fSheets);
 
 	// Applica a tutte le celle di SelectionRange(), non solo alla
 	// cella attiva -- SetCellStyle crea la voce nella mappa interna
@@ -8056,9 +8081,9 @@ void MainWindow::SetCellFormat(int32 format)
 		{
 			cell c(col, row);
 			CellStyle cs;
-			fDoc->GetCellStyle(c, cs);
+			doc->GetCellStyle(c, cs);
 			cs.fFormat = format;
-			fDoc->SetCellStyle(c, cs);
+			doc->SetCellStyle(c, cs);
 		}
 	sv->Invalidate(); if (sSplitActive && sSplitSheetView) { fSheetView->Invalidate(); sSplitSheetView->Invalidate(); }
 	UpdateFontFields(sv->Selection());
@@ -9018,9 +9043,10 @@ void MainWindow::SelectionChanged(cell c)
 		fSelectionStats->SetText(stats.String());
 	}
 
+	CContainer* aDoc = ActiveDoc(fDoc, fSheets);
 	char formula[4096];
-	if (fDoc)
-		fDoc->GetCellFormula(c, formula, sizeof(formula), false);
+	if (aDoc)
+		aDoc->GetCellFormula(c, formula, sizeof(formula), false);
 	else
 		formula[0] = 0;
 
@@ -9036,14 +9062,15 @@ void MainWindow::SelectionChanged(cell c)
 	// ECMA-376/OpenDocument -- e il testo scritto da SaveASCD, dove non
 	// serve (TryToParseString accetta comunque entrambe le forme in
 	// lettura). Segnalato dall'utente su un file reale.
-	if (fDoc && fDoc->GetCellFormula(c) != NULL)
+	if (aDoc && aDoc->GetCellFormula(c) != NULL)
 	{
 		char withEquals[4097];
 		snprintf(withEquals, sizeof(withEquals), "=%s", formula);
 		strlcpy(formula, withEquals, sizeof(formula));
 	}
 
-	BString draft = fSheetView ? fSheetView->FormulaDraftForCell(c) : BString();
+	SheetView* activeSv = ActivePane(fSheetView);
+	BString draft = activeSv ? activeSv->FormulaDraftForCell(c) : BString();
 	fFormulaBar->SetText(draft.Length() > 0 ? draft.String() : formula);
 
 	UpdateFontFields(c);
@@ -10477,23 +10504,47 @@ void MainWindow::MessageReceived(BMessage* message)
 			}
 			break;
 		}
+		case kMsgSplitSwitchSheet:
+		{
+			int32 idx = -1;
+			if (message->FindInt32("index", &idx) != B_OK || idx < 0 || idx >= (int)fSheets.size() || !sSplitSheetView) break;
+			if (sSplitSheetIndex >= 0 && sSplitSheetIndex < (int)fSheets.size()) {
+				fSheets[sSplitSheetIndex].colWidths = sSplitSheetView->CustomColumnWidths();
+				fSheets[sSplitSheetIndex].rowHeights = sSplitSheetView->CustomRowHeights();
+				fSheets[sSplitSheetIndex].hiddenRows = sSplitSheetView->HiddenRows();
+				fSheets[sSplitSheetIndex].hasAutoFilter = sSplitSheetView->HasAutoFilter();
+				fSheets[sSplitSheetIndex].autoFilterRange = sSplitSheetView->AutoFilterRange();
+				fSheets[sSplitSheetIndex].filterHiddenValues = sSplitSheetView->FilterHiddenValues();
+				fSheets[sSplitSheetIndex].scrollPosition = sSplitSheetView->Bounds().LeftTop();
+			}
+			sSplitSheetIndex = idx;
+			sSplitSheetView->SetDocument(fSheets[idx].doc);
+			sSplitSheetView->SetCharts(&fSheets[idx].charts);
+			sSplitSheetView->SetImages(&fSheets[idx].images);
+			sSplitSheetView->SetSlicers(&fSheets[idx].slicers);
+			sSplitSheetView->SetColumnWidths(fSheets[idx].colWidths);
+			sSplitSheetView->SetRowHeights(fSheets[idx].rowHeights);
+			sSplitSheetView->SetShowGrid(fSheets[idx].showGrid);
+			sSplitSheetView->SetHiddenRows(fSheets[idx].hiddenRows);
+			if (fSheets[idx].hasAutoFilter) sSplitSheetView->SetAutoFilter(fSheets[idx].autoFilterRange);
+			else sSplitSheetView->ClearAutoFilter();
+			sSplitSheetView->SetFilterHiddenValues(fSheets[idx].filterHiddenValues);
+			sSplitSheetView->ScrollTo(fSheets[idx].scrollPosition);
+			sSplitSheetView->FixupScrollBars();
+			sSplitSheetView->Invalidate();
+			RebuildSheetTabs();
+			break;
+		}
 		case 'splv':
 		{
 			if (!sSplitContainer || !sSplitSheetView) break;
 			sSplitActive = !sSplitActive;
 			if (sSplitActive) {
-				sSplitSheetView->SetDocument(fDoc);
-				sSplitSheetView->SetCharts(&fCharts);
-				sSplitSheetView->SetImages(&fImages);
-				sSplitSheetView->SetSlicers(&fSlicers);
-				sSplitSheetView->SetColumnWidths(fSheetView->CustomColumnWidths());
-				sSplitSheetView->SetRowHeights(fSheetView->CustomRowHeights());
-				sSplitSheetView->SetShowGrid(fSheetView->ShowGrid());
-				sSplitSheetView->SetZoom(fSheetView->Zoom());
-				SyncSplitPanes(fSheetView);
+				int targetIdx = (fSheets.size() > 1) ? ((fActiveSheetIndex + 1) % (int)fSheets.size()) : 0;
+				sSplitSheetIndex = -1;
 				sSplitContainer->Show();
-				sSplitSheetView->FixupScrollBars();
-				sSplitSheetView->Invalidate();
+				BMessage sw(kMsgSplitSwitchSheet); sw.AddInt32("index", targetIdx);
+				PostMessage(&sw);
 			} else {
 				sLastActivePane = fSheetView;
 				sSplitContainer->Hide();
