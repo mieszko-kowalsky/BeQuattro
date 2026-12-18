@@ -6487,7 +6487,8 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 		int nl = std::max(1, std::min((int)kColCount - w, c.h - fDragGrabOffset.h));
 		int nt = std::max(1, std::min((int)kRowCount - h, c.v - fDragGrabOffset.v));
 		range next(nl, nt, nl + w, nt + h);
-		if (next.left != fDragTargetRange.left || next.top != fDragTargetRange.top) {
+		if ((next.left != fDragSourceRange.left || next.top != fDragSourceRange.top)
+			&& (next.left != fDragTargetRange.left || next.top != fDragTargetRange.top)) {
 			fDragTargetRange = next;
 			ScrollToShowRect(PinnedCellRect(next.TopLeft()) | PinnedCellRect(next.BotRight()));
 			Invalidate();
