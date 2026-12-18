@@ -1237,7 +1237,7 @@ public:
 				fWin->PostMessage(kMsgFormulaCommit);
 				return B_SKIP_MESSAGE;
 			} else if (ch == B_ESCAPE) {
-				fWin->Activate();
+				fWin->PostMessage('fmcn');
 				return B_SKIP_MESSAGE;
 			}
 		}
@@ -8722,30 +8722,11 @@ void MainWindow::PrintDocument()
 
 void MainWindow::CommitFormulaBar()
 {
-	if (!fDoc)
-		return;
-
+	if (!fDoc) return;
 	cell sel = fSheetView->Selection();
 	const char* text = fFormulaBar->Text();
-
-	// Protezione foglio (Fase 32): stesso principio di
-	// SheetView::CommitEditing (l'altro modo di confermare una cella).
-	if (!fSheetView->GuardProtectedEdit(range(sel.h, sel.v, sel.h, sel.v)))
-	{
-		SetCellMode(false);
-		return;
-	}
-
-	try
-	{
-		TryToParseString(text, sel, fDoc, true);
-	}
-	catch (...)
-	{
-	}
-	RecalculateActiveWorkbook(&sel);
-	fSheetView->Invalidate();
-	MarkModified();
+	if (!fSheetView->GuardProtectedEdit(range(sel.h, sel.v, sel.h, sel.v))) { SetCellMode(false); return; }
+	fSheetView->CommitFormulaText(sel, text ? text : "");
 	SetCellMode(false);
 	fSheetView->MakeFocus(true);
 }
@@ -8952,7 +8933,8 @@ void MainWindow::SelectionChanged(cell c)
 		strlcpy(formula, withEquals, sizeof(formula));
 	}
 
-	fFormulaBar->SetText(formula);
+	BString draft = fSheetView ? fSheetView->FormulaDraftForCell(c) : BString();
+	fFormulaBar->SetText(draft.Length() > 0 ? draft.String() : formula);
 
 	UpdateFontFields(c);
 }
@@ -9282,14 +9264,13 @@ void MainWindow::MessageReceived(BMessage* message)
 		case kMsgFormulaCommit:
 			CommitFormulaBar();
 			break;
+		case 'fmcn':
+			if (fSheetView) { SelectionChanged(fSheetView->Selection()); fSheetView->MakeFocus(true); }
+			break;
 
 		case kMsgFormulaModified:
 			if (fFormulaBar) HighlightMatchingParens(fFormulaBar->TextView());
 			SetCellMode(true);
-			if (fFormulaBar && fFormulaBar->TextView() && fFormulaBar->TextView()->IsFocus()) {
-				BString txt(fFormulaBar->Text());
-				fSheetView->StartEditing(fSheetView->Selection(), txt.String());
-			}
 			break;
 
 		case kMsgToggleFooterStat:

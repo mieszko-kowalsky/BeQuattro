@@ -382,7 +382,9 @@ public:
 			if (fTarget->HandlePointModeArrow((char)rawChar,
 				(modifiers & B_SHIFT_KEY) != 0))
 				return B_SKIP_MESSAGE;
-			if (fTarget->IsDirectTypingEdit() && (modifiers & B_SHIFT_KEY) == 0) {
+			BTextView* etv = dynamic_cast<BTextView*>(*target);
+			bool isFormulaEdit = (etv && etv->Text() && etv->Text()[0] == '=');
+			if (fTarget->IsDirectTypingEdit() && !isFormulaEdit && (modifiers & B_SHIFT_KEY) == 0) {
 				int dh = (rawChar == B_RIGHT_ARROW) ? 1 : (rawChar == B_LEFT_ARROW ? -1 : 0);
 				int dv = (rawChar == B_DOWN_ARROW) ? 1 : (rawChar == B_UP_ARROW ? -1 : 0);
 				fTarget->CommitEditing(false, dh, dv);
@@ -1852,7 +1854,7 @@ void SheetView::SetSelection(cell c)
 	range newRange = SelectionRange();
 	BRect invalid = CellRect(UnionRange(oldRange, newRange).TopLeft());
 	invalid = invalid | CellRect(UnionRange(oldRange, newRange).BotRight());
-	invalid = invalid | oldActive | ActiveCellRect(fSelection);
+	invalid = invalid | oldActive.InsetByCopy(-3, -3) | ActiveCellRect(fSelection).InsetByCopy(-3, -3);
 	Invalidate(invalid);
 
 	ScrollToShowSelection();
@@ -1900,7 +1902,7 @@ void SheetView::ExtendSelection(cell c)
 
 	BRect invalid = CellRect(UnionRange(oldRange, newRange).TopLeft());
 	invalid = invalid | CellRect(UnionRange(oldRange, newRange).BotRight());
-	invalid = invalid | oldActive | ActiveCellRect(fSelection);
+	invalid = invalid | oldActive.InsetByCopy(-3, -3) | ActiveCellRect(fSelection).InsetByCopy(-3, -3);
 	Invalidate(invalid);
 
 	ScrollToShowSelection();
@@ -3949,7 +3951,9 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 
 	if (PrintGridEffective())
 	{
-		SetHighColor(220, 220, 220);
+		SetDrawingMode(B_OP_ALPHA);
+		SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
+		SetHighColor(0, 0, 0, 34);
 		for (int col = firstCol; col <= lastCol; col++)
 			if (!fColHidden[col - 1]) StrokeLine(BPoint(xOrigin + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fColOffsets[col - 1], clipRect.top),
 				BPoint(xOrigin + (fColHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderWidth) + fColOffsets[col - 1], clipRect.bottom));
@@ -3960,6 +3964,7 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 			StrokeLine(BPoint(clipRect.left, yOrigin + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + fRowOffsets[row - 1]),
 				BPoint(clipRect.right, yOrigin + (fRowHeaderView && !fPrintGridOverride ? 0.0f : (float)kHeaderHeight) + fRowOffsets[row - 1]));
 		}
+		SetDrawingMode(B_OP_COPY);
 	}
 
 	// Bordi di cella (Fase 11/13): un lato alla volta, un byte di
@@ -4182,8 +4187,8 @@ void SheetView::DrawCellBand(BRect clipRect, int firstCol, int lastCol,
 				// rimosso in seguito deve poter tornare all'aspetto
 				// originale della cella).
 				bool isHyperlink = fDoc->HasHyperlink(c);
-				if (isHyperlink)
-					SetHighColor(20, 80, 200);
+				if (isHyperlink) SetHighColor(20, 80, 200);
+				else if (strcmp(text, "#BŁĄD!") == 0 || text[0] == '#') SetHighColor(200, 30, 30);
 
 				// Grassetto/Corsivo (Fase 7): CellStyle::fFont e' un
 				// indice in gFontSizeTable (mai un flag diretto), quindi
@@ -4730,6 +4735,8 @@ void SheetView::Draw(BRect updateRect)
 		SetDrawingMode(B_OP_COPY);
 	}
 
+	if (selOuter.left < 1.0f) selOuter.left = 1.0f;
+	if (activeRect.left < 1.0f) activeRect.left = 1.0f;
 	SetHighColor(30, 100, 200);
 	StrokeRect(selOuter);
 	StrokeRect(activeRect);
@@ -6196,6 +6203,9 @@ void SheetView::MouseUp(BPoint where)
 	}
 }
 
+static std::map<std::pair<CContainer*, uint32>, BString> sFormulaSyntaxErrors;
+static std::map<std::pair<CContainer*, uint32>, BString> sFormulaRawDrafts;
+
 void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessage)
 {
 	if (fDragPageBreakAxis == 1) {
@@ -6558,7 +6568,11 @@ void SheetView::MouseMoved(BPoint where, uint32 code, const BMessage* dragMessag
 		}
 		if (hover.h != fHoverTipCell.h || hover.v != fHoverTipCell.v) {
 			fHoverTipCell = hover;
-			if (hover.h == 0 || !fDoc || !fDoc->HasComment(hover))
+			std::pair<CContainer*, uint32> ek(fDoc, ((uint32)hover.v << 16) | (uint16)hover.h);
+			if (hover.h != 0 && fDoc && sFormulaSyntaxErrors.count(ek)) {
+				BString tip("Błąd w formule: "); tip << sFormulaRawDrafts[ek] << "\n" << sFormulaSyntaxErrors[ek];
+				SetToolTip(WrapCommentTip(tip.String()).c_str());
+			} else if (hover.h == 0 || !fDoc || !fDoc->HasComment(hover))
 				SetToolTip((const char*)NULL);
 			else
 				SetToolTip(WrapCommentTip(fDoc->GetComment(hover)).c_str());
@@ -7036,7 +7050,10 @@ void SheetView::StartEditing(cell c, const char* initialText)
 		// identica a un numero/testo normale invece che come "=A1+B1".
 		// TryToParseString (CommitEditing sotto) accetta comunque
 		// entrambe le forme, quindi aggiungerla qui e' sicuro.
-		if (fDoc->GetCellFormula(c) != NULL)
+		std::pair<CContainer*, uint32> errKey(fDoc, ((uint32)c.v << 16) | (uint16)c.h);
+		if (sFormulaRawDrafts.count(errKey))
+			strlcpy(text, sFormulaRawDrafts[errKey].String(), sizeof(text));
+		else if (fDoc->GetCellFormula(c) != NULL)
 		{
 			char withEquals[4097];
 			snprintf(withEquals, sizeof(withEquals), "=%s", text);
@@ -7593,6 +7610,65 @@ bool SheetView::GuardProtectedEdit(range affected)
 	return false;
 }
 
+
+static BString DiagnoseFormulaSyntaxError(const char* expr) {
+	BString s(expr ? expr : "");
+	int openP = 0, closeP = 0; bool inQ = false;
+	for (int32 i = 0; i < s.Length(); i++) {
+		char c = s.ByteAt(i);
+		if (c == '"') inQ = !inQ;
+		if (!inQ) { if (c == '(') openP++; else if (c == ')') closeP++; }
+	}
+	if (openP != closeP)
+		return BString("Niezgodna liczba nawiasów '(' i ')' w formule.");
+	char badDec = (gDecimalPoint == '.') ? ',' : '.';
+	inQ = false;
+	for (int32 i = 1; i + 1 < s.Length(); i++) {
+		char c = s.ByteAt(i);
+		if (c == '"') inQ = !inQ;
+		if (!inQ && c == badDec && isdigit((unsigned char)s.ByteAt(i - 1)) && isdigit((unsigned char)s.ByteAt(i + 1))) {
+			BString msg("Nieprawidłowy separator dziesiętny '");
+			msg << badDec << "' — w tym arkuszu separatorem dziesiętnym jest '" << gDecimalPoint
+				<< "', a separatorem argumentów funkcji jest '" << gListSeparator << "'.";
+			return msg;
+		}
+	}
+	return BString("Błąd składni formuły — sprawdź nazwy funkcji, separatory argumentów oraz cudzysłowy.");
+}
+
+BString SheetView::FormulaDraftForCell(cell c) const
+{
+	std::pair<CContainer*, uint32> ek(fDoc, ((uint32)c.v << 16) | (uint16)c.h);
+	auto it = sFormulaRawDrafts.find(ek);
+	return (it != sFormulaRawDrafts.end()) ? it->second : BString();
+}
+
+void SheetView::CommitFormulaText(cell targetCell, const char* rawText)
+{
+	if (!fDoc) return;
+	SaveUndoState(targetCell);
+	std::pair<CContainer*, uint32> key(fDoc, ((uint32)targetCell.v << 16) | (uint16)targetCell.h);
+	sFormulaSyntaxErrors.erase(key);
+	sFormulaRawDrafts.erase(key);
+	BString finalExpr(rawText ? rawText : "");
+	try {
+		TryToParseString(finalExpr.String(), targetCell, fDoc, true);
+		BString trimmedUrl(finalExpr); trimmedUrl.Trim();
+		if (trimmedUrl.FindFirst(' ') < 0 && trimmedUrl.FindFirst('\t') < 0
+			&& (trimmedUrl.IFindFirst("http://") == 0 || trimmedUrl.IFindFirst("https://") == 0 || trimmedUrl.IFindFirst("mailto:") == 0))
+			fDoc->SetHyperlink(targetCell, trimmedUrl.String());
+	} catch (...) {
+		if (finalExpr.Length() > 0 && finalExpr.ByteAt(0) == '=') {
+			fDoc->NewCell(targetCell, Value("#BŁĄD!"), NULL);
+			sFormulaSyntaxErrors[key] = DiagnoseFormulaSyntaxError(finalExpr.String());
+			sFormulaRawDrafts[key] = finalExpr;
+		}
+	}
+	RecalculateOwningWorkbook(&targetCell);
+	NotifyDocumentChanged();
+	Invalidate(CellRect(targetCell));
+}
+
 void SheetView::CommitEditing(bool cancel, int moveH, int moveV)
 {
 	if (!fEditor)
@@ -7660,28 +7736,13 @@ void SheetView::CommitEditing(bool cancel, int moveH, int moveV)
 			}
 			while (openP-- > 0) finalExpr << ')';
 		}
-		try
-		{
-			TryToParseString(finalExpr.String(), editedCell, fDoc, true);
-		BString trimmedUrl(finalExpr);
-		trimmedUrl.Trim();
-		if (trimmedUrl.FindFirst(' ') < 0 && trimmedUrl.FindFirst('\t') < 0
-			&& (trimmedUrl.IFindFirst("http://") == 0
-				|| trimmedUrl.IFindFirst("https://") == 0
-				|| trimmedUrl.IFindFirst("mailto:") == 0))
-		{
-			fDoc->SetHyperlink(editedCell, trimmedUrl.String());
-		}
-		}
-		catch (...)
-		{
-		}
-		RecalculateOwningWorkbook(&editedCell);
-		NotifyDocumentChanged();
+		CommitFormulaText(editedCell, finalExpr.String());
 	}
 
+	BRect edDirty = editor->Frame().InsetByCopy(-4, -4);
 	editor->RemoveSelf();
 	delete editor;
+	Invalidate(edDirty);
 
 	MakeFocus(true);
 

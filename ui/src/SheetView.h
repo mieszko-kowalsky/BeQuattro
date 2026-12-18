@@ -52,6 +52,8 @@ BBitmap* DecodeImageBytes(const std::vector<uint8>& data);
 class SheetView : public BView {
 public:
 	void			StartEditing(cell c, const char* initialText = NULL);
+	void			CommitFormulaText(cell targetCell, const char* rawText);
+	BString			FormulaDraftForCell(cell c) const;
 	void			CommitEditing(bool cancel, int moveH = 0, int moveV = 1);
 	bool			HandlePointModeMouse(cell c, bool dragging);
 	void			SetHeaderViews(BView* colHdr, BView* rowHdr) { fColHeaderView = colHdr; fRowHeaderView = rowHdr; }
